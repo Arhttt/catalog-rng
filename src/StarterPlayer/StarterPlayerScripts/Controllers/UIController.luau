@@ -343,6 +343,7 @@ function UIController.Init()
 		end
 	end
 
+	local LocomotionController = require(script.Parent:WaitForChild("LocomotionController"))
 	battleHud = BattleHUD.Create(screenGui, {
 		OnExitArena = toggleArenaPortal,
 		OnTriggerSkill = function(slot: number)
@@ -351,6 +352,21 @@ function UIController.Init()
 			remotes.Combat.CombatAction:FireServer({
 				Action = if slot == 1 then "Skill1" else "Skill2",
 			})
+		end,
+		OnAttack = function()
+			LocomotionController.TriggerAttack()
+		end,
+		OnHeavy = function()
+			LocomotionController.TriggerHeavy()
+		end,
+		OnDash = function()
+			LocomotionController.TriggerDash()
+		end,
+		OnBlockChanged = function(holding: boolean)
+			LocomotionController.SetBlocking(holding)
+		end,
+		OnToggleLock = function()
+			LocomotionController.ToggleShiftLock()
 		end,
 	})
 

@@ -13,6 +13,9 @@ local function loadConfigModule(path: string): any
 		debugName = path,
 		environment = setmetatable({
 			Color3 = (roblox :: any).Color3,
+			CFrame = (roblox :: any).CFrame,
+			Vector3 = (roblox :: any).Vector3,
+			Enum = (roblox :: any).Enum,
 			NumberSequence = (roblox :: any).NumberSequence,
 			NumberSequenceKeypoint = (roblox :: any).NumberSequenceKeypoint,
 			ColorSequence = (roblox :: any).ColorSequence,
@@ -56,15 +59,24 @@ local specialPool = {
 local baseOdds = EconomyConfig.OddsPercent(EconomyConfig.ApplyLuckToOutcomes(specialPool, 1))
 local luck10Odds = EconomyConfig.OddsPercent(EconomyConfig.ApplyLuckToOutcomes(specialPool, 10))
 local luckMaxOdds = EconomyConfig.OddsPercent(EconomyConfig.ApplyLuckToOutcomes(specialPool, 999999))
-local luckCapOdds = EconomyConfig.OddsPercent(EconomyConfig.ApplyLuckToOutcomes(specialPool, EconomyConfig.MAX_EFFECTIVE_LUCK))
+local luckCapOdds =
+	EconomyConfig.OddsPercent(EconomyConfig.ApplyLuckToOutcomes(specialPool, EconomyConfig.MAX_EFFECTIVE_LUCK))
 
 assertTrue(
 	luck10Odds.mythic_item > baseOdds.mythic_item,
-	string.format("Special Mythic odds devem subir com 10x luck (base=%.6f, 10x=%.6f)", baseOdds.mythic_item, luck10Odds.mythic_item)
+	string.format(
+		"Special Mythic odds devem subir com 10x luck (base=%.6f, 10x=%.6f)",
+		baseOdds.mythic_item,
+		luck10Odds.mythic_item
+	)
 )
 assertTrue(
 	luck10Odds.impossible_item > baseOdds.impossible_item,
-	string.format("Special Impossible odds devem subir com 10x luck (base=%.6f, 10x=%.6f)", baseOdds.impossible_item, luck10Odds.impossible_item)
+	string.format(
+		"Special Impossible odds devem subir com 10x luck (base=%.6f, 10x=%.6f)",
+		baseOdds.impossible_item,
+		luck10Odds.impossible_item
+	)
 )
 assertTrue(
 	math.abs(luckMaxOdds.impossible_item - luckCapOdds.impossible_item) < 1e-9,
@@ -79,7 +91,10 @@ local normalPool = {
 }
 local normalBase = EconomyConfig.OddsPercent(EconomyConfig.ApplyLuckToOutcomes(normalPool, 1))
 local normalLuck = EconomyConfig.OddsPercent(EconomyConfig.ApplyLuckToOutcomes(normalPool, 5))
-assertTrue(normalLuck.legendary_item > normalBase.legendary_item, "Pool normal deve aumentar chance de Legendary com luck 5x")
+assertTrue(
+	normalLuck.legendary_item > normalBase.legendary_item,
+	"Pool normal deve aumentar chance de Legendary com luck 5x"
+)
 assertTrue(EconomyConfig.PickWeighted(normalPool, 0.5) ~= nil, "PickWeighted deve retornar item válido para u=0.5")
 
 -- 4. SkillTreeConfig: RollSpeed e MultiRoll não podem ficar bloqueados com GamePassId == 0
@@ -88,7 +103,53 @@ for _, branch in ipairs(SkillTreeConfig.Branches) do
 	assertTrue(not blocked, "Branch " .. branch.Id .. " não pode ter GamePassOnly=true com GamePassId=0")
 end
 
-print(string.format("[Lune Tests] Passed: %d | Failed: %d", passed, failed))
-if failed > 0 then
-	process.exit(1)
+-- 5. Integridade do Catálogo (CatalogItems + WeaponsData + GearGripProfiles + GearSFXProfiles + GearVFX)
+local CatalogItems = loadConfigModule("src/ReplicatedStorage/Config/CatalogItems.luau")
+local WeaponsData = loadConfigModule("src/ReplicatedStorage/Config/WeaponsData.luau")
+local GearGripProfiles = loadConfigModule("src/ReplicatedStorage/Config/GearGripProfiles.luau")
+
+local validCategories = { Hair = true, Hat = true, Face = true, Shirt = true, Pants = true, Accessory = true }
+local seenCosIds: { [string]: boolean } = {}
+local cosItems = CatalogItems.GetAllItems()
+assertTrue(
+	#cosItems == 136,
+	"CatalogItems deve conter exatamente 136 cosméticos (atual: " .. tostring(#cosItems) .. ")"
+)
+for _, item in ipairs(cosItems) do
+	assertTrue(not seenCosIds[item.Id], "Cosmético duplicado: " .. tostring(item.Id))
+	seenCosIds[item.Id] = true
+	assertTrue(validCategories[item.Category] == true, "Categoria inválida em " .. item.Id)
+	assertTrue(Rarities[item.Rarity] ~= nil, "Raridade inválida em " .. item.Id)
+	assertTrue(item.AssetId > 0, "AssetId inválido em " .. item.Id)
+	assertTrue(item.RollWeight > 0, "RollWeight inválido em " .. item.Id)
 end
+
+local seenGearIds: { [string]: boolean } = {}
+local weapons = WeaponsData.GetAll()
+assertTrue(#weapons == 29, "WeaponsData deve conter exatamente 29 Gears (atual: " .. tostring(#weapons) .. ")")
+
+local sfxSrc = fs.readFile("src/ReplicatedStorage/Utility/GearSFXProfiles.luau")
+local vfxFiles = {
+	fs.readFile("src/ReplicatedStorage/Utility/GearVFX/SwordsVFX.luau"),
+	fs.readFile("src/ReplicatedStorage/Utility/GearVFX/HeavyAndShieldVFX.luau"),
+	fs.readFile("src/ReplicatedStorage/Utility/GearVFX/DaggersAndCoilsVFX.luau"),
+	fs.readFile("src/ReplicatedStorage/Utility/GearVFX/RangedAndStaffsVFX.luau"),
+	fs.readFile("src/ReplicatedStorage/Utility/GearVFX/PotionsVFX.luau"),
+}
+local combinedVfxSrc = table.concat(vfxFiles, "\n")
+
+for _, w in ipairs(weapons) do
+	assertTrue(not seenGearIds[w.Id], "Gear duplicada: " .. tostring(w.Id))
+	seenGearIds[w.Id] = true
+	assertTrue(Rarities[w.Rarity] ~= nil, "Raridade inválida em Gear " .. w.Id)
+	assertTrue(w.AssetModelId > 0, "AssetModelId inválido em Gear " .. w.Id)
+	assertTrue(w.RollWeight > 0, "RollWeight inválido em Gear " .. w.Id)
+	assertTrue(w.Skill1 ~= nil and w.Skill2 ~= nil, "Skills ausentes em Gear " .. w.Id)
+	local grip = GearGripProfiles.Get(w.Id)
+	assertTrue(grip ~= nil and type(grip.AnimFamily) == "string", "GearGripProfile ausente para " .. w.Id)
+	assertTrue(string.find(sfxSrc, w.Id, 1, true) ~= nil, "GearSFXProfile ausente para " .. w.Id)
+	assertTrue(string.find(combinedVfxSrc, "." .. w.Id, 1, true) ~= nil, "GearVFX handler ausente para " .. w.Id)
+end
+
+print(string.format("[Lune Tests] Passed: %d | Failed: %d", passed, failed))
+if failed > 0 then process.exit(1) end

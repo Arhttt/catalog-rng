@@ -10,6 +10,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Config = ReplicatedStorage:WaitForChild("Config")
 local Rarities = require(Config:WaitForChild("Rarities"))
@@ -19,6 +20,11 @@ local UITheme = require(script.Parent.UITheme)
 export type BattleHUDCallbacks = {
 	OnExitArena: () -> (),
 	OnTriggerSkill: (slot: number) -> (),
+	OnAttack: (() -> ())?,
+	OnHeavy: (() -> ())?,
+	OnDash: (() -> ())?,
+	OnBlockChanged: ((holding: boolean) -> ())?,
+	OnToggleLock: (() -> ())?,
 }
 
 export type BattleHUDHandle = {
@@ -360,7 +366,82 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 	)
 	local blockSlot =
 		makeSlot(hotbar, "BlockSlot", "F", "Bloqueio", "Segurar", Color3.fromRGB(130, 195, 255), 80, 4, nil)
-	local dashSlot = makeSlot(hotbar, "DashSlot", "Q", "Dash", "WASD", Color3.fromRGB(145, 240, 180), 80, 5, nil)
+	if cbs.OnBlockChanged then
+		local blockHit = Instance.new("TextButton")
+		blockHit.Size = UDim2.fromScale(1, 1)
+		blockHit.BackgroundTransparency = 1
+		blockHit.Text = ""
+		blockHit.ZIndex = 7
+		blockHit.InputBegan:Connect(function(input: InputObject)
+			if
+				input.UserInputType == Enum.UserInputType.Touch
+				or input.UserInputType == Enum.UserInputType.MouseButton1
+			then
+				cbs.OnBlockChanged(true)
+			end
+		end)
+		blockHit.InputEnded:Connect(function(input: InputObject)
+			if
+				input.UserInputType == Enum.UserInputType.Touch
+				or input.UserInputType == Enum.UserInputType.MouseButton1
+			then
+				cbs.OnBlockChanged(false)
+			end
+		end)
+		blockHit.Parent = blockSlot.Frame
+	end
+
+	local dashSlot = makeSlot(hotbar, "DashSlot", "Q", "Dash", "WASD", Color3.fromRGB(145, 240, 180), 80, 5, cbs.OnDash)
+
+	-- ── 4. CONTROLES TOUCH DEDICADOS PARA MOBILE (M1, M2, Lock) ──────────────────
+	if UserInputService.TouchEnabled then
+		local mobileCluster = Instance.new("Frame")
+		mobileCluster.Name = "MobileCombatCluster"
+		mobileCluster.Size = UDim2.fromOffset(156, 156)
+		mobileCluster.Position = UDim2.new(1, -18, 1, -152)
+		mobileCluster.AnchorPoint = Vector2.new(1, 1)
+		mobileCluster.BackgroundTransparency = 1
+		mobileCluster.ZIndex = 16
+		mobileCluster.Parent = root
+
+		local function makeTouchBtn(
+			name: string,
+			label: string,
+			size: number,
+			pos: UDim2,
+			accent: Color3,
+			cb: (() -> ())?
+		)
+			if not cb then return end
+			local btn = Instance.new("TextButton")
+			btn.Name = name
+			btn.Size = UDim2.fromOffset(size, size)
+			btn.Position = pos
+			btn.BackgroundColor3 = Color3.fromRGB(16, 18, 26)
+			btn.BackgroundTransparency = 0.14
+			btn.Font = Enum.Font.GothamBlack
+			btn.Text = label
+			btn.TextColor3 = accent
+			btn.TextSize = if size >= 70 then 16 else 12
+			btn.BorderSizePixel = 0
+			btn.ZIndex = 16
+			UITheme.Corner(btn, math.floor(size / 2))
+			UITheme.Stroke(btn, accent, 1.8, 0.18)
+			btn.MouseButton1Click:Connect(cb)
+			btn.Parent = mobileCluster
+		end
+
+		makeTouchBtn("MobileAttackBtn", "M1", 74, UDim2.fromOffset(80, 78), Color3.fromRGB(255, 118, 124), cbs.OnAttack)
+		makeTouchBtn("MobileHeavyBtn", "M2", 56, UDim2.fromOffset(14, 92), Color3.fromRGB(255, 188, 92), cbs.OnHeavy)
+		makeTouchBtn(
+			"MobileLockBtn",
+			"LOCK",
+			50,
+			UDim2.fromOffset(96, 18),
+			Color3.fromRGB(145, 210, 255),
+			cbs.OnToggleLock
+		)
+	end
 
 	local inBattleZone = false
 	local isMenuOpen = false

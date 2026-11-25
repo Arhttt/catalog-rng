@@ -1882,6 +1882,38 @@ local function isNearProximityPrompt(): boolean
 	return false
 end
 
+function LocomotionController.TriggerAttack()
+	if not started or isHoldingBlock then return end
+	local char = localPlayer.Character
+	local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+	RemotesRegistry.Get().Combat.CombatAction:FireServer({
+		Action = "M1",
+		HoldingSpace = UserInputService:IsKeyDown(Enum.KeyCode.Space),
+		IsAirborne = hum ~= nil and hum.FloorMaterial == Enum.Material.Air,
+	})
+end
+
+function LocomotionController.TriggerHeavy()
+	if not started or isHoldingBlock then return end
+	RemotesRegistry.Get().Combat.CombatAction:FireServer({ Action = "M2" })
+end
+
+function LocomotionController.TriggerDash()
+	if not started then return end
+	performLocalDash()
+end
+
+function LocomotionController.SetBlocking(active: boolean)
+	if not started then return end
+	setTestBlock(active)
+end
+
+function LocomotionController.ToggleShiftLock()
+	if not started then return end
+	isCtrlLocked = not isCtrlLocked
+	applyCtrlLockState()
+end
+
 function LocomotionController.Init()
 	if started then return end
 	started = true
