@@ -10,7 +10,6 @@ local LoadingScreen = {}
 
 local gui: ScreenGui? = nil
 local backdrop: Frame? = nil
-local titleLbl: TextLabel? = nil
 local subLbl: TextLabel? = nil
 local barFill: Frame? = nil
 local dismissed = false
@@ -78,7 +77,7 @@ function LoadingScreen.Show()
 
 	local title = Instance.new("TextLabel")
 	title.Size = UDim2.new(0.8, 0, 0, 48)
-	title.Position = UDim2.new(0.5, 0, 0.44, 0)
+	title.Position = UDim2.fromScale(0.5, 0.44)
 	title.AnchorPoint = Vector2.new(0.5, 0.5)
 	title.BackgroundTransparency = 1
 	title.Font = Enum.Font.FredokaOne
@@ -121,7 +120,6 @@ function LoadingScreen.Show()
 	sg.Parent = playerGui
 	gui = sg
 	backdrop = bg
-	titleLbl = title
 	subLbl = sub
 	barFill = fill
 

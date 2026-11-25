@@ -27,7 +27,7 @@ local ViewportPreview = {}
 function ViewportPreview.CreateAssetThumbnail(parent: Instance, assetId: number, locked: boolean?): ImageLabel
 	local img = Instance.new("ImageLabel")
 	img.Name = "AssetThumb"
-	img.Size = UDim2.new(0.76, 0, 0.56, 0)
+	img.Size = UDim2.fromScale(0.76, 0.56)
 	img.Position = UDim2.fromScale(0.5, 0.42)
 	img.AnchorPoint = Vector2.new(0.5, 0.5)
 	img.BackgroundTransparency = 1
@@ -43,7 +43,7 @@ end
 function ViewportPreview.Create3DIcon(parent: Instance, kind: "Crate" | "Potion", accentColor: Color3): ViewportFrame
 	local vp = Instance.new("ViewportFrame")
 	vp.Name = "Preview3D"
-	vp.Size = UDim2.new(0.78, 0, 0.54, 0)
+	vp.Size = UDim2.fromScale(0.78, 0.54)
 	vp.Position = UDim2.fromScale(0.5, 0.41)
 	vp.AnchorPoint = Vector2.new(0.5, 0.5)
 	vp.BackgroundTransparency = 1

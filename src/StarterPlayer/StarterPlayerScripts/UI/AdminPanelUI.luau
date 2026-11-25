@@ -242,7 +242,7 @@ function AdminPanelUI.Create(playerGui: PlayerGui, runCommand: RunCommandFn)
 		lbl.Parent = sec
 
 		local gridWrap = Instance.new("Frame")
-		gridWrap.Size = UDim2.new(1, 0, 0, 0)
+		gridWrap.Size = UDim2.fromScale(1, 0)
 		gridWrap.Position = UDim2.fromOffset(0, 22)
 		gridWrap.AutomaticSize = Enum.AutomaticSize.Y
 		gridWrap.BackgroundTransparency = 1

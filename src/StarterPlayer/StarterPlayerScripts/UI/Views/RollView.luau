@@ -160,7 +160,7 @@ function RollView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 				end
 			end,
 		})
-		card.Size = if compact then UDim2.new(0, 240, 1, -8) else UDim2.new(0, 0, 1, 0)
+		card.Size = if compact then UDim2.new(0, 240, 1, -8) else UDim2.fromScale(0, 1)
 		CrateModels3D.Create(art, entry.Id)
 	end
 

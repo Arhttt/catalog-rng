@@ -146,7 +146,7 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	local gridWrap = Instance.new("Frame")
 	gridWrap.Name = "ImpossibleRecipesGrid"
 	gridWrap.LayoutOrder = 2
-	gridWrap.Size = UDim2.new(1, 0, 0, 0)
+	gridWrap.Size = UDim2.fromScale(1, 0)
 	gridWrap.AutomaticSize = Enum.AutomaticSize.Y
 	gridWrap.BackgroundTransparency = 1
 	gridWrap.Parent = scroll
@@ -194,7 +194,7 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 
 		local thumb =
 			ViewportPreview.CreateAssetThumbnail(card, entry.AssetId, not entry.Owned and entry.Fragments == 0)
-		thumb.Size = UDim2.new(0.7, 0, 0.42, 0)
+		thumb.Size = UDim2.fromScale(0.7, 0.42)
 		thumb.Position = UDim2.fromScale(0.5, 0.34)
 		thumb.ZIndex = 4
 
@@ -316,7 +316,7 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		local offerCard = Instance.new("Frame")
 		offerCard.Name = "Offer_" .. offer.Id
 		offerCard.LayoutOrder = sIdx
-		offerCard.Size = if compact then UDim2.new(1, 0, 0, 118) else UDim2.new(0, 0, 1, 0)
+		offerCard.Size = if compact then UDim2.new(1, 0, 0, 118) else UDim2.fromScale(0, 1)
 		offerCard.BackgroundColor3 = Color3.fromRGB(18, 24, 34)
 		offerCard.BorderSizePixel = 0
 		UITheme.Corner(offerCard, 11)

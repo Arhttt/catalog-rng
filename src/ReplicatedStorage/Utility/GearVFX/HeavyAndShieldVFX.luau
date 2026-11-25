@@ -137,7 +137,7 @@ HeavyAndShieldVFX.rainbow_periastron = {
 			Color3.fromRGB(255, 100, 210)
 		)
 	end,
-	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
+	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, _accent, _secondary)
 		-- Feixe Prismático: 3 anéis prismáticos rotativos -> feixe arco-íris multi-camada + estilhaços
 		local startPos = P.GetWeaponOrigin(char, "BladeTip")
 		local len = math.clamp(rangeVal, 24, 58)
@@ -149,7 +149,7 @@ HeavyAndShieldVFX.rainbow_periastron = {
 		P.SpawnLightningWeb(startPos, endPos, prismCols[1], prismCols[3], 4, 0.62, 7)
 		P.SpawnTextureBurst(endPos, VFXTextures.StarFlare, prismCols[2], 18, 2.0, 22, 0.42, nil, prismCols[1])
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, _accent, _secondary)
 		-- Supernova Periastron: implosão 0.15s -> explosão arco-íris + 8 pilares espectrais + ImpactFrame
 		local rad = math.clamp(rangeVal, 12, 22)
 		local center = root.Position
@@ -233,7 +233,7 @@ HeavyAndShieldVFX.ivory_periastron = {
 			)
 		end
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, _accent, secondary)
 		-- Supernova de Marfim: esfera armilar de anéis dourados + pilar supernova vertical + chuva de StarFlare + ImpactFrame duplo
 		local rad = math.clamp(rangeVal, 12, 24)
 		local center = root.Position
@@ -268,7 +268,7 @@ HeavyAndShieldVFX.ivory_periastron = {
 
 -- 10. sledge_hammer (Uncommon)
 HeavyAndShieldVFX.sledge_hammer = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
+	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, secondary)
 		P.SpawnAnimeSlash({
 			CenterCF = heavySlashCF(root, step, kind),
 			Radius = 4.3,
@@ -327,7 +327,7 @@ HeavyAndShieldVFX.sledge_hammer = {
 
 -- 11. ban_hammer (Epic)
 HeavyAndShieldVFX.ban_hammer = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
+	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, secondary)
 		P.SpawnAnimeSlash({
 			CenterCF = heavySlashCF(root, step, kind),
 			Radius = 4.5,

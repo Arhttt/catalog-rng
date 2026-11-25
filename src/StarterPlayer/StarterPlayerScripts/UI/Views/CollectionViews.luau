@@ -297,7 +297,7 @@ function CollectionViews.RenderPotions(container: Frame, ctx: ViewHelpers.ViewCo
 				end
 			end,
 		})
-		card.Size = if compact then UDim2.new(0, 240, 1, -8) else UDim2.new(0, 0, 1, 0)
+		card.Size = if compact then UDim2.new(0, 240, 1, -8) else UDim2.fromScale(0, 1)
 		PotionModels3D.Create(art, entry.Id, true)
 	end
 

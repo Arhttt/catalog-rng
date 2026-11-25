@@ -163,7 +163,7 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	local moneyPanel = Instance.new("Frame")
 	moneyPanel.Name = "CoinsHUD"
 	moneyPanel.Size = UDim2.fromOffset(180, 52)
-	moneyPanel.Position = UDim2.new(0, 212, 0, 10)
+	moneyPanel.Position = UDim2.fromOffset(212, 10)
 	moneyPanel.AnchorPoint = Vector2.new(0, 0)
 	moneyPanel.BackgroundTransparency = 1
 	moneyPanel.BorderSizePixel = 0
@@ -171,7 +171,7 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 
 	local coinHolder = Instance.new("Frame")
 	coinHolder.Size = UDim2.fromOffset(48, 48)
-	coinHolder.Position = UDim2.new(0, 0, 0.5, 0)
+	coinHolder.Position = UDim2.fromScale(0, 0.5)
 	coinHolder.AnchorPoint = Vector2.new(0, 0.5)
 	coinHolder.BackgroundTransparency = 1
 	coinHolder.Parent = moneyPanel
@@ -193,7 +193,7 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	local diamondPanel = Instance.new("Frame")
 	diamondPanel.Name = "DiamondsHUD"
 	diamondPanel.Size = UDim2.fromOffset(160, 38)
-	diamondPanel.Position = UDim2.new(0, 212, 0, 58)
+	diamondPanel.Position = UDim2.fromOffset(212, 58)
 	diamondPanel.BackgroundTransparency = 1
 	diamondPanel.BorderSizePixel = 0
 	diamondPanel.Parent = hudRoot
@@ -351,7 +351,7 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	local autoEnabled = false
 	local miniRow = Instance.new("Frame")
 	miniRow.Size = UDim2.fromOffset(220, 30)
-	miniRow.Position = UDim2.new(0.5, 0, 0, 0)
+	miniRow.Position = UDim2.fromScale(0.5, 0)
 	miniRow.AnchorPoint = Vector2.new(0.5, 0)
 	miniRow.BackgroundTransparency = 1
 	miniRow.Parent = centerDock

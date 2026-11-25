@@ -118,7 +118,7 @@ PotionsVFX.healing_potion = {
 
 -- 28. ninja_blink_potion (Epic)
 PotionsVFX.ninja_blink_potion = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
+	PlayAttack = function(char, root, _kind, step, _variant, _rangeVal, accent, secondary)
 		P.SpawnAnimeSlash({
 			CenterCF = root.CFrame
 				* CFrame.new(0, 0.25, -2.4)

@@ -210,7 +210,7 @@ function UIController.Init()
 		btnRow.Parent = card
 
 		local cancelBtn = Instance.new("TextButton")
-		cancelBtn.Size = UDim2.new(0.47, 0, 1, 0)
+		cancelBtn.Size = UDim2.fromScale(0.47, 1)
 		cancelBtn.Position = UDim2.fromScale(0, 0)
 		cancelBtn.BackgroundColor3 = Color3.fromRGB(44, 50, 68)
 		cancelBtn.Font = Enum.Font.GothamBold
@@ -224,7 +224,7 @@ function UIController.Init()
 		cancelBtn.Parent = btnRow
 
 		local confirmBtn = Instance.new("TextButton")
-		confirmBtn.Size = UDim2.new(0.49, 0, 1, 0)
+		confirmBtn.Size = UDim2.fromScale(0.49, 1)
 		confirmBtn.Position = UDim2.fromScale(0.51, 0)
 		confirmBtn.BackgroundColor3 = UITheme.Colors.EquippedGreen
 		confirmBtn.Font = Enum.Font.GothamBlack

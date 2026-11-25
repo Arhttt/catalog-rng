@@ -397,7 +397,7 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		-- Ícone central
 		local iconWrap = Instance.new("Frame")
 		iconWrap.Size = UDim2.fromOffset(38, 38)
-		iconWrap.Position = UDim2.new(0.5, 0, 0.43, 0)
+		iconWrap.Position = UDim2.fromScale(0.5, 0.43)
 		iconWrap.AnchorPoint = Vector2.new(0.5, 0.5)
 		iconWrap.BackgroundTransparency = 1
 		iconWrap.ZIndex = 6
@@ -407,7 +407,7 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		-- Nome da habilidade
 		local titleLbl = Instance.new("TextLabel")
 		titleLbl.Size = UDim2.new(0.92, 0, 0, 22)
-		titleLbl.Position = UDim2.new(0.5, 0, 0.67, 0)
+		titleLbl.Position = UDim2.fromScale(0.5, 0.67)
 		titleLbl.AnchorPoint = Vector2.new(0.5, 0.5)
 		titleLbl.BackgroundTransparency = 1
 		titleLbl.Font = Enum.Font.FredokaOne

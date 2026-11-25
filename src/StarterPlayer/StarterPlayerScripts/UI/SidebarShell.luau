@@ -241,7 +241,7 @@ function SidebarShell.Create(
 	local searchWrap = Instance.new("Frame")
 	searchWrap.Name = "SearchWrap"
 	searchWrap.Size = UDim2.fromOffset(200, 34)
-	searchWrap.Position = UDim2.new(1, 0, 0.5, 0)
+	searchWrap.Position = UDim2.fromScale(1, 0.5)
 	searchWrap.AnchorPoint = Vector2.new(1, 0.5)
 	searchWrap.BackgroundColor3 = Color3.fromRGB(20, 23, 32)
 	searchWrap.BorderSizePixel = 0
@@ -343,7 +343,7 @@ function SidebarShell.Create(
 	topLine.Parent = footerBar
 
 	local hintLbl = Instance.new("TextLabel")
-	hintLbl.Size = UDim2.new(0.45, 0, 1, 0)
+	hintLbl.Size = UDim2.fromScale(0.45, 1)
 	hintLbl.Position = UDim2.fromOffset(18, 0)
 	hintLbl.BackgroundTransparency = 1
 	hintLbl.Font = Enum.Font.Gotham
@@ -425,7 +425,7 @@ function SidebarShell.Create(
 				tabsScroll.Visible = false
 				searchWrap.Visible = true
 				searchWrap.Size = UDim2.fromOffset(260, 34)
-				searchWrap.Position = UDim2.new(0, 0, 0.5, 0)
+				searchWrap.Position = UDim2.fromScale(0, 0.5)
 				searchWrap.AnchorPoint = Vector2.new(0, 0.5)
 				contentBody.Position = UDim2.fromOffset(18, 116)
 				contentBody.Size = UDim2.new(1, -36, 1, -172)
@@ -439,7 +439,7 @@ function SidebarShell.Create(
 			tabsScroll.Visible = true
 			searchWrap.Visible = not isCompact
 			searchWrap.Size = UDim2.fromOffset(200, 34)
-			searchWrap.Position = UDim2.new(1, 0, 0.5, 0)
+			searchWrap.Position = UDim2.fromScale(1, 0.5)
 			searchWrap.AnchorPoint = Vector2.new(1, 0.5)
 			tabsScroll.Size = if isCompact then UDim2.fromScale(1, 1) else UDim2.new(1, -214, 1, 0)
 			contentBody.Position = UDim2.fromOffset(18, 116)

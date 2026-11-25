@@ -199,7 +199,7 @@ function UITheme.CreateShowcaseCard(props: ShowcaseCardProps): (TextButton, Fram
 	-- Área visual central com vinheta suave (onde entra o Viewport 3D / Avatar / Caixa)
 	local artArea = Instance.new("Frame")
 	artArea.Name = "ArtArea"
-	artArea.Size = UDim2.new(1, 0, 0.54, 0)
+	artArea.Size = UDim2.fromScale(1, 0.54)
 	artArea.Position = UDim2.fromScale(0, 0.14)
 	artArea.BackgroundColor3 = props.AccentColor or Color3.fromRGB(36, 40, 52)
 	artArea.BackgroundTransparency = 0.72
@@ -226,7 +226,7 @@ function UITheme.CreateShowcaseCard(props: ShowcaseCardProps): (TextButton, Fram
 	-- Cabeçalho superior (Título + Subtítulo dourado/colorido)
 	local topTitle = Instance.new("TextLabel")
 	topTitle.Size = UDim2.new(1, -20, 0, 28)
-	topTitle.Position = UDim2.new(0, 10, 0, 14)
+	topTitle.Position = UDim2.fromOffset(10, 14)
 	topTitle.BackgroundTransparency = 1
 	topTitle.Font = Enum.Font.GothamBold
 	topTitle.Text = props.TopTitle
@@ -238,7 +238,7 @@ function UITheme.CreateShowcaseCard(props: ShowcaseCardProps): (TextButton, Fram
 
 	local subLbl = Instance.new("TextLabel")
 	subLbl.Size = UDim2.new(1, -20, 0, 18)
-	subLbl.Position = UDim2.new(0, 10, 0, 44)
+	subLbl.Position = UDim2.fromOffset(10, 44)
 	subLbl.BackgroundTransparency = 1
 	subLbl.Font = Enum.Font.GothamMedium
 	subLbl.Text = props.Subtitle

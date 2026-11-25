@@ -39,7 +39,7 @@ DaggersAndCoilsVFX.ice_dagger = {
 		end
 		P.SpawnTextureBurst(P.GetWeaponOrigin(char, "BladeTip"), VFXTextures.ImpactSpike, secondary, 8, 1.0, 14, 0.26)
 	end,
-	PlaySkill1 = function(char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill1 = function(_char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Passo Congelante: trilha de gelo e cristais + X-slash duplo
 		local baseCF = root.CFrame * CFrame.new(0, 0.25, -3.2)
 		P.SpawnAnimeSlash({

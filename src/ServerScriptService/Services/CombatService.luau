@@ -281,7 +281,7 @@ local function isBlockedFromFront(attackerRoot: BasePart, targetRoot: BasePart):
 end
 
 local function applyStatusEffect(
-	attackerChar: Model,
+	_attackerChar: Model,
 	attackerHum: Humanoid,
 	targetChar: Model,
 	targetHum: Humanoid,

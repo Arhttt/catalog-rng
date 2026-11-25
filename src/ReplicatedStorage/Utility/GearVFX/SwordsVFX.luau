@@ -224,7 +224,7 @@ SwordsVFX.firebrand = {
 
 -- 3. ronin_katana (Rare)
 SwordsVFX.ronin_katana = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
+	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, _accent, secondary)
 		local sakuraPink = Color3.fromRGB(255, 175, 215)
 		P.SpawnAnimeSlash({
 			CenterCF = slashCF(root, step, kind),
@@ -284,7 +284,7 @@ SwordsVFX.ronin_katana = {
 			P.SpawnShockRing(dest, sakuraPink, 11, 0.35)
 		end)
 	end,
-	PlaySkill2 = function(_char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(_char, root, _rangeVal, _startPos, _targetPos, _accent, _secondary)
 		-- Lâmina das Pétalas: ciclone de 8 arcos ultrafinos + tempestade giratória de pétalas rosa-brancas
 		local sakuraPink = Color3.fromRGB(255, 175, 215)
 		P.SpawnGroundSigil(root.Position, VFXTextures.EnergySwirl, sakuraPink, Color3.new(1, 1, 1), 7.5, 0.85, 140)
@@ -409,7 +409,7 @@ SwordsVFX.venomshank = {
 
 -- 5. illumina (Mythic)
 SwordsVFX.illumina = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
+	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, _secondary)
 		P.SpawnAnimeSlash({
 			CenterCF = slashCF(root, step, kind),
 			Radius = if kind == "M2" then 4.3 else 3.6,
@@ -470,7 +470,7 @@ SwordsVFX.illumina = {
 			P.SpawnShockRing(dest, Color3.new(1, 1, 1), 11, 0.32)
 		end)
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, _secondary)
 		-- Julgamento da Luz: círculo angelical no alto + 6 espadas espectrais caem em anel -> pilar divino + ImpactFrame
 		local rad = math.clamp(rangeVal, 11, 18)
 		local center = root.Position

@@ -543,7 +543,7 @@ function PotionModels3D.Create(parent: Instance, potionId: string, enableVFX: bo
 
 	local vp = Instance.new("ViewportFrame")
 	vp.Name = "Potion3D_" .. potionId
-	vp.Size = if withVFX then UDim2.fromScale(0.92, 0.92) else UDim2.new(0.78, 0, 0.56, 0)
+	vp.Size = if withVFX then UDim2.fromScale(0.92, 0.92) else UDim2.fromScale(0.78, 0.56)
 	vp.Position = if withVFX then UDim2.fromScale(0.5, 0.47) else UDim2.fromScale(0.5, 0.41)
 	vp.AnchorPoint = Vector2.new(0.5, 0.5)
 	vp.BackgroundTransparency = 1

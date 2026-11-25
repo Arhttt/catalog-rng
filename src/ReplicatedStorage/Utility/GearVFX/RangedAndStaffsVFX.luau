@@ -15,7 +15,7 @@ type GearVFXHandler = SwordsVFX.GearVFXHandler
 
 local RangedAndStaffsVFX: { [string]: GearVFXHandler } = {}
 
-local function resolveAimPos(root: BasePart, origin: Vector3, rangeVal: number, targetPos: Vector3?): Vector3
+local function resolveAimPos(root: BasePart, _origin: Vector3, rangeVal: number, targetPos: Vector3?): Vector3
 	if targetPos then return targetPos end
 	local dist = math.clamp(rangeVal, 16, 65)
 	return (root.CFrame * CFrame.new(0, 0.3, -dist)).Position
@@ -31,7 +31,7 @@ RangedAndStaffsVFX.paintball_gun = {
 			P.SpawnTextureBurst(hitPos, VFXTextures.SoftGlow, secondary, 9, 1.3, 12, 0.32)
 		end)
 	end,
-	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, accent, _secondary)
+	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, _accent, _secondary)
 		-- Rajada Tripla: 3 disparos rápidos ciano / azul / amarelo
 		local cols = { Color3.fromRGB(60, 235, 255), Color3.fromRGB(70, 115, 255), Color3.fromRGB(255, 220, 60) }
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
@@ -77,7 +77,7 @@ RangedAndStaffsVFX.bamboo_blowgun = {
 			P.SpawnTextureBurst(hp, VFXTextures.StylizedSmoke, accent, 8, 1.3, 10, 0.32)
 		end)
 	end,
-	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
+	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, accent, _secondary)
 		-- Dardo Paralisante: dardo longo envolto em espiral verde-elétrica + mini-raios no alvo
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
 		local dest = resolveAimPos(root, muzzle, rangeVal, targetPos)
@@ -204,7 +204,7 @@ RangedAndStaffsVFX.rocket_launcher = {
 
 -- 22. red_hyperlaser (Mythic)
 RangedAndStaffsVFX.red_hyperlaser = {
-	PlayAttack = function(char, root, _kind, _step, _variant, rangeVal, accent, secondary)
+	PlayAttack = function(char, root, _kind, _step, _variant, rangeVal, accent, _secondary)
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
 		local dest = resolveAimPos(root, muzzle, rangeVal, nil)
 		P.SpawnShockRing(muzzle, accent, 5.0, 0.18)
@@ -239,7 +239,7 @@ RangedAndStaffsVFX.subspace_tripmine = {
 			P.SpawnTextureBurst(hp, VFXTextures.StarFlare, secondary, 10, 1.3, 14, 0.30)
 		end)
 	end,
-	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
+	PlaySkill1 = function(char, root, _rangeVal, _startPos, targetPos, accent, secondary)
 		-- Mina Subespacial: cubo wireframe magenta arremessado -> pousa -> pulsa 2x -> detona glitch
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
 		local dest = targetPos or (root.CFrame * CFrame.new(0, 0, -5.0)).Position

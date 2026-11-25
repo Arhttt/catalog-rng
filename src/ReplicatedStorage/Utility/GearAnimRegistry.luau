@@ -41,7 +41,7 @@ local function smoothstep(t: number): number
 	return c * c * (3 - 2 * c)
 end
 
-local function lerpNum(a: number, b: number, t: number): number
+local function _lerpNum(a: number, b: number, t: number): number
 	return a + (b - a) * t
 end
 
@@ -221,7 +221,7 @@ function GearAnimRegistry.EvalLocomotion(
 	velY: number
 ): RigPose
 	local s = math.sin(phase)
-	local c = math.cos(phase)
+	local _c = math.cos(phase)
 
 	if state == "Block" or state == "BlockedHit" then
 		local recoil = if state == "BlockedHit" then 10 else 0
@@ -240,7 +240,7 @@ function GearAnimRegistry.EvalLocomotion(
 
 	if state == "Jump" or state == "Fall" then
 		local rising = velY > 2.0 or state == "Jump"
-		local t, h, ra, la, rw = getIdleUpper(family, 0)
+		local t, h, ra, _la, rw = getIdleUpper(family, 0)
 		local legR = if rising then euler(-30, 5, 0) else euler(-18, 6, 0)
 		local legL = if rising then euler(20, -5, 0) else euler(24, -6, 0)
 		local rArm = if family == "Greatsword"
@@ -262,7 +262,7 @@ function GearAnimRegistry.EvalLocomotion(
 	end
 
 	if state == "Run" then
-		local s2 = math.sin(2 * phase)
+		local _s2 = math.sin(2 * phase)
 		local c2 = math.cos(2 * phase)
 		local stride = s + 0.18 * math.sin(3 * phase)
 		local bobZ = 0.08 + 0.18 * -c2

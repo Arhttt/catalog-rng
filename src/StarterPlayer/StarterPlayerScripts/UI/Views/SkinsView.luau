@@ -402,7 +402,7 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 
 	local clearDraftBtn = Instance.new("TextButton")
 	clearDraftBtn.Size = UDim2.fromOffset(84, 36)
-	clearDraftBtn.Position = UDim2.new(1, 0, 0, 0)
+	clearDraftBtn.Position = UDim2.fromScale(1, 0)
 	clearDraftBtn.AnchorPoint = Vector2.new(1, 0)
 	clearDraftBtn.BackgroundColor3 = Color3.fromRGB(36, 40, 54)
 	clearDraftBtn.Font = Enum.Font.GothamBold
@@ -785,7 +785,7 @@ function SkinsView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	topActions.Parent = container
 
 	local countLbl = Instance.new("TextLabel")
-	countLbl.Size = UDim2.new(0.5, 0, 1, 0)
+	countLbl.Size = UDim2.fromScale(0.5, 1)
 	countLbl.BackgroundTransparency = 1
 	countLbl.Font = Enum.Font.GothamMedium
 	countLbl.Text = "Skins Salvas (" .. tostring(#savedNames) .. " / 5)"
@@ -795,7 +795,7 @@ function SkinsView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	countLbl.Parent = topActions
 
 	local rightBtns = Instance.new("Frame")
-	rightBtns.Size = UDim2.new(0.5, 0, 1, 0)
+	rightBtns.Size = UDim2.fromScale(0.5, 1)
 	rightBtns.Position = UDim2.fromScale(0.5, 0)
 	rightBtns.BackgroundTransparency = 1
 	rightBtns.Parent = topActions

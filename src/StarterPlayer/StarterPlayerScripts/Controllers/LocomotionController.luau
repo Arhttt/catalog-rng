@@ -1368,7 +1368,7 @@ local function onRenderStepped()
 	end
 end
 
-local function smoothBlend(a: number, b: number, t: number): number
+local function _smoothBlend(a: number, b: number, t: number): number
 	local s = math.clamp(t, 0, 1)
 	local eased = s * s * (3 - 2 * s)
 	return a + (b - a) * eased

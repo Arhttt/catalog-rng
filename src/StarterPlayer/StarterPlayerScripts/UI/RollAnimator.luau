@@ -41,7 +41,7 @@ end
 -- Cria vinheta lateral escura para os itens entrarem e saírem suavemente da escuridão
 local function createEdgeFade(parent: Instance, isRight: boolean)
 	local fade = Instance.new("Frame")
-	fade.Size = UDim2.new(0.22, 0, 1, 0)
+	fade.Size = UDim2.fromScale(0.22, 1)
 	fade.Position = UDim2.fromScale(if isRight then 0.78 else 0, 0)
 	fade.BackgroundColor3 = Color3.fromRGB(6, 7, 11)
 	fade.BorderSizePixel = 0
@@ -231,7 +231,7 @@ function RollAnimator.Play(
 		local sb = Instance.new("TextButton")
 		sb.Name = "MiniStopAutoBtn"
 		sb.Size = UDim2.fromOffset(52, 22)
-		sb.Position = UDim2.new(1, 0, 0.5, 0)
+		sb.Position = UDim2.fromScale(1, 0.5)
 		sb.AnchorPoint = Vector2.new(1, 0.5)
 		sb.BackgroundColor3 = UITheme.Colors.DangerRed
 		sb.Font = Enum.Font.GothamBold
