@@ -108,14 +108,18 @@ function UITheme.ApplySoftGlow(parent: Instance, glowColor: Color3, maxOpacity: 
 end
 
 function UITheme.SetMenuBlur(enabled: boolean)
-	local blur = Lighting:FindFirstChild("CatalogRNG_MenuBlur") :: BlurEffect?
-	if not blur then
-		blur = Instance.new("BlurEffect")
-		blur.Name = "CatalogRNG_MenuBlur"
-		blur.Size = 0
-		blur.Parent = Lighting
+	local existingBlur = Lighting:FindFirstChild("CatalogRNG_MenuBlur")
+	local blur: BlurEffect
+	if existingBlur and existingBlur:IsA("BlurEffect") then
+		blur = existingBlur
+	else
+		local created = Instance.new("BlurEffect")
+		created.Name = "CatalogRNG_MenuBlur"
+		created.Size = 0
+		created.Parent = Lighting
+		blur = created
 	end
-	TweenService:Create(blur :: BlurEffect, TweenInfo.new(0.22), {
+	TweenService:Create(blur, TweenInfo.new(0.22), {
 		Size = if enabled then 9 else 0,
 	}):Play()
 end

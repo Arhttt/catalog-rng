@@ -9,7 +9,10 @@ local Utility = ReplicatedStorage:WaitForChild("Utility")
 local VFXTextures = require(Utility:WaitForChild("VFXTextures"))
 local P = require(Utility:WaitForChild("VFXPrimitives"))
 
-local HeavyAndShieldVFX = {}
+local SwordsVFX = require(script.Parent:WaitForChild("SwordsVFX"))
+type GearVFXHandler = SwordsVFX.GearVFXHandler
+
+local HeavyAndShieldVFX: { [string]: GearVFXHandler } = {}
 
 local function heavySlashCF(root: BasePart, step: number, kind: string): CFrame
 	local rollDeg = if kind == "M2" or step == 4 then 88 elseif step == 1 then -34 elseif step == 2 then 34 else 72

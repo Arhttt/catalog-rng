@@ -268,7 +268,7 @@ function UIController.Init()
 				end
 				if not autoRollEnabled or autoRollToken ~= myToken then return end
 
-				local machineId = miniHud.GetQuickMachine()
+				local machineId: EconomyConfig.MachineId = miniHud.GetQuickMachine() :: any
 				local curPity, thresholdPity = getNextPityInfo(machineId)
 				local remPity = thresholdPity - curPity
 				local rollCount =

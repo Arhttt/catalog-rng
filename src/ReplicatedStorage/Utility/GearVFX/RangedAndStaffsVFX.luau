@@ -10,7 +10,10 @@ local Utility = ReplicatedStorage:WaitForChild("Utility")
 local VFXTextures = require(Utility:WaitForChild("VFXTextures"))
 local P = require(Utility:WaitForChild("VFXPrimitives"))
 
-local RangedAndStaffsVFX = {}
+local SwordsVFX = require(script.Parent:WaitForChild("SwordsVFX"))
+type GearVFXHandler = SwordsVFX.GearVFXHandler
+
+local RangedAndStaffsVFX: { [string]: GearVFXHandler } = {}
 
 local function resolveAimPos(root: BasePart, origin: Vector3, rangeVal: number, targetPos: Vector3?): Vector3
 	if targetPos then return targetPos end

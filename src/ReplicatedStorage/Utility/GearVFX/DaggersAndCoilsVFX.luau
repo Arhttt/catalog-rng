@@ -9,7 +9,10 @@ local Utility = ReplicatedStorage:WaitForChild("Utility")
 local VFXTextures = require(Utility:WaitForChild("VFXTextures"))
 local P = require(Utility:WaitForChild("VFXPrimitives"))
 
-local DaggersAndCoilsVFX = {}
+local SwordsVFX = require(script.Parent:WaitForChild("SwordsVFX"))
+type GearVFXHandler = SwordsVFX.GearVFXHandler
+
+local DaggersAndCoilsVFX: { [string]: GearVFXHandler } = {}
 
 -- 13. ice_dagger (Epic)
 DaggersAndCoilsVFX.ice_dagger = {

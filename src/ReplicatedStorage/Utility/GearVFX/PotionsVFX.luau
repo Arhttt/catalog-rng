@@ -7,7 +7,10 @@ local Utility = ReplicatedStorage:WaitForChild("Utility")
 local VFXTextures = require(Utility:WaitForChild("VFXTextures"))
 local P = require(Utility:WaitForChild("VFXPrimitives"))
 
-local PotionsVFX = {}
+local SwordsVFX = require(script.Parent:WaitForChild("SwordsVFX"))
+type GearVFXHandler = SwordsVFX.GearVFXHandler
+
+local PotionsVFX: { [string]: GearVFXHandler } = {}
 
 -- 26. bloxy_cola (Common)
 PotionsVFX.bloxy_cola = {

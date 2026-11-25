@@ -232,14 +232,15 @@ function SwordPackRightAnims.GetIds(): SwordPackIds
 		end
 	)
 
-	cachedIds = {
+	local result: SwordPackIds = {
 		Idle = idleId,
 		Walk = walkId,
 		Run = runId,
 		Jump = jumpId,
 		Fall = fallId,
 	}
-	return cachedIds
+	cachedIds = result
+	return result
 end
 
 return SwordPackRightAnims

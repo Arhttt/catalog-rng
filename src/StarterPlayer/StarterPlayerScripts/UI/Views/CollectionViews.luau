@@ -82,15 +82,18 @@ function CollectionViews.RenderIndex(container: Frame, ctx: ViewHelpers.ViewCont
 		else
 			counts.Faltando += 1
 		end
-		table.insert(allEntries, {
-			RawId = item.Id,
-			Id = "IdxCos_" .. item.Id,
-			Title = if owned then item.DisplayName else ("??? (" .. catLabel .. ")"),
-			Category = item.Category,
-			Rarity = item.Rarity,
-			AssetId = item.AssetId,
-			Owned = owned,
-		})
+		table.insert(
+			allEntries,
+			{
+				RawId = item.Id,
+				Id = "IdxCos_" .. item.Id,
+				Title = if owned then item.DisplayName else ("??? (" .. catLabel .. ")"),
+				Category = item.Category,
+				Rarity = item.Rarity,
+				AssetId = item.AssetId,
+				Owned = owned,
+			} :: IndexEntry
+		)
 	end
 
 	table.sort(allEntries, function(a, b)

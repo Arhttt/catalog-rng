@@ -785,7 +785,7 @@ function VFXPrimitives.SpawnFloatingBlades(
 	local n = math.clamp(count, 2, 10)
 	local dur = math.clamp(duration, 0.35, 1.6)
 	local clean = Trove.new()
-	local blades: { { Root: Part, BaseAngle: number, DropPos: Vector3 } } = {}
+	local blades: { { Root: Part, BaseAngle: number, DropPos: Vector3, Tip: WedgePart?, Impacted: boolean? } } = {}
 
 	local function buildBladeModel(cf: CFrame): Part
 		return VFXPrimitives.MakePart(
@@ -816,11 +816,10 @@ function VFXPrimitives.SpawnFloatingBlades(
 			0.08
 		)
 		clean:Add(tipPart)
-		table.insert(blades, { Root = bPart, BaseAngle = ang, DropPos = dropPos })
+		table.insert(blades, { Root = bPart, BaseAngle = ang, DropPos = dropPos, Tip = tipPart })
 
 		-- Anexa tip como referência no atributo? Guarda em tabela paralela:
 		bPart:SetAttribute("TipIdx", i)
-		blades[i].Tip = tipPart :: any
 	end
 
 	local t0 = os.clock()
