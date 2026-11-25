@@ -1,0 +1,71 @@
+{
+  "name": "sword_pack_right_r6",
+  "mode": "anim",
+  "glb": "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\sword_pack_right_r6\\preview.glb",
+  "qa": {
+    "mesh_count": 8,
+    "total_triangles": 856,
+    "recommended_budget": 6000,
+    "hard_cap": 10000,
+    "budget_ok": true,
+    "hard_cap_ok": true,
+    "non_manifold_edges": 0,
+    "missing_uv_meshes": [],
+    "unapplied_scale_meshes": [],
+    "pbr_textures_detected": [],
+    "bounds_size_blender_units": [
+      5.127,
+      3.99,
+      5.239
+    ],
+    "bounds_center": [
+      -0.117,
+      -1.036,
+      2.503
+    ],
+    "bounds_min": [
+      -2.681,
+      -3.032,
+      -0.116
+    ],
+    "bounds_max": [
+      2.446,
+      0.959,
+      5.123
+    ]
+  },
+  "views": [
+    [
+      "Frame 1",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\sword_pack_right_r6\\frame_000_f1.png"
+    ],
+    [
+      "Frame 18",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\sword_pack_right_r6\\frame_001_f18.png"
+    ],
+    [
+      "Frame 35",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\sword_pack_right_r6\\frame_002_f35.png"
+    ],
+    [
+      "Frame 52",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\sword_pack_right_r6\\frame_003_f52.png"
+    ],
+    [
+      "Frame 69",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\sword_pack_right_r6\\frame_004_f69.png"
+    ],
+    [
+      "Frame 86",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\sword_pack_right_r6\\frame_005_f86.png"
+    ],
+    [
+      "Frame 103",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\sword_pack_right_r6\\frame_006_f103.png"
+    ],
+    [
+      "Frame 120",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\sword_pack_right_r6\\frame_007_f120.png"
+    ]
+  ]
+}

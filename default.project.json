@@ -1,0 +1,51 @@
+{
+  "name": "CatalogRNG",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Config": {
+        "$path": "src/ReplicatedStorage/Config"
+      },
+      "Packages": {
+        "$path": "src/ReplicatedStorage/Packages"
+      },
+      "Utility": {
+        "$path": "src/ReplicatedStorage/Utility"
+      },
+      "RemotesRegistry": {
+        "$path": "src/ReplicatedStorage/RemotesRegistry.luau"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Libs": {
+        "$path": "src/ServerScriptService/Libs"
+      },
+      "Services": {
+        "$path": "src/ServerScriptService/Services"
+      },
+      "ServerInit": {
+        "$path": "src/ServerScriptService/ServerInit.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$properties": {
+        "EnableMouseLockOption": false
+      },
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Controllers": {
+          "$path": "src/StarterPlayer/StarterPlayerScripts/Controllers"
+        },
+        "UI": {
+          "$path": "src/StarterPlayer/StarterPlayerScripts/UI"
+        },
+        "ClientInit": {
+          "$path": "src/StarterPlayer/StarterPlayerScripts/ClientInit.client.luau"
+        }
+      }
+    }
+  }
+}

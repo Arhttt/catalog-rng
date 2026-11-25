@@ -1,0 +1,71 @@
+{
+  "name": "r6_locomotion",
+  "mode": "anim",
+  "glb": "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r6_locomotion\\preview.glb",
+  "qa": {
+    "mesh_count": 7,
+    "total_triangles": 708,
+    "recommended_budget": 6000,
+    "hard_cap": 10000,
+    "budget_ok": true,
+    "hard_cap_ok": true,
+    "non_manifold_edges": 0,
+    "missing_uv_meshes": [],
+    "unapplied_scale_meshes": [],
+    "pbr_textures_detected": [],
+    "bounds_size_blender_units": [
+      4.546,
+      2.516,
+      4.438
+    ],
+    "bounds_center": [
+      0.0,
+      -0.553,
+      2.299
+    ],
+    "bounds_min": [
+      -2.273,
+      -1.811,
+      0.08
+    ],
+    "bounds_max": [
+      2.273,
+      0.705,
+      4.518
+    ]
+  },
+  "views": [
+    [
+      "Frame 1",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r6_locomotion\\frame_000_f1.png"
+    ],
+    [
+      "Frame 3",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r6_locomotion\\frame_001_f3.png"
+    ],
+    [
+      "Frame 6",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r6_locomotion\\frame_002_f6.png"
+    ],
+    [
+      "Frame 8",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r6_locomotion\\frame_003_f8.png"
+    ],
+    [
+      "Frame 11",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r6_locomotion\\frame_004_f11.png"
+    ],
+    [
+      "Frame 13",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r6_locomotion\\frame_005_f13.png"
+    ],
+    [
+      "Frame 16",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r6_locomotion\\frame_006_f16.png"
+    ],
+    [
+      "Frame 18",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r6_locomotion\\frame_007_f18.png"
+    ]
+  ]
+}

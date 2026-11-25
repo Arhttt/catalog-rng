@@ -1,0 +1,41 @@
+{
+  "savedAt": "2026-11-23 16:27:43",
+  "assetName": "ban_hammer_combo",
+  "mode": "anim",
+  "qa": {
+    "mesh_count": 7,
+    "total_triangles": 1160,
+    "recommended_budget": 6000,
+    "hard_cap": 10000,
+    "budget_ok": true,
+    "hard_cap_ok": true,
+    "non_manifold_edges": 0,
+    "missing_uv_meshes": [],
+    "unapplied_scale_meshes": [],
+    "pbr_textures_detected": [],
+    "bounds_size_blender_units": [
+      5.841,
+      5.3,
+      5.351
+    ],
+    "bounds_center": [
+      1.289,
+      0.57,
+      2.602
+    ],
+    "bounds_min": [
+      -1.631,
+      -2.08,
+      -0.074
+    ],
+    "bounds_max": [
+      4.21,
+      3.22,
+      5.277
+    ]
+  },
+  "rawMessages": [
+    "separe as animações dos 1m"
+  ],
+  "refinedPrompt": "Atualize o modelo `ban_hammer_combo` no Blender seguindo a pipeline em `docs/skills/blender/` (`blender-modeling.md` e `blender-preview.md`).\n\nCONTEXTO ATUAL DO PREVIEW:\n- Fonte: `assets/blend/animations/ban_hammer_combo.blend` (visualizado em modo `material`)\n- QA atual: `1,160 / 6,000 tris` | Bounds: `5.841 x 5.3 x 5.351 studs`\n- **Sub-meshes atuais:** `Gear_BanHammer_10468797_1, Gear_BanHammer_10468797_2, Gear_BanHammer_10468797_3, R6_Head, R6_LeftArm, R6_LeftLeg, R6_RightArm, R6_RightLeg, R6_Torso`.\n- **Attachments atuais:** `WeaponGrip`.\n\nAJUSTES SOLICITADOS (ACUMULADOS):\nsepare as animações dos 1m\n\nDIRETRIZES TÉCNICAS PARA APLICAR:\n  - Ajustar PBR (Albedo sRGB, Roughness/Metalness calibrados e Normal Map OpenGL +Y até 1024x1024 em assets/textures/pbr/ quando aplicável ao SurfaceAppearance).\n  - Seguir docs/skills/blender/blender-animation.md: poses-chave com Anticipation -> Smear/Strike -> Follow-Through no Graph Editor, preparadas para Hitstop e Camera Shake no cliente.\n\nSTAGING GATE OBRIGATÓRIO (NÃO PULE):\n1. Aplique as alterações diretamente em `assets/blend/animations/ban_hammer_combo.blend` (ou no gerador correspondente) mantendo transforms aplicados e normais 100% azuis.\n2. NÃO exporte `.fbx` ainda.\n3. Rode `assets/scripts/blender_preview.py --mode anim --name ban_hammer_combo` para atualizar `preview.glb`, `qa_report.json`, `catalog.json` e a prancha 2D.\n4. Avise quando terminar para eu recarregar e inspecionar em 3D no Viewport antes de aprovar."
+}

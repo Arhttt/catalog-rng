@@ -1,0 +1,71 @@
+{
+  "name": "linked_sword_m1",
+  "mode": "anim",
+  "glb": "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\linked_sword_m1\\preview.glb",
+  "qa": {
+    "mesh_count": 8,
+    "total_triangles": 856,
+    "recommended_budget": 6000,
+    "hard_cap": 10000,
+    "budget_ok": true,
+    "hard_cap_ok": true,
+    "non_manifold_edges": 0,
+    "missing_uv_meshes": [],
+    "unapplied_scale_meshes": [],
+    "pbr_textures_detected": [],
+    "bounds_size_blender_units": [
+      4.949,
+      5.271,
+      5.247
+    ],
+    "bounds_center": [
+      0.048,
+      -1.433,
+      2.505
+    ],
+    "bounds_min": [
+      -2.427,
+      -4.069,
+      -0.119
+    ],
+    "bounds_max": [
+      2.523,
+      1.202,
+      5.128
+    ]
+  },
+  "views": [
+    [
+      "Frame 1",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\linked_sword_m1\\frame_000_f1.png"
+    ],
+    [
+      "Frame 10",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\linked_sword_m1\\frame_001_f10.png"
+    ],
+    [
+      "Frame 19",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\linked_sword_m1\\frame_002_f19.png"
+    ],
+    [
+      "Frame 28",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\linked_sword_m1\\frame_003_f28.png"
+    ],
+    [
+      "Frame 37",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\linked_sword_m1\\frame_004_f37.png"
+    ],
+    [
+      "Frame 46",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\linked_sword_m1\\frame_005_f46.png"
+    ],
+    [
+      "Frame 55",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\linked_sword_m1\\frame_006_f55.png"
+    ],
+    [
+      "Frame 64",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\linked_sword_m1\\frame_007_f64.png"
+    ]
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "name": "ban_hammer_combo",
+  "mode": "anim",
+  "glb": "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\preview.glb",
+  "qa": {
+    "mesh_count": 8,
+    "total_triangles": 1220,
+    "recommended_budget": 6000,
+    "hard_cap": 10000,
+    "budget_ok": true,
+    "hard_cap_ok": true,
+    "non_manifold_edges": 0,
+    "missing_uv_meshes": [],
+    "unapplied_scale_meshes": [],
+    "pbr_textures_detected": [],
+    "bounds_size_blender_units": [
+      7.401,
+      3.964,
+      6.7
+    ],
+    "bounds_center": [
+      -1.793,
+      0.814,
+      1.802
+    ],
+    "bounds_min": [
+      -5.494,
+      -1.168,
+      -1.548
+    ],
+    "bounds_max": [
+      1.907,
+      2.796,
+      5.152
+    ]
+  },
+  "views": [
+    [
+      "Frame 1",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_000_f1.png"
+    ],
+    [
+      "Frame 17",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_001_f17.png"
+    ],
+    [
+      "Frame 32",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_002_f32.png"
+    ],
+    [
+      "Frame 48",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_003_f48.png"
+    ],
+    [
+      "Frame 63",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_004_f63.png"
+    ],
+    [
+      "Frame 79",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_005_f79.png"
+    ],
+    [
+      "Frame 94",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_006_f94.png"
+    ],
+    [
+      "Frame 110",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_007_f110.png"
+    ],
+    [
+      "Frame 125",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_008_f125.png"
+    ],
+    [
+      "Frame 141",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_009_f141.png"
+    ],
+    [
+      "Frame 156",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_010_f156.png"
+    ],
+    [
+      "Frame 172",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\ban_hammer_combo\\frame_011_f172.png"
+    ]
+  ]
+}

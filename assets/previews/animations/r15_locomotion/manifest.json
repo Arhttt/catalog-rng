@@ -1,0 +1,71 @@
+{
+  "name": "r15_locomotion",
+  "mode": "anim",
+  "glb": "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r15_locomotion\\preview.glb",
+  "qa": {
+    "mesh_count": 14,
+    "total_triangles": 1464,
+    "recommended_budget": 6000,
+    "hard_cap": 10000,
+    "budget_ok": true,
+    "hard_cap_ok": true,
+    "non_manifold_edges": 0,
+    "missing_uv_meshes": [],
+    "unapplied_scale_meshes": [],
+    "pbr_textures_detected": [],
+    "bounds_size_blender_units": [
+      4.15,
+      4.09,
+      5.052
+    ],
+    "bounds_center": [
+      0.022,
+      -0.081,
+      2.333
+    ],
+    "bounds_min": [
+      -2.053,
+      -2.126,
+      -0.193
+    ],
+    "bounds_max": [
+      2.098,
+      1.964,
+      4.859
+    ]
+  },
+  "views": [
+    [
+      "Frame 1",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r15_locomotion\\frame_000_f1.png"
+    ],
+    [
+      "Frame 3",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r15_locomotion\\frame_001_f3.png"
+    ],
+    [
+      "Frame 6",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r15_locomotion\\frame_002_f6.png"
+    ],
+    [
+      "Frame 8",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r15_locomotion\\frame_003_f8.png"
+    ],
+    [
+      "Frame 11",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r15_locomotion\\frame_004_f11.png"
+    ],
+    [
+      "Frame 13",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r15_locomotion\\frame_005_f13.png"
+    ],
+    [
+      "Frame 16",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r15_locomotion\\frame_006_f16.png"
+    ],
+    [
+      "Frame 18",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\r15_locomotion\\frame_007_f18.png"
+    ]
+  ]
+}

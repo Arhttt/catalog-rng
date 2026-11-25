@@ -1,0 +1,71 @@
+{
+  "name": "mixamo_sword_combo_r6",
+  "mode": "anim",
+  "glb": "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\mixamo_sword_combo_r6\\preview.glb",
+  "qa": {
+    "mesh_count": 8,
+    "total_triangles": 856,
+    "recommended_budget": 6000,
+    "hard_cap": 10000,
+    "budget_ok": true,
+    "hard_cap_ok": true,
+    "non_manifold_edges": 0,
+    "missing_uv_meshes": [],
+    "unapplied_scale_meshes": [],
+    "pbr_textures_detected": [],
+    "bounds_size_blender_units": [
+      4.182,
+      3.943,
+      5.257
+    ],
+    "bounds_center": [
+      -0.311,
+      -0.172,
+      2.577
+    ],
+    "bounds_min": [
+      -2.402,
+      -2.144,
+      -0.052
+    ],
+    "bounds_max": [
+      1.78,
+      1.799,
+      5.206
+    ]
+  },
+  "views": [
+    [
+      "Frame 1",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\mixamo_sword_combo_r6\\frame_000_f1.png"
+    ],
+    [
+      "Frame 20",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\mixamo_sword_combo_r6\\frame_001_f20.png"
+    ],
+    [
+      "Frame 40",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\mixamo_sword_combo_r6\\frame_002_f40.png"
+    ],
+    [
+      "Frame 59",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\mixamo_sword_combo_r6\\frame_003_f59.png"
+    ],
+    [
+      "Frame 79",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\mixamo_sword_combo_r6\\frame_004_f79.png"
+    ],
+    [
+      "Frame 98",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\mixamo_sword_combo_r6\\frame_005_f98.png"
+    ],
+    [
+      "Frame 118",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\mixamo_sword_combo_r6\\frame_006_f118.png"
+    ],
+    [
+      "Frame 137",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\mixamo_sword_combo_r6\\frame_007_f137.png"
+    ]
+  ]
+}

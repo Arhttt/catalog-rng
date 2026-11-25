@@ -1,0 +1,33 @@
+{
+  "output": {
+    "filePath": "repomix-output.xml",
+    "style": "xml",
+    "removeComments": true,
+    "removeEmptyLines": true,
+    "showLineNumbers": false,
+    "topFilesFirst": true,
+    "copyToClipboard": false
+  },
+  "include": [
+    "src/**/*.luau",
+    "src/**/*.lua",
+    "*.md",
+    "default.project.json"
+  ],
+  "ignore": {
+    "useGitignore": true,
+    "customPatterns": [
+      "src/ReplicatedStorage/Packages/**",
+      "src/ServerScriptService/Libs/ProfileService.luau",
+      "**/*.spec.lua",
+      "**/*.test.luau",
+      ".git/**"
+    ]
+  },
+  "security": {
+    "enableSecurityCheck": true
+  },
+  "tokenCount": {
+    "encoding": "o200k_base"
+  }
+}

@@ -1,0 +1,8 @@
+.venv-sfx/
+assets/tools/
+__pycache__/
+*.pyc
+*.blend1
+*.rbxlx.lock
+repomix-output.xml
+roblox.yml

@@ -1,0 +1,32 @@
+{
+  "mesh_count": 8,
+  "total_triangles": 856,
+  "recommended_budget": 6000,
+  "hard_cap": 10000,
+  "budget_ok": true,
+  "hard_cap_ok": true,
+  "non_manifold_edges": 0,
+  "missing_uv_meshes": [],
+  "unapplied_scale_meshes": [],
+  "pbr_textures_detected": [],
+  "bounds_size_blender_units": [
+    5.089,
+    5.156,
+    5.236
+  ],
+  "bounds_center": [
+    0.016,
+    -1.46,
+    2.514
+  ],
+  "bounds_min": [
+    -2.528,
+    -4.039,
+    -0.104
+  ],
+  "bounds_max": [
+    2.561,
+    1.118,
+    5.132
+  ]
+}

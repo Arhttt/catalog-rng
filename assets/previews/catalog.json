@@ -1,0 +1,68 @@
+{
+  "assets": [
+    {
+      "id": "model/ban_hammer",
+      "name": "ban_hammer",
+      "mode": "model",
+      "glb": "/models/ban_hammer/preview.glb",
+      "qa": "/models/ban_hammer/qa_report.json",
+      "sheet": "/models/ban_hammer/ban_hammer_review_sheet.png"
+    },
+    {
+      "id": "anim/ban_hammer_combo",
+      "name": "ban_hammer_combo",
+      "mode": "anim",
+      "glb": "/animations/ban_hammer_combo/preview.glb",
+      "qa": "/animations/ban_hammer_combo/qa_report.json",
+      "sheet": "/animations/ban_hammer_combo/ban_hammer_combo_anim_sheet.png"
+    },
+    {
+      "id": "anim/linked_sword_fk_r6",
+      "name": "linked_sword_fk_r6",
+      "mode": "anim",
+      "glb": "/animations/linked_sword_fk_r6/preview.glb",
+      "qa": "/animations/linked_sword_fk_r6/qa_report.json",
+      "sheet": "/animations/linked_sword_fk_r6/linked_sword_fk_r6_anim_sheet.png"
+    },
+    {
+      "id": "anim/linked_sword_m1",
+      "name": "linked_sword_m1",
+      "mode": "anim",
+      "glb": "/animations/linked_sword_m1/preview.glb",
+      "qa": "/animations/linked_sword_m1/qa_report.json",
+      "sheet": "/animations/linked_sword_m1/linked_sword_m1_anim_sheet.png"
+    },
+    {
+      "id": "anim/mixamo_sword_combo_r6",
+      "name": "mixamo_sword_combo_r6",
+      "mode": "anim",
+      "glb": "/animations/mixamo_sword_combo_r6/preview.glb",
+      "qa": "/animations/mixamo_sword_combo_r6/qa_report.json",
+      "sheet": "/animations/mixamo_sword_combo_r6/mixamo_sword_combo_r6_anim_sheet.png"
+    },
+    {
+      "id": "anim/r15_locomotion",
+      "name": "r15_locomotion",
+      "mode": "anim",
+      "glb": "/animations/r15_locomotion/preview.glb",
+      "qa": "/animations/r15_locomotion/qa_report.json",
+      "sheet": "/animations/r15_locomotion/r15_locomotion_anim_sheet.png"
+    },
+    {
+      "id": "anim/r6_locomotion",
+      "name": "r6_locomotion",
+      "mode": "anim",
+      "glb": "/animations/r6_locomotion/preview.glb",
+      "qa": "/animations/r6_locomotion/qa_report.json",
+      "sheet": "/animations/r6_locomotion/r6_locomotion_anim_sheet.png"
+    },
+    {
+      "id": "anim/sword_pack_right_r6",
+      "name": "sword_pack_right_r6",
+      "mode": "anim",
+      "glb": "/animations/sword_pack_right_r6/preview.glb",
+      "qa": "/animations/sword_pack_right_r6/qa_report.json",
+      "sheet": "/animations/sword_pack_right_r6/sword_pack_right_r6_anim_sheet.png"
+    }
+  ]
+}

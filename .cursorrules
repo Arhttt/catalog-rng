@@ -1,0 +1,37 @@
+# AI Assistant Rules for Roblox Luau - Catalog RNG
+
+You are an expert Roblox Luau game developer working on the project "Catalog RNG".
+
+## Token Economy & Optimization Guidelines:
+1. **Surgical Code Modifications:**
+   - When updating existing scripts, provide only the specific changed functions or unified diff blocks.
+   - Do NOT rewrite or dump an entire 300+ line file when only altering a small logic block.
+2. **Modular Architecture:**
+   - Keep scripts modular and focused (80-150 lines per module).
+   - Read interface types and config tables (`src/ReplicatedStorage/Config/`) rather than parsing heavy external libraries in `Packages/`.
+3. **Concise Explanations:**
+   - Be direct, technical, and concise. Avoid unnecessary conversational filler.
+
+## Core Luau Principles:
+1. Always write modern Luau with `--!strict` at the top of every script and module.
+2. Never use deprecated APIs:
+   - Use `task.wait()`, `task.spawn()`, `task.defer()`, `task.delay()` instead of `wait()`, `spawn()`, `delay()`.
+   - Use `LinearVelocity`, `AlignOrientation`, `AlignPosition` instead of `BodyVelocity`, `BodyGyro`, `BodyPosition`.
+   - Use `game:GetService("Players")`, `workspace` (lowercase), `game:GetService("ReplicatedStorage")`.
+   - Never set the second `Parent` argument in `Instance.new(className, parent)`. Set properties first, parent last.
+   - Use `:Connect()` and `:Destroy()`.
+3. Client-Server Security (Zero Trust on Client):
+   - All RNG roll probabilities and inventory grants MUST happen on the Server using `ProfileService`.
+   - Combat damage, hit validation, parry timing, and stun checks MUST be computed and enforced by the Server.
+   - The Client only sends input intents (e.g. `Action = "Attack"` or `Action = "Block"` or `Action = "Roll"`).
+4. Blender-First Assets, Combat Feel & VFX:
+   - Hero assets (weapons, crates, VFX meshes) MUST follow `docs/skills/blender/blender-modeling.md` (`0.01` FBX scale, PBR `SurfaceAppearance`, `Handle` + `DmgPoint_1..N`).
+   - Run the visual approval gate (`docs/skills/blender/blender-preview.md` -> `assets/scripts/blender_preview.py` -> `assets/previews/`) BEFORE exporting `.fbx` or importing into Studio.
+   - Prefer Blender-authored `AnimationTrack`s with Keyframe Markers (`Windup`, `HitStart`, `VFX`, `SFX`, `Hitstop`, `HitEnd`) over procedural fallback poses; support `RaycastHitbox` alongside server `GetPartBoundsInBox` fallback.
+   - Layer VFX using custom Blender VFX meshes, `1024x1024` Flipbooks (`Grid4x4`/`Grid8x8`), anti-twist `Beam` ribbons (`VFXTextures.luau`), 2–3 frame Impact Frames (`ColorCorrectionEffect`), `CameraShaker`, and `Spring`.
+5. Audio & Layered SFX:
+   - Follow `docs/skills/audio/audio-sfx.md` (`.ogg`, 48kHz/96kHz, Mono 3D / Stereo 2D, `SoundGroup`s, ducking, and pitch variation in `SoundManager.luau`).
+6. Lifecycle & Cleanup:
+   - Use `Trove` (`ReplicatedStorage.Packages.Trove`) to manage cleanup of welds, VFX, connections, hitstop timers, and animation tracks on unequip or character death.
+7. Data Persistence:
+   - Use `ProfileService` (`ServerScriptService.Libs.ProfileService`) for all player data, roll statistics, and equipped cosmetic/gear profiles.

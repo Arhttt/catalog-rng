@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog RNG — Blender 3D Staging Viewport</title>
+  <style>
+    :root {
+      --bg-app: #14161c;
+      --bg-panel: rgba(24, 27, 35, 0.94);
+      --bg-card: #202430;
+      --bg-hover: #2b3040;
+      --border: #32384b;
+      --text-main: #edf1f9;
+      --text-dim: #9aa4bc;
+      --accent: #4c8dff;
+      --accent-soft: rgba(76, 141, 255, 0.18);
+      --pass: #22b568;
+      --fail: #e14b4b;
+      --gold: #f5b942;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      user-select: none;
+    }
+
+    #viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    canvas#gl-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    /* Top Header Toolbar */
+    .topbar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .toolbar-group {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #fff;
+      padding: 0 8px 0 4px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff8a3d;
+      box-shadow: 0 0 8px #ff8a3d;
+    }
+
+    select, button {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    select:hover, button:hover {
+      background: var(--bg-hover);
+      border-color: #49526c;
+    }
+    button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #cfe0ff;
+      font-weight: 600;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: #6ea4ff;
+      color: #fff;
+      font-weight: 600;
+    }
+    button.primary:hover {
+      background: #5c97ff;
+    }
+    button.success {
+      background: rgba(34, 181, 104, 0.22);
+      border-color: var(--pass);
+      color: #a9f5cb;
+    }
+
+    .kbd {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 4px;
+      margin-left: 4px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-dim);
+    }
+
+    /* Status pill centered cleanly between left chat & right inspector */
+    #status-pill {
+      position: absolute;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 11px;
+      color: var(--text-dim);
+      z-index: 15;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Bottom Controls & Camera Presets */
+    .bottombar {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 20;
+      max-width: calc(100% - 690px);
+    }
+
+    /* Left Drawer: Prompt Refiner Chat */
+    .chat-drawer {
+      position: absolute;
+      top: 58px;
+      left: 10px;
+      bottom: 12px;
+      width: 350px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.42);
+      z-index: 22;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      overflow: hidden;
+    }
+    .chat-drawer.collapsed {
+      transform: translateX(-370px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chat-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(30, 34, 46, 0.85);
+    }
+    .chat-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .engine-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: #cfe0ff;
+    }
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chat-header-actions button {
+      padding: 3px 8px;
+      font-size: 11px;
+    }
+
+    .api-key-box {
+      display: none;
+      padding: 8px 12px;
+      background: #191d28;
+      border-bottom: 1px solid var(--border);
+      gap: 6px;
+      flex-direction: column;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .api-key-box.open { display: flex; }
+    .api-key-row {
+      display: flex;
+      gap: 6px;
+    }
+    .api-key-row input {
+      flex: 1;
+      background: #11141c;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 11px;
+      user-select: text;
+    }
+
+    .chat-context-bar {
+      padding: 6px 12px;
+      background: rgba(20, 23, 32, 0.9);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chip-strip {
+      padding: 8px 10px 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      border-bottom: 1px solid rgba(50, 56, 75, 0.55);
+    }
+    .chip-btn {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: #232838;
+      border: 1px solid #39425a;
+      color: #cfd8ec;
+    }
+    .chip-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      user-select: text;
+    }
+
+    .msg {
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      max-width: 100%;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: rgba(76, 141, 255, 0.2);
+      border: 1px solid rgba(76, 141, 255, 0.5);
+      color: #edf4ff;
+      max-width: 90%;
+    }
+    .msg.assistant {
+      align-self: stretch;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .cat-pill {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(245, 185, 66, 0.14);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      color: #ffd87a;
+    }
+
+    .refined-wrap {
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    .refined-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    textarea.refined-prompt-box {
+      width: 100%;
+      min-height: 148px;
+      resize: vertical;
+      background: #12151e;
+      color: #dfe8ff;
+      border: 1px solid #384158;
+      border-radius: 6px;
+      padding: 8px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11px;
+      line-height: 1.4;
+      user-select: text;
+    }
+    .refined-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .refined-actions button {
+      flex: 1;
+      padding: 5px 8px;
+      font-size: 11px;
+    }
+
+    .followup-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .chat-composer {
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      background: rgba(24, 27, 36, 0.96);
+      display: flex;
+      gap: 6px;
+      align-items: flex-end;
+    }
+    .chat-composer textarea {
+      flex: 1;
+      min-height: 44px;
+      max-height: 110px;
+      resize: none;
+      background: #12151e;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 9px;
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1.35;
+      user-select: text;
+    }
+    .chat-composer textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Blender N-Panel Inspector (Right) */
+    .sidebar {
+      position: absolute;
+      top: 58px;
+      right: 10px;
+      bottom: 12px;
+      width: 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      z-index: 20;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .sidebar.collapsed {
+      transform: translateX(320px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      color: #fff;
+    }
+    .badge.pass { background: var(--pass); }
+    .badge.fail { background: var(--fail); }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 5px 8px;
+      font-size: 12px;
+    }
+    .kv-label { color: var(--text-dim); }
+    .kv-val { font-weight: 600; text-align: right; color: #fff; }
+
+    .tri-bar-wrap {
+      height: 6px;
+      background: #141720;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 6px 0 8px;
+    }
+    .tri-bar-fill {
+      height: 100%;
+      background: var(--pass);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .mesh-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+    .mesh-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 5px;
+      font-size: 12px;
+    }
+    .mesh-item button {
+      padding: 2px 7px;
+      font-size: 11px;
+    }
+
+    /* 3D Attachment Labels */
+    #labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .att-label {
+      position: absolute;
+      transform: translate(-50%, -125%);
+      background: rgba(16, 19, 27, 0.85);
+      border: 1px solid rgba(245, 185, 66, 0.75);
+      color: #ffe299;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Animation bar */
+    #anim-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    #anim-bar.visible { display: flex; }
+
+    /* Drop & Sheet Modal */
+    #drop-hint {
+      position: absolute;
+      inset: 0;
+      background: rgba(76, 141, 255, 0.14);
+      border: 3px dashed var(--accent);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      z-index: 50;
+      pointer-events: none;
+    }
+    #drop-hint.show { display: flex; }
+
+    #sheet-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 14, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+    }
+    #sheet-modal.open { display: flex; }
+    #sheet-modal-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      background: #181c26;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #sheet-modal img {
+      max-width: 88vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport-wrap">
+    <canvas id="gl-canvas"></canvas>
+    <div id="labels-layer"></div>
+    <div id="drop-hint">Solte um arquivo .glb aqui para inspecionar</div>
+
+    <div id="status-pill">Carregando catálogo...</div>
+
+    <!-- Top Toolbar -->
+    <div class="topbar">
+      <div class="toolbar-group">
+        <div class="brand"><span class="brand-dot"></span> Blender Viewport</div>
+        <select id="asset-select" title="Selecionar asset"></select>
+        <button id="btn-reload" title="Recarregar asset">Recarregar</button>
+        <button id="btn-toggle-chat" class="active" title="Abrir/ocultar Chat Refinador de Prompts (Tecla C)">Chat Prompt<span class="kbd">C</span></button>
+      </div>
+
+      <div class="toolbar-group" id="shading-bar">
+        <button data-shade="material" class="active" title="Shading PBR (Tecla 1)">Material<span class="kbd">1</span></button>
+        <button data-shade="solid" title="Clay Sólido (Tecla 2)">Solid<span class="kbd">2</span></button>
+        <button data-shade="wireframe" title="Wireframe (Tecla 3)">Wireframe<span class="kbd">3</span></button>
+        <button data-shade="face" title="Face Orientation: Azul = OK, Vermelho = Invertido (Tecla 4)">Normals<span class="kbd">4</span></button>
+        <button id="btn-toggle-sidebar" title="Mostrar/ocultar Inspetor (Tecla N)">Painel<span class="kbd">N</span></button>
+      </div>
+    </div>
+
+    <!-- Left Drawer: Prompt Refiner Chat -->
+    <section class="chat-drawer" id="chat-panel">
+      <div class="chat-header">
+        <div class="chat-title-wrap">
+          <span>Chat Refinador</span>
+          <span class="engine-pill" id="chat-engine-badge">Local</span>
+        </div>
+        <div class="chat-header-actions">
+          <button id="btn-api-key" title="Configurar Gemini API Key opcional (armazenada só na sessão)">⚙</button>
+          <button id="btn-chat-clear" title="Iniciar novo refinamento">Novo</button>
+        </div>
+      </div>
+
+      <div class="api-key-box" id="api-key-box">
+        <span>Opcional: informe sua <strong>GEMINI_API_KEY</strong> (fica apenas no <code>sessionStorage</code> desta aba). Sem chave, o motor local do Catalog RNG refina automaticamente.</span>
+        <div class="api-key-row">
+          <input id="gemini-key-input" type="password" placeholder="AIza... (opcional)" />
+          <button id="btn-save-key">Usar</button>
+        </div>
+      </div>
+
+      <div class="chat-context-bar" id="chat-context-bar">
+        <span>Aguardando modelo...</span>
+      </div>
+
+      <div class="chip-strip" id="chat-quick-chips">
+        <button class="chip-btn" data-prompt="Aumentar a presença da silhueta e adicionar bevels mais marcados">Silhueta hero</button>
+        <button class="chip-btn" data-prompt="Ajustar escala e empunhadura em relação ao boneco R15">Escala R15</button>
+        <button class="chip-btn" data-prompt="Trocar paleta e calibrar brilho emissivo estilo anime">Paleta / Emissivo</button>
+        <button class="chip-btn" data-prompt="Criar VFX anime em camadas combinando com essa arma">VFX Anime</button>
+        <button class="chip-btn" data-prompt="Aprovar este preview e exportar o FBX final para o Roblox Studio">Aprovar &amp; FBX</button>
+      </div>
+
+      <div class="chat-messages" id="chat-messages"></div>
+
+      <div class="chat-composer">
+        <textarea id="chat-input" placeholder="Ex: deixa a cabeça 20% maior, coloca runas roxas brilhando e melhora os bevels..."></textarea>
+        <button id="btn-send-chat" class="primary">Refinar</button>
+      </div>
+    </section>
+
+    <!-- Bottom Camera & Animation Controls -->
+    <div class="bottombar">
+      <div class="toolbar-group">
+        <button data-cam="front">Front</button>
+        <button data-cam="side">Side</button>
+        <button data-cam="top">Top</button>
+        <button data-cam="hero">3/4 Hero</button>
+        <button data-cam="closeup">Close-Up</button>
+        <button id="btn-frame" title="Enquadrar asset (Tecla F)">Focar<span class="kbd">F</span></button>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="btn-r15" class="active">R15 (5 studs)</button>
+        <button id="btn-attachments" class="active">Attachments</button>
+        <button id="btn-grid" class="active">Grid</button>
+        <button id="btn-turntable">Turntable</button>
+        <select id="bg-select" title="Fundo do viewport">
+          <option value="studio">Studio Dark</option>
+          <option value="blender">Blender Gray</option>
+          <option value="vfx">VFX Black</option>
+        </select>
+      </div>
+
+      <div class="toolbar-group" id="anim-bar">
+        <select id="anim-clip-select" title="Selecionar golpe / clip de animação"></select>
+        <button id="btn-anim-play">Pause</button>
+        <input id="anim-scrub" type="range" min="0" max="1" step="0.005" value="0" style="width:120px" />
+        <select id="anim-speed">
+          <option value="0.5">0.5x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Right Inspector Sidebar (N-Panel) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="section">
+        <div class="section-title">
+          <span>Relatório QA</span>
+          <span id="qa-badge" class="badge pass">--</span>
+        </div>
+        <div class="tri-bar-wrap"><div class="tri-bar-fill" id="tri-bar"></div></div>
+        <div class="kv-grid">
+          <span class="kv-label">Triângulos</span><span class="kv-val" id="qa-tris">-</span>
+          <span class="kv-label">Non-Manifold</span><span class="kv-val" id="qa-nonman">-</span>
+          <span class="kv-label">Sem UV</span><span class="kv-val" id="qa-uv">-</span>
+          <span class="kv-label">Escala não aplicada</span><span class="kv-val" id="qa-scale">-</span>
+          <span class="kv-label">Tamanho (studs)</span><span class="kv-val" id="qa-bounds">-</span>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:6px;">
+          <button id="btn-open-sheet" style="flex:1">Ver Review Sheet 2D</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>Hierarquia (Meshes)</span><span id="mesh-count">0</span></div>
+        <div class="mesh-list" id="mesh-list"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>Atalhos Estilo Blender</span></div>
+        <div class="kv-grid" style="font-size:11px;">
+          <span class="kv-label">Orbitar câmera</span><span class="kv-val">Botão Esquerdo</span>
+          <span class="kv-label">Mover (Pan)</span><span class="kv-val">Botão Direito</span>
+          <span class="kv-label">Zoom</span><span class="kv-val">Scroll Mouse</span>
+          <span class="kv-label">Shading 1–4</span><span class="kv-val">Teclas 1, 2, 3, 4</span>
+          <span class="kv-label">Focar / Chat / Painel</span><span class="kv-val">F / C / N</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 2D Sheet Modal -->
+  <div id="sheet-modal">
+    <div id="sheet-modal-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong id="sheet-title">Review Sheet 2D</strong>
+        <button id="btn-close-sheet">Fechar</button>
+      </div>
+      <img id="sheet-img" src="" alt="Review Sheet 2D" />
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+    const canvas = document.getElementById("gl-canvas");
+    const statusPill = document.getElementById("status-pill");
+    const labelsLayer = document.getElementById("labels-layer");
+    const assetSelect = document.getElementById("asset-select");
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const BG_PRESETS = {
+      studio: new THREE.Color(0x141722),
+      blender: new THREE.Color(0x3a3d45),
+      vfx: new THREE.Color(0x06070a),
+    };
+    scene.background = BG_PRESETS.studio.clone();
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 500);
+    camera.position.set(4.5, 3.6, 5.2);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.set(0, 2.2, 0);
+
+    // 3-point Blender studio lights
+    const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x202430, 0.55);
+    scene.add(hemi);
+
+    const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.2);
+    keyLight.position.set(6, 9, 6);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xa3c4ff, 0.9);
+    fillLight.position.set(-7, 5, 4);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffffff, 1.3);
+    rimLight.position.set(0, 7, -7);
+    scene.add(rimLight);
+
+    // Studio Grid + Axes
+    const gridGroup = new THREE.Group();
+    const gridHelper = new THREE.GridHelper(30, 30, 0x3b4562, 0x222838);
+    gridGroup.add(gridHelper);
+    const axesHelper = new THREE.AxesHelper(1.5);
+    axesHelper.position.y = 0.004;
+    gridGroup.add(axesHelper);
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(40, 40),
+      new THREE.ShadowMaterial({ opacity: 0.32 })
+    );
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.receiveShadow = true;
+    gridGroup.add(shadowFloor);
+    scene.add(gridGroup);
+
+    // R15 Reference Mannequin (5.0 studs tall)
+    function createR15Mannequin() {
+      const group = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x4592f7,
+        roughness: 0.55,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 0.58,
+      });
+      const parts = [
+        [0, 1.0, 0, -0.52, 0.45, 0.45, 2.0],
+        [0, 1.0, 0,  0.52, 0.45, 0.45, 2.0],
+        [0, 3.0, 0,  0.00, 1.95, 0.98, 2.0],
+        [0, 4.48, 0, 0.00, 1.05, 1.05, 1.05],
+        [0, 3.0, 0, -1.52, 0.92, 0.92, 2.0],
+        [0, 3.0, 0,  1.52, 0.92, 0.92, 2.0],
+      ];
+      for (const [, y, z, x, sx, sz, sy] of parts) {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat);
+        mesh.position.set(x, y, z);
+        group.add(mesh);
+      }
+      group.position.set(3.2, 0, 0);
+      return group;
+    }
+    const r15Group = createR15Mannequin();
+    scene.add(r15Group);
+
+    // Shading materials
+    const clayMat = new THREE.MeshStandardMaterial({
+      color: 0xa2acc0,
+      roughness: 0.68,
+      metalness: 0.08,
+    });
+    const wireBaseMat = new THREE.MeshStandardMaterial({
+      color: 0x161a24,
+      roughness: 0.85,
+      metalness: 0.05,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    });
+    const wireLineMat = new THREE.LineBasicMaterial({
+      color: 0x1eeaff,
+      transparent: true,
+      opacity: 0.92,
+    });
+    const faceOrientMat = new THREE.ShaderMaterial({
+      side: THREE.DoubleSide,
+      vertexShader: `
+        void main() {
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        void main() {
+          gl_FragColor = gl_FrontFacing
+            ? vec4(0.10, 0.40, 0.96, 1.0)
+            : vec4(0.95, 0.12, 0.12, 1.0);
+        }
+      `,
+    });
+
+    const loader = new GLTFLoader();
+    let assetGroup = null;
+    let loadedMeshes = [];
+    let wireHelpers = [];
+    let attachmentGizmos = [];
+    let attachmentNames = [];
+    let attachmentGroup = new THREE.Group();
+    scene.add(attachmentGroup);
+
+    let assetCenter = new THREE.Vector3(0, 2.2, 0);
+    let assetSize = new THREE.Vector3(2.5, 4.8, 1.3);
+    let currentShading = "material";
+    let currentCatalog = [];
+    let currentEntry = null;
+    let currentQA = null;
+    let currentAssetLabel = "ban_hammer";
+    let showR15 = true;
+    let showAttachments = true;
+    let turntable = false;
+
+    let mixer = null;
+    let loadedClips = [];
+    let activeClip = null;
+    let activeAction = null;
+    let animPlaying = true;
+    let animSpeed = 1.0;
+
+    function selectAnimClip(index) {
+      if (!mixer || !loadedClips[index]) return;
+      if (activeAction) {
+        activeAction.stop();
+      }
+      activeClip = loadedClips[index];
+      activeAction = mixer.clipAction(activeClip);
+      activeAction.reset();
+      activeAction.play();
+      animPlaying = true;
+      document.getElementById("btn-anim-play").textContent = "Pause";
+      document.getElementById("anim-scrub").value = "0";
+      statusPill.textContent = `${currentAssetLabel} — Clip: ${activeClip.name || ("Clip " + (index + 1))}`;
+    }
+
+    // Chat Refiner State
+    const chatMessagesEl = document.getElementById("chat-messages");
+    const chatInputEl = document.getElementById("chat-input");
+    const chatContextBar = document.getElementById("chat-context-bar");
+    const engineBadgeEl = document.getElementById("chat-engine-badge");
+    const geminiInputEl = document.getElementById("gemini-key-input");
+
+    let chatHistory = [];
+    let geminiApiKey = sessionStorage.getItem("crng_gemini_key") || "";
+    if (geminiApiKey) {
+      geminiInputEl.value = geminiApiKey;
+      engineBadgeEl.textContent = "Gemini 2.5";
+    }
+
+    function updateChatContextBar() {
+      const tris = currentQA?.total_triangles;
+      const budget = currentQA?.recommended_budget;
+      const triTxt = typeof tris === "number" ? `${tris.toLocaleString()}/${(budget || 4000).toLocaleString()} tris` : "GLB local";
+      chatContextBar.innerHTML = `<span><strong>${currentAssetLabel}</strong> • ${triTxt} • ${loadedMeshes.length} mesh(es)</span><span>${currentShading}</span>`;
+    }
+
+    function appendWelcomeMessage() {
+      chatMessagesEl.innerHTML = "";
+      const welcome = document.createElement("div");
+      welcome.className = "msg assistant";
+      welcome.innerHTML =
+        `<div>Descreva em linguagem simples o que quer mudar olhando o modelo em 3D (escala, bevels, cor, emissivo, VFX ou aprovação).</div>` +
+        `<div style="margin-top:6px; color:var(--text-dim);">Eu leio automaticamente o <strong>QA</strong>, as <strong>sub-meshes</strong> e os <strong>Attachments</strong> da cena e monto o prompt técnico pronto para você copiar ou salvar em <code>assets/previews/pending_prompt.md</code>.</div>`;
+      chatMessagesEl.appendChild(welcome);
+    }
+
+    function appendUserBubble(text) {
+      const el = document.createElement("div");
+      el.className = "msg user";
+      el.textContent = text;
+      chatMessagesEl.appendChild(el);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    function appendAssistantBubble(result) {
+      const card = document.createElement("div");
+      card.className = "msg assistant";
+
+      if (Array.isArray(result.detectedCategories) && result.detectedCategories.length > 0) {
+        const pills = document.createElement("div");
+        pills.className = "cat-pills";
+        for (const cat of result.detectedCategories) {
+          const span = document.createElement("span");
+          span.className = "cat-pill";
+          span.textContent = cat;
+          pills.appendChild(span);
+        }
+        card.appendChild(pills);
+      }
+
+      const replyDiv = document.createElement("div");
+      replyDiv.textContent = result.reply || "";
+      card.appendChild(replyDiv);
+
+      const wrap = document.createElement("div");
+      wrap.className = "refined-wrap";
+
+      const label = document.createElement("div");
+      label.className = "refined-label";
+      label.textContent = "Prompt Refinado (editável)";
+      wrap.appendChild(label);
+
+      const ta = document.createElement("textarea");
+      ta.className = "refined-prompt-box";
+      ta.value = result.refinedPrompt || "";
+      wrap.appendChild(ta);
+
+      const actions = document.createElement("div");
+      actions.className = "refined-actions";
+
+      const btnCopy = document.createElement("button");
+      btnCopy.className = "primary";
+      btnCopy.textContent = "Copiar Prompt";
+      btnCopy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(ta.value);
+          btnCopy.textContent = "Copiado!";
+          btnCopy.classList.add("success");
+          setTimeout(() => {
+            btnCopy.textContent = "Copiar Prompt";
+            btnCopy.classList.remove("success");
+          }, 1800);
+        } catch (_) {
+          ta.select();
+          document.execCommand("copy");
+          btnCopy.textContent = "Copiado!";
+        }
+      });
+
+      const btnSave = document.createElement("button");
+      btnSave.textContent = "Salvar Pedido";
+      btnSave.title = "Salva em assets/previews/pending_prompt.md para o agente aplicar";
+      btnSave.addEventListener("click", async () => {
+        btnSave.disabled = true;
+        btnSave.textContent = "Salvando...";
+        try {
+          const resp = await fetch("/api/save-request", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              assetName: currentEntry?.name || currentAssetLabel,
+              mode: currentEntry?.mode || "model",
+              qa: currentQA,
+              rawMessages: chatHistory.filter((h) => h.role === "user").map((h) => h.text),
+              refinedPrompt: ta.value,
+            }),
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          btnSave.textContent = "Salvo em pending_prompt.md!";
+          btnSave.classList.add("success");
+          statusPill.textContent = "Pedido salvo em assets/previews/pending_prompt.md — diga ao agente: 'aplica o pedido salvo'";
+        } catch (err) {
+          btnSave.textContent = "Erro ao salvar";
+          console.error(err);
+        } finally {
+          btnSave.disabled = false;
+        }
+      });
+
+      actions.appendChild(btnCopy);
+      actions.appendChild(btnSave);
+      wrap.appendChild(actions);
+      card.appendChild(wrap);
+
+      if (Array.isArray(result.suggestions) && result.suggestions.length > 0) {
+        const sugWrap = document.createElement("div");
+        sugWrap.className = "followup-chips";
+        for (const s of result.suggestions) {
+          const b = document.createElement("button");
+          b.className = "chip-btn";
+          b.textContent = `+ ${s}`;
+          b.addEventListener("click", () => sendChatRefinement(s));
+          sugWrap.appendChild(b);
+        }
+        card.appendChild(sugWrap);
+      }
+
+      chatMessagesEl.appendChild(card);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    function buildSceneContext() {
+      const visibleMeshes = loadedMeshes.filter((m) => m.mesh.visible).map((m) => m.mesh.name || "Mesh");
+      const hiddenMeshes = loadedMeshes.filter((m) => !m.mesh.visible).map((m) => m.mesh.name || "Mesh");
+      return {
+        assetId: currentEntry?.id || "",
+        assetName: currentEntry?.name || currentAssetLabel,
+        mode: currentEntry?.mode || "model",
+        shading: currentShading,
+        qa: currentQA,
+        meshes: visibleMeshes.concat(hiddenMeshes),
+        hiddenMeshes,
+        attachments: attachmentNames,
+        activeClip: activeClip ? { name: activeClip.name || "Clip", duration: Number(activeClip.duration.toFixed(3)) } : null,
+        availableClips: loadedClips.map((c) => c.name || "Clip"),
+        animSpeed,
+      };
+    }
+
+    async function sendChatRefinement(customText) {
+      const msg = (typeof customText === "string" ? customText : chatInputEl.value).trim();
+      if (!msg) return;
+      if (typeof customText !== "string") chatInputEl.value = "";
+
+      appendUserBubble(msg);
+      chatHistory.push({ role: "user", text: msg });
+
+      const btnSend = document.getElementById("btn-send-chat");
+      btnSend.disabled = true;
+      btnSend.textContent = "Refinando...";
+      try {
+        const resp = await fetch("/api/refine-prompt", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: msg,
+            history: chatHistory,
+            context: buildSceneContext(),
+            geminiApiKey: geminiApiKey || undefined,
+          }),
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const result = await resp.json();
+        engineBadgeEl.textContent = result.engine || "Local";
+        chatHistory.push({ role: "assistant", text: result.reply || "" });
+        appendAssistantBubble(result);
+      } catch (err) {
+        console.error("Erro no refinador:", err);
+        appendAssistantBubble({
+          reply: "Não consegui falar com o servidor local (/api/refine-prompt). Verifique se preview_server.py atualizado está rodando.",
+          detectedCategories: ["Erro de Conexão"],
+          refinedPrompt: msg,
+          suggestions: [],
+        });
+      } finally {
+        btnSend.disabled = false;
+        btnSend.textContent = "Refinar";
+      }
+    }
+
+    function clearCurrentAsset() {
+      labelsLayer.innerHTML = "";
+      attachmentGizmos = [];
+      attachmentNames = [];
+      attachmentGroup.clear();
+      for (const wh of wireHelpers) {
+        if (wh.parent) wh.parent.remove(wh);
+        wh.geometry.dispose();
+      }
+      wireHelpers = [];
+      loadedMeshes = [];
+      if (assetGroup) {
+        scene.remove(assetGroup);
+        assetGroup = null;
+      }
+      mixer = null;
+      activeClip = null;
+      activeAction = null;
+      document.getElementById("anim-bar").classList.remove("visible");
+    }
+
+    function applyShading(mode) {
+      currentShading = mode;
+      try { localStorage.setItem("crng_last_shading", mode); } catch (_) {}
+      document.querySelectorAll("#shading-bar button[data-shade]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.shade === mode);
+      });
+
+      for (const wh of wireHelpers) {
+        wh.visible = mode === "wireframe";
+      }
+
+      for (const entry of loadedMeshes) {
+        const { mesh, originalMaterial } = entry;
+        if (mode === "material") mesh.material = originalMaterial;
+        else if (mode === "solid") mesh.material = clayMat;
+        else if (mode === "wireframe") mesh.material = wireBaseMat;
+        else if (mode === "face") mesh.material = faceOrientMat;
+      }
+      updateChatContextBar();
+    }
+
+    function buildMeshListUI() {
+      const list = document.getElementById("mesh-list");
+      list.innerHTML = "";
+      document.getElementById("mesh-count").textContent = String(loadedMeshes.length);
+      for (const item of loadedMeshes) {
+        const row = document.createElement("div");
+        row.className = "mesh-item";
+        const label = document.createElement("span");
+        label.textContent = item.mesh.name || "Mesh";
+        const btn = document.createElement("button");
+        btn.textContent = item.mesh.visible ? "Visível" : "Oculto";
+        btn.addEventListener("click", () => {
+          item.mesh.visible = !item.mesh.visible;
+          btn.textContent = item.mesh.visible ? "Visível" : "Oculto";
+        });
+        row.appendChild(label);
+        row.appendChild(btn);
+        list.appendChild(row);
+      }
+    }
+
+    function updateQAPanel(qa) {
+      currentQA = qa;
+      const badge = document.getElementById("qa-badge");
+      const bar = document.getElementById("tri-bar");
+      if (!qa) {
+        badge.textContent = "LOCAL GLB";
+        badge.className = "badge pass";
+        bar.style.width = "0%";
+        document.getElementById("qa-tris").textContent = "-";
+        document.getElementById("qa-nonman").textContent = "-";
+        document.getElementById("qa-uv").textContent = "-";
+        document.getElementById("qa-scale").textContent = "-";
+        document.getElementById("qa-bounds").textContent =
+          `${assetSize.x.toFixed(2)} x ${assetSize.z.toFixed(2)} x ${assetSize.y.toFixed(2)}`;
+        return;
+      }
+
+      const tris = qa.total_triangles ?? 0;
+      const budget = qa.recommended_budget ?? 4000;
+      const nonMan = qa.non_manifold_edges ?? 0;
+      const missingUv = (qa.missing_uv_meshes || []).length;
+      const unapplied = (qa.unapplied_scale_meshes || []).length;
+      const bounds = qa.bounds_size_blender_units || [0, 0, 0];
+
+      const pass = Boolean(qa.budget_ok) && nonMan === 0 && missingUv === 0 && unapplied === 0;
+      badge.textContent = pass ? "QA PASS" : "QA CHECK";
+      badge.className = `badge ${pass ? "pass" : "fail"}`;
+
+      const pct = Math.min(100, (tris / Math.max(1, budget)) * 100);
+      bar.style.width = `${pct.toFixed(1)}%`;
+      bar.style.background = tris <= budget ? "var(--pass)" : "var(--fail)";
+
+      document.getElementById("qa-tris").textContent = `${tris.toLocaleString()} / ${budget.toLocaleString()}`;
+      document.getElementById("qa-nonman").textContent = String(nonMan);
+      document.getElementById("qa-uv").textContent = String(missingUv);
+      document.getElementById("qa-scale").textContent = String(unapplied);
+      document.getElementById("qa-bounds").textContent = `${bounds[0]} x ${bounds[1]} x ${bounds[2]}`;
+    }
+
+    function setCameraPreset(preset) {
+      const dist = Math.max(3.6, assetSize.length() * 1.45);
+      const c = assetCenter.clone();
+      if (preset === "front") {
+        const tgt = showR15 ? new THREE.Vector3((c.x + r15Group.position.x) * 0.5, Math.max(c.y, 2.5), c.z) : c;
+        controls.target.copy(tgt);
+        camera.position.set(tgt.x, tgt.y + 0.35, tgt.z + dist * 1.35);
+      } else if (preset === "side") {
+        controls.target.copy(c);
+        camera.position.set(c.x + dist * 1.3, c.y + 0.25, c.z);
+      } else if (preset === "top") {
+        controls.target.copy(c);
+        camera.position.set(c.x, c.y + dist * 1.6, c.z + 0.01);
+      } else if (preset === "closeup") {
+        const focus = new THREE.Vector3(c.x, c.y + assetSize.y * 0.24, c.z);
+        controls.target.copy(focus);
+        camera.position.set(focus.x + dist * 0.58, focus.y + dist * 0.25, focus.z + dist * 0.65);
+      } else {
+        controls.target.copy(c);
+        camera.position.set(c.x + dist * 0.95, c.y + dist * 0.52, c.z + dist * 1.05);
+      }
+      controls.update();
+    }
+
+    function setupLoadedGLTF(gltf, labelName, qaData) {
+      clearCurrentAsset();
+      currentAssetLabel = labelName;
+      assetGroup = gltf.scene;
+      scene.add(assetGroup);
+
+      assetGroup.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(assetGroup);
+      if (!box.isEmpty()) {
+        const minY = box.min.y;
+        if (Math.abs(minY) > 0.001) {
+          assetGroup.position.y -= minY;
+          assetGroup.updateMatrixWorld(true);
+          box.setFromObject(assetGroup);
+        }
+        box.getCenter(assetCenter);
+        box.getSize(assetSize);
+      } else {
+        assetCenter.set(0, 2.0, 0);
+        assetSize.set(2, 4, 2);
+      }
+
+      r15Group.position.set(Math.max(assetSize.x * 0.75 + 2.2, 3.2), 0, 0);
+
+      const attMat = new THREE.MeshBasicMaterial({ color: 0xf5b942 });
+      const attGeom = new THREE.SphereGeometry(0.07, 12, 12);
+
+      assetGroup.traverse((node) => {
+        if (node.isMesh) {
+          node.castShadow = true;
+          node.receiveShadow = true;
+          loadedMeshes.push({ mesh: node, originalMaterial: node.material });
+
+          const wireGeom = new THREE.WireframeGeometry(node.geometry);
+          const wireLine = new THREE.LineSegments(wireGeom, wireLineMat);
+          wireLine.visible = currentShading === "wireframe";
+          node.add(wireLine);
+          wireHelpers.push(wireLine);
+        } else if (
+          node !== assetGroup &&
+          node.name &&
+          node.children.length === 0 &&
+          /(Handle|Point|Muzzle|Grip|Attachment)/i.test(node.name)
+        ) {
+          const wp = new THREE.Vector3();
+          node.getWorldPosition(wp);
+          const sphere = new THREE.Mesh(attGeom, attMat);
+          sphere.position.copy(wp);
+          attachmentGroup.add(sphere);
+
+          const tag = document.createElement("div");
+          tag.className = "att-label";
+          tag.textContent = node.name;
+          labelsLayer.appendChild(tag);
+          attachmentGizmos.push({ worldPos: wp, el: tag });
+          attachmentNames.push(node.name);
+        }
+      });
+
+      if (gltf.animations && gltf.animations.length > 0) {
+        mixer = new THREE.AnimationMixer(assetGroup);
+        loadedClips = gltf.animations.slice().sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+        const clipSel = document.getElementById("anim-clip-select");
+        clipSel.innerHTML = "";
+        loadedClips.forEach((clip, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = clip.name || `Clip ${idx + 1}`;
+          clipSel.appendChild(opt);
+        });
+        const savedClipName = currentEntry?.id ? localStorage.getItem(`crng_last_clip_${currentEntry.id}`) : null;
+        const savedIdx = savedClipName ? loadedClips.findIndex((c) => (c.name || "") === savedClipName) : -1;
+        const runIdx = loadedClips.findIndex((c) => /^Run_Loop/i.test(c.name || ""));
+        const fullIdx = loadedClips.findIndex((c) => /Combo_Maya_Full/i.test(c.name || ""));
+        const m1Idx = loadedClips.findIndex((c) => /^M1_1/i.test(c.name || ""));
+        const startIdx = savedIdx >= 0 ? savedIdx : (runIdx >= 0 ? runIdx : (fullIdx >= 0 ? fullIdx : (m1Idx >= 0 ? m1Idx : 0)));
+        clipSel.value = String(startIdx);
+        selectAnimClip(startIdx);
+        document.getElementById("anim-bar").classList.add("visible");
+      } else {
+        loadedClips = [];
+      }
+
+      applyShading(currentShading);
+      buildMeshListUI();
+      updateQAPanel(qaData);
+      updateChatContextBar();
+      setCameraPreset("hero");
+      statusPill.textContent = `${labelName} carregado — arraste para orbitar (1-4 Shading, F Focar, C Chat)`;
+    }
+
+    async function loadCatalogEntry(entry) {
+      currentEntry = entry;
+      if (entry && entry.id) {
+        try {
+          localStorage.setItem("crng_last_asset", entry.id);
+          const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.set("asset", entry.id);
+          window.history.replaceState(null, "", nextUrl.toString());
+        } catch (_) {}
+      }
+      if (!entry || !entry.glb) {
+        statusPill.textContent = "Nenhum preview.glb encontrado para este item.";
+        return;
+      }
+      statusPill.textContent = `Carregando ${entry.name}...`;
+      let qaData = null;
+      if (entry.qa) {
+        try {
+          const res = await fetch(entry.qa);
+          if (res.ok) qaData = await res.json();
+        } catch (_) {}
+      }
+      loader.load(
+        entry.glb,
+        (gltf) => setupLoadedGLTF(gltf, entry.name, qaData),
+        undefined,
+        (err) => {
+          console.error("Erro ao carregar GLB:", err);
+          statusPill.textContent = `Erro ao carregar ${entry.glb}`;
+        }
+      );
+    }
+
+    async function refreshCatalog(selectId) {
+      try {
+        const res = await fetch("/catalog.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        currentCatalog = (data.assets || []).filter((a) => a.glb);
+        assetSelect.innerHTML = "";
+        for (const item of currentCatalog) {
+          const opt = document.createElement("option");
+          opt.value = item.id;
+          opt.textContent = `${item.name} (${item.mode})`;
+          assetSelect.appendChild(opt);
+        }
+        if (currentCatalog.length === 0) {
+          statusPill.textContent = "Nenhum preview.glb em assets/previews/. Rode blender_preview.py.";
+          return;
+        }
+        const chosen = currentCatalog.find((a) => a.id === selectId) || currentCatalog[0];
+        assetSelect.value = chosen.id;
+        await loadCatalogEntry(chosen);
+      } catch (err) {
+        console.error("Falha ao ler catalog.json:", err);
+        statusPill.textContent = "Falha ao carregar /catalog.json";
+      }
+    }
+
+    // Event Bindings
+    assetSelect.addEventListener("change", () => {
+      const found = currentCatalog.find((a) => a.id === assetSelect.value);
+      if (found) {
+        chatHistory = [];
+        appendWelcomeMessage();
+        loadCatalogEntry(found);
+      }
+    });
+    document.getElementById("btn-reload").addEventListener("click", () => refreshCatalog(assetSelect.value));
+
+    document.querySelectorAll("#shading-bar button[data-shade]").forEach((btn) => {
+      btn.addEventListener("click", () => applyShading(btn.dataset.shade));
+    });
+
+    document.querySelectorAll(".bottombar button[data-cam]").forEach((btn) => {
+      btn.addEventListener("click", () => setCameraPreset(btn.dataset.cam));
+    });
+    document.getElementById("btn-frame").addEventListener("click", () => setCameraPreset("hero"));
+
+    document.getElementById("btn-r15").addEventListener("click", (e) => {
+      showR15 = !showR15;
+      r15Group.visible = showR15;
+      e.currentTarget.classList.toggle("active", showR15);
+    });
+
+    document.getElementById("btn-attachments").addEventListener("click", (e) => {
+      showAttachments = !showAttachments;
+      attachmentGroup.visible = showAttachments;
+      labelsLayer.style.display = showAttachments ? "block" : "none";
+      e.currentTarget.classList.toggle("active", showAttachments);
+    });
+
+    document.getElementById("btn-grid").addEventListener("click", (e) => {
+      gridGroup.visible = !gridGroup.visible;
+      e.currentTarget.classList.toggle("active", gridGroup.visible);
+    });
+
+    document.getElementById("btn-turntable").addEventListener("click", (e) => {
+      turntable = !turntable;
+      e.currentTarget.classList.toggle("active", turntable);
+    });
+
+    document.getElementById("bg-select").addEventListener("change", (e) => {
+      scene.background = (BG_PRESETS[e.target.value] || BG_PRESETS.studio).clone();
+    });
+
+    document.getElementById("btn-toggle-sidebar").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("collapsed");
+    });
+
+    function toggleChatDrawer() {
+      const drawer = document.getElementById("chat-panel");
+      const btn = document.getElementById("btn-toggle-chat");
+      const collapsed = drawer.classList.toggle("collapsed");
+      btn.classList.toggle("active", !collapsed);
+    }
+    document.getElementById("btn-toggle-chat").addEventListener("click", toggleChatDrawer);
+
+    document.getElementById("btn-api-key").addEventListener("click", () => {
+      document.getElementById("api-key-box").classList.toggle("open");
+    });
+    document.getElementById("btn-save-key").addEventListener("click", () => {
+      geminiApiKey = geminiInputEl.value.trim();
+      if (geminiApiKey) {
+        sessionStorage.setItem("crng_gemini_key", geminiApiKey);
+        engineBadgeEl.textContent = "Gemini 2.5";
+      } else {
+        sessionStorage.removeItem("crng_gemini_key");
+        engineBadgeEl.textContent = "Local";
+      }
+      document.getElementById("api-key-box").classList.remove("open");
+    });
+
+    document.getElementById("btn-chat-clear").addEventListener("click", () => {
+      chatHistory = [];
+      appendWelcomeMessage();
+    });
+
+    document.querySelectorAll("#chat-quick-chips button[data-prompt]").forEach((btn) => {
+      btn.addEventListener("click", () => sendChatRefinement(btn.dataset.prompt));
+    });
+
+    document.getElementById("btn-send-chat").addEventListener("click", () => sendChatRefinement());
+    chatInputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendChatRefinement();
+      }
+    });
+
+    document.getElementById("btn-open-sheet").addEventListener("click", () => {
+      if (!currentEntry || !currentEntry.sheet) return;
+      document.getElementById("sheet-title").textContent = `Review Sheet 2D — ${currentEntry.name}`;
+      document.getElementById("sheet-img").src = `${currentEntry.sheet}?t=${Date.now()}`;
+      document.getElementById("sheet-modal").classList.add("open");
+    });
+    document.getElementById("btn-close-sheet").addEventListener("click", () => {
+      document.getElementById("sheet-modal").classList.remove("open");
+    });
+    document.getElementById("sheet-modal").addEventListener("click", (e) => {
+      if (e.target.id === "sheet-modal") e.currentTarget.classList.remove("open");
+    });
+
+    // Animation Controls
+    document.getElementById("anim-clip-select").addEventListener("change", (e) => {
+      const idx = parseInt(e.target.value, 10) || 0;
+      selectAnimClip(idx);
+      if (currentEntry?.id && loadedClips[idx]) {
+        try { localStorage.setItem(`crng_last_clip_${currentEntry.id}`, loadedClips[idx].name || ""); } catch (_) {}
+      }
+    });
+    document.getElementById("btn-anim-play").addEventListener("click", (e) => {
+      animPlaying = !animPlaying;
+      e.currentTarget.textContent = animPlaying ? "Pause" : "Play";
+    });
+    document.getElementById("anim-speed").addEventListener("change", (e) => {
+      animSpeed = parseFloat(e.target.value) || 1.0;
+    });
+    document.getElementById("anim-scrub").addEventListener("input", (e) => {
+      if (!mixer || !activeClip) return;
+      animPlaying = false;
+      document.getElementById("btn-anim-play").textContent = "Play";
+      const t = parseFloat(e.target.value) * activeClip.duration;
+      mixer.setTime(t);
+    });
+
+    // Keyboard shortcuts (Blender-style) — ignored inside inputs/textareas
+    window.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (e.key === "1") applyShading("material");
+      else if (e.key === "2") applyShading("solid");
+      else if (e.key === "3") applyShading("wireframe");
+      else if (e.key === "4") applyShading("face");
+      else if (e.key.toLowerCase() === "f") setCameraPreset("hero");
+      else if (e.key.toLowerCase() === "n") document.getElementById("sidebar").classList.toggle("collapsed");
+      else if (e.key.toLowerCase() === "c") toggleChatDrawer();
+    });
+
+    // Drag & Drop local GLB
+    const dropHint = document.getElementById("drop-hint");
+    window.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropHint.classList.add("show");
+    });
+    window.addEventListener("dragleave", () => dropHint.classList.remove("show"));
+    window.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      dropHint.classList.remove("show");
+      const file = e.dataTransfer.files[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      loader.parse(buf, "", (gltf) => {
+        currentEntry = null;
+        setupLoadedGLTF(gltf, file.name, null);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const projVec = new THREE.Vector3();
+    function updateAttachmentLabels() {
+      if (!showAttachments || attachmentGizmos.length === 0) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      for (const item of attachmentGizmos) {
+        projVec.copy(item.worldPos).project(camera);
+        if (projVec.z > 1) {
+          item.el.style.display = "none";
+          continue;
+        }
+        item.el.style.display = "block";
+        item.el.style.left = `${(projVec.x * 0.5 + 0.5) * w}px`;
+        item.el.style.top = `${(-projVec.y * 0.5 + 0.5) * h}px`;
+      }
+    }
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      if (turntable && assetGroup) {
+        assetGroup.rotation.y += dt * 0.65;
+      }
+      if (mixer && activeClip && animPlaying) {
+        mixer.update(dt * animSpeed);
+        if (activeAction) {
+          document.getElementById("anim-scrub").value = String((activeAction.time % activeClip.duration) / activeClip.duration);
+        }
+      }
+      controls.update();
+      updateAttachmentLabels();
+      renderer.render(scene, camera);
+    }
+
+    appendWelcomeMessage();
+    try {
+      const savedShade = localStorage.getItem("crng_last_shading");
+      if (savedShade) currentShading = savedShade;
+    } catch (_) {}
+    const params = new URLSearchParams(window.location.search);
+    let savedAsset = "";
+    try { savedAsset = localStorage.getItem("crng_last_asset") || ""; } catch (_) {}
+    refreshCatalog(params.get("asset") || savedAsset);
+    animate();
+  </script>
+</body>
+</html>

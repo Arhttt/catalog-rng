@@ -1,0 +1,63 @@
+{
+  "name": "ban_hammer",
+  "mode": "model",
+  "glb": "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\models\\ban_hammer\\preview.glb",
+  "qa": {
+    "mesh_count": 3,
+    "total_triangles": 1504,
+    "recommended_budget": 4000,
+    "hard_cap": 10000,
+    "budget_ok": true,
+    "hard_cap_ok": true,
+    "non_manifold_edges": 0,
+    "missing_uv_meshes": [],
+    "unapplied_scale_meshes": [],
+    "pbr_textures_detected": [],
+    "bounds_size_blender_units": [
+      2.45,
+      1.28,
+      4.85
+    ],
+    "bounds_center": [
+      0.0,
+      0.0,
+      2.425
+    ],
+    "bounds_min": [
+      -1.225,
+      -0.64,
+      0.0
+    ],
+    "bounds_max": [
+      1.225,
+      0.64,
+      4.85
+    ]
+  },
+  "views": [
+    [
+      "Front + R15 Scale",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\models\\ban_hammer\\front.png"
+    ],
+    [
+      "Side",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\models\\ban_hammer\\side.png"
+    ],
+    [
+      "3/4 Hero",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\models\\ban_hammer\\three_quarter.png"
+    ],
+    [
+      "Close-Up",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\models\\ban_hammer\\closeup.png"
+    ],
+    [
+      "Wireframe",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\models\\ban_hammer\\wireframe.png"
+    ],
+    [
+      "Face Orientation",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\models\\ban_hammer\\face_orientation.png"
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+std = "roblox"
+exclude = [
+    "src/ReplicatedStorage/Packages/**",
+    "src/ServerScriptService/Libs/**",
+    "tests/**",
+]
+
+[lints]
+shadowing = "allow"
+multiple_statements = "allow"
+almost_swapped = "warn"
