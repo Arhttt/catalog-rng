@@ -227,7 +227,7 @@ local function spawnWithInGameSkin(player: Player)
 	local ok = pcall(function()
 		player:LoadCharacterWithHumanoidDescription(desc)
 	end)
-	if not ok and player.Parent ~= nil then player:LoadCharacter() end
+	if not ok and player:IsDescendantOf(game) then player:LoadCharacter() end
 end
 
 local function onCharacterAdded(player: Player, character: Model)

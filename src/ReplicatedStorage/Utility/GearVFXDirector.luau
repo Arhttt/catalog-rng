@@ -62,7 +62,9 @@ export type GearVFXHandler = {
 }
 
 local HANDLERS: { [string]: GearVFXHandler } = {}
-for _, group in ipairs({ SwordsVFX, HeavyAndShieldVFX, DaggersAndCoilsVFX, RangedAndStaffsVFX, PotionsVFX }) do
+local vfxGroups: { { [string]: any } } =
+	{ SwordsVFX, HeavyAndShieldVFX, DaggersAndCoilsVFX, RangedAndStaffsVFX, PotionsVFX }
+for _, group in ipairs(vfxGroups) do
 	for id, handler in pairs(group) do
 		HANDLERS[id] = handler :: GearVFXHandler
 	end

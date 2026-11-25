@@ -118,8 +118,11 @@ local function sumTotalRolls(inv: PlayerInventory): number
 end
 
 local function syncLeaderstats(player: Player, inv: PlayerInventory)
-	local ls = player:FindFirstChild("leaderstats")
-	if not ls then
+	local existingLs = player:FindFirstChild("leaderstats")
+	local ls: Folder
+	if existingLs and existingLs:IsA("Folder") then
+		ls = existingLs
+	else
 		local folder = Instance.new("Folder")
 		folder.Name = "leaderstats"
 		folder.Parent = player

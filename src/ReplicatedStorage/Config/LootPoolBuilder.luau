@@ -31,15 +31,18 @@ function LootPoolBuilder.BuildPool(machineId: EconomyConfig.MachineId): { PoolCa
 	if machine.PoolType == "Cosmetics" or machine.PoolType == "Both" then
 		for _, item in ipairs(CatalogItems.GetAllItems()) do
 			if (EconomyConfig.RarityOrder[item.Rarity] or 1) >= minRank then
-				table.insert(pool, {
-					ItemType = "Cosmetic",
-					Id = item.Id,
-					DisplayName = item.DisplayName,
-					Category = item.Category,
-					AssetId = item.AssetId,
-					Rarity = item.Rarity,
-					Weight = item.RollWeight,
-				})
+				table.insert(
+					pool,
+					{
+						ItemType = "Cosmetic",
+						Id = item.Id,
+						DisplayName = item.DisplayName,
+						Category = item.Category,
+						AssetId = item.AssetId,
+						Rarity = item.Rarity,
+						Weight = item.RollWeight,
+					} :: PoolCandidate
+				)
 			end
 		end
 	end
@@ -47,15 +50,18 @@ function LootPoolBuilder.BuildPool(machineId: EconomyConfig.MachineId): { PoolCa
 	if machine.PoolType == "Gears" or machine.PoolType == "Both" then
 		for _, weapon in ipairs(WeaponsData.GetAll()) do
 			if (EconomyConfig.RarityOrder[weapon.Rarity] or 1) >= minRank then
-				table.insert(pool, {
-					ItemType = "Gear",
-					Id = weapon.Id,
-					DisplayName = weapon.DisplayName,
-					Category = weapon.Archetype,
-					AssetId = weapon.AssetModelId,
-					Rarity = weapon.Rarity,
-					Weight = weapon.RollWeight,
-				})
+				table.insert(
+					pool,
+					{
+						ItemType = "Gear",
+						Id = weapon.Id,
+						DisplayName = weapon.DisplayName,
+						Category = weapon.Archetype,
+						AssetId = weapon.AssetModelId,
+						Rarity = weapon.Rarity,
+						Weight = weapon.RollWeight,
+					} :: PoolCandidate
+				)
 			end
 		end
 	end

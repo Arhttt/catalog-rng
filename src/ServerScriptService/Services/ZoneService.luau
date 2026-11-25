@@ -67,7 +67,7 @@ local function detectZone(player: Player): ZoneType
 end
 
 local function setPlayerZone(player: Player, newZone: ZoneType)
-	local oldZone = playerZones[player] or "RollZone"
+	local oldZone: ZoneType = playerZones[player] or "RollZone"
 	if newZone == oldZone then return end
 
 	playerZones[player] = newZone
@@ -186,8 +186,9 @@ function ZoneService.Init()
 		accumulator = 0
 
 		for _, player in ipairs(Players:GetPlayers()) do
-			local detected = detectZone(player)
-			if detected ~= (playerZones[player] or "RollZone") then setPlayerZone(player, detected) end
+			local detected: ZoneType = detectZone(player)
+			local currentZone: ZoneType = playerZones[player] or "RollZone"
+			if detected ~= currentZone then setPlayerZone(player, detected :: ZoneType) end
 		end
 	end)
 end

@@ -114,7 +114,10 @@ function RemotesRegistry.Get(): RemotesMap
 			local groupFolder = ensureFolder(root, groupName)
 			built[groupName] = {}
 			for remoteName, className in pairs(entries) do
-				built[groupName][remoteName] = ensureRemote(groupFolder, remoteName, className)
+				local remoteClass: "RemoteEvent" | "RemoteFunction" = if className == "RemoteFunction"
+					then "RemoteFunction"
+					else "RemoteEvent"
+				built[groupName][remoteName] = ensureRemote(groupFolder, remoteName, remoteClass)
 			end
 		end
 	else
@@ -132,8 +135,9 @@ function RemotesRegistry.Get(): RemotesMap
 		end
 	end
 
-	cachedRemotes = (built :: any) :: RemotesMap
-	return cachedRemotes :: RemotesMap
+	local result = (built :: any) :: RemotesMap
+	cachedRemotes = result
+	return result
 end
 
 return RemotesRegistry

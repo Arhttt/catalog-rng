@@ -346,7 +346,7 @@ local function handleUpgradeSkill(
 	if not inv then return { Success = false, Error = "Perfil não carregado." } end
 	if type(inv.SkillTree) ~= "table" then inv.SkillTree = { RollSpeed = 0, Luck = 0, MultiRoll = 0 } end
 
-	local nextTier = SkillTreeConfig.GetNextTier(inv.SkillTree, branchId)
+	local nextTier = SkillTreeConfig.GetNextTier(inv.SkillTree, branchId :: any)
 	if not nextTier then return { Success = false, Error = "Esta habilidade já está no nível máximo!" } end
 
 	if not ProfileDataService.DeductDiamonds(player, nextTier.Cost) then
@@ -399,7 +399,7 @@ local function handleCraftImpossible(
 	end
 
 	local rem = curFrags - req
-	inv.Fragments[itemIdRaw] = if rem > 0 then rem else nil
+	inv.Fragments[itemIdRaw] = (if rem > 0 then rem else nil) :: any
 
 	local prevGear = inv.EquippedGearId
 	if isCosmetic and cosItem then

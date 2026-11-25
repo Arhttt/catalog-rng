@@ -46,17 +46,21 @@ CatalogItems.SkinTones = {
 	{ Id = "Obsidian", Name = "Sombrio", Color = Color3.fromRGB(42, 44, 54) },
 } :: { SkinToneDef }
 
-local skinToneLookup: { [string]: Color3 } = {}
+local skinToneLookup: { [string]: Color3? } = {}
 for _, tone in ipairs(CatalogItems.SkinTones) do
 	skinToneLookup[tone.Id] = tone.Color
 end
 
 function CatalogItems.IsValidSkinTone(toneId: string?): boolean
-	return type(toneId) == "string" and skinToneLookup[toneId] ~= nil
+	if type(toneId) ~= "string" then return false end
+	return skinToneLookup[toneId] ~= nil
 end
 
 function CatalogItems.GetSkinToneColor(toneId: string?): Color3
-	if type(toneId) == "string" and skinToneLookup[toneId] then return skinToneLookup[toneId] end
+	if type(toneId) == "string" then
+		local color = skinToneLookup[toneId]
+		if color then return color end
+	end
 	return Color3.fromRGB(230, 230, 230)
 end
 
