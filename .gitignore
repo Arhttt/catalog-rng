@@ -6,3 +6,4 @@ __pycache__/
 *.rbxlx.lock
 repomix-output.xml
 roblox.yml
+globalTypes.d.luau
