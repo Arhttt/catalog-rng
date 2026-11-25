@@ -400,8 +400,9 @@ local function loadRunTrackForHumanoid(hum: Humanoid): AnimationTrack?
 	if not animId then return nil end
 	local animator = hum:FindFirstChildOfClass("Animator")
 	if not animator then
-		animator = Instance.new("Animator")
-		animator.Parent = hum
+		local newAnim = Instance.new("Animator")
+		newAnim.Parent = hum
+		animator = newAnim
 	end
 	local anim = Instance.new("Animation")
 	anim.Name = "Run3"
@@ -467,8 +468,9 @@ local function loadJumpTracksForHumanoid(hum: Humanoid): (AnimationTrack?, Anima
 	resolveJumpAnimIds()
 	local animator = hum:FindFirstChildOfClass("Animator")
 	if not animator then
-		animator = Instance.new("Animator")
-		animator.Parent = hum
+		local newAnim = Instance.new("Animator")
+		newAnim.Parent = hum
+		animator = newAnim
 	end
 	local animObj = animator :: Animator
 	return loadTrackFromId(animObj, "Jump", resolvedJumpAnimId, false),
@@ -521,8 +523,9 @@ local function loadCombatTestTracks(hum: Humanoid)
 	local hurts: { AnimationTrack } = {}
 	local animator = hum:FindFirstChildOfClass("Animator")
 	if not animator then
-		animator = Instance.new("Animator")
-		animator.Parent = hum
+		local newAnim = Instance.new("Animator")
+		newAnim.Parent = hum
+		animator = newAnim
 	end
 	local animObj = animator :: Animator
 	for i, id in ipairs(resolvedPunchIds) do
@@ -646,8 +649,9 @@ local function loadDashTracks(hum: Humanoid): (AnimationTrack?, AnimationTrack?,
 	resolveDashAnimIds()
 	local animator = hum:FindFirstChildOfClass("Animator")
 	if not animator then
-		animator = Instance.new("Animator")
-		animator.Parent = hum
+		local newAnim = Instance.new("Animator")
+		newAnim.Parent = hum
+		animator = newAnim
 	end
 	local animObj = animator :: Animator
 	local ft = loadTrackFromId(animObj, "DashFront", resolvedDashFrontId, false)
@@ -847,8 +851,8 @@ local function registerCharacter(character: Model)
 			end
 		else
 			entry.LastGearId = ""
-			entry.CurrentTransforms.RightGearGrip = nil
-			entry.CurrentTransforms.LeftGearGrip = nil
+			entry.CurrentTransforms.RightGearGrip = nil :: any
+			entry.CurrentTransforms.LeftGearGrip = nil :: any
 			GearVFXDirector.ClearPassiveGearAura(character)
 		end
 	end
@@ -1471,7 +1475,7 @@ local function onCombatSync(payload: unknown)
 			entry.ActiveAction = {
 				Kind = kind,
 				WeaponId = weaponId,
-				Family = profile.AnimFamily,
+				Family = profile.AnimFamily :: string,
 				Step = step,
 				Variant = variant,
 				SkillKind = nil,
@@ -1549,7 +1553,7 @@ local function onCombatSync(payload: unknown)
 			entry.ActiveAction = {
 				Kind = "Skill",
 				WeaponId = weaponId,
-				Family = profile.AnimFamily,
+				Family = profile.AnimFamily :: string,
 				Step = 1,
 				Variant = nil,
 				SkillKind = skillKind,
