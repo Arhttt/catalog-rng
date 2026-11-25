@@ -44,6 +44,7 @@ EconomyConfig.MaxSavedSkins = 5
 EconomyConfig.RollCooldownSeconds = 0.4
 EconomyConfig.AutoRollUnlockRolls = 50
 EconomyConfig.ImpossibleFragmentsRequired = 5
+EconomyConfig.MAX_EFFECTIVE_LUCK = 250
 
 EconomyConfig.CoinRewards = {
 	PerRoll = 0,
@@ -182,18 +183,29 @@ for _, item in ipairs(EconomyConfig.DiamondShop) do
 	EconomyConfig.DiamondShopById[item.Id] = item
 end
 
--- Aplica multiplicador de sorte aumentando o peso de itens Rare+ (reduzindo o denominador de raridade)
-function EconomyConfig.ApplyLuckToOutcomes(
-	outcomes: { WeightedOutcome },
-	luckMultiplier: number
-): { WeightedOutcome }
-	local mult = math.max(1, luckMultiplier)
+-- Aplica multiplicador de sorte aumentando o peso de itens raros.
+-- Em pools normais (Common/Uncommon presentes), multiplica Rare+ pelo multiplicador.
+-- Em pools com MinimumRarity >= Rare (ex: Caixa Special ou Pity), escalona progressivamente acima do menor rank do pool para que a sorte nunca se anule.
+function EconomyConfig.ApplyLuckToOutcomes(outcomes: { WeightedOutcome }, luckMultiplier: number): { WeightedOutcome }
+	local mult = math.clamp(luckMultiplier, 1, EconomyConfig.MAX_EFFECTIVE_LUCK)
 	local adjusted: { WeightedOutcome } = table.create(#outcomes)
 
+	local minRank = math.huge
+	for _, item in ipairs(outcomes) do
+		local rank = EconomyConfig.RarityOrder[item.Rarity] or 1
+		if rank < minRank then minRank = rank end
+	end
+
+	local highTierPool = minRank >= 3
 	for i, item in ipairs(outcomes) do
 		local rank = EconomyConfig.RarityOrder[item.Rarity] or 1
 		local weight = item.Weight
-		if rank >= 3 then
+		if highTierPool then
+			if rank > minRank then
+				local step = math.clamp((rank - minRank) / 4, 0.25, 1)
+				weight = item.Weight * (1 + (mult - 1) * step)
+			end
+		elseif rank >= 3 then
 			weight = item.Weight * mult
 		end
 		adjusted[i] = {
@@ -212,17 +224,13 @@ function EconomyConfig.PickWeighted(outcomes: { WeightedOutcome }, u: number): W
 	for _, item in ipairs(outcomes) do
 		totalWeight += math.max(0, item.Weight)
 	end
-	if totalWeight <= 0 then
-		return nil
-	end
+	if totalWeight <= 0 then return nil end
 
 	local target = math.clamp(u, 0, 1) * totalWeight
 	local cumulative = 0
 	for _, item in ipairs(outcomes) do
 		cumulative += math.max(0, item.Weight)
-		if target <= cumulative then
-			return item
-		end
+		if target <= cumulative then return item end
 	end
 
 	return outcomes[#outcomes]
@@ -236,9 +244,7 @@ function EconomyConfig.OddsPercent(outcomes: { WeightedOutcome }): { [string]: n
 	end
 
 	local odds: { [string]: number } = {}
-	if totalWeight <= 0 then
-		return odds
-	end
+	if totalWeight <= 0 then return odds end
 
 	for _, item in ipairs(outcomes) do
 		odds[item.Id] = (math.max(0, item.Weight) / totalWeight) * 100

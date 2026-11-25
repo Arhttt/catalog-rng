@@ -28,12 +28,8 @@ local function tryDismiss()
 	local bg = backdrop
 	if not g or not bg then return end
 
-	if barFill then
-		TweenService:Create(barFill, TweenInfo.new(0.18), { Size = UDim2.fromScale(1, 1) }):Play()
-	end
-	if subLbl then
-		subLbl.Text = "Pronto!"
-	end
+	if barFill then TweenService:Create(barFill, TweenInfo.new(0.18), { Size = UDim2.fromScale(1, 1) }):Play() end
+	if subLbl then subLbl.Text = "Pronto!" end
 
 	task.delay(0.15, function()
 		if not g.Parent then return end
@@ -140,9 +136,7 @@ function LoadingScreen.Show()
 		end)
 	end
 	player.CharacterAdded:Connect(watchCharacter)
-	if player.Character then
-		watchCharacter(player.Character)
-	end
+	if player.Character then watchCharacter(player.Character) end
 
 	-- Fallback de segurança para nunca travar na tela de loading
 	task.delay(8.0, function()

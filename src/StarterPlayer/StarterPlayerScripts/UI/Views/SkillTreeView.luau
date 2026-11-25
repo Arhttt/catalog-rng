@@ -167,9 +167,13 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 
 	ctx.SetHeaderTitle("Árvore de Habilidades  •  ◆ " .. tostring(diamonds) .. " Diamantes")
 	ctx.SetFooterActions({
-		{ Key = "E", Label = "Ir para Caixas", Callback = function()
-			if ctx.OpenTab then ctx.OpenTab("Roll") end
-		end },
+		{
+			Key = "E",
+			Label = "Ir para Caixas",
+			Callback = function()
+				if ctx.OpenTab then ctx.OpenTab("Roll") end
+			end,
+		},
 	})
 
 	-- Fundo escuro profundo estilo constelação / colmeia (igual à referência)
@@ -214,9 +218,16 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	legend.Parent = stage
 
 	local legendLines = {
-		{ Color = BRANCH_THEMES.Luck.Top,  Text = string.format("● Sorte: +%.1fx (Nv.%d/5)", SkillTreeConfig.GetLuckBonus(skills), SkillTreeConfig.GetLevel(skills, "Luck")) },
-		{ Color = UITheme.Colors.Gold,     Text = "🔒 Fast Roll: Gamepass" },
-		{ Color = UITheme.Colors.Gold,     Text = "🔒 2x Giros: Gamepass" },
+		{
+			Color = BRANCH_THEMES.Luck.Top,
+			Text = string.format(
+				"● Sorte: +%.1fx (Nv.%d/5)",
+				SkillTreeConfig.GetLuckBonus(skills),
+				SkillTreeConfig.GetLevel(skills, "Luck")
+			),
+		},
+		{ Color = UITheme.Colors.Gold, Text = "🔒 Fast Roll: Gamepass" },
+		{ Color = UITheme.Colors.Gold, Text = "🔒 2x Giros: Gamepass" },
 	}
 	for i, item in ipairs(legendLines) do
 		local l = Instance.new("TextLabel")
@@ -431,9 +442,7 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 			btn.ZIndex = 5
 			TweenService:Create(sc, TWEEN_HOVER, { Scale = 1.0 }):Play()
 		end)
-		if props.Clickable and props.OnClick then
-			btn.MouseButton1Click:Connect(props.OnClick)
-		end
+		if props.Clickable and props.OnClick then btn.MouseButton1Click:Connect(props.OnClick) end
 	end
 
 	-- ── 1. HEXÁGONO CENTRAL (NÚCLEO RNG) ─────────────────────────────────────
@@ -460,10 +469,12 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		OnHover = function()
 			setDetail(
 				"NÚCLEO RNG (" .. tostring(totalLevels) .. "/" .. tostring(maxTotalLevels) .. ")",
-				string.format("Giro: %.2fs  •  Sorte Extra: +%.1fx  •  Multi-Giro: %dx por vez",
+				string.format(
+					"Giro: %.2fs  •  Sorte Extra: +%.1fx  •  Multi-Giro: %dx por vez",
 					SkillTreeConfig.GetSpinDuration(skills),
 					SkillTreeConfig.GetLuckBonus(skills),
-					SkillTreeConfig.GetRollCount(skills)),
+					SkillTreeConfig.GetRollCount(skills)
+				),
 				"Evolua os hexágonos conectados com Diamantes!",
 				BRANCH_THEMES.Hub.Top
 			)
@@ -474,7 +485,10 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	local function doUpgrade(branchId: SkillTreeConfig.SkillBranchId)
 		local res = RollController.UpgradeSkill(branchId)
 		if res.Success then
-			ctx.ShowToast("Habilidade evoluída para Nível " .. tostring(res.NewLevel) .. "!", UITheme.Colors.EquippedGreen)
+			ctx.ShowToast(
+				"Habilidade evoluída para Nível " .. tostring(res.NewLevel) .. "!",
+				UITheme.Colors.EquippedGreen
+			)
 		else
 			ctx.ShowToast(res.Error or "Diamantes insuficientes!", UITheme.Colors.DangerRed)
 		end
@@ -494,7 +508,7 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 			local unlocked = (not isGamePassBranch) and (tier.Level <= curLv)
 			local isNext = (not isGamePassBranch) and (nextTier ~= nil and tier.Level == nextTier.Level)
 			local canAfford = isNext and (diamonds >= tier.Cost)
-			local isLocked = isGamePassBranch or ((not unlocked) and (not isNext))
+			local isLocked = isGamePassBranch or ((not unlocked) and not isNext)
 
 			local hexTheme = if isGamePassBranch
 				then BRANCH_THEMES.GamePass
@@ -523,7 +537,10 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 				Theme = hexTheme,
 				Dimmed = isLocked,
 				TopBadge = topBadge,
-				TopColor = if isGamePassBranch then UITheme.Colors.Gold elseif unlocked then Color3.fromRGB(185, 255, 195) else Color3.fromRGB(255, 255, 255),
+				TopColor = if isGamePassBranch
+					then UITheme.Colors.Gold
+					elseif unlocked then Color3.fromRGB(185, 255, 195)
+					else Color3.fromRGB(255, 255, 255),
 				Title = tier.Name,
 				BottomText = bottomText,
 				BottomColor = bottomCol,
@@ -561,7 +578,10 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 							end)
 						else
 							local pName = branch.GamePassName or branch.DisplayName
-							ctx.ShowToast("🔒 " .. pName .. " é exclusivo de Gamepass (em breve)!", UITheme.Colors.Gold)
+							ctx.ShowToast(
+								"🔒 " .. pName .. " é exclusivo de Gamepass (em breve)!",
+								UITheme.Colors.Gold
+							)
 						end
 						return
 					end

@@ -30,7 +30,13 @@ foreach ($img in $pngs) {
     if ($LASTEXITCODE -ne 0) { throw "Falha no alpha-bleed em $($img.Name)" }
 }
 
-$py = if (Test-Path ".\.venv-sfx\Scripts\python.exe") { ".\.venv-sfx\Scripts\python.exe" } else { "python" }
+$py = if (Test-Path "..\CatalogRNG_Tools\.venv-sfx\Scripts\python.exe") {
+    "..\CatalogRNG_Tools\.venv-sfx\Scripts\python.exe"
+} elseif (Test-Path ".\.venv-sfx\Scripts\python.exe") {
+    ".\.venv-sfx\Scripts\python.exe"
+} else {
+    "python"
+}
 & $py "assets/scripts/pack_flipbook.py" --input $cleanDir --output $OutputFile --grid $Grid --size $Size
 if ($LASTEXITCODE -ne 0) { throw "Falha ao empacotar flipbook." }
 Write-Host "[pack_flipbook_bleed] Pronto: $OutputFile"

@@ -63,9 +63,7 @@ function UIController.Init()
 	local viewCtx: ViewHelpers.ViewContext
 
 	local function refreshContent()
-		if miniHud and viewCtx then
-			miniHud.SetQuickMachine(viewCtx.SelectedMachine)
-		end
+		if miniHud and viewCtx then miniHud.SetQuickMachine(viewCtx.SelectedMachine) end
 		shell.SetActiveTab(currentTab)
 		local body = shell.ContentBody
 		if currentTab == "Roll" then
@@ -97,9 +95,7 @@ function UIController.Init()
 	local function setAutoRoll(enabled: boolean)
 		autoRollEnabled = enabled
 		autoRollToken += 1
-		if miniHud then
-			miniHud.SetAutoRoll(enabled)
-		end
+		if miniHud then miniHud.SetAutoRoll(enabled) end
 	end
 
 	local function getNextPityInfo(machineId: EconomyConfig.MachineId): (number, number, string)
@@ -139,12 +135,8 @@ function UIController.Init()
 		end
 
 		-- Pausa o Auto-Roll para o jogador decidir com calma
-		if autoRollEnabled then
-			setAutoRoll(false)
-		end
-		if activePityModal and activePityModal.Parent then
-			return
-		end
+		if autoRollEnabled then setAutoRoll(false) end
+		if activePityModal and activePityModal.Parent then return end
 
 		local machine = EconomyConfig.Machines[machineId]
 		local mName = if machine then machine.DisplayName else tostring(machineId)
@@ -192,8 +184,21 @@ function UIController.Init()
 		bodyLbl.TextWrapped = true
 		bodyLbl.TextColor3 = UITheme.Colors.TextPrimary
 		bodyLbl.Text = if isNext
-			then string.format("O próximo giro vai ser o Pity %s (%d/%d) na %s!\nQuer girar agora?", rarityLabel, cur, threshold, mName)
-			else string.format("Faltam apenas %d giros para o Pity %s (%d/%d) na %s!\nQuer continuar girando?", remaining, rarityLabel, cur, threshold, mName)
+			then string.format(
+				"O próximo giro vai ser o Pity %s (%d/%d) na %s!\nQuer girar agora?",
+				rarityLabel,
+				cur,
+				threshold,
+				mName
+			)
+			else string.format(
+				"Faltam apenas %d giros para o Pity %s (%d/%d) na %s!\nQuer continuar girando?",
+				remaining,
+				rarityLabel,
+				cur,
+				threshold,
+				mName
+			)
 		bodyLbl.ZIndex = 92
 		bodyLbl.Parent = card
 
@@ -254,7 +259,11 @@ function UIController.Init()
 				end
 
 				-- Aguarda caso já esteja rolando uma animação
-				while (RollController.IsRolling() or RollAnimator.IsPlaying()) and autoRollEnabled and autoRollToken == myToken do
+				while
+					(RollController.IsRolling() or RollAnimator.IsPlaying())
+					and autoRollEnabled
+					and autoRollToken == myToken
+				do
 					task.wait(0.1)
 				end
 				if not autoRollEnabled or autoRollToken ~= myToken then return end
@@ -262,7 +271,8 @@ function UIController.Init()
 				local machineId = miniHud.GetQuickMachine()
 				local curPity, thresholdPity = getNextPityInfo(machineId)
 				local remPity = thresholdPity - curPity
-				local rollCount = SkillTreeConfig.GetRollCount(if cachedInventory then cachedInventory.SkillTree else nil)
+				local rollCount =
+					SkillTreeConfig.GetRollCount(if cachedInventory then cachedInventory.SkillTree else nil)
 				if remPity <= 10 then
 					local stage = if remPity <= rollCount then "next" else "ten"
 					local ackKey = tostring(thresholdPity) .. "_" .. stage
@@ -280,11 +290,15 @@ function UIController.Init()
 
 				if not res.Success then
 					setAutoRoll(false)
-					miniHud.ShowToast("Auto Roll parado: " .. (res.Error or "Coins insuficientes."), UITheme.Colors.DangerRed)
+					miniHud.ShowToast(
+						"Auto Roll parado: " .. (res.Error or "Coins insuficientes."),
+						UITheme.Colors.DangerRed
+					)
 					return
 				end
 
-				local autoCloseDelay, autoGap = SkillTreeConfig.GetAutoDelays(if cachedInventory then cachedInventory.SkillTree else nil)
+				local autoCloseDelay, autoGap =
+					SkillTreeConfig.GetAutoDelays(if cachedInventory then cachedInventory.SkillTree else nil)
 				local spinDone = false
 				RollAnimator.Play(screenGui, machineId, res, function()
 					viewCtx.LastRollResult = res
@@ -307,9 +321,7 @@ function UIController.Init()
 	end
 
 	local function setMenuOpen(open: boolean, targetTab: TabId?)
-		if open and autoRollEnabled then
-			setAutoRoll(false)
-		end
+		if open and autoRollEnabled then setAutoRoll(false) end
 		if targetTab then
 			currentTab = targetTab
 			viewCtx.OddsMachine = nil
@@ -318,9 +330,7 @@ function UIController.Init()
 		isMenuOpen = open
 		shell.SetVisible(open)
 		miniHud.SetVisible(not open)
-		if battleHud then
-			battleHud.SetMenuOpen(open)
-		end
+		if battleHud then battleHud.SetMenuOpen(open) end
 		if open then refreshContent() end
 	end
 
@@ -367,41 +377,48 @@ function UIController.Init()
 			if enabled then
 				local total = 0
 				if cachedInventory and type(cachedInventory.TotalRolls) == "table" then
-					for _, c in pairs(cachedInventory.TotalRolls) do total += c end
+					for _, c in pairs(cachedInventory.TotalRolls) do
+						total += c
+					end
 				end
 				local req = 50
 				if total < req then
 					setAutoRoll(false)
-					miniHud.ShowToast("Auto Roll libera após " .. tostring(req) .. " giros! (" .. tostring(total) .. "/" .. tostring(req) .. ")", UITheme.Colors.Gold)
+					miniHud.ShowToast(
+						"Auto Roll libera após "
+							.. tostring(req)
+							.. " giros! ("
+							.. tostring(total)
+							.. "/"
+							.. tostring(req)
+							.. ")",
+						UITheme.Colors.Gold
+					)
 					return
 				end
 			end
 			setAutoRoll(enabled)
-			if enabled then
-				runAutoRollLoop(autoRollToken)
-			end
+			if enabled then runAutoRollLoop(autoRollToken) end
 		end,
 		OnToggleArena = toggleArenaPortal,
 	})
-	shell = SidebarShell.Create(
-		screenGui,
-		function(tabId: TabId)
-			currentTab = tabId
-			viewCtx.OddsMachine = nil
-			viewCtx.EditingSkin = false
-			refreshContent()
-		end,
-		function()
-			if isMenuOpen then refreshContent() end
-		end,
-		function() setMenuOpen(false) end,
-		function()
-			if isMenuOpen then refreshContent() end
-		end
-	)
+	shell = SidebarShell.Create(screenGui, function(tabId: TabId)
+		currentTab = tabId
+		viewCtx.OddsMachine = nil
+		viewCtx.EditingSkin = false
+		refreshContent()
+	end, function()
+		if isMenuOpen then refreshContent() end
+	end, function()
+		setMenuOpen(false)
+	end, function()
+		if isMenuOpen then refreshContent() end
+	end)
 
 	viewCtx = {
-		GetInventory = function() return cachedInventory end,
+		GetInventory = function()
+			return cachedInventory
+		end,
 		GetSearchQuery = shell.GetSearchText,
 		IsCompactLayout = shell.IsCompact,
 		ShowToast = miniHud.ShowToast,
@@ -427,16 +444,26 @@ function UIController.Init()
 		EditingSkin = false,
 		OddsMachine = nil,
 		LastRollResult = nil,
-		DraftSkin = { Name = "Minha Skin", HairId = nil, HatIds = {}, FaceId = nil, SkinToneId = "ClassicNeutral", ShirtId = nil, PantsId = nil, AccessoryIds = {} },
+		DraftSkin = {
+			Name = "Minha Skin",
+			HairId = nil,
+			HatIds = {},
+			FaceId = nil,
+			SkinToneId = "ClassicNeutral",
+			ShirtId = nil,
+			PantsId = nil,
+			AccessoryIds = {},
+		},
 	}
 
 	UserInputService.InputBegan:Connect(function(input: InputObject, gameProcessed: boolean)
 		if gameProcessed or RollAnimator.IsPlaying() then return end
-		if ZoneController.IsInBattleZone() then
-			return
-		end
+		if ZoneController.IsInBattleZone() then return end
 		if input.KeyCode == Enum.KeyCode.M then
-			if not isMenuOpen and (currentTab == "Roll" or currentTab == "Skills" or currentTab == "Forge" or currentTab == "Index") then
+			if
+				not isMenuOpen
+				and (currentTab == "Roll" or currentTab == "Skills" or currentTab == "Forge" or currentTab == "Index")
+			then
 				setMenuOpen(true, "Cosmetics")
 			else
 				setMenuOpen(not isMenuOpen)
@@ -453,16 +480,16 @@ function UIController.Init()
 			totalLuck *= inv.ActivePotion.Multiplier
 		end
 		local luckBadge = if totalLuck > 1
-			then (" • ×" .. (if totalLuck == math.floor(totalLuck) then tostring(totalLuck) else string.format("%.1f", totalLuck)))
+			then (" • ×" .. (if totalLuck == math.floor(totalLuck)
+				then tostring(totalLuck)
+				else string.format("%.1f", totalLuck)))
 			else ""
 		local coinText = "$" .. tostring(inv.Coins or 0) .. " Coins" .. luckBadge
 		miniHud.UpdateFromInventory(inv)
 		battleHud.UpdateInventory(inv)
 		shell.SetCoinsText(coinText)
 		shell.SetDiamondsText("◆ " .. tostring(inv.Diamonds or 0))
-		if isMenuOpen and not RollAnimator.IsPlaying() then
-			refreshContent()
-		end
+		if isMenuOpen and not RollAnimator.IsPlaying() then refreshContent() end
 	end
 
 	remotes.Data.InventoryUpdated.OnClientEvent:Connect(applyInventoryUpdate)
@@ -477,7 +504,9 @@ function UIController.Init()
 		end
 	end)
 	task.spawn(function()
-		local ok, initial = pcall(function() return remotes.Data.GetInventory:InvokeServer() end)
+		local ok, initial = pcall(function()
+			return remotes.Data.GetInventory:InvokeServer()
+		end)
 		if ok and initial then applyInventoryUpdate(initial) end
 	end)
 
@@ -498,7 +527,10 @@ function UIController.Init()
 
 	RollController.OnAnnouncement(function(a)
 		local r = Rarities[a.Rarity]
-		miniHud.ShowToast("★ " .. a.PlayerName .. " tirou [" .. a.RarityDisplay .. "] " .. a.ItemName .. "!", if r then r.Color else UITheme.Colors.Gold)
+		miniHud.ShowToast(
+			"★ " .. a.PlayerName .. " tirou [" .. a.RarityDisplay .. "] " .. a.ItemName .. "!",
+			if r then r.Color else UITheme.Colors.Gold
+		)
 	end)
 
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt, player: Player)

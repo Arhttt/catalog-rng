@@ -45,16 +45,14 @@ function CardFactory.CreateItemCard(props: ItemCardProps): TextButton
 	if props.GlowColor or isEquipped then
 		local topBar = Instance.new("Frame")
 		topBar.Size = UDim2.new(1, 0, 0, 2)
-		topBar.BackgroundColor3 = if isEquipped then UITheme.Colors.EquippedGreen else (props.GlowColor :: Color3)
+		topBar.BackgroundColor3 = if isEquipped then UITheme.Colors.EquippedGreen else props.GlowColor :: Color3
 		topBar.BorderSizePixel = 0
 		topBar.ZIndex = 5
 		topBar.Parent = card
 	end
 
 	local glowColor = if isEquipped then UITheme.Colors.EquippedGreen else props.GlowColor
-	if glowColor then
-		UITheme.ApplySoftGlow(card, glowColor, if isEquipped then 0.80 else 0.86)
-	end
+	if glowColor then UITheme.ApplySoftGlow(card, glowColor, if isEquipped then 0.80 else 0.86) end
 
 	-- Estrela superior esquerda
 	local star = Instance.new("TextLabel")

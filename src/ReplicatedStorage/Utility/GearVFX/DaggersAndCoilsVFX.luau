@@ -39,8 +39,23 @@ DaggersAndCoilsVFX.ice_dagger = {
 	PlaySkill1 = function(char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Passo Congelante: trilha de gelo e cristais + X-slash duplo
 		local baseCF = root.CFrame * CFrame.new(0, 0.25, -3.2)
-		P.SpawnAnimeSlash({ CenterCF = baseCF * CFrame.Angles(0, 0, math.rad(32)), Radius = 3.4, Width = 1.4, Accent = accent, Secondary = secondary, Duration = 0.20 })
-		P.SpawnAnimeSlash({ CenterCF = baseCF * CFrame.Angles(0, 0, math.rad(-32)), Radius = 3.4, Width = 1.4, Accent = secondary, Secondary = accent, Duration = 0.20, SpinDeg = -68 })
+		P.SpawnAnimeSlash({
+			CenterCF = baseCF * CFrame.Angles(0, 0, math.rad(32)),
+			Radius = 3.4,
+			Width = 1.4,
+			Accent = accent,
+			Secondary = secondary,
+			Duration = 0.20,
+		})
+		P.SpawnAnimeSlash({
+			CenterCF = baseCF * CFrame.Angles(0, 0, math.rad(-32)),
+			Radius = 3.4,
+			Width = 1.4,
+			Accent = secondary,
+			Secondary = accent,
+			Duration = 0.20,
+			SpinDeg = -68,
+		})
 		for i = 0, 2 do
 			task.delay(0.05 * i, function()
 				if not root.Parent then return end
@@ -62,7 +77,9 @@ DaggersAndCoilsVFX.ice_dagger = {
 DaggersAndCoilsVFX.dual_darkhearts = {
 	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, secondary)
 		P.SpawnAnimeSlash({
-			CenterCF = root.CFrame * CFrame.new(0, 0.25, -2.4) * CFrame.Angles(0, 0, math.rad(if step == 1 then -28 else 28)),
+			CenterCF = root.CFrame
+				* CFrame.new(0, 0.25, -2.4)
+				* CFrame.Angles(0, 0, math.rad(if step == 1 then -28 else 28)),
 			Radius = 3.1,
 			Width = 1.4,
 			Accent = accent,
@@ -87,28 +104,78 @@ DaggersAndCoilsVFX.dual_darkhearts = {
 		local dest = targetPos or (root.CFrame * CFrame.new(0, 0, -18)).Position
 		local baseRot = root.CFrame - root.CFrame.Position
 		for i = 0, 1 do
-			P.SpawnAfterimage(char, Color3.fromRGB(30, 8, 18), Enum.Material.Neon, 0.34, CFrame.new(startPos:Lerp(dest, i * 0.6)) * baseRot)
+			P.SpawnAfterimage(
+				char,
+				Color3.fromRGB(30, 8, 18),
+				Enum.Material.Neon,
+				0.34,
+				CFrame.new(startPos:Lerp(dest, i * 0.6)) * baseRot
+			)
 		end
 		task.delay(0.09, function()
 			local cf = CFrame.new(dest + Vector3.new(0, 0.3, 0)) * baseRot
-			P.SpawnAnimeSlash({ CenterCF = cf * CFrame.Angles(0, 0, math.rad(35)), Radius = 3.8, Width = 1.65, Accent = accent, Secondary = secondary, Duration = 0.22 })
-			P.SpawnAnimeSlash({ CenterCF = cf * CFrame.Angles(0, 0, math.rad(-35)), Radius = 3.8, Width = 1.65, Accent = secondary, Secondary = accent, Duration = 0.22, SpinDeg = -68 })
+			P.SpawnAnimeSlash({
+				CenterCF = cf * CFrame.Angles(0, 0, math.rad(35)),
+				Radius = 3.8,
+				Width = 1.65,
+				Accent = accent,
+				Secondary = secondary,
+				Duration = 0.22,
+			})
+			P.SpawnAnimeSlash({
+				CenterCF = cf * CFrame.Angles(0, 0, math.rad(-35)),
+				Radius = 3.8,
+				Width = 1.65,
+				Accent = secondary,
+				Secondary = accent,
+				Duration = 0.22,
+				SpinDeg = -68,
+			})
 		end)
 	end,
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Eclipse Sombrio: disco de eclipse negro com coroa vermelha + ciclone de 6 cortes duplos cruzados
 		local rad = math.clamp(rangeVal, 10, 16)
 		local discPos = root.Position + Vector3.new(0, 7.5, 0)
-		local corona = P.MakePart(Vector3.new(0.25, 7.8, 7.8), CFrame.new(discPos) * CFrame.Angles(0, 0, math.rad(90)), accent, Enum.Material.Neon, Enum.PartType.Cylinder, 0.12)
-		local umbra = P.MakePart(Vector3.new(0.35, 6.2, 6.2), CFrame.new(discPos) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(8, 5, 10), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder, 0)
+		local corona = P.MakePart(
+			Vector3.new(0.25, 7.8, 7.8),
+			CFrame.new(discPos) * CFrame.Angles(0, 0, math.rad(90)),
+			accent,
+			Enum.Material.Neon,
+			Enum.PartType.Cylinder,
+			0.12
+		)
+		local umbra = P.MakePart(
+			Vector3.new(0.35, 6.2, 6.2),
+			CFrame.new(discPos) * CFrame.Angles(0, 0, math.rad(90)),
+			Color3.fromRGB(8, 5, 10),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Cylinder,
+			0
+		)
 		P.ScheduleDestroy(corona, 0.95)
 		P.ScheduleDestroy(umbra, 0.95)
-		P.SpawnGroundSigil(root.Position, VFXTextures.GalaxyVortex, accent, Color3.fromRGB(16, 8, 18), rad * 0.85, 1.05, 150)
+		P.SpawnGroundSigil(
+			root.Position,
+			VFXTextures.GalaxyVortex,
+			accent,
+			Color3.fromRGB(16, 8, 18),
+			rad * 0.85,
+			1.05,
+			150
+		)
 		for i = 0, 5 do
 			task.delay(i * 0.08, function()
 				if not root.Parent then return end
 				local cf = root.CFrame * CFrame.Angles(0, math.rad(i * 60), math.rad(if i % 2 == 0 then 30 else -30))
-				P.SpawnAnimeSlash({ CenterCF = cf, Radius = 4.5, Width = 1.65, Accent = accent, Secondary = secondary, Duration = 0.20 })
+				P.SpawnAnimeSlash({
+					CenterCF = cf,
+					Radius = 4.5,
+					Width = 1.65,
+					Accent = accent,
+					Secondary = secondary,
+					Duration = 0.20,
+				})
 			end)
 		end
 		P.TriggerAnimeImpactFrame(accent, true, true)
@@ -129,7 +196,15 @@ DaggersAndCoilsVFX.speed_coil = {
 	PlayAttack = function(char, root, kind, _step, _variant, _rangeVal, accent, secondary)
 		local frontPos = (root.CFrame * CFrame.new(0, 0.25, -2.4)).Position
 		P.SpawnShockRing(frontPos, accent, if kind == "M2" then 8.5 else 6.0, 0.22)
-		P.SpawnLightningWeb(P.GetWeaponOrigin(char, "GripPoint"), (root.CFrame * CFrame.new(0, 0.3, -4.0)).Position, accent, secondary, 1, 0.28, 9)
+		P.SpawnLightningWeb(
+			P.GetWeaponOrigin(char, "GripPoint"),
+			(root.CFrame * CFrame.new(0, 0.3, -4.0)).Position,
+			accent,
+			secondary,
+			1,
+			0.28,
+			9
+		)
 	end,
 	PlaySkill1 = function(char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Corrida Sônica: cone de Mach branco-laranja + 4 afterimages + LightningBeams no rastro
@@ -138,7 +213,15 @@ DaggersAndCoilsVFX.speed_coil = {
 				if not root.Parent then return end
 				P.SpawnAfterimage(char, if i % 2 == 0 then accent else secondary, Enum.Material.Neon, 0.28)
 				P.SpawnShockRing((root.CFrame * CFrame.new(0, 0.2, -1.8)).Position, Color3.new(1, 1, 1), 8.2, 0.22)
-				P.SpawnLightningWeb(root.Position, (root.CFrame * CFrame.new(0, 0.3, -4.5)).Position, accent, Color3.new(1, 1, 1), 1, 0.32, 9)
+				P.SpawnLightningWeb(
+					root.Position,
+					(root.CFrame * CFrame.new(0, 0.3, -4.5)).Position,
+					accent,
+					Color3.new(1, 1, 1),
+					1,
+					0.32,
+					9
+				)
 			end)
 		end
 	end,
@@ -149,7 +232,13 @@ DaggersAndCoilsVFX.speed_coil = {
 		for i = 0, 3 do
 			task.delay(i * 0.12, function()
 				if not root.Parent then return end
-				P.SpawnShockRing(root.Position + Vector3.new(0, (i - 1) * 1.1, 0), accent, rad * 1.35, 0.30, Vector3.yAxis)
+				P.SpawnShockRing(
+					root.Position + Vector3.new(0, (i - 1) * 1.1, 0),
+					accent,
+					rad * 1.35,
+					0.30,
+					Vector3.yAxis
+				)
 				local a = math.rad(i * 90)
 				local p0 = root.Position + Vector3.new(math.cos(a) * 4.5, -1, math.sin(a) * 4.5)
 				local p1 = root.Position + Vector3.new(-math.cos(a) * 4.5, 5, -math.sin(a) * 4.5)
@@ -203,7 +292,17 @@ DaggersAndCoilsVFX.golden_boombox = {
 				P.SpawnShockRing(ori, if i % 2 == 1 then accent else secondary, rad * (0.8 + i * 0.35), 0.34)
 			end)
 		end
-		P.SpawnTextureBurst(root.Position, VFXTextures.StarFlare, accent, 18, 1.5, 18, 0.48, Vector3.new(0, 4, 0), secondary)
+		P.SpawnTextureBurst(
+			root.Position,
+			VFXTextures.StarFlare,
+			accent,
+			18,
+			1.5,
+			18,
+			0.48,
+			Vector3.new(0, 4, 0),
+			secondary
+		)
 	end,
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Grave Dourado: 3 pulsos crescentes de equalizador circular no solo -> Bass Drop + domo dourado + chuva de estrelas
@@ -212,18 +311,43 @@ DaggersAndCoilsVFX.golden_boombox = {
 		for i = 0, 2 do
 			task.delay(i * 0.13, function()
 				if not root.Parent then return end
-				P.SpawnGroundSigil(gPos, VFXTextures.ShockRing, if i % 2 == 0 then accent else secondary, Color3.new(1, 1, 1), rad * (0.45 + i * 0.28), 0.48, 120)
+				P.SpawnGroundSigil(
+					gPos,
+					VFXTextures.ShockRing,
+					if i % 2 == 0 then accent else secondary,
+					Color3.new(1, 1, 1),
+					rad * (0.45 + i * 0.28),
+					0.48,
+					120
+				)
 			end)
 		end
 		task.delay(0.28, function()
 			if not root.Parent then return end
-			local dome = P.MakePart(Vector3.new(3, 3, 3), CFrame.new(root.Position), accent, Enum.Material.ForceField, Enum.PartType.Ball, 0.25)
+			local dome = P.MakePart(
+				Vector3.new(3, 3, 3),
+				CFrame.new(root.Position),
+				accent,
+				Enum.Material.ForceField,
+				Enum.PartType.Ball,
+				0.25
+			)
 			TweenService:Create(dome, TweenInfo.new(0.42, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
 				Size = Vector3.new(rad * 1.75, rad * 1.75, rad * 1.75),
 				Transparency = 0.92,
 			}):Play()
 			P.ScheduleDestroy(dome, 0.48)
-			P.SpawnTextureBurst(root.Position + Vector3.new(0, 8, 0), VFXTextures.StarFlare, secondary, 22, 1.6, 16, 0.85, Vector3.new(0, -10, 0), accent)
+			P.SpawnTextureBurst(
+				root.Position + Vector3.new(0, 8, 0),
+				VFXTextures.StarFlare,
+				secondary,
+				22,
+				1.6,
+				16,
+				0.85,
+				Vector3.new(0, -10, 0),
+				accent
+			)
 			P.TriggerAnimeImpactFrame(accent, false, true)
 		end)
 	end,

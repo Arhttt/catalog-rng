@@ -59,10 +59,14 @@ local function renderOdds(container: Frame, machineId: EconomyConfig.MachineId, 
 
 	ctx.SetHeaderTitle("Chances — " .. machine.DisplayName .. " (Sorte ×" .. tostring(luck) .. ")")
 	ctx.SetFooterActions({
-		{ Key = "E", Label = "Girar Agora", Callback = function()
-			ctx.OddsMachine = nil
-			triggerRoll(machineId, ctx)
-		end },
+		{
+			Key = "E",
+			Label = "Girar Agora",
+			Callback = function()
+				ctx.OddsMachine = nil
+				triggerRoll(machineId, ctx)
+			end,
+		},
 	}, function()
 		ctx.OddsMachine = nil
 		ctx.Refresh()
@@ -75,7 +79,9 @@ local function renderOdds(container: Frame, machineId: EconomyConfig.MachineId, 
 		local rCol = if r then r.Color else UITheme.Colors.TextSecondary
 		local pctStr = if pct < 0.01 then string.format("%.4f%%", pct) else string.format("%.2f%%", pct)
 		local rName = if r then r.DisplayName else c.Rarity
-		local subText = if c.Rarity == "Impossible" then ("Impossível (Frag) • " .. pctStr) else (rName .. " • " .. pctStr)
+		local subText = if c.Rarity == "Impossible"
+			then ("Impossível (Frag) • " .. pctStr)
+			else (rName .. " • " .. pctStr)
 		CardFactory.CreateItemCard({
 			Parent = scroll,
 			Name = "Odd_" .. c.Id,
@@ -159,13 +165,21 @@ function RollView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	end
 
 	ctx.SetFooterActions({
-		{ Key = "X", Label = "Ver Chances", Callback = function()
-			ctx.OddsMachine = ctx.SelectedMachine
-			ctx.Refresh()
-		end },
-		{ Key = "E", Label = "Girar Caixa", Callback = function()
-			triggerRoll(ctx.SelectedMachine, ctx)
-		end },
+		{
+			Key = "X",
+			Label = "Ver Chances",
+			Callback = function()
+				ctx.OddsMachine = ctx.SelectedMachine
+				ctx.Refresh()
+			end,
+		},
+		{
+			Key = "E",
+			Label = "Girar Caixa",
+			Callback = function()
+				triggerRoll(ctx.SelectedMachine, ctx)
+			end,
+		},
 	})
 end
 

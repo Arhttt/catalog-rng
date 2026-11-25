@@ -29,22 +29,14 @@ function AdminService.IsAdmin(player: Player): boolean
 	if game.CreatorType == Enum.CreatorType.User and game.CreatorId > 0 and player.UserId == game.CreatorId then
 		return true
 	end
-	if ADMIN_USER_IDS[player.UserId] then
-		return true
-	end
-	if ADMIN_USERNAMES[player.Name] then
-		return true
-	end
-	if RunService:IsStudio() and player.UserId <= 0 then
-		return true
-	end
+	if ADMIN_USER_IDS[player.UserId] then return true end
+	if ADMIN_USERNAMES[player.Name] and RunService:IsStudio() then return true end
+	if RunService:IsStudio() and player.UserId <= 0 then return true end
 	return false
 end
 
 local function findTargetPlayer(targetUserId: unknown): Player?
-	if type(targetUserId) ~= "number" then
-		return nil
-	end
+	if type(targetUserId) ~= "number" then return nil end
 	return Players:GetPlayerByUserId(targetUserId)
 end
 
@@ -53,9 +45,7 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 		warn("[AdminService] Acesso negado para:", admin.Name, admin.UserId)
 		return { Success = false, Message = "Acesso negado." }
 	end
-	if type(payload) ~= "table" then
-		return { Success = false, Message = "Comando inválido." }
-	end
+	if type(payload) ~= "table" then return { Success = false, Message = "Comando inválido." } end
 
 	local cmd = (payload :: any).Command
 	local targetId = (payload :: any).TargetUserId
@@ -63,16 +53,12 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 	local textValue = if type(rawValue) == "string" then rawValue else tostring(rawValue or "")
 	local numValue = tonumber(rawValue) or 0
 
-	if type(cmd) ~= "string" then
-		return { Success = false, Message = "Comando ausente." }
-	end
+	if type(cmd) ~= "string" then return { Success = false, Message = "Comando ausente." } end
 
 	-- Comandos globais / sem alvo online obrigatório
 	if cmd == "Announce" then
 		local msg = string.sub(textValue, 1, 140)
-		if #msg == 0 then
-			return { Success = false, Message = "Digite uma mensagem para anunciar." }
-		end
+		if #msg == 0 then return { Success = false, Message = "Digite uma mensagem para anunciar." } end
 		RemotesRegistry.Get().Admin.AdminBroadcast:FireAllClients({
 			Sender = admin.DisplayName,
 			Message = msg,
@@ -80,9 +66,7 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 		return { Success = true, Message = "Anúncio enviado para todos!" }
 	elseif cmd == "Unban" then
 		local uid = math.floor(numValue)
-		if uid <= 0 then
-			return { Success = false, Message = "Informe um UserId válido no campo de valor." }
-		end
+		if uid <= 0 then return { Success = false, Message = "Informe um UserId válido no campo de valor." } end
 		sessionBannedIds[uid] = nil
 		local ok, err = pcall(function()
 			Players:UnbanAsync({ UserIds = { uid }, ApplyToUniverse = true })
@@ -95,22 +79,15 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 
 	-- Comandos que exigem jogador alvo online
 	local target = findTargetPlayer(targetId)
-	if not target then
-		return { Success = false, Message = "Selecione um jogador online." }
-	end
+	if not target then return { Success = false, Message = "Selecione um jogador online." } end
 
 	if cmd == "Kick" then
-		if target == admin then
-			return { Success = false, Message = "Você não pode kickar a si mesmo." }
-		end
+		if target == admin then return { Success = false, Message = "Você não pode kickar a si mesmo." } end
 		local reason = if #textValue > 0 then textValue else "Expulso por um Administrador."
 		target:Kick(reason)
 		return { Success = true, Message = target.Name .. " foi kickado." }
-
 	elseif cmd == "Ban" then
-		if target == admin then
-			return { Success = false, Message = "Você não pode banir a si mesmo." }
-		end
+		if target == admin then return { Success = false, Message = "Você não pode banir a si mesmo." } end
 		local reason = if #textValue > 0 then textValue else "Banido por um Administrador."
 		sessionBannedIds[target.UserId] = reason
 		local ok, err = pcall(function()
@@ -128,7 +105,6 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 			return { Success = true, Message = target.Name .. " banido na sessão (API: " .. tostring(err) .. ")." }
 		end
 		return { Success = true, Message = target.Name .. " foi BANIDO permanentemente!" }
-
 	elseif cmd == "GiveCoins" then
 		local amt = math.floor(numValue)
 		if amt == 0 then amt = 100 end
@@ -139,7 +115,6 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 		end
 		ProfileDataService.NotifyClient(target)
 		return { Success = true, Message = string.format("%+d Coins para %s.", amt, target.Name) }
-
 	elseif cmd == "GiveDiamonds" then
 		local amt = math.floor(numValue)
 		if amt == 0 then amt = 25 end
@@ -150,24 +125,21 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 		end
 		ProfileDataService.NotifyClient(target)
 		return { Success = true, Message = string.format("%+d Diamantes para %s.", amt, target.Name) }
-
 	elseif cmd == "GiveFragments" then
 		local inv = ProfileDataService.GetInventory(target)
 		if not inv then return { Success = false, Message = "Perfil não carregado." } end
 		local amt = math.max(1, math.floor(if numValue > 0 then numValue else 5))
 		for _, item in ipairs(CatalogItems.GetAllItems()) do
-			if item.Rarity == "Impossible" then
-				ProfileDataService.AddFragment(target, item.Id, amt)
-			end
+			if item.Rarity == "Impossible" then ProfileDataService.AddFragment(target, item.Id, amt) end
 		end
 		for _, w in ipairs(WeaponsData.GetAll()) do
-			if w.Rarity == "Impossible" then
-				ProfileDataService.AddFragment(target, w.Id, amt)
-			end
+			if w.Rarity == "Impossible" then ProfileDataService.AddFragment(target, w.Id, amt) end
 		end
 		ProfileDataService.NotifyClient(target)
-		return { Success = true, Message = string.format("+%d Fragmentos Impossíveis adicionados para %s.", amt, target.Name) }
-
+		return {
+			Success = true,
+			Message = string.format("+%d Fragmentos Impossíveis adicionados para %s.", amt, target.Name),
+		}
 	elseif cmd == "GiveRolls" then
 		local inv = ProfileDataService.GetInventory(target)
 		if not inv then return { Success = false, Message = "Perfil não carregado." } end
@@ -175,7 +147,6 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 		inv.TotalRolls.Cosmetics = (inv.TotalRolls.Cosmetics or 0) + amt
 		ProfileDataService.NotifyClient(target)
 		return { Success = true, Message = string.format("+%d Giros adicionados para %s.", amt, target.Name) }
-
 	elseif cmd == "SetLuck" then
 		local inv = ProfileDataService.GetInventory(target)
 		if not inv then return { Success = false, Message = "Perfil não carregado." } end
@@ -183,7 +154,6 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 		inv.LuckMultiplier = mult
 		ProfileDataService.NotifyClient(target)
 		return { Success = true, Message = string.format("Sorte de %s definida para x%s.", target.Name, tostring(mult)) }
-
 	elseif cmd == "UnlockAll" then
 		for _, item in ipairs(CatalogItems.GetAllItems()) do
 			ProfileDataService.AddCosmetic(target, item.Category, item.Id, item.AssetId)
@@ -193,7 +163,6 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 		end
 		ProfileDataService.NotifyClient(target)
 		return { Success = true, Message = "Todos os itens desbloqueados para " .. target.Name .. "!" }
-
 	elseif cmd == "Freeze" then
 		local char = target.Character
 		local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
@@ -202,7 +171,6 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 		end
 		root.Anchored = not root.Anchored
 		return { Success = true, Message = target.Name .. (if root.Anchored then " congelado!" else " descongelado!") }
-
 	elseif cmd == "Goto" then
 		local aRoot = if admin.Character then admin.Character:FindFirstChild("HumanoidRootPart") else nil
 		local tRoot = if target.Character then target.Character:FindFirstChild("HumanoidRootPart") else nil
@@ -211,7 +179,6 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 		end
 		aRoot.CFrame = tRoot.CFrame * CFrame.new(0, 0, 4)
 		return { Success = true, Message = "Teleportado até " .. target.Name .. "." }
-
 	elseif cmd == "Bring" then
 		local aRoot = if admin.Character then admin.Character:FindFirstChild("HumanoidRootPart") else nil
 		local tRoot = if target.Character then target.Character:FindFirstChild("HumanoidRootPart") else nil
@@ -220,20 +187,17 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 		end
 		tRoot.CFrame = aRoot.CFrame * CFrame.new(0, 0, -4)
 		return { Success = true, Message = target.Name .. " puxado até você." }
-
 	elseif cmd == "SetSpeed" then
 		local hum = if target.Character then target.Character:FindFirstChildOfClass("Humanoid") else nil
 		if not hum then return { Success = false, Message = "Humanoid não encontrado." } end
 		local spd = math.clamp(if numValue > 0 then numValue else 16, 4, 200)
 		hum.WalkSpeed = spd
 		return { Success = true, Message = string.format("WalkSpeed de %s = %d.", target.Name, spd) }
-
 	elseif cmd == "Heal" then
 		local hum = if target.Character then target.Character:FindFirstChildOfClass("Humanoid") else nil
 		if not hum then return { Success = false, Message = "Humanoid não encontrado." } end
 		hum.Health = hum.MaxHealth
 		return { Success = true, Message = target.Name .. " curado!" }
-
 	elseif cmd == "Kill" then
 		local hum = if target.Character then target.Character:FindFirstChildOfClass("Humanoid") else nil
 		if not hum then return { Success = false, Message = "Humanoid não encontrado." } end
@@ -253,9 +217,7 @@ function AdminService.Init()
 
 	Players.PlayerAdded:Connect(function(player: Player)
 		local reason = sessionBannedIds[player.UserId]
-		if reason then
-			player:Kick("Banido: " .. reason)
-		end
+		if reason then player:Kick("Banido: " .. reason) end
 	end)
 end
 

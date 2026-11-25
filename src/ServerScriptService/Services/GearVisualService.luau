@@ -196,9 +196,7 @@ end
 
 local function buildTemplate(weapon: WeaponsData.WeaponEntry): CachedTemplate
 	local cached = templateCache[weapon.Id]
-	if cached then
-		return cached
-	end
+	if cached then return cached end
 
 	local profile = GearGripProfiles.Get(weapon.Id)
 	local rawModel: Model? = nil
@@ -240,9 +238,7 @@ local function buildTemplate(weapon: WeaponsData.WeaponEntry): CachedTemplate
 
 				local parts: { BasePart } = {}
 				for _, desc in ipairs(tool:GetDescendants()) do
-					if desc:IsA("BasePart") then
-						table.insert(parts, desc)
-					end
+					if desc:IsA("BasePart") then table.insert(parts, desc) end
 				end
 
 				for _, p in ipairs(parts) do
@@ -266,7 +262,9 @@ local function buildTemplate(weapon: WeaponsData.WeaponEntry): CachedTemplate
 		container:Destroy()
 	end
 
+	local usedFallback = false
 	if not rawModel then
+		usedFallback = true
 		local fbModel, fbGrip = buildFallbackModel(weapon)
 		rawModel = fbModel
 		gripC1 = fbGrip
@@ -301,9 +299,7 @@ local function buildTemplate(weapon: WeaponsData.WeaponEntry): CachedTemplate
 	local attTip = createAttachment(handle, "BladeTip", tipLocal)
 	local attBase = createAttachment(handle, "BladeBase", baseLocal)
 	createAttachment(handle, "MuzzlePoint", muzzleLocal)
-	if profile.AttachmentKind == "Staff" then
-		createAttachment(handle, "StaffTip", tipLocal)
-	end
+	if profile.AttachmentKind == "Staff" then createAttachment(handle, "StaffTip", tipLocal) end
 
 	if profile.UseTrail then
 		local trail = Instance.new("Trail")
@@ -351,23 +347,19 @@ local function buildTemplate(weapon: WeaponsData.WeaponEntry): CachedTemplate
 		MuzzleLocal = muzzleLocal,
 		OffhandModel = offhandModel,
 	}
-	templateCache[weapon.Id] = entry
+	if not usedFallback then templateCache[weapon.Id] = entry end
 	return entry
 end
 
 local function destroyAllGearVisuals(character: Model)
 	for _, child in ipairs(character:GetChildren()) do
-		if child.Name == "EquippedGearVisual" or child.Name == "EquippedGearVisual_Left" then
-			child:Destroy()
-		end
+		if child.Name == "EquippedGearVisual" or child.Name == "EquippedGearVisual_Left" then child:Destroy() end
 	end
 	for _, armName in ipairs({ "Right Arm", "RightHand" }) do
 		local rArm = character:FindFirstChild(armName)
 		if rArm then
 			for _, m in ipairs(rArm:GetChildren()) do
-				if m.Name == "RightGearGrip" then
-					m:Destroy()
-				end
+				if m.Name == "RightGearGrip" then m:Destroy() end
 			end
 		end
 	end
@@ -375,9 +367,7 @@ local function destroyAllGearVisuals(character: Model)
 		local lArm = character:FindFirstChild(armName)
 		if lArm then
 			for _, m in ipairs(lArm:GetChildren()) do
-				if m.Name == "LeftGearGrip" then
-					m:Destroy()
-				end
+				if m.Name == "LeftGearGrip" then m:Destroy() end
 			end
 		end
 	end
@@ -430,9 +420,7 @@ function GearVisualService.AttachGear(character: Model?, gearId: string?, visibl
 	if not character or not character.Parent then return end
 	GearVisualService.ClearCharacterGear(character)
 
-	if not visible or not gearId or gearId == "" then
-		return
-	end
+	if not visible or not gearId or gearId == "" then return end
 
 	local weapon = WeaponsData.GetById(gearId)
 	if not weapon then return end
@@ -441,9 +429,7 @@ function GearVisualService.AttachGear(character: Model?, gearId: string?, visibl
 	local template = buildTemplate(weapon)
 
 	-- Garante que chamadas concorrentes (ex.: cliques rápidos durante InsertService:LoadAsset) nunca montem 2 armas
-	if not character.Parent or attachTokens[character] ~= myToken then
-		return
-	end
+	if not character.Parent or attachTokens[character] ~= myToken then return end
 	destroyAllGearVisuals(character)
 
 	local rightArm = character:FindFirstChild("Right Arm") or character:FindFirstChild("RightHand")

@@ -96,12 +96,7 @@ function ViewHelpers.CreateShowcaseRow(parent: Instance, compact: boolean): Fram
 	return row
 end
 
-function ViewHelpers.CreateCardGrid(
-	parent: Instance,
-	size: UDim2,
-	pos: UDim2?,
-	compact: boolean
-): ScrollingFrame
+function ViewHelpers.CreateCardGrid(parent: Instance, size: UDim2, pos: UDim2?, compact: boolean): ScrollingFrame
 	local scroll = Instance.new("ScrollingFrame")
 	scroll.Name = "CardsScroll"
 	scroll.Size = size

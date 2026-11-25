@@ -27,9 +27,7 @@ function RollController.IsRolling(): boolean
 end
 
 function RollController.RequestRoll(machineId: EconomyConfig.MachineId): any
-	if isRequesting then
-		return { Success = false, Error = "Giro em andamento..." }
-	end
+	if isRequesting then return { Success = false, Error = "Giro em andamento..." } end
 	isRequesting = true
 
 	local remotes = RemotesRegistry.Get()
@@ -51,12 +49,8 @@ function RollController.BuyPotion(potionId: string): any
 	local ok, result = pcall(function()
 		return remotes.Roll.BuyPotion:InvokeServer(potionId)
 	end)
-	if not ok or type(result) ~= "table" then
-		return { Success = false, Error = "Falha ao comprar poção." }
-	end
-	if result.Success then
-		SoundManager.PlayUISound("LegendaryChime")
-	end
+	if not ok or type(result) ~= "table" then return { Success = false, Error = "Falha ao comprar poção." } end
+	if result.Success then SoundManager.PlayUISound("LegendaryChime") end
 	return result
 end
 
@@ -65,12 +59,8 @@ function RollController.UsePotion(potionId: string): any
 	local ok, result = pcall(function()
 		return remotes.Roll.UsePotion:InvokeServer(potionId)
 	end)
-	if not ok or type(result) ~= "table" then
-		return { Success = false, Error = "Falha ao usar poção." }
-	end
-	if result.Success then
-		SoundManager.PlayUISound("LegendaryChime")
-	end
+	if not ok or type(result) ~= "table" then return { Success = false, Error = "Falha ao usar poção." } end
+	if result.Success then SoundManager.PlayUISound("LegendaryChime") end
 	return result
 end
 
@@ -79,12 +69,8 @@ function RollController.UpgradeSkill(branchId: string): any
 	local ok, result = pcall(function()
 		return remotes.Roll.UpgradeSkill:InvokeServer(branchId)
 	end)
-	if not ok or type(result) ~= "table" then
-		return { Success = false, Error = "Falha ao evoluir habilidade." }
-	end
-	if result.Success then
-		SoundManager.PlayUISound("LegendaryChime")
-	end
+	if not ok or type(result) ~= "table" then return { Success = false, Error = "Falha ao evoluir habilidade." } end
+	if result.Success then SoundManager.PlayUISound("LegendaryChime") end
 	return result
 end
 
@@ -96,9 +82,7 @@ function RollController.CraftImpossible(itemId: string): any
 	if not ok or type(result) ~= "table" then
 		return { Success = false, Error = "Falha ao forjar item Impossível." }
 	end
-	if result.Success then
-		SoundManager.PlayUISound("LegendaryChime")
-	end
+	if result.Success then SoundManager.PlayUISound("LegendaryChime") end
 	return result
 end
 
@@ -107,12 +91,8 @@ function RollController.BuyDiamondItem(shopId: string): any
 	local ok, result = pcall(function()
 		return remotes.Roll.BuyDiamondItem:InvokeServer(shopId)
 	end)
-	if not ok or type(result) ~= "table" then
-		return { Success = false, Error = "Falha na Loja de Diamantes." }
-	end
-	if result.Success then
-		SoundManager.PlayUISound("LegendaryChime")
-	end
+	if not ok or type(result) ~= "table" then return { Success = false, Error = "Falha na Loja de Diamantes." } end
+	if result.Success then SoundManager.PlayUISound("LegendaryChime") end
 	return result
 end
 

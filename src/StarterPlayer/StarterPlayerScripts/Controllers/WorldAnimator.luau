@@ -21,15 +21,9 @@ local tracked: { [Model]: boolean } = {}
 local started = false
 
 local function registerPillar(inst: Instance)
-	if not inst:IsA("Model") or tracked[inst] then
-		return
-	end
-	if not inst.PrimaryPart then
-		inst:GetPropertyChangedSignal("PrimaryPart"):Wait()
-	end
-	if not inst.Parent or not inst.PrimaryPart then
-		return
-	end
+	if not inst:IsA("Model") or tracked[inst] then return end
+	if not inst.PrimaryPart then inst:GetPropertyChangedSignal("PrimaryPart"):Wait() end
+	if not inst.Parent or not inst.PrimaryPart then return end
 
 	tracked[inst] = true
 	table.insert(entries, {
@@ -42,9 +36,7 @@ local function registerPillar(inst: Instance)
 end
 
 function WorldAnimator.Init()
-	if started then
-		return
-	end
+	if started then return end
 	started = true
 
 	for _, inst in ipairs(CollectionService:GetTagged("FloatingSpawnPillar")) do

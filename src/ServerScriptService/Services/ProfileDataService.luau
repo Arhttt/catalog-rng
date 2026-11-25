@@ -66,12 +66,17 @@ export type PlayerInventory = {
 }
 
 local CATEGORY_TO_BUCKET: { [string]: string } = {
-	Hair = "Hairs", Hairs = "Hairs",
-	Hat = "Hats", Hats = "Hats",
-	Face = "Faces", Faces = "Faces",
-	Shirt = "Shirts", Shirts = "Shirts",
+	Hair = "Hairs",
+	Hairs = "Hairs",
+	Hat = "Hats",
+	Hats = "Hats",
+	Face = "Faces",
+	Faces = "Faces",
+	Shirt = "Shirts",
+	Shirts = "Shirts",
 	Pants = "Pants",
-	Accessory = "Accessories", Accessories = "Accessories",
+	Accessory = "Accessories",
+	Accessories = "Accessories",
 }
 
 local PROFILE_TEMPLATE: PlayerInventory = {
@@ -128,9 +133,7 @@ local function syncLeaderstats(player: Player, inv: PlayerInventory)
 		v.Parent = ls
 		rollsVal = v
 	end
-	if rollsVal and rollsVal:IsA("IntValue") then
-		rollsVal.Value = sumTotalRolls(inv)
-	end
+	if rollsVal and rollsVal:IsA("IntValue") then rollsVal.Value = sumTotalRolls(inv) end
 
 	local coinsVal = ls:FindFirstChild("Coins")
 	if not coinsVal then
@@ -140,9 +143,7 @@ local function syncLeaderstats(player: Player, inv: PlayerInventory)
 		v.Parent = ls
 		coinsVal = v
 	end
-	if coinsVal and coinsVal:IsA("IntValue") then
-		coinsVal.Value = math.floor(inv.Coins or 0)
-	end
+	if coinsVal and coinsVal:IsA("IntValue") then coinsVal.Value = math.floor(inv.Coins or 0) end
 
 	local diaVal = ls:FindFirstChild("Diamantes")
 	if not diaVal then
@@ -152,9 +153,7 @@ local function syncLeaderstats(player: Player, inv: PlayerInventory)
 		v.Parent = ls
 		diaVal = v
 	end
-	if diaVal and diaVal:IsA("IntValue") then
-		diaVal.Value = math.floor(inv.Diamonds or 0)
-	end
+	if diaVal and diaVal:IsA("IntValue") then diaVal.Value = math.floor(inv.Diamonds or 0) end
 end
 
 local function notifyClient(player: Player)
@@ -177,9 +176,7 @@ local function onPlayerAdded(player: Player)
 
 	profile:ListenToRelease(function()
 		profiles[player.UserId] = nil
-		if player.Parent ~= nil then
-			player:Kick("Sua sessão foi carregada em outro servidor.")
-		end
+		if player.Parent ~= nil then player:Kick("Sua sessão foi carregada em outro servidor.") end
 	end)
 
 	if player.Parent == nil then
@@ -200,7 +197,7 @@ end
 
 function ProfileDataService.GetInventory(player: Player): PlayerInventory?
 	local profile = profiles[player.UserId]
-	return if profile then (profile.Data :: PlayerInventory) else nil
+	return if profile then profile.Data :: PlayerInventory else nil
 end
 
 function ProfileDataService.NotifyClient(player: Player)
@@ -260,7 +257,9 @@ end
 
 function ProfileDataService.AddCoins(player: Player, amount: number)
 	local inv = ProfileDataService.GetInventory(player)
-	if inv and amount > 0 then inv.Coins += math.floor(amount) end
+	if inv and amount > 0 then
+		inv.Coins += math.floor(amount)
+	end
 end
 
 function ProfileDataService.DeductCoins(player: Player, amount: number): boolean
@@ -272,17 +271,13 @@ end
 
 function ProfileDataService.AddDiamonds(player: Player, amount: number)
 	local inv = ProfileDataService.GetInventory(player)
-	if inv and amount > 0 then
-		inv.Diamonds = (inv.Diamonds or 0) + math.floor(amount)
-	end
+	if inv and amount > 0 then inv.Diamonds = (inv.Diamonds or 0) + math.floor(amount) end
 end
 
 function ProfileDataService.DeductDiamonds(player: Player, amount: number): boolean
 	local inv = ProfileDataService.GetInventory(player)
 	local amt = math.floor(amount)
-	if not inv or amt < 0 or (inv.Diamonds or 0) < amt then
-		return false
-	end
+	if not inv or amt < 0 or (inv.Diamonds or 0) < amt then return false end
 	inv.Diamonds -= amt
 	return true
 end
@@ -290,9 +285,7 @@ end
 function ProfileDataService.AddFragment(player: Player, itemId: string, amount: number): number
 	local inv = ProfileDataService.GetInventory(player)
 	if not inv or amount <= 0 then return 0 end
-	if type(inv.Fragments) ~= "table" then
-		inv.Fragments = {}
-	end
+	if type(inv.Fragments) ~= "table" then inv.Fragments = {} end
 	local nextCount = (inv.Fragments[itemId] or 0) + math.floor(amount)
 	inv.Fragments[itemId] = nextCount
 	return nextCount
@@ -302,7 +295,9 @@ function ProfileDataService.SaveSkin(player: Player, name: string, skinData: Sav
 	local inv = ProfileDataService.GetInventory(player)
 	if not inv then return false, "Perfil não carregado." end
 	local count = 0
-	for _ in pairs(inv.SavedSkins) do count += 1 end
+	for _ in pairs(inv.SavedSkins) do
+		count += 1
+	end
 	if inv.SavedSkins[name] == nil and count >= EconomyConfig.MaxSavedSkins then
 		return false, "Limite de " .. tostring(EconomyConfig.MaxSavedSkins) .. " skins atingido."
 	end
@@ -331,7 +326,7 @@ function ProfileDataService.GetEffectiveLuck(player: Player): number
 			inv.ActivePotion = nil
 		end
 	end
-	return mult
+	return math.clamp(mult, 1, EconomyConfig.MAX_EFFECTIVE_LUCK)
 end
 
 function ProfileDataService.Init()

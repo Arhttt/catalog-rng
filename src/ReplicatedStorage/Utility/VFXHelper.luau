@@ -56,11 +56,9 @@ function VFXHelper.PunchFOV(delta: number, duration: number?)
 		FieldOfView = math.clamp(baseFOV + delta, 54, 92),
 	})
 	task.delay(d * 0.38, function()
-		if cam.Parent then
-			spr.target(cam, 0.85, 14, {
-				FieldOfView = baseFOV,
-			})
-		end
+		if cam.Parent then spr.target(cam, 0.85, 14, {
+			FieldOfView = baseFOV,
+		}) end
 	end)
 end
 
@@ -92,10 +90,14 @@ function VFXHelper.ImpactFlash(character: Model?, color: Color3?, duration: numb
 	highlight.OutlineTransparency = 0.1
 	highlight.Parent = character
 
-	local tween = TweenService:Create(highlight, TweenInfo.new(duration or 0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		FillTransparency = 1,
-		OutlineTransparency = 1,
-	})
+	local tween = TweenService:Create(
+		highlight,
+		TweenInfo.new(duration or 0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{
+			FillTransparency = 1,
+			OutlineTransparency = 1,
+		}
+	)
 	tween:Play()
 	tween.Completed:Connect(function()
 		highlight:Destroy()

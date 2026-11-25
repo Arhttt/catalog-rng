@@ -42,13 +42,12 @@ local function isInsideTaggedParts(position: Vector3, tag: string): boolean
 			local dz = position.Z - part.Position.Z
 			local dy = position.Y - part.Position.Y
 			local radius = math.max(part.Size.Y, part.Size.Z) * 0.5 + 4
-			if (dx * dx + dz * dz) <= (radius * radius) and dy >= -14 and dy <= 110 then
-				return true
-			end
+			if (dx * dx + dz * dz) <= (radius * radius) and dy >= -14 and dy <= 110 then return true end
 		else
 			local localPos = part.CFrame:PointToObjectSpace(position)
 			local half = part.Size / 2
-			if math.abs(localPos.X) <= half.X + 2
+			if
+				math.abs(localPos.X) <= half.X + 2
 				and localPos.Y >= -half.Y - 10
 				and localPos.Y <= half.Y + 110
 				and math.abs(localPos.Z) <= half.Z + 2
@@ -63,9 +62,7 @@ end
 local function detectZone(player: Player): ZoneType
 	local root = getRootPart(player)
 	if not root then return "RollZone" end
-	if isInsideTaggedParts(root.Position, TAG_BATTLE) then
-		return "BattleZone"
-	end
+	if isInsideTaggedParts(root.Position, TAG_BATTLE) then return "BattleZone" end
 	return "RollZone"
 end
 
@@ -80,9 +77,7 @@ local function setPlayerZone(player: Player, newZone: ZoneType)
 	if oldZone == "BattleZone" and newZone == "RollZone" then
 		local character = player.Character
 		local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil
-		if humanoid and humanoid.Health > 0 then
-			humanoid.Health = humanoid.MaxHealth
-		end
+		if humanoid and humanoid.Health > 0 then humanoid.Health = humanoid.MaxHealth end
 	end
 
 	for _, callback in ipairs(zoneListeners) do
@@ -94,18 +89,14 @@ local function getSpawnCFrame(tag: string, fallback: CFrame): CFrame
 	local tagged = CollectionService:GetTagged(tag)
 	if #tagged > 0 then
 		local chosen = tagged[math.random(1, #tagged)]
-		if chosen:IsA("BasePart") then
-			return chosen.CFrame + Vector3.new(0, 4, 0)
-		end
+		if chosen:IsA("BasePart") then return chosen.CFrame + Vector3.new(0, 4, 0) end
 	end
 	return fallback
 end
 
 function ZoneService.TeleportToBattleZone(player: Player): (boolean, string?)
 	local inv = ProfileDataService.GetInventory(player)
-	if not inv then
-		return false, "Dados ainda carregando."
-	end
+	if not inv then return false, "Dados ainda carregando." end
 	if not inv.EquippedGearId or inv.Gears[inv.EquippedGearId] == nil then
 		for gId in pairs(inv.Gears) do
 			inv.EquippedGearId = gId
@@ -118,9 +109,7 @@ function ZoneService.TeleportToBattleZone(player: Player): (boolean, string?)
 	end
 
 	local root = getRootPart(player)
-	if not root then
-		return false, "Personagem indisponível."
-	end
+	if not root then return false, "Personagem indisponível." end
 
 	local targetCF = getSpawnCFrame(TAG_BATTLE_SPAWN, CFrame.new(120, 8, 0))
 	root.CFrame = targetCF
@@ -137,9 +126,7 @@ function ZoneService.TeleportToRollZone(player: Player): (boolean, string?)
 	portalExitTimestamps[player] = now
 
 	local root = getRootPart(player)
-	if not root then
-		return false, "Personagem indisponível."
-	end
+	if not root then return false, "Personagem indisponível." end
 
 	local targetCF = getSpawnCFrame(TAG_ROLL_SPAWN, CFrame.new(0, 6, 0))
 	root.CFrame = targetCF
@@ -172,14 +159,10 @@ function ZoneService.Init()
 		if type(destination) ~= "string" then return end
 		if destination == "BattleZone" then
 			local ok, err = ZoneService.TeleportToBattleZone(player)
-			if not ok and err then
-				remotes.Zone.ZoneChanged:FireClient(player, "RollZone", err)
-			end
+			if not ok and err then remotes.Zone.ZoneChanged:FireClient(player, "RollZone", err) end
 		elseif destination == "RollZone" then
 			local ok, err = ZoneService.TeleportToRollZone(player)
-			if not ok and err then
-				remotes.Zone.ZoneChanged:FireClient(player, "BattleZone", err)
-			end
+			if not ok and err then remotes.Zone.ZoneChanged:FireClient(player, "BattleZone", err) end
 		end
 	end)
 
@@ -204,9 +187,7 @@ function ZoneService.Init()
 
 		for _, player in ipairs(Players:GetPlayers()) do
 			local detected = detectZone(player)
-			if detected ~= (playerZones[player] or "RollZone") then
-				setPlayerZone(player, detected)
-			end
+			if detected ~= (playerZones[player] or "RollZone") then setPlayerZone(player, detected) end
 		end
 	end)
 end

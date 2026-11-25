@@ -152,7 +152,11 @@ function CollectionViews.RenderIndex(container: Frame, ctx: ViewHelpers.ViewCont
 		btn.AutoButtonColor = false
 		btn.BorderSizePixel = 0
 		UITheme.Corner(btn, 14)
-		UITheme.Stroke(btn, if active then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(42, 48, 62), if active then 1.4 else 1)
+		UITheme.Stroke(
+			btn,
+			if active then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(42, 48, 62),
+			if active then 1.4 else 1
+		)
 		local pad = Instance.new("UIPadding")
 		pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 11), UDim.new(0, 11)
 		pad.Parent = btn
@@ -163,13 +167,19 @@ function CollectionViews.RenderIndex(container: Frame, ctx: ViewHelpers.ViewCont
 		btn.Parent = filterBar
 	end
 
-	local scroll = ViewHelpers.CreateCardGrid(container, UDim2.new(1, 0, 1, -44), UDim2.fromOffset(0, 44), ctx.IsCompactLayout())
+	local scroll =
+		ViewHelpers.CreateCardGrid(container, UDim2.new(1, 0, 1, -44), UDim2.fromOffset(0, 44), ctx.IsCompactLayout())
 	local shown = 0
 
 	for _, e in ipairs(allEntries) do
 		if indexFilter == "Desbloqueados" and not e.Owned then continue end
 		if indexFilter == "Faltando" and e.Owned then continue end
-		if indexFilter ~= "Todos" and indexFilter ~= "Desbloqueados" and indexFilter ~= "Faltando" and e.Category ~= indexFilter then
+		if
+			indexFilter ~= "Todos"
+			and indexFilter ~= "Desbloqueados"
+			and indexFilter ~= "Faltando"
+			and e.Category ~= indexFilter
+		then
 			continue
 		end
 		if not ViewHelpers.MatchesSearch(e.Title .. " " .. e.Rarity, query) then continue end
@@ -186,7 +196,10 @@ function CollectionViews.RenderIndex(container: Frame, ctx: ViewHelpers.ViewCont
 			Name = e.Id,
 			Title = e.Title,
 			Subtitle = subStr,
-			SubtitleColor = if e.Owned and r then r.Color elseif frags > 0 and r then r.Color else UITheme.Colors.TextMuted,
+			SubtitleColor = if e.Owned and r
+				then r.Color
+				elseif frags > 0 and r then r.Color
+				else UITheme.Colors.TextMuted,
 			GlowColor = if e.Owned and r then r.Color else nil,
 			AssetId = e.AssetId,
 			Locked = not e.Owned,
@@ -195,14 +208,19 @@ function CollectionViews.RenderIndex(container: Frame, ctx: ViewHelpers.ViewCont
 	end
 
 	if shown == 0 then
-		ViewHelpers.CreateEmptyState(container, "Nenhum item encontrado neste filtro.\nTente selecionar outra categoria ou limpar a busca.")
+		ViewHelpers.CreateEmptyState(
+			container,
+			"Nenhum item encontrado neste filtro.\nTente selecionar outra categoria ou limpar a busca."
+		)
 	end
 end
 
 function CollectionViews.RenderPotions(container: Frame, ctx: ViewHelpers.ViewContext)
 	ViewHelpers.ClearContainer(container)
 	local inv = ctx.GetInventory()
-	local activeId = if inv and inv.ActivePotion and os.time() < inv.ActivePotion.ExpiresAt
+	local activeId = if inv
+			and inv.ActivePotion
+			and os.time() < inv.ActivePotion.ExpiresAt
 		then inv.ActivePotion.Id
 		else nil
 
@@ -221,9 +239,24 @@ function CollectionViews.RenderPotions(container: Frame, ctx: ViewHelpers.ViewCo
 	end
 
 	local defs = {
-		{ Id = "SmallLuck",     Color = Color3.fromRGB(78, 178, 232), Lower = "Brisa da Fortuna",  Desc = "Dobra o peso de itens Raros, Épicos, Lendários, Míticos e Divinos durante 5 minutos." },
-		{ Id = "LargeLuck",     Color = Color3.fromRGB(152, 92, 235), Lower = "Elixir Arcano",     Desc = "Multiplica sua sorte por 5× durante 5 minutos — ideal para buscar Lendários e Míticos." },
-		{ Id = "LegendaryLuck", Color = Color3.fromRGB(235, 184, 62), Lower = "Bênção Celestial",  Desc = "Multiplicador extremo de 10× por 10 minutos para caçar Dominus Empyreus e Rainbow Periastron." },
+		{
+			Id = "SmallLuck",
+			Color = Color3.fromRGB(78, 178, 232),
+			Lower = "Brisa da Fortuna",
+			Desc = "Dobra o peso de itens Raros, Épicos, Lendários, Míticos e Divinos durante 5 minutos.",
+		},
+		{
+			Id = "LargeLuck",
+			Color = Color3.fromRGB(152, 92, 235),
+			Lower = "Elixir Arcano",
+			Desc = "Multiplica sua sorte por 5× durante 5 minutos — ideal para buscar Lendários e Míticos.",
+		},
+		{
+			Id = "LegendaryLuck",
+			Color = Color3.fromRGB(235, 184, 62),
+			Lower = "Bênção Celestial",
+			Desc = "Multiplicador extremo de 10× por 10 minutos para caçar Dominus Empyreus e Rainbow Periastron.",
+		},
 	}
 
 	local ownedPotions = if inv and inv.OwnedPotions then inv.OwnedPotions else {}
@@ -266,7 +299,13 @@ function CollectionViews.RenderPotions(container: Frame, ctx: ViewHelpers.ViewCo
 	end
 
 	ctx.SetFooterActions({
-		{ Key = "E", Label = "Comprar Poção", Callback = function() buySelected(ctx.SelectedPotion) end },
+		{
+			Key = "E",
+			Label = "Comprar Poção",
+			Callback = function()
+				buySelected(ctx.SelectedPotion)
+			end,
+		},
 	})
 end
 

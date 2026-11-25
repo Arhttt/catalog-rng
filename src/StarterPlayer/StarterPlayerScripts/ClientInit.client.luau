@@ -20,9 +20,7 @@ local WorldAnimator = require(Controllers:WaitForChild("WorldAnimator"))
 local AdminController = require(Controllers:WaitForChild("AdminController"))
 
 local camera = workspace.CurrentCamera
-if camera then
-	VFXHelper.InitCameraShaker(camera)
-end
+if camera then VFXHelper.InitCameraShaker(camera) end
 
 ZoneController.Init()
 RollController.Init()

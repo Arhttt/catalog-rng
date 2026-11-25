@@ -66,9 +66,7 @@ function AdminController.Init()
 		local ok, isAdmin = pcall(function()
 			return remotes.Admin.CheckAdmin:InvokeServer()
 		end)
-		if not ok or isAdmin ~= true then
-			return
-		end
+		if not ok or isAdmin ~= true then return end
 
 		AdminPanelUI.Create(playerGui, function(cmd: string, targetUserId: number?, value: any)
 			local callOk, res = pcall(function()

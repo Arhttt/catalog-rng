@@ -25,6 +25,7 @@ local GearGripProfiles = require(Config:WaitForChild("GearGripProfiles"))
 local GearAnimRegistry = require(Utility:WaitForChild("GearAnimRegistry"))
 local GearVFXDirector = require(Utility:WaitForChild("GearVFXDirector"))
 local GearSFXProfiles = require(Utility:WaitForChild("GearSFXProfiles"))
+local BoomboxUI = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("BoomboxUI"))
 
 local LocomotionController = {}
 
@@ -201,15 +202,23 @@ local function evalRunPose(phase: number): PoseMap
 	local rDrive = stride + 0.10 * s2
 	local lDrive = -stride - 0.10 * s2
 
-	local bobZ = 0.11 + 0.23 * (-c2) - 0.05 * s2
-	local surgeY = -0.14 * (-c2)
+	local bobZ = 0.11 + 0.23 * -c2 - 0.05 * s2
+	local surgeY = -0.14 * -c2
 	local swayX = -0.13 * s
 
 	-- Truque TSB de Quadril (simula dobra de joelho levantando a perna na passagem)
 	local rKneeTuck = math.max(0.0, c) ^ 1.3
 	local lKneeTuck = math.max(0.0, -c) ^ 1.3
-	local rLegPos = fromBlenderPos(0.04 * rKneeTuck, -0.18 * rKneeTuck + 0.08 * math.max(0.0, -s), 0.30 * rKneeTuck - 0.05 * math.max(0.0, -s))
-	local lLegPos = fromBlenderPos(-0.04 * lKneeTuck, -0.18 * lKneeTuck + 0.08 * math.max(0.0, s), 0.30 * lKneeTuck - 0.05 * math.max(0.0, s))
+	local rLegPos = fromBlenderPos(
+		0.04 * rKneeTuck,
+		-0.18 * rKneeTuck + 0.08 * math.max(0.0, -s),
+		0.30 * rKneeTuck - 0.05 * math.max(0.0, -s)
+	)
+	local lLegPos = fromBlenderPos(
+		-0.04 * lKneeTuck,
+		-0.18 * lKneeTuck + 0.08 * math.max(0.0, s),
+		0.30 * lKneeTuck - 0.05 * math.max(0.0, s)
+	)
 
 	local rLegPitch = -66.0 * rDrive + 5.0
 	local lLegPitch = -66.0 * lDrive + 5.0
@@ -224,8 +233,16 @@ local function evalRunPose(phase: number): PoseMap
 	local lArmFwd = math.max(0.0, s)
 	local lArmBwd = math.max(0.0, -s)
 
-	local rArmPos = fromBlenderPos(0.11 * rArmFwd - 0.04 * rArmBwd, -0.22 * rArmFwd + 0.16 * rArmBwd, 0.13 * rArmFwd - 0.06 * rArmBwd)
-	local lArmPos = fromBlenderPos(-0.11 * lArmFwd + 0.04 * lArmBwd, -0.22 * lArmFwd + 0.16 * lArmBwd, 0.13 * lArmFwd - 0.06 * lArmBwd)
+	local rArmPos = fromBlenderPos(
+		0.11 * rArmFwd - 0.04 * rArmBwd,
+		-0.22 * rArmFwd + 0.16 * rArmBwd,
+		0.13 * rArmFwd - 0.06 * rArmBwd
+	)
+	local lArmPos = fromBlenderPos(
+		-0.11 * lArmFwd + 0.04 * lArmBwd,
+		-0.22 * lArmFwd + 0.16 * lArmBwd,
+		0.13 * lArmFwd - 0.06 * lArmBwd
+	)
 
 	local rArmPitch = 70.0 * stride + 6.0
 	local lArmPitch = -70.0 * stride + 6.0
@@ -234,15 +251,15 @@ local function evalRunPose(phase: number): PoseMap
 	local rArmYaw = -20.0 * rArmFwd + 8.0 * rArmBwd
 	local lArmYaw = 20.0 * lArmFwd - 8.0 * lArmBwd
 
-	local torsoPitch = 30.0 + 4.5 * (-c2)
+	local torsoPitch = 30.0 + 4.5 * -c2
 	local torsoYaw = -22.0 * s
 	local torsoRoll = 8.5 * s
 
 	local headLag = math.cos(2.0 * (phase - 0.45))
-	local headPitch = -24.0 - 3.5 * (-headLag)
+	local headPitch = -24.0 - 3.5 * -headLag
 	local headYaw = 16.0 * s
 	local headRoll = -5.5 * s
-	local headPos = fromBlenderPos(0.0, -0.08, -0.03 + 0.04 * (-headLag))
+	local headPos = fromBlenderPos(0.0, -0.08, -0.03 + 0.04 * -headLag)
 
 	return {
 		RootPos = fromBlenderPos(swayX, surgeY, bobZ),
@@ -260,7 +277,7 @@ local function evalWalkPose(phase: number): PoseMap
 	local c = math.cos(phase)
 	local c2 = math.cos(2.0 * phase)
 
-	local bobZ = 0.02 + 0.08 * (-c2)
+	local bobZ = 0.02 + 0.08 * -c2
 	local swayX = -0.08 * s
 
 	local rTuck = math.max(0.0, c) ^ 1.4
@@ -271,14 +288,14 @@ local function evalWalkPose(phase: number): PoseMap
 
 	local rArmPitch = 24.0 * s + 2.0
 	local lArmPitch = -24.0 * s + 2.0
-	local rArmRoll = 5.5 + 1.5 * (-s)
+	local rArmRoll = 5.5 + 1.5 * -s
 	local lArmRoll = -5.5 - 1.5 * s
 
-	local torsoPitch = 5.5 + 1.2 * (-c2)
+	local torsoPitch = 5.5 + 1.2 * -c2
 	local torsoYaw = -8.0 * s
 	local torsoRoll = 3.2 * s
 
-	local headPitch = -3.5 - 0.8 * (-c2)
+	local headPitch = -3.5 - 0.8 * -c2
 	local headYaw = 5.5 * s
 	local headRoll = -2.0 * s
 
@@ -288,8 +305,22 @@ local function evalWalkPose(phase: number): PoseMap
 		Head = { Rot = fromBlenderEuler(headPitch, headRoll, headYaw) },
 		RightLeg = { Rot = fromBlenderEuler(rLegPitch, 1.5, 0), Pos = fromBlenderPos(0, -0.07 * rTuck, 0.12 * rTuck) },
 		LeftLeg = { Rot = fromBlenderEuler(lLegPitch, -1.5, 0), Pos = fromBlenderPos(0, -0.07 * lTuck, 0.12 * lTuck) },
-		RightArm = { Rot = fromBlenderEuler(rArmPitch, rArmRoll, -5.0 * math.max(0.0, -s)), Pos = fromBlenderPos(0.03 * math.max(0.0, -s), -0.07 * math.max(0.0, -s) + 0.05 * math.max(0.0, s), 0.04 * math.max(0.0, -s)) },
-		LeftArm = { Rot = fromBlenderEuler(lArmPitch, lArmRoll, 5.0 * math.max(0.0, s)), Pos = fromBlenderPos(-0.03 * math.max(0.0, s), -0.07 * math.max(0.0, s) + 0.05 * math.max(0.0, -s), 0.04 * math.max(0.0, s)) },
+		RightArm = {
+			Rot = fromBlenderEuler(rArmPitch, rArmRoll, -5.0 * math.max(0.0, -s)),
+			Pos = fromBlenderPos(
+				0.03 * math.max(0.0, -s),
+				-0.07 * math.max(0.0, -s) + 0.05 * math.max(0.0, s),
+				0.04 * math.max(0.0, -s)
+			),
+		},
+		LeftArm = {
+			Rot = fromBlenderEuler(lArmPitch, lArmRoll, 5.0 * math.max(0.0, s)),
+			Pos = fromBlenderPos(
+				-0.03 * math.max(0.0, s),
+				-0.07 * math.max(0.0, s) + 0.05 * math.max(0.0, -s),
+				0.04 * math.max(0.0, s)
+			),
+		},
 	}
 end
 
@@ -318,7 +349,10 @@ local function evalAirPose(velY: number): PoseMap
 		RootPos = Vector3.zero,
 		Torso = fromBlenderEuler(torsoPitch, 0, -6.0),
 		Head = { Rot = fromBlenderEuler(-torsoPitch * 0.65, 0, 6.0) },
-		RightLeg = { Rot = fromBlenderEuler(rLegPitch, 4.0, 0), Pos = if rising then fromBlenderPos(0, -0.10, 0.20) else nil },
+		RightLeg = {
+			Rot = fromBlenderEuler(rLegPitch, 4.0, 0),
+			Pos = if rising then fromBlenderPos(0, -0.10, 0.20) else nil,
+		},
 		LeftLeg = { Rot = fromBlenderEuler(lLegPitch, -4.0, 0) },
 		RightArm = { Rot = fromBlenderEuler(armPitch, 18.0, -8.0) },
 		LeftArm = { Rot = fromBlenderEuler(armPitch * 0.85, -18.0, 8.0) },
@@ -390,9 +424,7 @@ local function registerKfs(folder: Instance?, name: string): string?
 		local ok, hashId = pcall(function()
 			return KeyframeSequenceProvider:RegisterKeyframeSequence(kfs)
 		end)
-		if ok and type(hashId) == "string" and hashId ~= "" then
-			return hashId
-		end
+		if ok and type(hashId) == "string" and hashId ~= "" then return hashId end
 	end
 	return nil
 end
@@ -588,9 +620,7 @@ local function registerKfsInstance(kfs: KeyframeSequence): string?
 	local ok, hashId = pcall(function()
 		return KeyframeSequenceProvider:RegisterKeyframeSequence(kfs)
 	end)
-	if ok and type(hashId) == "string" and hashId ~= "" then
-		return hashId
-	end
+	if ok and type(hashId) == "string" and hashId ~= "" then return hashId end
 	return nil
 end
 
@@ -637,27 +667,21 @@ local function setGearTrailTokenized(entry: RigEntry, enabled: boolean, duration
 	local actualEnabled = enabled
 	if actualEnabled then
 		local gid = tostring(char:GetAttribute("EquippedGearId") or "")
-		if gid == "" or not GearGripProfiles.Get(gid).UseTrail then
-			actualEnabled = false
-		end
+		if gid == "" or not GearGripProfiles.Get(gid).UseTrail then actualEnabled = false end
 	end
 
 	for _, gearName in ipairs({ "EquippedGearVisual", "EquippedGearVisual_Left" }) do
 		local vis = char:FindFirstChild(gearName)
 		if vis then
 			for _, desc in ipairs(vis:GetDescendants()) do
-				if desc:IsA("Trail") then
-					desc.Enabled = actualEnabled
-				end
+				if desc:IsA("Trail") then desc.Enabled = actualEnabled end
 			end
 		end
 	end
 
 	if actualEnabled and duration and duration > 0 then
 		task.delay(duration, function()
-			if entry.TrailToken == token and rigs[char] == entry then
-				setGearTrailTokenized(entry, false)
-			end
+			if entry.TrailToken == token and rigs[char] == entry then setGearTrailTokenized(entry, false) end
 		end)
 	end
 end
@@ -665,9 +689,7 @@ end
 local function disableNativeAnimate(character: Model, rigTrove: any)
 	local function purge(child: Instance)
 		if child.Name == "Animate" and (child:IsA("BaseScript") or child:IsA("Folder")) then
-			if child:IsA("BaseScript") then
-				child.Disabled = true
-			end
+			if child:IsA("BaseScript") then child.Disabled = true end
 			child:Destroy()
 		end
 	end
@@ -699,9 +721,7 @@ local function stopArmedConflictingTracks(entry: RigEntry)
 		entry.ActiveAirTrack,
 	}
 	for _, tr in ipairs(list) do
-		if tr and tr.IsPlaying then
-			tr:Stop(0.05)
-		end
+		if tr and tr.IsPlaying then tr:Stop(0.05) end
 	end
 end
 
@@ -724,7 +744,9 @@ local function registerCharacter(character: Model)
 	local jumpTrack, fallTrack = loadJumpTracksForHumanoid(hum)
 	local ct = loadCombatTestTracks(hum)
 	local dashF, dashB, dashL, dashR = loadDashTracks(hum)
-	local initGearId = if character:GetAttribute("GearVisible") == true then tostring(character:GetAttribute("EquippedGearId") or "") else ""
+	local initGearId = if character:GetAttribute("GearVisible") == true
+		then tostring(character:GetAttribute("EquippedGearId") or "")
+		else ""
 	local entry: RigEntry = {
 		Character = character,
 		Humanoid = hum,
@@ -787,7 +809,11 @@ local function registerCharacter(character: Model)
 
 	rigTrove:Connect(character.DescendantAdded, function(desc: Instance)
 		if desc:IsA("Motor6D") then
-			if (desc.Part0 == root and desc.Part1 == torsoInst) or desc.Name == "RootJoint" or desc.Name == "Root Hip" then
+			if
+				(desc.Part0 == root and desc.Part1 == torsoInst)
+				or desc.Name == "RootJoint"
+				or desc.Name == "Root Hip"
+			then
 				entry.RootJoint = desc
 				entry.Motors.RootJoint = desc
 			elseif table.find(TRACKED_MOTORS, desc.Name) then
@@ -847,9 +873,7 @@ local function registerCharacter(character: Model)
 	rigTrove:Connect(character:GetAttributeChangedSignal("CombatRagdolled"), handleInterrupt)
 
 	local function cleanupRig()
-		if rigs[character] == entry then
-			rigs[character] = nil
-		end
+		if rigs[character] == entry then rigs[character] = nil end
 		entry.ActiveAction = nil
 		setGearTrailTokenized(entry, false)
 		GearVFXDirector.ClearPassiveGearAura(character)
@@ -858,9 +882,7 @@ local function registerCharacter(character: Model)
 
 	rigTrove:Connect(hum.Died, cleanupRig)
 	rigTrove:Connect(character.AncestryChanged, function(_, newParent)
-		if not newParent then
-			cleanupRig()
-		end
+		if not newParent then cleanupRig() end
 	end)
 end
 
@@ -913,14 +935,10 @@ local function onStepped()
 
 	for _, player in ipairs(Players:GetPlayers()) do
 		local char = player.Character
-		if char and char.Parent and not rigs[char] then
-			registerCharacter(char)
-		end
+		if char and char.Parent and not rigs[char] then registerCharacter(char) end
 	end
 	local arenaBot = workspace:FindFirstChild("ArenaCombatBot")
-	if arenaBot and arenaBot:IsA("Model") and not rigs[arenaBot] then
-		registerCharacter(arenaBot)
-	end
+	if arenaBot and arenaBot:IsA("Model") and not rigs[arenaBot] then registerCharacter(arenaBot) end
 
 	for character, entry in pairs(rigs) do
 		if not character.Parent or entry.Humanoid.Health <= 0 then
@@ -959,18 +977,22 @@ local function onStepped()
 				then isHoldingBlock
 				else (character:GetAttribute("CombatBlocking") == true)
 			local inEquipAnim = entry.EquipAnimStart > 0 and (now - entry.EquipAnimStart) < entry.EquipAnimDur
-			local isOnlyMoving = (not inAir)
+			local isOnlyMoving = not inAir
 				and horizSpeed >= 1.2
-				and (not isBlocking)
+				and not isBlocking
 				and (now >= entry.BlockedHitEnd)
 				and (entry.ActiveAction == nil)
-				and (not inEquipAnim)
+				and not inEquipAnim
 
 			if isOnlyMoving then
 				if horizSpeed >= 18.0 and entry.RunTrack then
 					entry.WasUsingAnimTrack = true
-					if entry.BattleWalkTrack and entry.BattleWalkTrack.IsPlaying then entry.BattleWalkTrack:Stop(0.12) end
-					if entry.BattleIdleTrack and entry.BattleIdleTrack.IsPlaying then entry.BattleIdleTrack:Stop(0.10) end
+					if entry.BattleWalkTrack and entry.BattleWalkTrack.IsPlaying then
+						entry.BattleWalkTrack:Stop(0.12)
+					end
+					if entry.BattleIdleTrack and entry.BattleIdleTrack.IsPlaying then
+						entry.BattleIdleTrack:Stop(0.10)
+					end
 					local speedRatio = math.clamp(horizSpeed / SPRINT_SPEED, 0.85, 1.35)
 					if not entry.RunTrack.IsPlaying then
 						entry.RunTrack:Play(0.12, 1.0, speedRatio)
@@ -981,7 +1003,9 @@ local function onStepped()
 				elseif horizSpeed < 18.0 and entry.BattleWalkTrack then
 					entry.WasUsingAnimTrack = true
 					if entry.RunTrack and entry.RunTrack.IsPlaying then entry.RunTrack:Stop(0.14) end
-					if entry.BattleIdleTrack and entry.BattleIdleTrack.IsPlaying then entry.BattleIdleTrack:Stop(0.10) end
+					if entry.BattleIdleTrack and entry.BattleIdleTrack.IsPlaying then
+						entry.BattleIdleTrack:Stop(0.10)
+					end
 					local spd = math.clamp(horizSpeed / WALK_SPEED, 0.7, 1.4)
 					if not entry.BattleWalkTrack.IsPlaying then
 						entry.BattleWalkTrack:Play(0.12, 1.0, spd)
@@ -1047,7 +1071,14 @@ local function onStepped()
 					setGearTrailTokenized(entry, false)
 				else
 					if act.Kind == "Skill" then
-						finalPose = GearAnimRegistry.EvalSkill(act.Family, act.WeaponId or gearId, act.SkillKind or "Nova", prog, basePose, act.SkillSlot)
+						finalPose = GearAnimRegistry.EvalSkill(
+							act.Family,
+							act.WeaponId or gearId,
+							act.SkillKind or "Nova",
+							prog,
+							basePose,
+							act.SkillSlot
+						)
 					else
 						finalPose = GearAnimRegistry.EvalAttack(
 							act.Family,
@@ -1077,21 +1108,17 @@ local function onStepped()
 		end
 
 		-- MODO DESARMADO (TSB Battlegrounds AnimationTracks + Fallback FK)
-		local inCombatStance = now < entry.CombatStanceEnd and (not inAir) and horizSpeed < 18.0
+		local inCombatStance = now < entry.CombatStanceEnd and not inAir and horizSpeed < 18.0
 		if entry.CombatIdleTrack then
 			if inCombatStance then
-				if not entry.CombatIdleTrack.IsPlaying then
-					entry.CombatIdleTrack:Play(0.14, 1.0, 1.0)
-				end
+				if not entry.CombatIdleTrack.IsPlaying then entry.CombatIdleTrack:Play(0.14, 1.0, 1.0) end
 			elseif entry.CombatIdleTrack.IsPlaying then
 				entry.CombatIdleTrack:Stop(0.22)
 			end
 		end
 
 		if not inAir and entry.ActiveAirTrack then
-			if entry.ActiveAirTrack.IsPlaying then
-				entry.ActiveAirTrack:Stop(0.10)
-			end
+			if entry.ActiveAirTrack.IsPlaying then entry.ActiveAirTrack:Stop(0.10) end
 			entry.ActiveAirTrack = nil
 			entry.WasInAir = false
 		end
@@ -1111,7 +1138,8 @@ local function onStepped()
 		local activeJumpTrack = entry.JumpTrack
 		local activeFallTrack = entry.FallTrack
 
-		if (entry.ActivePunchTrack and entry.ActivePunchTrack.IsPlaying)
+		if
+			(entry.ActivePunchTrack and entry.ActivePunchTrack.IsPlaying)
 			or (entry.BlockTrack and entry.BlockTrack.IsPlaying)
 			or (inCombatStance and horizSpeed < 1.2)
 		then
@@ -1124,22 +1152,18 @@ local function onStepped()
 
 		if inAir and (activeJumpTrack or activeFallTrack) then
 			entry.WasUsingAnimTrack = true
-			if activeRunTrack and activeRunTrack.IsPlaying then
-				activeRunTrack:Stop(0.1)
-			end
+			if activeRunTrack and activeRunTrack.IsPlaying then activeRunTrack:Stop(0.1) end
 			if activeIdleTrack and activeIdleTrack.IsPlaying then activeIdleTrack:Stop(0.1) end
 			if activeWalkTrack and activeWalkTrack.IsPlaying then activeWalkTrack:Stop(0.1) end
 			if not entry.WasInAir and vel.Y > 2.0 and activeJumpTrack then
-				if entry.ActiveAirTrack and entry.ActiveAirTrack.IsPlaying then
-					entry.ActiveAirTrack:Stop(0.08)
-				end
+				if entry.ActiveAirTrack and entry.ActiveAirTrack.IsPlaying then entry.ActiveAirTrack:Stop(0.08) end
 				entry.ActiveAirTrack = activeJumpTrack
 				activeJumpTrack:Play(0.08, 1.0, 1.0)
-			elseif (vel.Y <= 2.0 or (entry.ActiveAirTrack and not entry.ActiveAirTrack.IsPlaying)) and activeFallTrack then
+			elseif
+				(vel.Y <= 2.0 or (entry.ActiveAirTrack and not entry.ActiveAirTrack.IsPlaying)) and activeFallTrack
+			then
 				if entry.ActiveAirTrack ~= activeFallTrack then
-					if entry.ActiveAirTrack and entry.ActiveAirTrack.IsPlaying then
-						entry.ActiveAirTrack:Stop(0.14)
-					end
+					if entry.ActiveAirTrack and entry.ActiveAirTrack.IsPlaying then entry.ActiveAirTrack:Stop(0.14) end
 					entry.ActiveAirTrack = activeFallTrack
 					activeFallTrack:Play(0.14, 1.0, 1.0)
 				end
@@ -1151,9 +1175,7 @@ local function onStepped()
 		-- Full BATTLECOMBATR6 (TSB)
 		local useFullBattle = (battleMode == 2)
 		if useFullBattle and not inAir and horizSpeed < 18.0 then
-			if activeRunTrack and activeRunTrack.IsPlaying then
-				activeRunTrack:Stop(0.14)
-			end
+			if activeRunTrack and activeRunTrack.IsPlaying then activeRunTrack:Stop(0.14) end
 			if horizSpeed >= 1.2 and activeWalkTrack then
 				entry.WasUsingAnimTrack = true
 				if activeIdleTrack and activeIdleTrack.IsPlaying then activeIdleTrack:Stop(0.12) end
@@ -1167,9 +1189,7 @@ local function onStepped()
 			elseif horizSpeed < 1.2 and activeIdleTrack then
 				entry.WasUsingAnimTrack = true
 				if activeWalkTrack and activeWalkTrack.IsPlaying then activeWalkTrack:Stop(0.14) end
-				if not activeIdleTrack.IsPlaying then
-					activeIdleTrack:Play(0.16, 1.0, 1.0)
-				end
+				if not activeIdleTrack.IsPlaying then activeIdleTrack:Play(0.16, 1.0, 1.0) end
 				continue
 			end
 		else
@@ -1227,11 +1247,12 @@ end
 local function updateLocalMoveSpeed()
 	local char = localPlayer.Character
 	local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
-	local isLockedSlow = char ~= nil and (
-		char:GetAttribute("CombatStunned") == true
-		or char:GetAttribute("CombatAttacking") == true
-		or char:GetAttribute("CombatBlocking") == true
-	)
+	local isLockedSlow = char ~= nil
+		and (
+			char:GetAttribute("CombatStunned") == true
+			or char:GetAttribute("CombatAttacking") == true
+			or char:GetAttribute("CombatBlocking") == true
+		)
 	if hum and hum.Health > 0 and not isLockedSlow then
 		local bonus = if char then (tonumber(char:GetAttribute("CombatSpeedBonus")) or 0) else 0
 		if isSprinting then
@@ -1245,15 +1266,13 @@ local function updateLocalMoveSpeed()
 	local cam = workspace.CurrentCamera
 	if cam then
 		TweenService:Create(cam, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-			FieldOfView = if (isSprinting and not isLockedSlow) then 78 else 70,
+			FieldOfView = if isSprinting and not isLockedSlow then 78 else 70,
 		}):Play()
 	end
 end
 
 local function ensureCrosshair(): ScreenGui
-	if crosshairGui and crosshairGui.Parent then
-		return crosshairGui
-	end
+	if crosshairGui and crosshairGui.Parent then return crosshairGui end
 	local playerGui = localPlayer:WaitForChild("PlayerGui")
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "CtrlLockCrosshair"
@@ -1326,7 +1345,15 @@ local function onRenderStepped()
 	local hum = char:FindFirstChildOfClass("Humanoid")
 	local root = char:FindFirstChild("HumanoidRootPart")
 	local cam = workspace.CurrentCamera
-	if not hum or hum.Health <= 0 or hum.PlatformStand or hum.Sit or not root or not root:IsA("BasePart") or not cam then
+	if
+		not hum
+		or hum.Health <= 0
+		or hum.PlatformStand
+		or hum.Sit
+		or not root
+		or not root:IsA("BasePart")
+		or not cam
+	then
 		return
 	end
 	local look = cam.CFrame.LookVector
@@ -1392,9 +1419,7 @@ local function applySafeHitstop(char: Model?, duration: number)
 		entry.NominalTrackSpeed = prevSpeed
 		track:AdjustSpeed(0)
 		entry.HitstopTrove:Add(function()
-			if track.IsPlaying then
-				track:AdjustSpeed(prevSpeed)
-			end
+			if track.IsPlaying then track:AdjustSpeed(prevSpeed) end
 		end)
 		entry.HitstopTrove:Add(task.delay(duration, function()
 			entry.HitstopTrove:Clean()
@@ -1409,9 +1434,7 @@ local function cancelRigCombatAction(target: Model?)
 	tEntry.ActiveAction = nil
 	tEntry.HitstopTrove:Clean()
 	setGearTrailTokenized(tEntry, false)
-	if tEntry.ActivePunchTrack and tEntry.ActivePunchTrack.IsPlaying then
-		tEntry.ActivePunchTrack:Stop(0.05)
-	end
+	if tEntry.ActivePunchTrack and tEntry.ActivePunchTrack.IsPlaying then tEntry.ActivePunchTrack:Stop(0.05) end
 end
 
 local function onCombatSync(payload: unknown)
@@ -1429,9 +1452,7 @@ local function onCombatSync(payload: unknown)
 		local now = os.clock()
 		entry.CombatStanceEnd = now + 2.4
 		entry.HitstopTrove:Clean()
-		if entry.ActivePunchTrack and entry.ActivePunchTrack.IsPlaying then
-			entry.ActivePunchTrack:Stop(0.05)
-		end
+		if entry.ActivePunchTrack and entry.ActivePunchTrack.IsPlaying then entry.ActivePunchTrack:Stop(0.05) end
 
 		local rawWepId = data.WeaponId or attacker:GetAttribute("EquippedGearId")
 		local weaponId: string? = if type(rawWepId) == "string" and rawWepId ~= "" then rawWepId else nil
@@ -1500,7 +1521,6 @@ local function onCombatSync(payload: unknown)
 			updateLocalMoveSpeed()
 			task.delay(if data.Kind == "M2" then 0.80 else 0.68, updateLocalMoveSpeed)
 		end
-
 	elseif ev == "Skill" then
 		local attacker = data.Attacker :: Model?
 		if not attacker then return end
@@ -1511,17 +1531,15 @@ local function onCombatSync(payload: unknown)
 		local now = os.clock()
 		entry.CombatStanceEnd = now + 2.4
 		entry.HitstopTrove:Clean()
-		if entry.ActivePunchTrack and entry.ActivePunchTrack.IsPlaying then
-			entry.ActivePunchTrack:Stop(0.05)
-		end
+		if entry.ActivePunchTrack and entry.ActivePunchTrack.IsPlaying then entry.ActivePunchTrack:Stop(0.05) end
 
 		local rawWepId = data.WeaponId or attacker:GetAttribute("EquippedGearId")
 		local weaponId: string? = if type(rawWepId) == "string" and rawWepId ~= "" then rawWepId else nil
 		local skillSlot = if tonumber(data.Slot) == 2 then 2 else 1
 		local skillKind = tostring(data.SkillKind or "Nova")
 		local rangeVal = tonumber(data.Range) or 12
-		local startPos = if typeof(data.StartPos) == "Vector3" then (data.StartPos :: Vector3) else nil
-		local targetPos = if typeof(data.TargetPos) == "Vector3" then (data.TargetPos :: Vector3) else nil
+		local startPos = if typeof(data.StartPos) == "Vector3" then data.StartPos :: Vector3 else nil
+		local targetPos = if typeof(data.TargetPos) == "Vector3" then data.TargetPos :: Vector3 else nil
 		local isArmed = (weaponId ~= nil) or (attacker:GetAttribute("GearVisible") == true)
 
 		if isArmed then
@@ -1568,7 +1586,6 @@ local function onCombatSync(payload: unknown)
 			task.delay(0.75, updateLocalMoveSpeed)
 			VFXHelper.PunchFOV(3.2, 0.22)
 		end
-
 	elseif ev == "Hit" then
 		local attacker = data.Attacker :: Model?
 		local target = data.Target :: Model?
@@ -1601,7 +1618,11 @@ local function onCombatSync(payload: unknown)
 		end
 		GearVFXDirector.PlayHitVFX(target, weaponId, pos or Vector3.zero, isFinisher, nil, attacker)
 		if pos then
-			spawnDamageText(pos, "-" .. tostring(data.Damage or 0), if isFinisher then Color3.fromRGB(255, 195, 70) else Color3.new(1, 1, 1))
+			spawnDamageText(
+				pos,
+				"-" .. tostring(data.Damage or 0),
+				if isFinisher then Color3.fromRGB(255, 195, 70) else Color3.new(1, 1, 1)
+			)
 			GearSFXProfiles.PlayImpact(weaponId, isFinisher, nil, pos)
 		end
 		if attacker == localPlayer.Character then
@@ -1609,7 +1630,6 @@ local function onCombatSync(payload: unknown)
 		elseif target == localPlayer.Character then
 			updateLocalMoveSpeed()
 		end
-
 	elseif ev == "WallCombo" then
 		local attacker = data.Attacker :: Model?
 		local target = data.Target :: Model?
@@ -1638,10 +1658,7 @@ local function onCombatSync(payload: unknown)
 			spawnDamageText(pos, "WALL COMBO! -" .. tostring(data.Damage or 16), Color3.fromRGB(255, 145, 65))
 			GearSFXProfiles.PlayImpact(weaponId, true, "WallCombo", pos)
 		end
-		if attacker == localPlayer.Character or target == localPlayer.Character then
-			VFXHelper.PunchFOV(-5.0, 0.28)
-		end
-
+		if attacker == localPlayer.Character or target == localPlayer.Character then VFXHelper.PunchFOV(-5.0, 0.28) end
 	elseif ev == "Blocked" then
 		local target = data.Target :: Model?
 		local pos = data.Position :: Vector3?
@@ -1659,7 +1676,6 @@ local function onCombatSync(payload: unknown)
 			spawnDamageText(pos, "BLOQUEADO", Color3.fromRGB(150, 215, 255))
 			GearSFXProfiles.PlayBlock(weaponId, false, pos)
 		end
-
 	elseif ev == "Dash" then
 		local char = data.Character :: Model?
 		if not char then return end
@@ -1668,9 +1684,7 @@ local function onCombatSync(payload: unknown)
 		if not entry then return end
 
 		cancelRigCombatAction(char)
-		if entry.ActiveDashTrack and entry.ActiveDashTrack.IsPlaying then
-			entry.ActiveDashTrack:Stop(0.06)
-		end
+		if entry.ActiveDashTrack and entry.ActiveDashTrack.IsPlaying then entry.ActiveDashTrack:Stop(0.06) end
 
 		local dashDir = data.DashDir
 		local useBattleDash = (data.DashStyle == "Battle")
@@ -1704,13 +1718,8 @@ local function onCombatSync(payload: unknown)
 		end
 
 		local root = char:FindFirstChild("HumanoidRootPart")
-		if root and root:IsA("BasePart") then
-			SoundManager.PlaySound3D("DashWhoosh", root.Position, 0.12)
-		end
-		if char == localPlayer.Character then
-			VFXHelper.PunchFOV(4.2, 0.22)
-		end
-
+		if root and root:IsA("BasePart") then SoundManager.PlaySound3D("DashWhoosh", root.Position, 0.12) end
+		if char == localPlayer.Character then VFXHelper.PunchFOV(4.2, 0.22) end
 	elseif ev == "Downslam" then
 		local pos = data.Position :: Vector3?
 		local target = data.Target :: Model?
@@ -1723,10 +1732,7 @@ local function onCombatSync(payload: unknown)
 			spawnDamageText(pos, "DOWNSLAM! -" .. tostring(data.Damage or 0), Color3.fromRGB(255, 195, 75))
 			GearSFXProfiles.PlayImpact(weaponId, true, "Downslam", pos)
 		end
-		if attacker == localPlayer.Character or target == localPlayer.Character then
-			VFXHelper.PunchFOV(-4.5, 0.24)
-		end
-
+		if attacker == localPlayer.Character or target == localPlayer.Character then VFXHelper.PunchFOV(-4.5, 0.24) end
 	elseif ev == "Uppercut" then
 		local pos = data.Position :: Vector3?
 		local target = data.Target :: Model?
@@ -1739,10 +1745,7 @@ local function onCombatSync(payload: unknown)
 			spawnDamageText(pos, "UPPERCUT! -" .. tostring(data.Damage or 0), Color3.fromRGB(130, 235, 255))
 			GearSFXProfiles.PlayImpact(weaponId, true, "Uppercut", pos)
 		end
-		if attacker == localPlayer.Character then
-			VFXHelper.PunchFOV(4.0, 0.22)
-		end
-
+		if attacker == localPlayer.Character then VFXHelper.PunchFOV(4.0, 0.22) end
 	elseif ev == "GuardBreak" then
 		local target = data.Target :: Model?
 		local pos = data.Position :: Vector3?
@@ -1769,14 +1772,10 @@ local function setTestBlock(active: boolean)
 	if entry and char then
 		entry.CombatStanceEnd = os.clock() + 2.2
 		if char:GetAttribute("GearVisible") == true then
-			if entry.BlockTrack and entry.BlockTrack.IsPlaying then
-				entry.BlockTrack:Stop(0.05)
-			end
+			if entry.BlockTrack and entry.BlockTrack.IsPlaying then entry.BlockTrack:Stop(0.05) end
 		elseif entry.BlockTrack then
 			if active then
-				if not entry.BlockTrack.IsPlaying then
-					entry.BlockTrack:Play(0.08, 1.0, 1.0)
-				end
+				if not entry.BlockTrack.IsPlaying then entry.BlockTrack:Play(0.08, 1.0, 1.0) end
 			elseif entry.BlockTrack.IsPlaying then
 				entry.BlockTrack:Stop(0.14)
 			end
@@ -1796,7 +1795,11 @@ local function performLocalDash()
 
 	local look = if cam then cam.CFrame.LookVector else root.CFrame.LookVector
 	local flatLook = Vector3.new(look.X, 0, look.Z)
-	if flatLook.Magnitude < 0.01 then flatLook = Vector3.new(0, 0, -1) else flatLook = flatLook.Unit end
+	if flatLook.Magnitude < 0.01 then
+		flatLook = Vector3.new(0, 0, -1)
+	else
+		flatLook = flatLook.Unit
+	end
 	local flatRight = Vector3.new(-flatLook.Z, 0, flatLook.X)
 
 	local dashDir = "Front"
@@ -1857,147 +1860,6 @@ local function performLocalDash()
 	})
 end
 
-local boomboxGui: ScreenGui? = nil
-
-local function ensureBoomboxGui(): ScreenGui
-	if boomboxGui and boomboxGui.Parent then
-		return boomboxGui
-	end
-	local playerGui = localPlayer:WaitForChild("PlayerGui")
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "GoldenBoomboxUI"
-	gui.ResetOnSpawn = false
-	gui.DisplayOrder = 45
-	gui.Enabled = false
-
-	local panel = Instance.new("Frame")
-	panel.Name = "Panel"
-	panel.Size = UDim2.fromOffset(270, 128)
-	panel.Position = UDim2.new(1, -288, 1, -152)
-	panel.BackgroundColor3 = Color3.fromRGB(20, 22, 32)
-	panel.BackgroundTransparency = 0.08
-	panel.BorderSizePixel = 0
-	local pCorner = Instance.new("UICorner")
-	pCorner.CornerRadius = UDim.new(0, 12)
-	pCorner.Parent = panel
-	local pStroke = Instance.new("UIStroke")
-	pStroke.Color = Color3.fromRGB(255, 210, 62)
-	pStroke.Thickness = 1.8
-	pStroke.Parent = panel
-	panel.Parent = gui
-
-	local title = Instance.new("TextLabel")
-	title.Size = UDim2.new(1, -16, 0, 24)
-	title.Position = UDim2.fromOffset(10, 6)
-	title.BackgroundTransparency = 1
-	title.Font = Enum.Font.GothamBlack
-	title.TextSize = 13
-	title.TextXAlignment = Enum.TextXAlignment.Left
-	title.TextColor3 = Color3.fromRGB(255, 215, 78)
-	title.Text = "GOLDEN BOOMBOX — MÚSICA"
-	title.Parent = panel
-
-	local box = Instance.new("TextBox")
-	box.Name = "SongIdBox"
-	box.Size = UDim2.new(1, -20, 0, 30)
-	box.Position = UDim2.fromOffset(10, 34)
-	box.BackgroundColor3 = Color3.fromRGB(32, 36, 52)
-	box.Font = Enum.Font.GothamMedium
-	box.TextSize = 13
-	box.TextColor3 = Color3.new(1, 1, 1)
-	box.PlaceholderColor3 = Color3.fromRGB(150, 160, 185)
-	box.PlaceholderText = "Digite o ID da música (ex: 9040601928)"
-	box.Text = ""
-	box.ClearTextOnFocus = false
-	box.BorderSizePixel = 0
-	local bCorner = Instance.new("UICorner")
-	bCorner.CornerRadius = UDim.new(0, 8)
-	bCorner.Parent = box
-	box.Parent = panel
-
-	local playBtn = Instance.new("TextButton")
-	playBtn.Size = UDim2.new(0.46, 0, 0, 28)
-	playBtn.Position = UDim2.fromOffset(10, 70)
-	playBtn.BackgroundColor3 = Color3.fromRGB(52, 210, 118)
-	playBtn.Font = Enum.Font.GothamBlack
-	playBtn.TextSize = 12
-	playBtn.TextColor3 = Color3.fromRGB(14, 24, 18)
-	playBtn.Text = "▶ Tocar"
-	playBtn.BorderSizePixel = 0
-	local plC = Instance.new("UICorner")
-	plC.CornerRadius = UDim.new(0, 7)
-	plC.Parent = playBtn
-	playBtn.Parent = panel
-
-	local stopBtn = Instance.new("TextButton")
-	stopBtn.Size = UDim2.new(0.46, 0, 0, 28)
-	stopBtn.Position = UDim2.new(0.54, -10, 0, 70)
-	stopBtn.BackgroundColor3 = Color3.fromRGB(220, 68, 76)
-	stopBtn.Font = Enum.Font.GothamBlack
-	stopBtn.TextSize = 12
-	stopBtn.TextColor3 = Color3.new(1, 1, 1)
-	stopBtn.Text = "⏹ Parar"
-	stopBtn.BorderSizePixel = 0
-	local stC = Instance.new("UICorner")
-	stC.CornerRadius = UDim.new(0, 7)
-	stC.Parent = stopBtn
-	stopBtn.Parent = panel
-
-	local preset1 = Instance.new("TextButton")
-	preset1.Size = UDim2.new(0.46, 0, 0, 20)
-	preset1.Position = UDim2.fromOffset(10, 102)
-	preset1.BackgroundColor3 = Color3.fromRGB(42, 48, 66)
-	preset1.Font = Enum.Font.GothamBold
-	preset1.TextSize = 11
-	preset1.TextColor3 = Color3.fromRGB(235, 220, 155)
-	preset1.Text = "♪ Beat 1"
-	preset1.BorderSizePixel = 0
-	local p1C = Instance.new("UICorner")
-	p1C.CornerRadius = UDim.new(0, 6)
-	p1C.Parent = preset1
-	preset1.Parent = panel
-
-	local preset2 = Instance.new("TextButton")
-	preset2.Size = UDim2.new(0.46, 0, 0, 20)
-	preset2.Position = UDim2.new(0.54, -10, 0, 102)
-	preset2.BackgroundColor3 = Color3.fromRGB(42, 48, 66)
-	preset2.Font = Enum.Font.GothamBold
-	preset2.TextSize = 11
-	preset2.TextColor3 = Color3.fromRGB(235, 220, 155)
-	preset2.Text = "♪ Beat 2"
-	preset2.BorderSizePixel = 0
-	local p2C = Instance.new("UICorner")
-	p2C.CornerRadius = UDim.new(0, 6)
-	p2C.Parent = preset2
-	preset2.Parent = panel
-
-	local function firePlay(idStr: string)
-		RemotesRegistry.Get().Combat.CombatAction:FireServer({
-			Action = "BoomboxPlay",
-			SongId = idStr,
-		})
-	end
-
-	playBtn.MouseButton1Click:Connect(function()
-		firePlay(box.Text)
-	end)
-	stopBtn.MouseButton1Click:Connect(function()
-		RemotesRegistry.Get().Combat.CombatAction:FireServer({ Action = "BoomboxStop" })
-	end)
-	preset1.MouseButton1Click:Connect(function()
-		box.Text = "9040601928"
-		firePlay("9040601928")
-	end)
-	preset2.MouseButton1Click:Connect(function()
-		box.Text = "7147484622"
-		firePlay("7147484622")
-	end)
-
-	gui.Parent = playerGui
-	boomboxGui = gui
-	return gui
-end
-
 local function isNearProximityPrompt(): boolean
 	local char = localPlayer.Character
 	local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
@@ -2010,24 +1872,10 @@ local function isNearProximityPrompt(): boolean
 				then p.Position
 				elseif p and p:IsA("Attachment") then p.WorldPosition
 				else nil
-			if worldPos and (worldPos - pos).Magnitude <= (desc.MaxActivationDistance + 1.5) then
-				return true
-			end
+			if worldPos and (worldPos - pos).Magnitude <= (desc.MaxActivationDistance + 1.5) then return true end
 		end
 	end
 	return false
-end
-
-local function bindBoomboxToolWatcher(char: Model)
-	local function updateVis()
-		local gearVisible = char:GetAttribute("GearVisible") == true
-		local gearId = tostring(char:GetAttribute("EquippedGearId") or "")
-		local gui = ensureBoomboxGui()
-		gui.Enabled = gearVisible and (gearId == "golden_boombox")
-	end
-	char:GetAttributeChangedSignal("GearVisible"):Connect(updateVis)
-	char:GetAttributeChangedSignal("EquippedGearId"):Connect(updateVis)
-	updateVis()
 end
 
 function LocomotionController.Init()
@@ -2050,12 +1898,15 @@ function LocomotionController.Init()
 				})
 			end
 		elseif input.UserInputType == Enum.UserInputType.MouseButton2 then
-			if not isHoldingBlock then
-				remotes.Combat.CombatAction:FireServer({ Action = "M2" })
-			end
+			if not isHoldingBlock then remotes.Combat.CombatAction:FireServer({ Action = "M2" }) end
 		elseif input.KeyCode == Enum.KeyCode.E then
 			local char = localPlayer.Character
-			if char and char:GetAttribute("GearVisible") == true and not isHoldingBlock and not isNearProximityPrompt() then
+			if
+				char
+				and char:GetAttribute("GearVisible") == true
+				and not isHoldingBlock
+				and not isNearProximityPrompt()
+			then
 				remotes.Combat.CombatAction:FireServer({ Action = "Skill1" })
 			end
 		elseif input.KeyCode == Enum.KeyCode.R then
@@ -2103,14 +1954,14 @@ function LocomotionController.Init()
 			updateLocalMoveSpeed()
 			applyCtrlLockState()
 		end)
-		bindBoomboxToolWatcher(char)
+		BoomboxUI.BindCharacter(char)
 	end)
 
 	if localPlayer.Character then
 		registerCharacter(localPlayer.Character)
 		updateLocalMoveSpeed()
 		applyCtrlLockState()
-		bindBoomboxToolWatcher(localPlayer.Character)
+		BoomboxUI.BindCharacter(localPlayer.Character)
 	end
 
 	RunService.Stepped:Connect(onStepped)

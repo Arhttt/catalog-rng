@@ -67,9 +67,7 @@ end
 -- Anexa VFX profissional multicamada ao núcleo luminoso do baú (Workspace)
 function CrateVFX.AttachMapVFX(glowCore: BasePart, style: VFXStyle)
 	for _, c in ipairs(glowCore:GetChildren()) do
-		if c:IsA("ParticleEmitter") or c:IsA("Beam") or c:IsA("Attachment") then
-			c:Destroy()
-		end
+		if c:IsA("ParticleEmitter") or c:IsA("Beam") or c:IsA("Attachment") then c:Destroy() end
 	end
 
 	local white = style.Highlight or Color3.fromRGB(255, 255, 255)

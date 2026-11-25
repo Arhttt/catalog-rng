@@ -40,11 +40,7 @@ function ViewportPreview.CreateAssetThumbnail(parent: Instance, assetId: number,
 	return img
 end
 
-function ViewportPreview.Create3DIcon(
-	parent: Instance,
-	kind: "Crate" | "Potion",
-	accentColor: Color3
-): ViewportFrame
+function ViewportPreview.Create3DIcon(parent: Instance, kind: "Crate" | "Potion", accentColor: Color3): ViewportFrame
 	local vp = Instance.new("ViewportFrame")
 	vp.Name = "Preview3D"
 	vp.Size = UDim2.new(0.78, 0, 0.54, 0)
@@ -153,7 +149,11 @@ function ViewportPreview.CreateAvatarPreview(parent: Instance, skin: SkinPreview
 		desc.HeadColor = skinCol
 		desc.LeftArmColor = skinCol
 		desc.RightArmColor = skinCol
-		if skin.SkinToneId and skin.SkinToneId ~= "ClassicNeutral" and CatalogItems.IsValidSkinTone(skin.SkinToneId) then
+		if
+			skin.SkinToneId
+			and skin.SkinToneId ~= "ClassicNeutral"
+			and CatalogItems.IsValidSkinTone(skin.SkinToneId)
+		then
 			desc.TorsoColor = skinCol
 			desc.LeftLegColor = skinCol
 			desc.RightLegColor = skinCol
@@ -204,13 +204,19 @@ function ViewportPreview.CreateAvatarPreview(parent: Instance, skin: SkinPreview
 
 		local sizeConn = vp:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateCamera)
 		local beganConn = vp.InputBegan:Connect(function(input: InputObject)
-			if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			if
+				input.UserInputType == Enum.UserInputType.MouseButton1
+				or input.UserInputType == Enum.UserInputType.Touch
+			then
 				dragging = true
 				lastMouseX = input.Position.X
 			end
 		end)
 		local endedConn = UserInputService.InputEnded:Connect(function(input: InputObject)
-			if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			if
+				input.UserInputType == Enum.UserInputType.MouseButton1
+				or input.UserInputType == Enum.UserInputType.Touch
+			then
 				dragging = false
 			end
 		end)

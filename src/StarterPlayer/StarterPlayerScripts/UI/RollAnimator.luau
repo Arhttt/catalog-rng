@@ -97,9 +97,7 @@ function RollAnimator.Play(
 	camBlur.Name = "CatalogRNG_SpinBlur"
 	camBlur.Size = 0
 	camBlur.Parent = Lighting
-	if not isMinimized then
-		TweenService:Create(camBlur, TweenInfo.new(0.28), { Size = 14 }):Play()
-	end
+	if not isMinimized then TweenService:Create(camBlur, TweenInfo.new(0.28), { Size = 14 }):Play() end
 
 	-- Fundo escuro cobrindo 100% da tela (incluindo topbar, sem borda nem modal!)
 	local overlay = Instance.new("TextButton")
@@ -141,7 +139,10 @@ function RollAnimator.Play(
 	local dragStartMouse = Vector3.zero
 	local dragStartPos = miniPanel.Position
 	miniPanel.InputBegan:Connect(function(input: InputObject)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		if
+			input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch
+		then
 			draggingMini = true
 			dragStartMouse = input.Position
 			dragStartPos = miniPanel.Position
@@ -150,7 +151,12 @@ function RollAnimator.Play(
 	end)
 	local dragChangedConn = UserInputService.InputChanged:Connect(function(input: InputObject)
 		if not draggingMini then return end
-		if input.UserInputType ~= Enum.UserInputType.MouseMovement and input.UserInputType ~= Enum.UserInputType.Touch then return end
+		if
+			input.UserInputType ~= Enum.UserInputType.MouseMovement
+			and input.UserInputType ~= Enum.UserInputType.Touch
+		then
+			return
+		end
 		local delta = input.Position - dragStartMouse
 		local viewSize = screenGui.AbsoluteSize
 		local panelSize = miniPanel.AbsoluteSize
@@ -164,7 +170,13 @@ function RollAnimator.Play(
 		savedMiniPos = nextPos
 	end)
 	local dragEndedConn = UserInputService.InputEnded:Connect(function(input: InputObject)
-		if draggingMini and (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) then
+		if
+			draggingMini
+			and (
+				input.UserInputType == Enum.UserInputType.MouseButton1
+				or input.UserInputType == Enum.UserInputType.Touch
+			)
+		then
 			draggingMini = false
 			miniStroke.Color = Color3.fromRGB(66, 76, 98)
 		end
@@ -189,7 +201,8 @@ function RollAnimator.Play(
 	miniTitle.BackgroundTransparency = 1
 	miniTitle.Font = Enum.Font.GothamBold
 	local batchPrefix = if rollCount > 1 then ("×" .. tostring(rollCount) .. " ") else ""
-	miniTitle.Text = (if autoOptions then ("AUTO " .. batchPrefix .. "• ") else ("GIRO " .. batchPrefix .. "• ")) .. shortCrateName
+	miniTitle.Text = (if autoOptions then ("AUTO " .. batchPrefix .. "• ") else ("GIRO " .. batchPrefix .. "• "))
+		.. shortCrateName
 	miniTitle.TextColor3 = if autoOptions then Color3.fromRGB(78, 228, 134) else UITheme.Colors.WarmGold
 	miniTitle.TextSize = 11
 	miniTitle.TextTruncate = Enum.TextTruncate.AtEnd
@@ -283,7 +296,10 @@ function RollAnimator.Play(
 	miniSubLbl.Position = UDim2.fromOffset(88, 84)
 	miniSubLbl.BackgroundTransparency = 1
 	miniSubLbl.Font = Enum.Font.GothamMedium
-	miniSubLbl.Text = "Pity " .. tostring(tonumber(result.PityCount) or 0) .. "/" .. tostring(EconomyConfig.PityThresholds.Legendary)
+	miniSubLbl.Text = "Pity "
+		.. tostring(tonumber(result.PityCount) or 0)
+		.. "/"
+		.. tostring(EconomyConfig.PityThresholds.Legendary)
 	miniSubLbl.TextColor3 = UITheme.Colors.TextMuted
 	miniSubLbl.TextSize = 11
 	miniSubLbl.TextXAlignment = Enum.TextXAlignment.Left
@@ -319,14 +335,16 @@ function RollAnimator.Play(
 		TweenService:Create(camBlur, TweenInfo.new(0.18), { Size = if minState then 0 else 14 }):Play()
 		if minState and revealed and (not autoOptions or autoStopped) then
 			task.delay(1.5, function()
-				if not finished and isMinimized then
-					closeOverlay()
-				end
+				if not finished and isMinimized then closeOverlay() end
 			end)
 		end
 	end
-	minimizeBtn.MouseButton1Click:Connect(function() applyMinimized(true) end)
-	expandBtn.MouseButton1Click:Connect(function() applyMinimized(false) end)
+	minimizeBtn.MouseButton1Click:Connect(function()
+		applyMinimized(true)
+	end)
+	expandBtn.MouseButton1Click:Connect(function()
+		applyMinimized(false)
+	end)
 
 	-- Blur radial cinematográfico ultra-suave perfeitamente alinhado ao centro do thumbnail (-36px com scale 1.2x)!
 	local winBackdropLayers: { Frame } = {}
@@ -404,7 +422,11 @@ function RollAnimator.Play(
 	newBadge.BackgroundTransparency = 1
 	newBadge.Font = Enum.Font.GothamBold
 	newBadge.Text = if isFragment
-		then string.format("◆ FRAGMENTO IMPOSSÍVEL (%d/%d) — FORJE NA ABA FORJA!", tonumber(result.FragmentCount) or 1, tonumber(result.FragmentsRequired) or 5)
+		then string.format(
+			"◆ FRAGMENTO IMPOSSÍVEL (%d/%d) — FORJE NA ABA FORJA!",
+			tonumber(result.FragmentCount) or 1,
+			tonumber(result.FragmentsRequired) or 5
+		)
 		elseif result.IsNew then "✨ NOVO NO CATÁLOGO!"
 		else ""
 	newBadge.TextColor3 = winColor
@@ -490,8 +512,12 @@ function RollAnimator.Play(
 	bottomInfo.AnchorPoint = Vector2.new(0.5, 1)
 	bottomInfo.BackgroundTransparency = 1
 	bottomInfo.Font = Enum.Font.GothamMedium
-	bottomInfo.Text = string.format("Roletando %s  •  Pity %d/%d",
-		EconomyConfig.Machines[machineId].DisplayName, math.max(0, pityNow - 1), pityMax)
+	bottomInfo.Text = string.format(
+		"Roletando %s  •  Pity %d/%d",
+		EconomyConfig.Machines[machineId].DisplayName,
+		math.max(0, pityNow - 1),
+		pityMax
+	)
 	bottomInfo.TextColor3 = Color3.fromRGB(168, 174, 190)
 	bottomInfo.TextSize = 15
 	bottomInfo.ZIndex = 98
@@ -549,9 +575,7 @@ function RollAnimator.Play(
 				miniTitle.Text = "GIRO • " .. shortCrateName
 				if revealed and isMinimized then
 					task.delay(0.6, function()
-						if not finished and isMinimized then
-							closeOverlay()
-						end
+						if not finished and isMinimized then closeOverlay() end
 					end)
 				end
 			end)
@@ -559,7 +583,8 @@ function RollAnimator.Play(
 	end
 
 	local vpWidth = math.max(360, screenGui.AbsoluteSize.X)
-	local exactCenterX = (vpWidth * 0.5) - ((StripBuilder.WINNER_INDEX - 1) * StripBuilder.CARD_STEP + StripBuilder.CARD_WIDTH * 0.5)
+	local exactCenterX = (vpWidth * 0.5)
+		- ((StripBuilder.WINNER_INDEX - 1) * StripBuilder.CARD_STEP + StripBuilder.CARD_WIDTH * 0.5)
 	local jitter = math.random(-math.floor(StripBuilder.CARD_WIDTH * 0.16), math.floor(StripBuilder.CARD_WIDTH * 0.16))
 	local targetX = exactCenterX + jitter
 	local startX = vpWidth * 0.5
@@ -597,9 +622,7 @@ function RollAnimator.Play(
 		TweenService:Create(botArrow, TweenInfo.new(0.25), { TextTransparency = 1 }):Play()
 
 		for _, card in ipairs(allCards) do
-			if card ~= winnerCard then
-				fadeOutSlot(card)
-			end
+			if card ~= winnerCard then fadeOutSlot(card) end
 		end
 
 		-- Aumenta suavemente o item vencedor e acende o blur da raridade ao fundo
@@ -607,7 +630,9 @@ function RollAnimator.Play(
 			local sc = Instance.new("UIScale")
 			sc.Scale = 1
 			sc.Parent = winnerCard
-			TweenService:Create(sc, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.2 }):Play()
+			TweenService
+				:Create(sc, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.2 })
+				:Play()
 		end
 		for idx, g in ipairs(winBackdropLayers) do
 			local targetT = 0.945 + (idx / #winBackdropLayers) * 0.042
@@ -616,9 +641,7 @@ function RollAnimator.Play(
 		if result.IsNew or isFragment then
 			TweenService:Create(newBadge, TweenInfo.new(0.3), { TextTransparency = 0 }):Play()
 		end
-		if multiStrip then
-			multiStrip.Visible = true
-		end
+		if multiStrip then multiStrip.Visible = true end
 
 		if isHighTier then
 			VFXHelper.Shake("Explosion")
@@ -631,26 +654,35 @@ function RollAnimator.Play(
 			flash.Parent = overlay
 			local tw = TweenService:Create(flash, TweenInfo.new(0.65), { BackgroundTransparency = 1 })
 			tw:Play()
-			tw.Completed:Connect(function() flash:Destroy() end)
+			tw.Completed:Connect(function()
+				flash:Destroy()
+			end)
 		end
 
 		-- Informações de Raridade, recompensa de repetido (Coins + Diamantes) e Pity bem limpas lá embaixo na tela!
 		local coinsAwarded = tonumber(result.CoinsAwarded) or 0
 		local diamondsAwarded = tonumber(result.DiamondsAwarded) or 0
 		local rewardParts: { string } = {}
-		if coinsAwarded > 0 then
-			table.insert(rewardParts, string.format("+%d Coins", coinsAwarded))
-		end
-		if diamondsAwarded > 0 then
-			table.insert(rewardParts, string.format("+◆%d Diamantes", diamondsAwarded))
-		end
+		if coinsAwarded > 0 then table.insert(rewardParts, string.format("+%d Coins", coinsAwarded)) end
+		if diamondsAwarded > 0 then table.insert(rewardParts, string.format("+◆%d Diamantes", diamondsAwarded)) end
 		local rewardText = if #rewardParts > 0
 			then table.concat(rewardParts, "  ")
-			elseif isFragment then string.format("Fragmento %d/%d", tonumber(result.FragmentCount) or 1, tonumber(result.FragmentsRequired) or 5)
+			elseif isFragment then string.format(
+				"Fragmento %d/%d",
+				tonumber(result.FragmentCount) or 1,
+				tonumber(result.FragmentsRequired) or 5
+			)
 			else "Item Novo!"
 		local batchTag = if rollCount > 1 then ("  •  ×" .. tostring(rollCount) .. " Giros") else ""
-		bottomInfo.Text = string.format("[%s • 1/%d]  •  %s%s  •  Pity %d/%d",
-			winLabel, winDenom, rewardText, batchTag, pityNow, pityMax)
+		bottomInfo.Text = string.format(
+			"[%s • 1/%d]  •  %s%s  •  Pity %d/%d",
+			winLabel,
+			winDenom,
+			rewardText,
+			batchTag,
+			pityNow,
+			pityMax
+		)
 		bottomInfo.TextColor3 = Color3.fromRGB(238, 242, 250)
 		-- Atualiza o mini card do canto superior direito com o item vencedor
 		miniThumb.Image = "rbxthumb://type=Asset&id=" .. tostring(tonumber(result.AssetId) or 0) .. "&w=150&h=150"
@@ -659,28 +691,31 @@ function RollAnimator.Play(
 		miniItemName.Text = tostring(result.DisplayName)
 		miniRarityLbl.Text = string.format("%s • 1/%d", winLabel, winDenom)
 		miniRarityLbl.TextColor3 = winColor
-		miniSubLbl.Text = if #rewardParts > 0 then table.concat(rewardParts, "  ") elseif isFragment then rewardText else "✨ Item Novo!"
+		miniSubLbl.Text = if #rewardParts > 0
+			then table.concat(rewardParts, "  ")
+			elseif isFragment then rewardText
+			else "✨ Item Novo!"
 		miniSubLbl.TextColor3 = if diamondsAwarded > 0
 			then Color3.fromRGB(108, 228, 255)
 			elseif coinsAwarded > 0 then UITheme.Colors.Gold
 			else UITheme.Colors.EquippedGreen
 
 		if autoOptions and not autoStopped then
-			hintLbl.Text = "Auto Roll (" .. EconomyConfig.Machines[machineId].DisplayName .. ") • Próximo giro em instantes..."
-			local autoDelay = if isHighTier then math.max(autoOptions.AutoCloseDelay, 2.2) else autoOptions.AutoCloseDelay
+			hintLbl.Text = "Auto Roll ("
+				.. EconomyConfig.Machines[machineId].DisplayName
+				.. ") • Próximo giro em instantes..."
+			local autoDelay = if isHighTier
+				then math.max(autoOptions.AutoCloseDelay, 2.2)
+				else autoOptions.AutoCloseDelay
 			task.delay(autoDelay, function()
-				if not finished and not autoStopped then
-					closeOverlay()
-				end
+				if not finished and not autoStopped then closeOverlay() end
 			end)
 		else
 			hintLbl.Text = "Clique em qualquer lugar ou pressione [Space] para continuar"
 			-- Se estiver minimizado em giro manual, fecha sozinho após exibir o resultado
 			if isMinimized then
 				task.delay(2.0, function()
-					if not finished and isMinimized then
-						closeOverlay()
-					end
+					if not finished and isMinimized then closeOverlay() end
 				end)
 			end
 		end
@@ -696,7 +731,12 @@ function RollAnimator.Play(
 			return
 		end
 		if gp then return end
-		if input.KeyCode == Enum.KeyCode.Space or input.KeyCode == Enum.KeyCode.Return or input.KeyCode == Enum.KeyCode.Q or input.KeyCode == Enum.KeyCode.Backspace then
+		if
+			input.KeyCode == Enum.KeyCode.Space
+			or input.KeyCode == Enum.KeyCode.Return
+			or input.KeyCode == Enum.KeyCode.Q
+			or input.KeyCode == Enum.KeyCode.Backspace
+		then
 			closeOverlay()
 		end
 	end)
@@ -724,9 +764,7 @@ function RollAnimator.Play(
 				local img = slotCard:FindFirstChildWhichIsA("ImageLabel", true)
 				if img then miniThumb.Image = img.Image end
 				local nameLbl = slotCard:FindFirstChild("ItemName", true)
-				if nameLbl and nameLbl:IsA("TextLabel") then
-					miniItemName.Text = nameLbl.Text
-				end
+				if nameLbl and nameLbl:IsA("TextLabel") then miniItemName.Text = nameLbl.Text end
 				local rarLbl = slotCard:FindFirstChild("ItemRarity", true)
 				if rarLbl and rarLbl:IsA("TextLabel") then
 					miniRarityLbl.Text = rarLbl.Text

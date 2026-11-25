@@ -1,7 +1,7 @@
 # CATALOG RNG — MASTER DESIGN DOCUMENT
-> **Versão:** 1.0  
+> **Versão:** 1.1 (Alinhado ao Rig R6)  
 > **Última atualização:** Novembro 2026  
-> **Leia este arquivo ANTES de qualquer outro.** Ele é a fonte de verdade do projeto para toda IA ou desenvolvedor.
+> **Nota de Escopo:** Este documento define a **visão de Game Design**. Para arquitetura técnica atualizada, números exatos de economia e estado vivo do código, consulte [`PROJECT_STATE.md`](../PROJECT_STATE.md), [`ARCHITECTURE.md`](../ARCHITECTURE.md) e `src/ReplicatedStorage/Config/`.
 
 ---
 
@@ -15,7 +15,7 @@
 | [§4 Sistema de Inventário](#4-sistema-de-inventário) | Cosméticos e Gears — separados |
 | [§5 Customizador](#5-customizador-de-skins) | Provador de avatar |
 | [§6 Área de Batalha](#6-área-de-batalha-pvp) | Combate tático, matchmaking livre |
-| [§7 Sistema de Combate](#7-sistema-de-combate-tático-r15) | Mecânicas detalhadas (R15) |
+| [§7 Sistema de Combate](#7-sistema-de-combate-tático-r6) | Mecânicas detalhadas (R6) |
 | [§8 Economia](#8-economia-do-jogo) | Moedas, Pity, Poções de Sorte |
 | [§9 Arquitetura Técnica](#9-arquitetura-técnica) | Pastas, módulos, fluxo C/S |
 | [§10 Regras de IA](#10-regras-para-ia--desenvolvimento) | Anti-alucinação, token economy |
@@ -249,7 +249,7 @@ end
 
 ---
 
-## 7. Sistema de Combate Tático (R15)
+## 7. Sistema de Combate Tático (R6)
 
 ### 7.1 Mecânicas Centrais
 
@@ -466,5 +466,5 @@ Implemente nesta ordem. Não pule etapas:
 
 ---
 
-*Este documento é a fonte única de verdade do projeto Catalog RNG.*
-*Em caso de conflito entre este documento e qualquer outro arquivo, este prevalece.*
+*Este documento define a visão de Game Design do Catalog RNG.*
+*Em caso de divergência técnica com o código, prevalecem `PROJECT_STATE.md`, `ARCHITECTURE.md` e `src/ReplicatedStorage/Config/`.*

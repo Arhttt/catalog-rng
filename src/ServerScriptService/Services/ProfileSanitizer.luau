@@ -12,17 +12,13 @@ local SkillTreeConfig = require(ReplicatedStorage.Config.SkillTreeConfig)
 local ProfileSanitizer = {}
 
 local function sanitizeNonNegativeInt(val: unknown, fallback: number): number
-	if type(val) ~= "number" or val ~= val or val == math.huge or val == -math.huge then
-		return fallback
-	end
+	if type(val) ~= "number" or val ~= val or val == math.huge or val == -math.huge then return fallback end
 	return math.max(0, math.floor(val))
 end
 
 function ProfileSanitizer.Repair(data: any, nowServerTime: number): { string }
 	local notes: { string } = {}
-	if type(data) ~= "table" then
-		return notes
-	end
+	if type(data) ~= "table" then return notes end
 
 	-- Sanitiza moedas e contadores
 	local fixedCoins = sanitizeNonNegativeInt(data.Coins, EconomyConfig.StartingCoins)
@@ -35,9 +31,7 @@ function ProfileSanitizer.Repair(data: any, nowServerTime: number): { string }
 	data.Kills = sanitizeNonNegativeInt(data.Kills, 0)
 	data.Deaths = sanitizeNonNegativeInt(data.Deaths, 0)
 
-	if type(data.ShowGearInLobby) ~= "boolean" then
-		data.ShowGearInLobby = true
-	end
+	if type(data.ShowGearInLobby) ~= "boolean" then data.ShowGearInLobby = true end
 
 	if type(data.SkillTree) ~= "table" then
 		data.SkillTree = { RollSpeed = 0, Luck = 0, MultiRoll = 0 }
@@ -61,15 +55,17 @@ function ProfileSanitizer.Repair(data: any, nowServerTime: number): { string }
 		end
 	end
 
-	if type(data.LuckMultiplier) ~= "number" or data.LuckMultiplier < 1 or data.LuckMultiplier ~= data.LuckMultiplier then
+	if
+		type(data.LuckMultiplier) ~= "number"
+		or data.LuckMultiplier < 1
+		or data.LuckMultiplier ~= data.LuckMultiplier
+	then
 		table.insert(notes, "repaired LuckMultiplier")
 		data.LuckMultiplier = 1
 	end
 
 	-- Garante os 5 compartimentos de Cosméticos e atualiza AssetIds de itens migrados
-	if type(data.Cosmetics) ~= "table" then
-		data.Cosmetics = {}
-	end
+	if type(data.Cosmetics) ~= "table" then data.Cosmetics = {} end
 	for _, bucketName in ipairs({ "Hairs", "Hats", "Faces", "Shirts", "Pants", "Accessories" }) do
 		if type(data.Cosmetics[bucketName]) ~= "table" then
 			data.Cosmetics[bucketName] = {}
@@ -96,15 +92,9 @@ function ProfileSanitizer.Repair(data: any, nowServerTime: number): { string }
 			end
 		end
 	end
-	if type(data.TotalRolls) ~= "table" then
-		data.TotalRolls = {}
-	end
-	if type(data.PityCounters) ~= "table" then
-		data.PityCounters = {}
-	end
-	if type(data.SavedSkins) ~= "table" then
-		data.SavedSkins = {}
-	end
+	if type(data.TotalRolls) ~= "table" then data.TotalRolls = {} end
+	if type(data.PityCounters) ~= "table" then data.PityCounters = {} end
+	if type(data.SavedSkins) ~= "table" then data.SavedSkins = {} end
 	if type(data.OwnedPotions) ~= "table" then
 		data.OwnedPotions = {}
 	else
@@ -124,7 +114,8 @@ function ProfileSanitizer.Repair(data: any, nowServerTime: number): { string }
 			p.ExpiresAt = nowServerTime + math.min(math.floor(p.RemainingSeconds), 86400)
 			p.RemainingSeconds = nil
 		end
-		if type(p) ~= "table"
+		if
+			type(p) ~= "table"
 			or type(p.ExpiresAt) ~= "number"
 			or p.ExpiresAt <= nowServerTime
 			or p.ExpiresAt > nowServerTime + 86400

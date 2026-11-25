@@ -33,23 +33,23 @@ type GradeTier = {
 }
 
 local GRADE_TIERS: { GradeTier } = {
-	{ Grade = "F-", MinScore = 0,    Color = Color3.fromRGB(130, 134, 146) },
-	{ Grade = "F",  MinScore = 15,   Color = Color3.fromRGB(148, 152, 166) },
-	{ Grade = "F+", MinScore = 35,   Color = Color3.fromRGB(165, 170, 184) },
-	{ Grade = "D-", MinScore = 60,   Color = Color3.fromRGB(115, 200, 125) },
-	{ Grade = "D",  MinScore = 95,   Color = Color3.fromRGB(100, 220, 115) },
-	{ Grade = "D+", MinScore = 135,  Color = Color3.fromRGB(80, 235, 140) },
-	{ Grade = "C-", MinScore = 185,  Color = Color3.fromRGB(95, 175, 255) },
-	{ Grade = "C",  MinScore = 245,  Color = Color3.fromRGB(70, 150, 255) },
-	{ Grade = "C+", MinScore = 320,  Color = Color3.fromRGB(85, 210, 255) },
-	{ Grade = "B-", MinScore = 420,  Color = Color3.fromRGB(165, 95, 255) },
-	{ Grade = "B",  MinScore = 540,  Color = Color3.fromRGB(185, 75, 255) },
-	{ Grade = "B+", MinScore = 700,  Color = Color3.fromRGB(220, 85, 255) },
-	{ Grade = "A-", MinScore = 920,  Color = Color3.fromRGB(255, 170, 45) },
-	{ Grade = "A",  MinScore = 1200, Color = Color3.fromRGB(255, 198, 40) },
+	{ Grade = "F-", MinScore = 0, Color = Color3.fromRGB(130, 134, 146) },
+	{ Grade = "F", MinScore = 15, Color = Color3.fromRGB(148, 152, 166) },
+	{ Grade = "F+", MinScore = 35, Color = Color3.fromRGB(165, 170, 184) },
+	{ Grade = "D-", MinScore = 60, Color = Color3.fromRGB(115, 200, 125) },
+	{ Grade = "D", MinScore = 95, Color = Color3.fromRGB(100, 220, 115) },
+	{ Grade = "D+", MinScore = 135, Color = Color3.fromRGB(80, 235, 140) },
+	{ Grade = "C-", MinScore = 185, Color = Color3.fromRGB(95, 175, 255) },
+	{ Grade = "C", MinScore = 245, Color = Color3.fromRGB(70, 150, 255) },
+	{ Grade = "C+", MinScore = 320, Color = Color3.fromRGB(85, 210, 255) },
+	{ Grade = "B-", MinScore = 420, Color = Color3.fromRGB(165, 95, 255) },
+	{ Grade = "B", MinScore = 540, Color = Color3.fromRGB(185, 75, 255) },
+	{ Grade = "B+", MinScore = 700, Color = Color3.fromRGB(220, 85, 255) },
+	{ Grade = "A-", MinScore = 920, Color = Color3.fromRGB(255, 170, 45) },
+	{ Grade = "A", MinScore = 1200, Color = Color3.fromRGB(255, 198, 40) },
 	{ Grade = "A+", MinScore = 1580, Color = Color3.fromRGB(255, 228, 75) },
 	{ Grade = "S-", MinScore = 2100, Color = Color3.fromRGB(255, 75, 105) },
-	{ Grade = "S",  MinScore = 2900, Color = Color3.fromRGB(0, 245, 240) },
+	{ Grade = "S", MinScore = 2900, Color = Color3.fromRGB(0, 245, 240) },
 	{ Grade = "S+", MinScore = 4000, Color = Color3.fromRGB(255, 40, 140) },
 }
 
@@ -59,13 +59,9 @@ for _, item in ipairs(CatalogItems.GetAllItems()) do
 end
 
 local function scoreAsset(assetId: unknown): number
-	if type(assetId) ~= "number" or assetId <= 0 then
-		return 0
-	end
+	if type(assetId) ~= "number" or assetId <= 0 then return 0 end
 	local rarity = assetIdToRarity[assetId]
-	if not rarity then
-		return 0
-	end
+	if not rarity then return 0 end
 	return RARITY_POINTS[rarity] or 0
 end
 

@@ -17,9 +17,7 @@ export type CrateKind = "Cosmetics" | "Gears" | "Special"
 
 local function getTemplatesFolder(): Folder
 	local existing = ReplicatedStorage:FindFirstChild("CrateTemplates")
-	if existing and existing:IsA("Folder") then
-		return existing
-	end
+	if existing and existing:IsA("Folder") then return existing end
 	local folder = Instance.new("Folder")
 	folder.Name = "CrateTemplates"
 	folder.Parent = ReplicatedStorage
@@ -39,9 +37,7 @@ end
 function GachaCrateModels.Build(parent: Instance, cf: CFrame, kind: CrateKind): Part
 	local templatesFolder = getTemplatesFolder()
 	local oldTemplate = templatesFolder:FindFirstChild(kind)
-	if oldTemplate then
-		oldTemplate:Destroy()
-	end
+	if oldTemplate then oldTemplate:Destroy() end
 
 	local templateModel = Instance.new("Model")
 	templateModel.Name = kind
@@ -53,15 +49,24 @@ function GachaCrateModels.Build(parent: Instance, cf: CFrame, kind: CrateKind): 
 end
 
 local CRATE_PREFIXES = {
-	"Crate", "Chest", "CornerArmor", "NeonCorner", "LipCap", "Interior",
-	"LidNeonEdge", "UGCBadge", "Roblox", "Limited", "Domino", "Pip", "CatalogProp_",
+	"Crate",
+	"Chest",
+	"CornerArmor",
+	"NeonCorner",
+	"LipCap",
+	"Interior",
+	"LidNeonEdge",
+	"UGCBadge",
+	"Roblox",
+	"Limited",
+	"Domino",
+	"Pip",
+	"CatalogProp_",
 }
 
 local function isCrateChild(name: string): boolean
 	for _, prefix in ipairs(CRATE_PREFIXES) do
-		if string.sub(name, 1, #prefix) == prefix then
-			return true
-		end
+		if string.sub(name, 1, #prefix) == prefix then return true end
 	end
 	return false
 end
@@ -74,9 +79,7 @@ function GachaCrateModels.EnsureTemplates()
 	local altar = if hub then hub:FindFirstChild("GachaAltar") else nil
 
 	for _, kind in ipairs({ "Cosmetics", "Gears", "Special" } :: { CrateKind }) do
-		if templatesFolder:FindFirstChild(kind) then
-			continue
-		end
+		if templatesFolder:FindFirstChild(kind) then continue end
 
 		local shrine = if altar then altar:FindFirstChild(kind .. "Shrine") else nil
 		local anchor = if shrine then shrine:FindFirstChild("ChestBodyAnchor") else nil
@@ -90,13 +93,16 @@ function GachaCrateModels.EnsureTemplates()
 				if isCrateChild(child.Name) then
 					local copy = child:Clone()
 					for _, desc in ipairs(copy:GetDescendants()) do
-						if desc:IsA("ProximityPrompt") or desc:IsA("BillboardGui") or desc:IsA("Light") or desc:IsA("BaseScript") then
+						if
+							desc:IsA("ProximityPrompt")
+							or desc:IsA("BillboardGui")
+							or desc:IsA("Light")
+							or desc:IsA("BaseScript")
+						then
 							desc:Destroy()
 						end
 					end
-					if child == anchor and copy:IsA("BasePart") then
-						anchorClone = copy
-					end
+					if child == anchor and copy:IsA("BasePart") then anchorClone = copy end
 					copy.Parent = tpl
 				end
 			end

@@ -44,9 +44,9 @@ Este documento estabelece as regras e padrões de arquitetura para qualquer Inte
 
 1. **Blender-First & Staging Gate Obrigatório:**
    - **Proibido criar Hero Assets, armas novas ou baús empilhando dezenas de `Part`s (`estilo 2018`).** Construções de produção devem ser modeladas no **Blender**, com PBR bakeado (`SurfaceAppearance`: `_Color`, `_Normal` OpenGL `+Y`, `_Roughness`, `_Metalness`) e exportadas via `assets/scripts/blender_export_roblox.py` (`global_scale = 0.01`, `-Z` forward, `+Y` up).
-   - **Preview Obrigatório (`docs/skills/blender/blender-preview.md`):** Antes de exportar `.fbx`, gere a pré-visualização em `assets/previews/` (`blender_preview.py`) ao lado do boneco R15 + wireframe + Face Orientation e aguarde aprovação visual.
-   - Roupas e armaduras devem respeitar a malha R15 e **Layered Clothing** (`InnerCage`, `OuterCage`).
-   - Armas heroicas (`gears`) devem conter `Handle`, `BladeBasePoint`, `BladeTipPoint`, `MuzzlePoint` e attachments `DmgPoint_1..N` para suporte progressivo ao `RaycastHitbox` (`CombatService` ainda aceita `GetPartBoundsInBox` como fallback legado).
+   - **Preview Obrigatório (`docs/skills/blender/blender-preview.md`):** Antes de exportar `.fbx`, gere a pré-visualização em `assets/previews/` (`blender_preview.py`) ao lado do boneco **R6** + wireframe + Face Orientation e aguarde aprovação visual.
+   - Roupas e acessórios devem respeitar o rig **R6** oficial do projeto (sem Layered Clothing R15).
+   - Armas heroicas (`gears`) devem conter `Handle`, `BladeBase`, `BladeTip`, `MuzzlePoint` (e `StaffTip`/`ShieldFace` quando aplicável). O combate atual usa detecção espacial server-side (`GetPartBoundsInBox`) em `CombatService.luau`.
 
 2. **Animações Autorais, Hitstop & Câmera:**
    - Novos ataques, skills, baús e cutscenes devem usar **`AnimationTrack` exportada do Blender** (curvas Bézier no Graph Editor com *anticipation*, *overshoot* e *follow-through*) + **Keyframe Markers** (`Windup`, `HitStart`, `VFX`, `SFX`, `Hitstop`, `HitEnd`), mantendo `CombatAnimPoses.luau` apenas como fallback legado.

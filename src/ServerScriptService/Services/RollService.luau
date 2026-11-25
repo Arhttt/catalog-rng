@@ -56,6 +56,7 @@ export type RollOutcomePayload = {
 
 local rng = Random.new()
 local lastRollClock: { [Player]: number } = {}
+local inFlightRoll: { [Player]: boolean } = {}
 local diamondRng = Random.new()
 
 local RollService = {}
@@ -71,30 +72,27 @@ local function determinePityRarity(pityCount: number): string?
 	return nil
 end
 
-local function isBetterPick(candRank: number, candFrag: boolean, candNew: boolean, bestRank: number, bestFrag: boolean, bestNew: boolean): boolean
-	if candRank ~= bestRank then
-		return candRank > bestRank
-	end
-	if candFrag ~= bestFrag then
-		return candFrag
-	end
+local function isBetterPick(
+	candRank: number,
+	candFrag: boolean,
+	candNew: boolean,
+	bestRank: number,
+	bestFrag: boolean,
+	bestNew: boolean
+): boolean
+	if candRank ~= bestRank then return candRank > bestRank end
+	if candFrag ~= bestFrag then return candFrag end
 	return candNew and not bestNew
 end
 
-local function executeRoll(player: Player, machineIdRaw: unknown): RollOutcomePayload
-	if type(machineIdRaw) ~= "string" then
-		return { Success = false, Error = "Máquina inválida." }
-	end
+local function executeRollInternal(player: Player, machineIdRaw: unknown): RollOutcomePayload
+	if type(machineIdRaw) ~= "string" then return { Success = false, Error = "Máquina inválida." } end
 
 	local machine = EconomyConfig.Machines[machineIdRaw :: EconomyConfig.MachineId]
-	if not machine then
-		return { Success = false, Error = "Máquina desconhecida." }
-	end
+	if not machine then return { Success = false, Error = "Máquina desconhecida." } end
 
 	local inv = ProfileDataService.GetInventory(player)
-	if not inv then
-		return { Success = false, Error = "Perfil ainda não carregado." }
-	end
+	if not inv then return { Success = false, Error = "Perfil ainda não carregado." } end
 
 	local cooldown = SkillTreeConfig.GetRollCooldown(inv.SkillTree)
 	local now = os.clock()
@@ -104,9 +102,7 @@ local function executeRoll(player: Player, machineIdRaw: unknown): RollOutcomePa
 	lastRollClock[player] = now
 
 	local pool = LootPoolBuilder.BuildPool(machine.Id)
-	if #pool == 0 then
-		return { Success = false, Error = "Pool de itens vazio." }
-	end
+	if #pool == 0 then return { Success = false, Error = "Pool de itens vazio." } end
 
 	local desiredCount = SkillTreeConfig.GetRollCount(inv.SkillTree)
 	local actualCount = desiredCount
@@ -149,20 +145,14 @@ local function executeRoll(player: Player, machineIdRaw: unknown): RollOutcomePa
 
 		local weighted = LootPoolBuilder.ToWeightedOutcomes(activePool, luck)
 		local picked = EconomyConfig.PickWeighted(weighted, rng:NextNumber())
-		if not picked then
-			continue
-		end
+		if not picked then continue end
 
 		local winner = lookup[picked.Id]
-		if not winner then
-			continue
-		end
+		if not winner then continue end
 
 		inv.TotalRolls[machine.Id] = (inv.TotalRolls[machine.Id] or 0) + 1
 		local rank = EconomyConfig.RarityOrder[winner.Rarity] or 1
-		if rank >= EconomyConfig.RarityOrder.Legendary then
-			inv.PityCounters[machine.Id] = 0
-		end
+		if rank >= EconomyConfig.RarityOrder.Legendary then inv.PityCounters[machine.Id] = 0 end
 
 		local isNew = false
 		local isFragment = false
@@ -242,16 +232,12 @@ local function executeRoll(player: Player, machineIdRaw: unknown): RollOutcomePa
 	end
 
 	if not bestCandidate then
-		if machine.Cost > 0 then
-			ProfileDataService.AddCoins(player, machine.Cost * actualCount)
-		end
+		if machine.Cost > 0 then ProfileDataService.AddCoins(player, machine.Cost * actualCount) end
 		return { Success = false, Error = "Erro interno no sorteio." }
 	end
 
 	ProfileDataService.NotifyClient(player)
-	if autoEquippedNewGear then
-		CustomizerService.EmitGearChanged(player, autoEquippedNewGear)
-	end
+	if autoEquippedNewGear then CustomizerService.EmitGearChanged(player, autoEquippedNewGear) end
 
 	for _, ann in ipairs(pendingAnnounces) do
 		RemotesRegistry.Get().Roll.RollAnnounce:FireAllClients({
@@ -288,9 +274,7 @@ local function executeRoll(player: Player, machineIdRaw: unknown): RollOutcomePa
 end
 
 local function handleBuyPotion(player: Player, potionIdRaw: unknown): { Success: boolean, Error: string? }
-	if type(potionIdRaw) ~= "string" then
-		return { Success = false, Error = "Poção inválida." }
-	end
+	if type(potionIdRaw) ~= "string" then return { Success = false, Error = "Poção inválida." } end
 	local potion = EconomyConfig.Potions[potionIdRaw]
 	if not potion or potion.DiamondCost ~= nil or potion.Cost <= 0 then
 		return { Success = false, Error = "Esta poção só pode ser obtida na Loja de Diamantes." }
@@ -307,21 +291,13 @@ local function handleBuyPotion(player: Player, potionIdRaw: unknown): { Success:
 end
 
 local function handleUsePotion(player: Player, potionIdRaw: unknown): { Success: boolean, Error: string? }
-	if type(potionIdRaw) ~= "string" then
-		return { Success = false, Error = "Poção inválida." }
-	end
+	if type(potionIdRaw) ~= "string" then return { Success = false, Error = "Poção inválida." } end
 	local potion = EconomyConfig.Potions[potionIdRaw]
-	if not potion then
-		return { Success = false, Error = "Poção não encontrada." }
-	end
+	if not potion then return { Success = false, Error = "Poção não encontrada." } end
 	local inv = ProfileDataService.GetInventory(player)
-	if not inv then
-		return { Success = false, Error = "Perfil não carregado." }
-	end
+	if not inv then return { Success = false, Error = "Perfil não carregado." } end
 	local owned = inv.OwnedPotions[potion.Id] or 0
-	if owned < 1 then
-		return { Success = false, Error = "Você não possui esta poção no inventário." }
-	end
+	if owned < 1 then return { Success = false, Error = "Você não possui esta poção no inventário." } end
 
 	if owned == 1 then
 		inv.OwnedPotions[potion.Id] = nil
@@ -343,7 +319,10 @@ local function handleUsePotion(player: Player, potionIdRaw: unknown): { Success:
 	return { Success = true }
 end
 
-local function handleUpgradeSkill(player: Player, branchIdRaw: unknown): { Success: boolean, Error: string?, Branch: string?, NewLevel: number? }
+local function handleUpgradeSkill(
+	player: Player,
+	branchIdRaw: unknown
+): { Success: boolean, Error: string?, Branch: string?, NewLevel: number? }
 	if type(branchIdRaw) ~= "string" or SkillTreeConfig.ById[branchIdRaw] == nil then
 		return { Success = false, Error = "Habilidade inválida." }
 	end
@@ -364,17 +343,11 @@ local function handleUpgradeSkill(player: Player, branchIdRaw: unknown): { Succe
 		end
 	end
 	local inv = ProfileDataService.GetInventory(player)
-	if not inv then
-		return { Success = false, Error = "Perfil não carregado." }
-	end
-	if type(inv.SkillTree) ~= "table" then
-		inv.SkillTree = { RollSpeed = 0, Luck = 0, MultiRoll = 0 }
-	end
+	if not inv then return { Success = false, Error = "Perfil não carregado." } end
+	if type(inv.SkillTree) ~= "table" then inv.SkillTree = { RollSpeed = 0, Luck = 0, MultiRoll = 0 } end
 
 	local nextTier = SkillTreeConfig.GetNextTier(inv.SkillTree, branchId)
-	if not nextTier then
-		return { Success = false, Error = "Esta habilidade já está no nível máximo!" }
-	end
+	if not nextTier then return { Success = false, Error = "Esta habilidade já está no nível máximo!" } end
 
 	if not ProfileDataService.DeductDiamonds(player, nextTier.Cost) then
 		return { Success = false, Error = "Diamantes insuficientes (" .. tostring(nextTier.Cost) .. " necessários)." }
@@ -385,14 +358,13 @@ local function handleUpgradeSkill(player: Player, branchIdRaw: unknown): { Succe
 	return { Success = true, Branch = branchId, NewLevel = nextTier.Level }
 end
 
-local function handleCraftImpossible(player: Player, itemIdRaw: unknown): { Success: boolean, Error: string?, DisplayName: string? }
-	if type(itemIdRaw) ~= "string" then
-		return { Success = false, Error = "Item inválido." }
-	end
+local function handleCraftImpossible(
+	player: Player,
+	itemIdRaw: unknown
+): { Success: boolean, Error: string?, DisplayName: string? }
+	if type(itemIdRaw) ~= "string" then return { Success = false, Error = "Item inválido." } end
 	local inv = ProfileDataService.GetInventory(player)
-	if not inv then
-		return { Success = false, Error = "Perfil não carregado." }
-	end
+	if not inv then return { Success = false, Error = "Perfil não carregado." } end
 
 	local cosItem = CatalogItems.Items[itemIdRaw]
 	local gearItem = WeaponsData.Items[itemIdRaw]
@@ -418,9 +390,7 @@ local function handleCraftImpossible(player: Player, itemIdRaw: unknown): { Succ
 	local owned = if isCosmetic
 		then ProfileDataService.HasCosmeticById(player, itemIdRaw)
 		else ProfileDataService.HasGear(player, itemIdRaw)
-	if owned then
-		return { Success = false, Error = "Você já forjou este item!" }
-	end
+	if owned then return { Success = false, Error = "Você já forjou este item!" } end
 
 	local req = EconomyConfig.ImpossibleFragmentsRequired
 	local curFrags = if type(inv.Fragments) == "table" then (inv.Fragments[itemIdRaw] or 0) else 0
@@ -452,18 +422,15 @@ local function handleCraftImpossible(player: Player, itemIdRaw: unknown): { Succ
 	return { Success = true, DisplayName = displayName }
 end
 
-local function handleBuyDiamondItem(player: Player, shopIdRaw: unknown): { Success: boolean, Error: string?, Message: string? }
-	if type(shopIdRaw) ~= "string" then
-		return { Success = false, Error = "Oferta inválida." }
-	end
+local function handleBuyDiamondItem(
+	player: Player,
+	shopIdRaw: unknown
+): { Success: boolean, Error: string?, Message: string? }
+	if type(shopIdRaw) ~= "string" then return { Success = false, Error = "Oferta inválida." } end
 	local shopItem = EconomyConfig.DiamondShopById[shopIdRaw]
-	if not shopItem then
-		return { Success = false, Error = "Oferta não encontrada." }
-	end
+	if not shopItem then return { Success = false, Error = "Oferta não encontrada." } end
 	local inv = ProfileDataService.GetInventory(player)
-	if not inv then
-		return { Success = false, Error = "Perfil não carregado." }
-	end
+	if not inv then return { Success = false, Error = "Perfil não carregado." } end
 
 	if shopItem.Kind == "RandomFragment" then
 		local unownedIds: { { Id: string, Name: string } } = {}
@@ -477,21 +444,25 @@ local function handleBuyDiamondItem(player: Player, shopIdRaw: unknown): { Succe
 				table.insert(unownedIds, { Id = w.Id, Name = w.DisplayName })
 			end
 		end
-		if #unownedIds == 0 then
-			return { Success = false, Error = "Você já forjou todos os itens Impossíveis!" }
-		end
+		if #unownedIds == 0 then return { Success = false, Error = "Você já forjou todos os itens Impossíveis!" } end
 		if not ProfileDataService.DeductDiamonds(player, shopItem.DiamondCost) then
 			return { Success = false, Error = "Diamantes insuficientes!" }
 		end
 		local chosen = unownedIds[diamondRng:NextInteger(1, #unownedIds)]
 		local totalFrags = ProfileDataService.AddFragment(player, chosen.Id, 1)
 		ProfileDataService.NotifyClient(player)
-		return { Success = true, Message = string.format("+1 Fragmento de %s (%d/%d)!", chosen.Name, totalFrags, EconomyConfig.ImpossibleFragmentsRequired) }
+		return {
+			Success = true,
+			Message = string.format(
+				"+1 Fragmento de %s (%d/%d)!",
+				chosen.Name,
+				totalFrags,
+				EconomyConfig.ImpossibleFragmentsRequired
+			),
+		}
 	elseif shopItem.Kind == "Potion" then
 		local potionId = tostring(shopItem.Value)
-		if not EconomyConfig.Potions[potionId] then
-			return { Success = false, Error = "Poção inválida." }
-		end
+		if not EconomyConfig.Potions[potionId] then return { Success = false, Error = "Poção inválida." } end
 		if not ProfileDataService.DeductDiamonds(player, shopItem.DiamondCost) then
 			return { Success = false, Error = "Diamantes insuficientes!" }
 		end
@@ -500,9 +471,7 @@ local function handleBuyDiamondItem(player: Player, shopIdRaw: unknown): { Succe
 		return { Success = true, Message = "Poção guardada na aba Itens: " .. shopItem.DisplayName }
 	elseif shopItem.Kind == "Coins" then
 		local coins = tonumber(shopItem.Value) or 0
-		if coins <= 0 then
-			return { Success = false, Error = "Valor inválido." }
-		end
+		if coins <= 0 then return { Success = false, Error = "Valor inválido." } end
 		if not ProfileDataService.DeductDiamonds(player, shopItem.DiamondCost) then
 			return { Success = false, Error = "Diamantes insuficientes!" }
 		end
@@ -512,6 +481,18 @@ local function handleBuyDiamondItem(player: Player, shopIdRaw: unknown): { Succe
 	end
 
 	return { Success = false, Error = "Tipo de oferta desconhecido." }
+end
+
+local function executeRoll(player: Player, machineIdRaw: unknown): RollOutcomePayload
+	if inFlightRoll[player] then return { Success = false, Error = "Giro já em andamento." } end
+	inFlightRoll[player] = true
+	local ok, result = pcall(executeRollInternal, player, machineIdRaw)
+	inFlightRoll[player] = nil
+	if not ok then
+		warn("[RollService] Erro em executeRoll para", player.Name, result)
+		return { Success = false, Error = "Erro interno no sorteio." }
+	end
+	return result
 end
 
 function RollService.Init()
@@ -525,6 +506,7 @@ function RollService.Init()
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		lastRollClock[player] = nil
+		inFlightRoll[player] = nil
 	end)
 end
 

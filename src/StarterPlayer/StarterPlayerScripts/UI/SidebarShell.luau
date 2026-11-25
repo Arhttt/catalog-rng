@@ -35,11 +35,11 @@ local COMPACT_BREAKPOINT_X = 720
 local ACCENT_BLUE = Color3.fromRGB(88, 174, 255)
 
 local TAB_DEFS: { { Id: TabId, Label: string, Header: string } } = {
-	{ Id = "Gears",     Label = "Gears",      Header = "Inventário — Gears de Arena" },
+	{ Id = "Gears", Label = "Gears", Header = "Inventário — Gears de Arena" },
 	{ Id = "Cosmetics", Label = "Cosméticos", Header = "Inventário — Cosméticos" },
-	{ Id = "Items",     Label = "Itens",      Header = "Inventário — Itens & Poções" },
-	{ Id = "Skins",     Label = "Skins",      Header = "Selecionar Skin Salva" },
-	{ Id = "Potions",   Label = "Poções",     Header = "Loja de Poções de Sorte" },
+	{ Id = "Items", Label = "Itens", Header = "Inventário — Itens & Poções" },
+	{ Id = "Skins", Label = "Skins", Header = "Selecionar Skin Salva" },
+	{ Id = "Potions", Label = "Poções", Header = "Loja de Poções de Sorte" },
 }
 
 local STANDALONE_HEADERS: { [TabId]: string } = {
@@ -189,11 +189,19 @@ function SidebarShell.Create(
 	UITheme.Corner(closeBtn, 9)
 	local closeStroke = UITheme.Stroke(closeBtn, Color3.fromRGB(54, 60, 78), 1.2)
 	closeBtn.MouseEnter:Connect(function()
-		TweenService:Create(closeBtn, TweenInfo.new(0.12), { BackgroundColor3 = UITheme.Colors.DangerRed, TextColor3 = UITheme.Colors.TextPrimary }):Play()
+		TweenService:Create(
+			closeBtn,
+			TweenInfo.new(0.12),
+			{ BackgroundColor3 = UITheme.Colors.DangerRed, TextColor3 = UITheme.Colors.TextPrimary }
+		):Play()
 		closeStroke.Color = UITheme.Colors.DangerRed
 	end)
 	closeBtn.MouseLeave:Connect(function()
-		TweenService:Create(closeBtn, TweenInfo.new(0.12), { BackgroundColor3 = Color3.fromRGB(30, 34, 46), TextColor3 = UITheme.Colors.TextSecondary }):Play()
+		TweenService:Create(
+			closeBtn,
+			TweenInfo.new(0.12),
+			{ BackgroundColor3 = Color3.fromRGB(30, 34, 46), TextColor3 = UITheme.Colors.TextSecondary }
+		):Play()
 		closeStroke.Color = Color3.fromRGB(54, 60, 78)
 	end)
 	closeBtn.MouseButton1Click:Connect(onClose)
@@ -253,8 +261,12 @@ function SidebarShell.Create(
 	searchBox.TextXAlignment = Enum.TextXAlignment.Left
 	searchBox.ClearTextOnFocus = false
 	searchBox.ZIndex = 13
-	searchBox.Focused:Connect(function() searchStroke.Color = ACCENT_BLUE end)
-	searchBox.FocusLost:Connect(function() searchStroke.Color = Color3.fromRGB(48, 54, 70) end)
+	searchBox.Focused:Connect(function()
+		searchStroke.Color = ACCENT_BLUE
+	end)
+	searchBox.FocusLost:Connect(function()
+		searchStroke.Color = Color3.fromRGB(48, 54, 70)
+	end)
 	searchBox.Parent = searchWrap
 
 	local clearBtn = Instance.new("TextButton")
@@ -296,7 +308,9 @@ function SidebarShell.Create(
 		btn.ZIndex = 13
 		UITheme.Corner(btn, 9)
 		local st = UITheme.Stroke(btn, Color3.fromRGB(44, 50, 66), 1.2)
-		btn.MouseButton1Click:Connect(function() onTabSelected(def.Id) end)
+		btn.MouseButton1Click:Connect(function()
+			onTabSelected(def.Id)
+		end)
 		btn.Parent = tabsScroll
 		tabMap[def.Id] = { Btn = btn, Stroke = st, Header = def.Header }
 	end
@@ -442,9 +456,7 @@ function SidebarShell.Create(
 		if notify then onBreakpointChanged() end
 	end
 	backdrop:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-		if (backdrop.AbsoluteSize.X < COMPACT_BREAKPOINT_X) ~= isCompact then
-			updateResponsive(true)
-		end
+		if (backdrop.AbsoluteSize.X < COMPACT_BREAKPOINT_X) ~= isCompact then updateResponsive(true) end
 	end)
 	updateResponsive(false)
 	setFooterActions({}, onClose)
@@ -452,8 +464,12 @@ function SidebarShell.Create(
 	return {
 		Backdrop = backdrop,
 		ContentBody = contentBody,
-		GetSearchText = function() return searchBox.Text end,
-		IsCompact = function() return isCompact end,
+		GetSearchText = function()
+			return searchBox.Text
+		end,
+		IsCompact = function()
+			return isCompact
+		end,
 		SetActiveTab = function(activeId: TabId)
 			currentActiveTab = activeId
 			local standaloneHeader = STANDALONE_HEADERS[activeId]
@@ -466,22 +482,32 @@ function SidebarShell.Create(
 			end
 			if standaloneHeader then
 				titleLbl.Text = standaloneHeader
-				if activeId ~= "Index" and #searchBox.Text > 0 then
-					searchBox.Text = ""
-				end
+				if activeId ~= "Index" and #searchBox.Text > 0 then searchBox.Text = "" end
 			end
 			applyTabChrome()
 		end,
-		SetHeaderTitle = function(title: string) titleLbl.Text = title end,
-		SetCoinsText = function(text: string) coinsLbl.Text = text end,
-		SetDiamondsText = function(text: string) diaLbl.Text = text end,
+		SetHeaderTitle = function(title: string)
+			titleLbl.Text = title
+		end,
+		SetCoinsText = function(text: string)
+			coinsLbl.Text = text
+		end,
+		SetDiamondsText = function(text: string)
+			diaLbl.Text = text
+		end,
 		SetFooterActions = setFooterActions,
 		SetVisible = function(visible: boolean)
 			backdrop.Visible = visible
 			UITheme.SetMenuBlur(visible)
 			if visible then
 				winScale.Scale = 0.96
-				TweenService:Create(winScale, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+				TweenService
+					:Create(
+						winScale,
+						TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+						{ Scale = 1 }
+					)
+					:Play()
 			end
 		end,
 	}

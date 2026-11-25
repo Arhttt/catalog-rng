@@ -36,10 +36,19 @@ RangedAndStaffsVFX.paintball_gun = {
 		for i, col in ipairs(cols) do
 			task.delay((i - 1) * 0.08, function()
 				local spread = Vector3.new((i - 2) * 1.4, (math.random() - 0.5) * 0.6, 0)
-				P.SpawnProjectile3D(muzzle, baseEnd + spread, "Paintball", col, Color3.new(1, 1, 1), 0.15, 0.5, function(hp)
-					P.SpawnShockRing(hp, col, 6.2, 0.24)
-					P.SpawnTextureBurst(hp, VFXTextures.SoftGlow, col, 8, 1.4, 14, 0.32)
-				end)
+				P.SpawnProjectile3D(
+					muzzle,
+					baseEnd + spread,
+					"Paintball",
+					col,
+					Color3.new(1, 1, 1),
+					0.15,
+					0.5,
+					function(hp)
+						P.SpawnShockRing(hp, col, 6.2, 0.24)
+						P.SpawnTextureBurst(hp, VFXTextures.SoftGlow, col, 8, 1.4, 14, 0.32)
+					end
+				)
 			end)
 		end
 	end,
@@ -70,7 +79,15 @@ RangedAndStaffsVFX.bamboo_blowgun = {
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
 		local dest = resolveAimPos(root, muzzle, rangeVal, targetPos)
 		P.SpawnProjectile3D(muzzle, dest, "Dart", Color3.fromRGB(135, 255, 90), accent, 0.16, 0, function(hp)
-			P.SpawnLightningWeb(hp + Vector3.new(0, 2.5, 0), hp - Vector3.new(0, 0.8, 0), Color3.fromRGB(145, 255, 95), accent, 3, 0.30, 9)
+			P.SpawnLightningWeb(
+				hp + Vector3.new(0, 2.5, 0),
+				hp - Vector3.new(0, 0.8, 0),
+				Color3.fromRGB(145, 255, 95),
+				accent,
+				3,
+				0.30,
+				9
+			)
 			P.SpawnShockRing(hp, accent, 7.5, 0.28)
 		end)
 	end,
@@ -106,7 +123,15 @@ RangedAndStaffsVFX.hyperlaser_gun = {
 		local dest = resolveAimPos(root, muzzle, rangeVal, targetPos)
 		P.SpawnProjectile3D(muzzle, dest, "PlasmaOrb", accent, secondary, 0.17, 0, function(hp)
 			P.SpawnShockRing(hp, accent, 12.5, 0.36)
-			P.SpawnLightningWeb(hp + Vector3.new(0, 3.5, 0), hp + Vector3.new(3, 0, 2), accent, Color3.new(1, 1, 1), 3, 0.42, 7)
+			P.SpawnLightningWeb(
+				hp + Vector3.new(0, 3.5, 0),
+				hp + Vector3.new(3, 0, 2),
+				accent,
+				Color3.new(1, 1, 1),
+				3,
+				0.42,
+				7
+			)
 		end)
 	end,
 	PlaySkill2 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
@@ -128,7 +153,15 @@ RangedAndStaffsVFX.rocket_launcher = {
 	PlayAttack = function(char, root, _kind, _step, _variant, rangeVal, accent, secondary)
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
 		local dest = resolveAimPos(root, muzzle, rangeVal, nil)
-		P.SpawnTextureBurst((root.CFrame * CFrame.new(0.4, 1.0, 1.6)).Position, VFXTextures.StylizedSmoke, Color3.fromRGB(190, 190, 200), 10, 1.7, 12, 0.38)
+		P.SpawnTextureBurst(
+			(root.CFrame * CFrame.new(0.4, 1.0, 1.6)).Position,
+			VFXTextures.StylizedSmoke,
+			Color3.fromRGB(190, 190, 200),
+			10,
+			1.7,
+			12,
+			0.38
+		)
 		P.SpawnProjectile3D(muzzle, dest, "Rocket", accent, secondary, 0.22, 0.5, function(hp)
 			P.SpawnShockRing(hp, accent, 13.5, 0.38)
 			P.SpawnTextureBurst(hp, VFXTextures.StylizedSmoke, secondary, 14, 2.4, 16, 0.48)
@@ -141,9 +174,7 @@ RangedAndStaffsVFX.rocket_launcher = {
 		P.SpawnTextureBurst(gPos, VFXTextures.StylizedSmoke, Color3.fromRGB(205, 195, 180), 16, 2.4, 18, 0.52)
 		for i = 1, 3 do
 			task.delay(i * 0.08, function()
-				if root.Parent then
-					P.SpawnShockRing(root.Position - Vector3.new(0, 1.8, 0), secondary, 6.5, 0.26)
-				end
+				if root.Parent then P.SpawnShockRing(root.Position - Vector3.new(0, 1.8, 0), secondary, 6.5, 0.26) end
 			end)
 		end
 	end,
@@ -152,7 +183,8 @@ RangedAndStaffsVFX.rocket_launcher = {
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
 		local dest = resolveAimPos(root, muzzle, rangeVal, targetPos)
 		P.SpawnProjectile3D(muzzle, dest, "Rocket", accent, Color3.fromRGB(255, 235, 130), 0.18, 1.2, function(hp)
-			local fireBall = P.MakePart(Vector3.new(4, 4, 4), CFrame.new(hp), accent, Enum.Material.Neon, Enum.PartType.Ball, 0.12)
+			local fireBall =
+				P.MakePart(Vector3.new(4, 4, 4), CFrame.new(hp), accent, Enum.Material.Neon, Enum.PartType.Ball, 0.12)
 			TweenService:Create(fireBall, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 				Size = Vector3.new(18, 18, 18),
 				Transparency = 1,
@@ -209,7 +241,14 @@ RangedAndStaffsVFX.subspace_tripmine = {
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
 		local dest = targetPos or (root.CFrame * CFrame.new(0, 0, -5.0)).Position
 		P.SpawnProjectile3D(muzzle, dest, "GlitchCube", accent, secondary, 0.16, 2.2, function(hp)
-			local mine = P.MakePart(Vector3.new(2.0, 2.0, 2.0), CFrame.new(hp + Vector3.new(0, 0.8, 0)), accent, Enum.Material.ForceField, Enum.PartType.Block, 0.1)
+			local mine = P.MakePart(
+				Vector3.new(2.0, 2.0, 2.0),
+				CFrame.new(hp + Vector3.new(0, 0.8, 0)),
+				accent,
+				Enum.Material.ForceField,
+				Enum.PartType.Block,
+				0.1
+			)
 			P.SpawnShockRing(hp, accent, 5.0, 0.12)
 			task.delay(0.11, function()
 				if mine.Parent then
@@ -230,7 +269,14 @@ RangedAndStaffsVFX.subspace_tripmine = {
 		-- Implosão Subespacial: 0.15s sucção -> explosão de cubos neon magenta-rosa + anéis warp + ImpactFrame magenta
 		local rad = math.clamp(rangeVal, 12, 20)
 		local center = root.Position
-		local pullOrb = P.MakePart(Vector3.new(9, 9, 9), CFrame.new(center), accent, Enum.Material.ForceField, Enum.PartType.Ball, 0.45)
+		local pullOrb = P.MakePart(
+			Vector3.new(9, 9, 9),
+			CFrame.new(center),
+			accent,
+			Enum.Material.ForceField,
+			Enum.PartType.Ball,
+			0.45
+		)
 		TweenService:Create(pullOrb, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
 			Size = Vector3.new(0.4, 0.4, 0.4),
 			Transparency = 0.05,
@@ -274,7 +320,15 @@ RangedAndStaffsVFX.ice_staff = {
 		local rad = math.clamp(rangeVal, 11, 18)
 		P.SpawnGroundSigil(root.Position, VFXTextures.RuneCircle, accent, secondary, rad * 0.9, 1.25, 100)
 		P.SpawnCrystalLotus(root.Position - Vector3.new(0, 2.2, 0), accent, secondary, 7, 1.25, true)
-		P.SpawnTextureBurst(root.Position + Vector3.new(0, 1.5, 0), VFXTextures.StylizedSmoke, Color3.fromRGB(215, 250, 255), 22, 2.8, 18, 0.72)
+		P.SpawnTextureBurst(
+			root.Position + Vector3.new(0, 1.5, 0),
+			VFXTextures.StylizedSmoke,
+			Color3.fromRGB(215, 250, 255),
+			22,
+			2.8,
+			18,
+			0.72
+		)
 	end,
 }
 
@@ -297,8 +351,28 @@ RangedAndStaffsVFX.crimson_staff = {
 		for i = 1, 4 do
 			local p = staffTip:Lerp(dest, i / 4.2)
 			task.delay((i - 1) * 0.04, function()
-				P.SpawnTextureBurst(p, VFXTextures.StylizedSmoke, Color3.fromRGB(25, 10, 14), 8, 2.2 + i * 0.5, 14, 0.45, Vector3.new(0, 8, 0), accent)
-				P.SpawnTextureBurst(p, VFXTextures.SoftGlow, accent, 8, 1.8 + i * 0.4, 16, 0.40, Vector3.new(0, 12, 0), secondary)
+				P.SpawnTextureBurst(
+					p,
+					VFXTextures.StylizedSmoke,
+					Color3.fromRGB(25, 10, 14),
+					8,
+					2.2 + i * 0.5,
+					14,
+					0.45,
+					Vector3.new(0, 8, 0),
+					accent
+				)
+				P.SpawnTextureBurst(
+					p,
+					VFXTextures.SoftGlow,
+					accent,
+					8,
+					1.8 + i * 0.4,
+					16,
+					0.40,
+					Vector3.new(0, 12, 0),
+					secondary
+				)
 			end)
 		end
 	end,
@@ -311,7 +385,14 @@ RangedAndStaffsVFX.crimson_staff = {
 		local rad = math.clamp(rangeVal, 12, 20)
 
 		P.SpawnGroundSigil(gPos, VFXTextures.RuneCircle, accent, Color3.fromRGB(20, 8, 12), rad * 0.8, 1.15, 120)
-		local skyPortal = P.MakePart(Vector3.new(12, 0.2, 12), CFrame.new(portalPos), accent, Enum.Material.Neon, Enum.PartType.Block, 1)
+		local skyPortal = P.MakePart(
+			Vector3.new(12, 0.2, 12),
+			CFrame.new(portalPos),
+			accent,
+			Enum.Material.Neon,
+			Enum.PartType.Block,
+			1
+		)
 		local sg = Instance.new("SurfaceGui")
 		sg.Face = Enum.NormalId.Bottom
 		sg.LightInfluence = 0

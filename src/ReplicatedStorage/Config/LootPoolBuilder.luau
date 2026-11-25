@@ -24,13 +24,9 @@ local LootPoolBuilder = {}
 function LootPoolBuilder.BuildPool(machineId: EconomyConfig.MachineId): { PoolCandidate }
 	local machine = EconomyConfig.Machines[machineId]
 	local pool: { PoolCandidate } = {}
-	if not machine then
-		return pool
-	end
+	if not machine then return pool end
 
-	local minRank = if machine.MinimumRarity
-		then (EconomyConfig.RarityOrder[machine.MinimumRarity] or 1)
-		else 1
+	local minRank = if machine.MinimumRarity then (EconomyConfig.RarityOrder[machine.MinimumRarity] or 1) else 1
 
 	if machine.PoolType == "Cosmetics" or machine.PoolType == "Both" then
 		for _, item in ipairs(CatalogItems.GetAllItems()) do
@@ -67,9 +63,7 @@ function LootPoolBuilder.BuildPool(machineId: EconomyConfig.MachineId): { PoolCa
 	table.sort(pool, function(a: PoolCandidate, b: PoolCandidate)
 		local ra = EconomyConfig.RarityOrder[a.Rarity] or 1
 		local rb = EconomyConfig.RarityOrder[b.Rarity] or 1
-		if ra ~= rb then
-			return ra > rb
-		end
+		if ra ~= rb then return ra > rb end
 		return a.DisplayName < b.DisplayName
 	end)
 
@@ -80,9 +74,7 @@ function LootPoolBuilder.FilterByMinRarity(pool: { PoolCandidate }, minRarity: s
 	local minRank = EconomyConfig.RarityOrder[minRarity] or 1
 	local filtered: { PoolCandidate } = {}
 	for _, entry in ipairs(pool) do
-		if (EconomyConfig.RarityOrder[entry.Rarity] or 1) >= minRank then
-			table.insert(filtered, entry)
-		end
+		if (EconomyConfig.RarityOrder[entry.Rarity] or 1) >= minRank then table.insert(filtered, entry) end
 	end
 	return if #filtered > 0 then filtered else pool
 end

@@ -53,9 +53,7 @@ local poolCache: any = nil
 local activeImpactTrove: any = nil
 
 local function getActiveFolder(): Folder
-	if activeFolder and activeFolder.Parent then
-		return activeFolder
-	end
+	if activeFolder and activeFolder.Parent then return activeFolder end
 	local existing = workspace:FindFirstChild("CatalogRNG_ActiveVFX")
 	if existing and existing:IsA("Folder") then
 		activeFolder = existing
@@ -69,9 +67,7 @@ local function getActiveFolder(): Folder
 end
 
 local function getPool(): any
-	if poolCache then
-		return poolCache
-	end
+	if poolCache then return poolCache end
 	local template = Instance.new("Part")
 	template.Name = "PooledVFXNode"
 	template.Size = Vector3.new(0.25, 0.25, 0.25)
@@ -96,9 +92,7 @@ local function getPool(): any
 end
 
 local function connectStep(fn: (dt: number) -> ()): RBXScriptConnection
-	if RunService:IsClient() and RunService:IsRunning() then
-		return RunService.RenderStepped:Connect(fn)
-	end
+	if RunService:IsClient() and RunService:IsRunning() then return RunService.RenderStepped:Connect(fn) end
 	return RunService.Heartbeat:Connect(fn)
 end
 
@@ -155,9 +149,7 @@ end
 function VFXPrimitives.ScheduleDestroy(inst: Instance, delaySec: number)
 	local safeDelay = math.clamp(delaySec, 0.05, MAX_EFFECT_LIFETIME)
 	task.delay(safeDelay, function()
-		if inst.Parent then
-			inst:Destroy()
-		end
+		if inst.Parent then inst:Destroy() end
 	end)
 end
 
@@ -170,34 +162,24 @@ function VFXPrimitives.GetWeaponOrigin(char: Model, preferredAtt: string, useOff
 			local att = handle:FindFirstChild(preferredAtt)
 				or handle:FindFirstChild("BladeTip")
 				or handle:FindFirstChild("MuzzlePoint")
-			if att and att:IsA("Attachment") then
-				return att.WorldPosition
-			end
+			if att and att:IsA("Attachment") then return att.WorldPosition end
 			return handle.Position
 		end
 	end
 	local root = char:FindFirstChild("HumanoidRootPart")
-	if root and root:IsA("BasePart") then
-		return (root.CFrame * CFrame.new(0, 0.4, -2.2)).Position
-	end
+	if root and root:IsA("BasePart") then return (root.CFrame * CFrame.new(0, 0.4, -2.2)).Position end
 	return Vector3.zero
 end
 
 function VFXPrimitives.RaycastGround(origin: Vector3, maxDist: number?, extraExclude: { Instance }?): RaycastResult?
 	local exclude: { Instance } = { getActiveFolder() }
 	local poolFolder = workspace:FindFirstChild("CatalogRNG_VFXPool")
-	if poolFolder then
-		table.insert(exclude, poolFolder)
-	end
+	if poolFolder then table.insert(exclude, poolFolder) end
 	for _, p in ipairs(Players:GetPlayers()) do
-		if p.Character then
-			table.insert(exclude, p.Character)
-		end
+		if p.Character then table.insert(exclude, p.Character) end
 	end
 	for _, c in ipairs(workspace:GetChildren()) do
-		if c:IsA("Model") and c:FindFirstChildOfClass("Humanoid") then
-			table.insert(exclude, c)
-		end
+		if c:IsA("Model") and c:FindFirstChildOfClass("Humanoid") then table.insert(exclude, c) end
 	end
 	if extraExclude then
 		for _, item in ipairs(extraExclude) do
@@ -219,12 +201,8 @@ function VFXPrimitives.EmitPooled(pos: Vector3, configure: (Attachment) -> (), d
 	configure(att)
 	local safeDur = math.clamp(duration, 0.1, MAX_EFFECT_LIFETIME - 0.1)
 	task.delay(safeDur, function()
-		if att.Parent then
-			att:Destroy()
-		end
-		if part.Parent then
-			cache:ReturnPart(part)
-		end
+		if att.Parent then att:Destroy() end
+		if part.Parent then cache:ReturnPart(part) end
 	end)
 end
 
@@ -337,7 +315,14 @@ function VFXPrimitives.SpawnAnimeSlash(opts: SlashOpts)
 	local width = math.max(0.4, opts.Width)
 	local spinTotal = math.rad(opts.SpinDeg or 68)
 
-	local holder = VFXPrimitives.MakePart(Vector3.new(0.2, 0.2, 0.2), opts.CenterCF, opts.Accent, Enum.Material.Neon, Enum.PartType.Block, 1)
+	local holder = VFXPrimitives.MakePart(
+		Vector3.new(0.2, 0.2, 0.2),
+		opts.CenterCF,
+		opts.Accent,
+		Enum.Material.Neon,
+		Enum.PartType.Block,
+		1
+	)
 
 	local a0 = Instance.new("Attachment")
 	a0.CFrame = CFrame.fromMatrix(Vector3.new(radius, 0, 0), Vector3.new(0, 0, -1), Vector3.new(1, 0, 0))
@@ -349,7 +334,15 @@ function VFXPrimitives.SpawnAnimeSlash(opts: SlashOpts)
 
 	local curve = radius * 1.3333
 
-	local function makeBeam(tex: string, colorSeq: ColorSequence, w0: number, w1: number, lightEm: number, bright: number, zOff: number): Beam
+	local function makeBeam(
+		tex: string,
+		colorSeq: ColorSequence,
+		w0: number,
+		w1: number,
+		lightEm: number,
+		bright: number,
+		zOff: number
+	): Beam
 		local b = Instance.new("Beam")
 		b.Attachment0 = a0
 		b.Attachment1 = a1
@@ -389,7 +382,15 @@ function VFXPrimitives.SpawnAnimeSlash(opts: SlashOpts)
 
 	-- Filamento 4a camada + faíscas StarFlare na borda externa do arco
 	local edgeSparkPos = (opts.CenterCF * CFrame.new(0, 0, -radius * 0.95)).Position
-	VFXPrimitives.SpawnTextureBurst(edgeSparkPos, VFXTextures.StarFlare, opts.SparkColor or opts.Secondary, 6, 0.95, 12, dur * 1.1)
+	VFXPrimitives.SpawnTextureBurst(
+		edgeSparkPos,
+		VFXTextures.StarFlare,
+		opts.SparkColor or opts.Secondary,
+		6,
+		0.95,
+		12,
+		dur * 1.1
+	)
 
 	local clean = Trove.new()
 	clean:Add(holder)
@@ -422,9 +423,7 @@ function VFXPrimitives.SpawnAnimeSlash(opts: SlashOpts)
 			end
 		end
 
-		if p >= 1 then
-			clean:Destroy()
-		end
+		if p >= 1 then clean:Destroy() end
 	end))
 
 	task.delay(dur + 0.08, function()
@@ -433,7 +432,13 @@ function VFXPrimitives.SpawnAnimeSlash(opts: SlashOpts)
 end
 
 -- Clones fantasmagóricos dos membros R6 para Dash/BlinkStrike/Iaijutsu
-function VFXPrimitives.SpawnAfterimage(char: Model, color: Color3, material: Enum.Material?, duration: number?, atCFrame: CFrame?)
+function VFXPrimitives.SpawnAfterimage(
+	char: Model,
+	color: Color3,
+	material: Enum.Material?,
+	duration: number?,
+	atCFrame: CFrame?
+)
 	local root = char:FindFirstChild("HumanoidRootPart")
 	if not (root and root:IsA("BasePart")) then return end
 	local dur = math.clamp(duration or 0.32, 0.14, 0.9)
@@ -490,7 +495,14 @@ function VFXPrimitives.SpawnGroundSigil(
 	local back = right:Cross(normal).Unit
 	local baseCF = CFrame.fromMatrix(groundPos, right, normal, back)
 
-	local pad = VFXPrimitives.MakePart(Vector3.new(radius * 0.25, 0.06, radius * 0.25), baseCF, color, Enum.Material.Neon, Enum.PartType.Block, 1)
+	local pad = VFXPrimitives.MakePart(
+		Vector3.new(radius * 0.25, 0.06, radius * 0.25),
+		baseCF,
+		color,
+		Enum.Material.Neon,
+		Enum.PartType.Block,
+		1
+	)
 
 	local sg = Instance.new("SurfaceGui")
 	sg.Face = Enum.NormalId.Top
@@ -521,9 +533,11 @@ function VFXPrimitives.SpawnGroundSigil(
 		img2 = inner
 	end
 
-	TweenService:Create(pad, TweenInfo.new(math.min(0.24, dur * 0.35), Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-		Size = Vector3.new(radius * 2, 0.06, radius * 2),
-	}):Play()
+	TweenService
+		:Create(pad, TweenInfo.new(math.min(0.24, dur * 0.35), Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			Size = Vector3.new(radius * 2, 0.06, radius * 2),
+		})
+		:Play()
 
 	local clean = Trove.new()
 	clean:Add(pad)
@@ -540,13 +554,9 @@ function VFXPrimitives.SpawnGroundSigil(
 		if p > 0.65 then
 			local fade = (p - 0.65) / 0.35
 			img.ImageTransparency = 0.08 + 0.92 * fade
-			if img2 then
-				img2.ImageTransparency = 0.18 + 0.82 * fade
-			end
+			if img2 then img2.ImageTransparency = 0.18 + 0.82 * fade end
 		end
-		if p >= 1 then
-			clean:Destroy()
-		end
+		if p >= 1 then clean:Destroy() end
 	end))
 
 	task.delay(dur + 0.08, function()
@@ -572,20 +582,26 @@ function VFXPrimitives.SpawnCraterDebris(
 		local ang = (i / rCount) * math.pi * 2 + (math.random() - 0.5) * 0.25
 		local radDist = radius * (0.85 + math.random() * 0.35)
 		local offset = Vector3.new(math.cos(ang) * radDist, 0, math.sin(ang) * radDist)
-		local rHit = VFXPrimitives.RaycastGround(Vector3.new(centerPos.X + offset.X, baseGroundY, centerPos.Z + offset.Z), 18)
+		local rHit =
+			VFXPrimitives.RaycastGround(Vector3.new(centerPos.X + offset.X, baseGroundY, centerPos.Z + offset.Z), 18)
 		local gY = if rHit then rHit.Position.Y else baseGroundY
 		local gMat = if rHit and rHit.Instance then rHit.Instance.Material else Enum.Material.Slate
-		local gCol = if rHit and rHit.Instance then rHit.Instance.Color else (accentColor or Color3.fromRGB(115, 118, 125))
+		local gCol = if rHit and rHit.Instance
+			then rHit.Instance.Color
+			else (accentColor or Color3.fromRGB(115, 118, 125))
 
 		local sz = Vector3.new(math.random(12, 24) / 10, math.random(9, 17) / 10, math.random(12, 22) / 10)
 		local finalPos = Vector3.new(centerPos.X + offset.X, gY + sz.Y * 0.22, centerPos.Z + offset.Z)
-		local finalCF = CFrame.lookAt(finalPos, Vector3.new(centerPos.X, gY, centerPos.Z)) * CFrame.Angles(math.rad(-26), 0, 0)
+		local finalCF = CFrame.lookAt(finalPos, Vector3.new(centerPos.X, gY, centerPos.Z))
+			* CFrame.Angles(math.rad(-26), 0, 0)
 		local startCF = finalCF * CFrame.new(0, -sz.Y * 0.85, 0)
 		local rock = VFXPrimitives.MakePart(sz, startCF, gCol, gMat, Enum.PartType.Block, 0)
 
 		if liftFloat then
 			TweenService:Create(rock, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-				CFrame = finalCF * CFrame.new(0, 2.2 + math.random() * 2.4, 0) * CFrame.Angles(math.rad(35), math.rad(40), 0),
+				CFrame = finalCF
+					* CFrame.new(0, 2.2 + math.random() * 2.4, 0)
+					* CFrame.Angles(math.rad(35), math.rad(40), 0),
 			}):Play()
 		else
 			TweenService:Create(rock, TweenInfo.new(0.14, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
@@ -608,7 +624,10 @@ function VFXPrimitives.SpawnCraterDebris(
 		local ang = math.random() * math.pi * 2
 		local outDist = radius * (0.9 + math.random() * 1.1)
 		local peakH = if liftFloat then (5.5 + math.random() * 4.0) else (2.8 + math.random() * 3.2)
-		local col = if accentColor and i % 2 == 0 then accentColor elseif baseRay and baseRay.Instance then baseRay.Instance.Color else Color3.fromRGB(115, 118, 125)
+		local col = if accentColor and i % 2 == 0
+			then accentColor
+			elseif baseRay and baseRay.Instance then baseRay.Instance.Color
+			else Color3.fromRGB(115, 118, 125)
 		local mat = if accentColor and i % 2 == 0 then Enum.Material.Neon else Enum.Material.Slate
 		local chunk = VFXPrimitives.MakePart(
 			Vector3.new(0.65, 0.55, 0.7),
@@ -637,12 +656,8 @@ function VFXPrimitives.SpawnCraterDebris(
 				centerPos.Z + math.sin(ang) * outDist * p
 			)
 			chunk.CFrame = CFrame.new(pos) * CFrame.Angles(math.rad(spinX * p), math.rad(spinY * p), 0)
-			if p > 0.65 then
-				chunk.Transparency = 0.05 + 0.95 * ((p - 0.65) / 0.35)
-			end
-			if p >= 1 then
-				clean:Destroy()
-			end
+			if p > 0.65 then chunk.Transparency = 0.05 + 0.95 * ((p - 0.65) / 0.35) end
+			if p >= 1 then clean:Destroy() end
 		end))
 		task.delay(flyDur + 0.06, function()
 			clean:Destroy()
@@ -706,19 +721,32 @@ function VFXPrimitives.SpawnEnergyPillar(
 				Transparency = 1,
 			}):Play()
 		end
-		if light.Parent then
-			TweenService:Create(light, TweenInfo.new(dur * 0.45), { Brightness = 0 }):Play()
-		end
+		if light.Parent then TweenService:Create(light, TweenInfo.new(dur * 0.45), { Brightness = 0 }):Play() end
 	end)
 
 	local rings = math.clamp(ringCount or 3, 1, 5)
 	for i = 1, rings do
 		task.delay((i - 1) * (dur * 0.12), function()
-			VFXPrimitives.SpawnShockRing(groundPos + Vector3.new(0, 0.2, 0), if i % 2 == 1 then color else secondary, radius * (2.6 + i * 0.8), dur * 0.75, Vector3.yAxis)
+			VFXPrimitives.SpawnShockRing(
+				groundPos + Vector3.new(0, 0.2, 0),
+				if i % 2 == 1 then color else secondary,
+				radius * (2.6 + i * 0.8),
+				dur * 0.75,
+				Vector3.yAxis
+			)
 		end)
 	end
 
-	VFXPrimitives.SpawnTextureBurst(groundPos + Vector3.new(0, 2.5, 0), VFXTextures.RisingPillar, secondary, 8, radius * 1.1, 18, dur, Vector3.new(0, 22, 0))
+	VFXPrimitives.SpawnTextureBurst(
+		groundPos + Vector3.new(0, 2.5, 0),
+		VFXTextures.RisingPillar,
+		secondary,
+		8,
+		radius * 1.1,
+		18,
+		dur,
+		Vector3.new(0, 22, 0)
+	)
 	VFXPrimitives.ScheduleDestroy(shell, dur + 0.08)
 	VFXPrimitives.ScheduleDestroy(core, dur + 0.08)
 end
@@ -760,7 +788,14 @@ function VFXPrimitives.SpawnFloatingBlades(
 	local blades: { { Root: Part, BaseAngle: number, DropPos: Vector3 } } = {}
 
 	local function buildBladeModel(cf: CFrame): Part
-		return VFXPrimitives.MakePart(Vector3.new(0.24, 3.6, 0.62), cf, color, Enum.Material.Neon, Enum.PartType.Block, 0.12)
+		return VFXPrimitives.MakePart(
+			Vector3.new(0.24, 3.6, 0.62),
+			cf,
+			color,
+			Enum.Material.Neon,
+			Enum.PartType.Block,
+			0.12
+		)
 	end
 
 	for i = 1, n do
@@ -773,7 +808,13 @@ function VFXPrimitives.SpawnFloatingBlades(
 		clean:Add(bPart)
 
 		-- Ponta emissiva compacta via Decal/Attachment não precisa weld; usamos WedgePart extra ancorada para silhouette 3D afiada
-		local tipPart = VFXPrimitives.MakeWedge(Vector3.new(0.24, 1.15, 0.62), startCF * CFrame.new(0, 2.35, 0), secondary, Enum.Material.Neon, 0.08)
+		local tipPart = VFXPrimitives.MakeWedge(
+			Vector3.new(0.24, 1.15, 0.62),
+			startCF * CFrame.new(0, 2.35, 0),
+			secondary,
+			Enum.Material.Neon,
+			0.08
+		)
 		clean:Add(tipPart)
 		table.insert(blades, { Root = bPart, BaseAngle = ang, DropPos = dropPos })
 
@@ -798,13 +839,21 @@ function VFXPrimitives.SpawnFloatingBlades(
 				cf = CFrame.new(item.DropPos + Vector3.new(0, y, 0)) * CFrame.Angles(math.rad(180), item.BaseAngle, 0)
 				if fallP >= 1 and not (item :: any).Impacted then
 					(item :: any).Impacted = true
-					VFXPrimitives.SpawnShockRing(item.DropPos + Vector3.new(0, 0.15, 0), color, 6.2, 0.35, Vector3.yAxis)
+					VFXPrimitives.SpawnShockRing(
+						item.DropPos + Vector3.new(0, 0.15, 0),
+						color,
+						6.2,
+						0.35,
+						Vector3.yAxis
+					)
 				end
 			else
 				local curAng = item.BaseAngle + p * math.pi * 3.5
 				local r = radius * (0.8 + 0.35 * math.sin(p * math.pi))
-				local pos = centerPos + Vector3.new(math.cos(curAng) * r, 2.4 + math.sin(curAng * 2) * 0.8, math.sin(curAng) * r)
-				cf = CFrame.lookAt(pos, pos + Vector3.new(-math.sin(curAng), 0, math.cos(curAng))) * CFrame.Angles(math.rad(-90), 0, 0)
+				local pos = centerPos
+					+ Vector3.new(math.cos(curAng) * r, 2.4 + math.sin(curAng * 2) * 0.8, math.sin(curAng) * r)
+				cf = CFrame.lookAt(pos, pos + Vector3.new(-math.sin(curAng), 0, math.cos(curAng)))
+					* CFrame.Angles(math.rad(-90), 0, 0)
 			end
 			b.CFrame = cf
 			if tip and tip.Parent then
@@ -816,9 +865,7 @@ function VFXPrimitives.SpawnFloatingBlades(
 				end
 			end
 		end
-		if p >= 1 then
-			clean:Destroy()
-		end
+		if p >= 1 then clean:Destroy() end
 	end))
 
 	task.delay(dur + 0.08, function()
@@ -837,9 +884,30 @@ function VFXPrimitives.SpawnFallingMeteor(
 	onImpact: ((Vector3) -> ())?
 )
 	local dur = math.clamp(fallDur, 0.22, 1.0)
-	local core = VFXPrimitives.MakePart(Vector3.new(radius * 0.95, radius * 0.95, radius * 0.95), CFrame.new(startPos), secondary, Enum.Material.Neon, Enum.PartType.Ball, 0.08)
-	local shell = VFXPrimitives.MakePart(Vector3.new(radius * 1.15, radius * 1.05, radius * 1.15), CFrame.new(startPos), Color3.fromRGB(48, 12, 16), Enum.Material.Slate, Enum.PartType.Block, 0.12)
-	local auraRing = VFXPrimitives.MakePart(Vector3.new(0.25, radius * 2.4, radius * 2.4), CFrame.new(startPos) * CFrame.Angles(0, 0, math.rad(90)), color, Enum.Material.Neon, Enum.PartType.Cylinder, 0.35)
+	local core = VFXPrimitives.MakePart(
+		Vector3.new(radius * 0.95, radius * 0.95, radius * 0.95),
+		CFrame.new(startPos),
+		secondary,
+		Enum.Material.Neon,
+		Enum.PartType.Ball,
+		0.08
+	)
+	local shell = VFXPrimitives.MakePart(
+		Vector3.new(radius * 1.15, radius * 1.05, radius * 1.15),
+		CFrame.new(startPos),
+		Color3.fromRGB(48, 12, 16),
+		Enum.Material.Slate,
+		Enum.PartType.Block,
+		0.12
+	)
+	local auraRing = VFXPrimitives.MakePart(
+		Vector3.new(0.25, radius * 2.4, radius * 2.4),
+		CFrame.new(startPos) * CFrame.Angles(0, 0, math.rad(90)),
+		color,
+		Enum.Material.Neon,
+		Enum.PartType.Cylinder,
+		0.35
+	)
 
 	local att = Instance.new("Attachment")
 	att.Parent = core
@@ -873,9 +941,7 @@ function VFXPrimitives.SpawnFallingMeteor(
 		if p >= 1 then
 			if not impacted then
 				impacted = true
-				if onImpact then
-					onImpact(targetPos)
-				end
+				if onImpact then onImpact(targetPos) end
 			end
 			clean:Destroy()
 		end
@@ -904,18 +970,72 @@ function VFXPrimitives.SpawnProjectile3D(
 	local body: BasePart
 	local tip: BasePart? = nil
 	if style == "Paintball" then
-		body = VFXPrimitives.MakePart(Vector3.new(0.55, 0.55, 0.55), lookCF, color, Enum.Material.SmoothPlastic, Enum.PartType.Ball, 0)
+		body = VFXPrimitives.MakePart(
+			Vector3.new(0.55, 0.55, 0.55),
+			lookCF,
+			color,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball,
+			0
+		)
 	elseif style == "Dart" then
-		body = VFXPrimitives.MakePart(Vector3.new(0.18, 0.18, 1.35), lookCF, color, Enum.Material.Neon, Enum.PartType.Block, 0.05)
+		body = VFXPrimitives.MakePart(
+			Vector3.new(0.18, 0.18, 1.35),
+			lookCF,
+			color,
+			Enum.Material.Neon,
+			Enum.PartType.Block,
+			0.05
+		)
 	elseif style == "Rocket" then
-		body = VFXPrimitives.MakePart(Vector3.new(0.58, 0.58, 1.85), lookCF, Color3.fromRGB(48, 52, 62), Enum.Material.Metal, Enum.PartType.Block, 0)
-		tip = VFXPrimitives.MakeWedge(Vector3.new(0.58, 0.72, 0.58), lookCF * CFrame.new(0, 0, -1.2), color, Enum.Material.Neon, 0.05)
+		body = VFXPrimitives.MakePart(
+			Vector3.new(0.58, 0.58, 1.85),
+			lookCF,
+			Color3.fromRGB(48, 52, 62),
+			Enum.Material.Metal,
+			Enum.PartType.Block,
+			0
+		)
+		tip = VFXPrimitives.MakeWedge(
+			Vector3.new(0.58, 0.72, 0.58),
+			lookCF * CFrame.new(0, 0, -1.2),
+			color,
+			Enum.Material.Neon,
+			0.05
+		)
 	elseif style == "GlitchCube" then
-		body = VFXPrimitives.MakePart(Vector3.new(1.35, 1.35, 1.35), lookCF, color, Enum.Material.ForceField, Enum.PartType.Block, 0.12)
-		tip = VFXPrimitives.MakePart(Vector3.new(0.75, 0.75, 0.75), lookCF, secondary, Enum.Material.Neon, Enum.PartType.Block, 0.2)
+		body = VFXPrimitives.MakePart(
+			Vector3.new(1.35, 1.35, 1.35),
+			lookCF,
+			color,
+			Enum.Material.ForceField,
+			Enum.PartType.Block,
+			0.12
+		)
+		tip = VFXPrimitives.MakePart(
+			Vector3.new(0.75, 0.75, 0.75),
+			lookCF,
+			secondary,
+			Enum.Material.Neon,
+			Enum.PartType.Block,
+			0.2
+		)
 	elseif style == "IceLance" then
-		body = VFXPrimitives.MakePart(Vector3.new(0.45, 0.45, 2.8), lookCF, color, Enum.Material.Ice, Enum.PartType.Block, 0.12)
-		tip = VFXPrimitives.MakeWedge(Vector3.new(0.45, 0.9, 0.45), lookCF * CFrame.new(0, 0, -1.75) * CFrame.Angles(math.rad(-90), 0, 0), secondary, Enum.Material.Neon, 0.08)
+		body = VFXPrimitives.MakePart(
+			Vector3.new(0.45, 0.45, 2.8),
+			lookCF,
+			color,
+			Enum.Material.Ice,
+			Enum.PartType.Block,
+			0.12
+		)
+		tip = VFXPrimitives.MakeWedge(
+			Vector3.new(0.45, 0.9, 0.45),
+			lookCF * CFrame.new(0, 0, -1.75) * CFrame.Angles(math.rad(-90), 0, 0),
+			secondary,
+			Enum.Material.Neon,
+			0.08
+		)
 	elseif style == "Bottle" or style == "Can" then
 		body = VFXPrimitives.MakePart(
 			if style == "Can" then Vector3.new(0.55, 0.8, 0.55) else Vector3.new(0.65, 0.9, 0.65),
@@ -926,12 +1046,40 @@ function VFXPrimitives.SpawnProjectile3D(
 			0.1
 		)
 	elseif style == "Shuriken" then
-		body = VFXPrimitives.MakePart(Vector3.new(1.4, 0.12, 0.35), lookCF, color, Enum.Material.Neon, Enum.PartType.Block, 0.05)
-		tip = VFXPrimitives.MakePart(Vector3.new(0.35, 0.12, 1.4), lookCF, secondary, Enum.Material.Neon, Enum.PartType.Block, 0.05)
+		body = VFXPrimitives.MakePart(
+			Vector3.new(1.4, 0.12, 0.35),
+			lookCF,
+			color,
+			Enum.Material.Neon,
+			Enum.PartType.Block,
+			0.05
+		)
+		tip = VFXPrimitives.MakePart(
+			Vector3.new(0.35, 0.12, 1.4),
+			lookCF,
+			secondary,
+			Enum.Material.Neon,
+			Enum.PartType.Block,
+			0.05
+		)
 	else
 		-- PlasmaOrb / ChaosOrb
-		body = VFXPrimitives.MakePart(Vector3.new(0.95, 0.95, 0.95), lookCF, color, Enum.Material.Neon, Enum.PartType.Ball, 0.08)
-		tip = VFXPrimitives.MakePart(Vector3.new(0.48, 0.48, 0.48), lookCF, secondary, Enum.Material.Neon, Enum.PartType.Ball, 0)
+		body = VFXPrimitives.MakePart(
+			Vector3.new(0.95, 0.95, 0.95),
+			lookCF,
+			color,
+			Enum.Material.Neon,
+			Enum.PartType.Ball,
+			0.08
+		)
+		tip = VFXPrimitives.MakePart(
+			Vector3.new(0.48, 0.48, 0.48),
+			lookCF,
+			secondary,
+			Enum.Material.Neon,
+			Enum.PartType.Ball,
+			0
+		)
 	end
 
 	local att0 = Instance.new("Attachment")
@@ -952,9 +1100,7 @@ function VFXPrimitives.SpawnProjectile3D(
 
 	local clean = Trove.new()
 	clean:Add(body)
-	if tip then
-		clean:Add(tip)
-	end
+	if tip then clean:Add(tip) end
 
 	local t0 = os.clock()
 	local arc = arcHeight or 0
@@ -966,7 +1112,8 @@ function VFXPrimitives.SpawnProjectile3D(
 		end
 		local p = math.clamp((os.clock() - t0) / dur, 0, 1)
 		local pos = startPos:Lerp(targetPos, p) + Vector3.new(0, 4 * p * (1 - p) * arc, 0)
-		local nextPos = startPos:Lerp(targetPos, math.min(1, p + 0.05)) + Vector3.new(0, 4 * math.min(1, p + 0.05) * (1 - math.min(1, p + 0.05)) * arc, 0)
+		local nextPos = startPos:Lerp(targetPos, math.min(1, p + 0.05))
+			+ Vector3.new(0, 4 * math.min(1, p + 0.05) * (1 - math.min(1, p + 0.05)) * arc, 0)
 		local cf = if (nextPos - pos).Magnitude > 0.01 then CFrame.lookAt(pos, nextPos) else CFrame.new(pos)
 		if style == "GlitchCube" or style == "Bottle" or style == "Can" then
 			cf = cf * CFrame.Angles(p * 12, p * 9, 0)
@@ -987,9 +1134,7 @@ function VFXPrimitives.SpawnProjectile3D(
 		if p >= 1 then
 			if not hitCalled then
 				hitCalled = true
-				if onHit then
-					onHit(targetPos)
-				end
+				if onHit then onHit(targetPos) end
 			end
 			clean:Destroy()
 		end
@@ -1018,7 +1163,13 @@ function VFXPrimitives.SpawnCrystalLotus(
 				local ang = (i / n) * math.pi * 2
 				local p = gPos + Vector3.new(math.cos(ang) * radOffset, 0, math.sin(ang) * radOffset)
 				local cf = CFrame.new(p) * CFrame.Angles(0, -ang, math.rad(-25))
-				local w = VFXPrimitives.MakeWedge(Vector3.new(0.55 * sMult, 0.3, 0.65 * sMult), cf, c, Enum.Material.Ice, 0.16)
+				local w = VFXPrimitives.MakeWedge(
+					Vector3.new(0.55 * sMult, 0.3, 0.65 * sMult),
+					cf,
+					c,
+					Enum.Material.Ice,
+					0.16
+				)
 				w.Reflectance = 0.28
 				TweenService:Create(w, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
 					Size = Vector3.new(0.75 * sMult, 3.2 * sMult, 0.85 * sMult),
@@ -1044,7 +1195,13 @@ function VFXPrimitives.SpawnCrystalLotus(
 end
 
 -- Anéis armilares / orbitais inclinados girando em X/Y/Z
-function VFXPrimitives.SpawnArmillaryRings(centerPos: Vector3, color: Color3, secondary: Color3, radius: number, duration: number)
+function VFXPrimitives.SpawnArmillaryRings(
+	centerPos: Vector3,
+	color: Color3,
+	secondary: Color3,
+	radius: number,
+	duration: number
+)
 	local dur = math.clamp(duration, 0.3, 1.5)
 	local clean = Trove.new()
 	local rings: { { Part: Part, Axis: CFrame, Speed: number, Img: ImageLabel } } = {}
@@ -1078,12 +1235,15 @@ function VFXPrimitives.SpawnArmillaryRings(centerPos: Vector3, color: Color3, se
 		img.ImageTransparency = 0.12
 		img.Parent = sgTop
 		clean:Add(rPart)
-		table.insert(rings, {
-			Part = rPart,
-			Axis = tilt,
-			Speed = (if i % 2 == 0 then -1 else 1) * (140 + i * 45),
-			Img = img,
-		} :: any)
+		table.insert(
+			rings,
+			{
+				Part = rPart,
+				Axis = tilt,
+				Speed = (if i % 2 == 0 then -1 else 1) * (140 + i * 45),
+				Img = img,
+			} :: any
+		)
 	end
 
 	local t0 = os.clock()
@@ -1094,16 +1254,14 @@ function VFXPrimitives.SpawnArmillaryRings(centerPos: Vector3, color: Color3, se
 			local pt = item.Part
 			if pt.Parent then
 				local tilt = (item :: any).Axis :: CFrame
-				pt.CFrame = CFrame.new(centerPos) * tilt * CFrame.Angles(0, math.rad(elapsed * item.Speed), math.rad(90))
+				pt.CFrame = CFrame.new(centerPos)
+					* tilt
+					* CFrame.Angles(0, math.rad(elapsed * item.Speed), math.rad(90))
 				local im = (item :: any).Img :: ImageLabel
-				if p > 0.65 then
-					im.ImageTransparency = 0.12 + 0.88 * ((p - 0.65) / 0.35)
-				end
+				if p > 0.65 then im.ImageTransparency = 0.12 + 0.88 * ((p - 0.65) / 0.35) end
 			end
 		end
-		if p >= 1 then
-			clean:Destroy()
-		end
+		if p >= 1 then clean:Destroy() end
 	end))
 
 	task.delay(dur + 0.08, function()
@@ -1125,8 +1283,12 @@ function VFXPrimitives.SpawnLightningWeb(
 	local diff = target - origin
 	local axis = if diff.Magnitude > 0.02 then diff.Unit else Vector3.new(0, 0, -1)
 	for i = 1, n do
-		local jitter0 = if i == 1 then Vector3.zero else Vector3.new((math.random() - 0.5) * 0.8, (math.random() - 0.5) * 0.8, (math.random() - 0.5) * 0.8)
-		local jitter1 = if i == 1 then Vector3.zero else Vector3.new((math.random() - 0.5) * 1.4, (math.random() - 0.5) * 1.4, (math.random() - 0.5) * 1.4)
+		local jitter0 = if i == 1
+			then Vector3.zero
+			else Vector3.new((math.random() - 0.5) * 0.8, (math.random() - 0.5) * 0.8, (math.random() - 0.5) * 0.8)
+		local jitter1 = if i == 1
+			then Vector3.zero
+			else Vector3.new((math.random() - 0.5) * 1.4, (math.random() - 0.5) * 1.4, (math.random() - 0.5) * 1.4)
 		local a0 = { WorldPosition = origin + jitter0, WorldAxis = axis }
 		local a1 = { WorldPosition = target + jitter1, WorldAxis = -axis }
 		local bolt = LightningBolt.new(a0, a1, 20)
@@ -1142,8 +1304,23 @@ end
 
 -- Selo holográfico giratório "BANNED!" exclusivo do Ban Hammer
 function VFXPrimitives.SpawnBanSeal(pos: Vector3)
-	VFXPrimitives.SpawnGroundSigil(pos, VFXTextures.RuneCircle, Color3.fromRGB(255, 55, 70), Color3.fromRGB(255, 205, 65), 11.5, 1.05, 180)
-	local anchor = VFXPrimitives.MakePart(Vector3.new(0.2, 0.2, 0.2), CFrame.new(pos + Vector3.new(0, 2.2, 0)), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic, Enum.PartType.Block, 1)
+	VFXPrimitives.SpawnGroundSigil(
+		pos,
+		VFXTextures.RuneCircle,
+		Color3.fromRGB(255, 55, 70),
+		Color3.fromRGB(255, 205, 65),
+		11.5,
+		1.05,
+		180
+	)
+	local anchor = VFXPrimitives.MakePart(
+		Vector3.new(0.2, 0.2, 0.2),
+		CFrame.new(pos + Vector3.new(0, 2.2, 0)),
+		Color3.new(1, 1, 1),
+		Enum.Material.SmoothPlastic,
+		Enum.PartType.Block,
+		1
+	)
 	local bb = Instance.new("BillboardGui")
 	bb.Size = UDim2.fromOffset(190, 62)
 	bb.AlwaysOnTop = true
@@ -1190,9 +1367,7 @@ function VFXPrimitives.TriggerAnimeImpactFrame(rarityTint: Color3?, doubleInvert
 		activeImpactTrove = nil
 	end
 	for _, d in ipairs(Lighting:GetChildren()) do
-		if d.Name == "CatalogRNG_ImpactFrame" then
-			d:Destroy()
-		end
+		if d.Name == "CatalogRNG_ImpactFrame" then d:Destroy() end
 	end
 
 	local clean = Trove.new()
@@ -1240,17 +1415,13 @@ function VFXPrimitives.TriggerAnimeImpactFrame(rarityTint: Color3?, doubleInvert
 			task.wait(0.028)
 		end
 		clean:Destroy()
-		if activeImpactTrove == clean then
-			activeImpactTrove = nil
-		end
+		if activeImpactTrove == clean then activeImpactTrove = nil end
 	end))
 
 	-- Failsafe absoluto: nunca ultrapassa 0.18s
 	clean:Add(task.delay(0.18, function()
 		clean:Destroy()
-		if activeImpactTrove == clean then
-			activeImpactTrove = nil
-		end
+		if activeImpactTrove == clean then activeImpactTrove = nil end
 	end))
 end
 
@@ -1258,9 +1429,7 @@ end
 function VFXPrimitives.ClearPassiveGearAura(char: Model?)
 	if not char then return end
 	for _, d in ipairs(char:GetDescendants()) do
-		if d.Name == "CatalogRNG_PassiveAura" then
-			d:Destroy()
-		end
+		if d.Name == "CatalogRNG_PassiveAura" then d:Destroy() end
 	end
 end
 
@@ -1279,31 +1448,131 @@ function VFXPrimitives.AttachPassiveGearAura(char: Model?, weaponId: string?)
 		or handle:FindFirstChild("GripPoint")
 		or handle
 
-	local auraSpec: { Tex: string, Col: Color3, Col2: Color3?, Rate: number, Size: number, Speed: number, Accel: Vector3 }? = nil
+	local auraSpec: { Tex: string, Col: Color3, Col2: Color3?, Rate: number, Size: number, Speed: number, Accel: Vector3 }? =
+		nil
 	if weaponId == "firebrand" or weaponId == "epicsauce" or weaponId == "crimson_staff" then
-		auraSpec = { Tex = VFXTextures.SoftGlow, Col = Color3.fromRGB(255, 120, 35), Col2 = Color3.fromRGB(255, 45, 25), Rate = 7, Size = 0.55, Speed = 2.4, Accel = Vector3.new(0, 7, 0) }
+		auraSpec = {
+			Tex = VFXTextures.SoftGlow,
+			Col = Color3.fromRGB(255, 120, 35),
+			Col2 = Color3.fromRGB(255, 45, 25),
+			Rate = 7,
+			Size = 0.55,
+			Speed = 2.4,
+			Accel = Vector3.new(0, 7, 0),
+		}
 	elseif weaponId == "ice_dagger" or weaponId == "ice_staff" or weaponId == "korblox_shield" then
-		auraSpec = { Tex = VFXTextures.StylizedSmoke, Col = Color3.fromRGB(145, 235, 255), Col2 = Color3.fromRGB(210, 250, 255), Rate = 6, Size = 0.75, Speed = 1.4, Accel = Vector3.new(0, -1.5, 0) }
+		auraSpec = {
+			Tex = VFXTextures.StylizedSmoke,
+			Col = Color3.fromRGB(145, 235, 255),
+			Col2 = Color3.fromRGB(210, 250, 255),
+			Rate = 6,
+			Size = 0.75,
+			Speed = 1.4,
+			Accel = Vector3.new(0, -1.5, 0),
+		}
 	elseif weaponId == "darkheart" or weaponId == "dual_darkhearts" then
-		auraSpec = { Tex = VFXTextures.StylizedSmoke, Col = Color3.fromRGB(130, 35, 210), Col2 = Color3.fromRGB(15, 10, 25), Rate = 8, Size = 0.80, Speed = 1.6, Accel = Vector3.new(0, 3.5, 0) }
+		auraSpec = {
+			Tex = VFXTextures.StylizedSmoke,
+			Col = Color3.fromRGB(130, 35, 210),
+			Col2 = Color3.fromRGB(15, 10, 25),
+			Rate = 8,
+			Size = 0.80,
+			Speed = 1.6,
+			Accel = Vector3.new(0, 3.5, 0),
+		}
 	elseif weaponId == "venomshank" or weaponId == "bamboo_blowgun" then
-		auraSpec = { Tex = VFXTextures.SoftGlow, Col = Color3.fromRGB(95, 235, 65), Col2 = Color3.fromRGB(35, 145, 40), Rate = 5, Size = 0.45, Speed = 1.2, Accel = Vector3.new(0, -4, 0) }
+		auraSpec = {
+			Tex = VFXTextures.SoftGlow,
+			Col = Color3.fromRGB(95, 235, 65),
+			Col2 = Color3.fromRGB(35, 145, 40),
+			Rate = 5,
+			Size = 0.45,
+			Speed = 1.2,
+			Accel = Vector3.new(0, -4, 0),
+		}
 	elseif weaponId == "illumina" or weaponId == "ivory_periastron" then
-		auraSpec = { Tex = VFXTextures.StarFlare, Col = Color3.fromRGB(255, 240, 175), Col2 = Color3.new(1, 1, 1), Rate = 7, Size = 0.65, Speed = 1.8, Accel = Vector3.new(0, 2, 0) }
+		auraSpec = {
+			Tex = VFXTextures.StarFlare,
+			Col = Color3.fromRGB(255, 240, 175),
+			Col2 = Color3.new(1, 1, 1),
+			Rate = 7,
+			Size = 0.65,
+			Speed = 1.8,
+			Accel = Vector3.new(0, 2, 0),
+		}
 	elseif weaponId == "azure_periastron" then
-		auraSpec = { Tex = VFXTextures.StarFlare, Col = Color3.fromRGB(70, 175, 255), Col2 = Color3.fromRGB(215, 110, 255), Rate = 8, Size = 0.65, Speed = 2.0, Accel = Vector3.new(0, 2.5, 0) }
+		auraSpec = {
+			Tex = VFXTextures.StarFlare,
+			Col = Color3.fromRGB(70, 175, 255),
+			Col2 = Color3.fromRGB(215, 110, 255),
+			Rate = 8,
+			Size = 0.65,
+			Speed = 2.0,
+			Accel = Vector3.new(0, 2.5, 0),
+		}
 	elseif weaponId == "rainbow_periastron" then
-		auraSpec = { Tex = VFXTextures.StarFlare, Col = Color3.fromRGB(255, 80, 140), Col2 = Color3.fromRGB(80, 245, 255), Rate = 9, Size = 0.72, Speed = 2.2, Accel = Vector3.new(0, 3, 0) }
+		auraSpec = {
+			Tex = VFXTextures.StarFlare,
+			Col = Color3.fromRGB(255, 80, 140),
+			Col2 = Color3.fromRGB(80, 245, 255),
+			Rate = 9,
+			Size = 0.72,
+			Speed = 2.2,
+			Accel = Vector3.new(0, 3, 0),
+		}
 	elseif weaponId == "speed_coil" or weaponId == "gravity_coil" then
-		auraSpec = { Tex = VFXTextures.ShockRing, Col = if weaponId == "speed_coil" then Color3.fromRGB(255, 95, 40) else Color3.fromRGB(85, 145, 255), Col2 = nil, Rate = 4, Size = 1.35, Speed = 0.4, Accel = Vector3.zero }
+		auraSpec = {
+			Tex = VFXTextures.ShockRing,
+			Col = if weaponId == "speed_coil" then Color3.fromRGB(255, 95, 40) else Color3.fromRGB(85, 145, 255),
+			Col2 = nil,
+			Rate = 4,
+			Size = 1.35,
+			Speed = 0.4,
+			Accel = Vector3.zero,
+		}
 	elseif weaponId == "golden_boombox" then
-		auraSpec = { Tex = VFXTextures.ShockRing, Col = Color3.fromRGB(255, 208, 65), Col2 = Color3.fromRGB(255, 240, 150), Rate = 4, Size = 1.5, Speed = 0.8, Accel = Vector3.new(0, 2, 0) }
+		auraSpec = {
+			Tex = VFXTextures.ShockRing,
+			Col = Color3.fromRGB(255, 208, 65),
+			Col2 = Color3.fromRGB(255, 240, 150),
+			Rate = 4,
+			Size = 1.5,
+			Speed = 0.8,
+			Accel = Vector3.new(0, 2, 0),
+		}
 	elseif weaponId == "subspace_tripmine" or weaponId == "red_hyperlaser" or weaponId == "hyperlaser_gun" then
-		auraSpec = { Tex = VFXTextures.StarFlare, Col = if weaponId == "hyperlaser_gun" then Color3.fromRGB(65, 225, 255) elseif weaponId == "red_hyperlaser" then Color3.fromRGB(255, 55, 75) else Color3.fromRGB(245, 75, 255), Col2 = nil, Rate = 5, Size = 0.50, Speed = 1.1, Accel = Vector3.zero }
+		auraSpec = {
+			Tex = VFXTextures.StarFlare,
+			Col = if weaponId == "hyperlaser_gun"
+				then Color3.fromRGB(65, 225, 255)
+				elseif weaponId == "red_hyperlaser" then Color3.fromRGB(255, 55, 75)
+				else Color3.fromRGB(245, 75, 255),
+			Col2 = nil,
+			Rate = 5,
+			Size = 0.50,
+			Speed = 1.1,
+			Accel = Vector3.zero,
+		}
 	elseif weaponId == "ronin_katana" then
-		auraSpec = { Tex = VFXTextures.StarFlare, Col = Color3.fromRGB(255, 185, 220), Col2 = Color3.new(1, 1, 1), Rate = 4, Size = 0.42, Speed = 1.2, Accel = Vector3.new(0, -2.5, 0) }
+		auraSpec = {
+			Tex = VFXTextures.StarFlare,
+			Col = Color3.fromRGB(255, 185, 220),
+			Col2 = Color3.new(1, 1, 1),
+			Rate = 4,
+			Size = 0.42,
+			Speed = 1.2,
+			Accel = Vector3.new(0, -2.5, 0),
+		}
 	elseif weaponId == "ban_hammer" then
-		auraSpec = { Tex = VFXTextures.SoftGlow, Col = Color3.fromRGB(255, 55, 75), Col2 = Color3.fromRGB(255, 200, 65), Rate = 6, Size = 0.70, Speed = 1.8, Accel = Vector3.new(0, 3, 0) }
+		auraSpec = {
+			Tex = VFXTextures.SoftGlow,
+			Col = Color3.fromRGB(255, 55, 75),
+			Col2 = Color3.fromRGB(255, 200, 65),
+			Rate = 6,
+			Size = 0.70,
+			Speed = 1.8,
+			Accel = Vector3.new(0, 3, 0),
+		}
 	end
 
 	if not auraSpec then return end

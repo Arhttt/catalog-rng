@@ -28,9 +28,7 @@ end
 function CombatRagdoll.IsRagdolled(character: Model?): boolean
 	if not character then return false end
 	local entry = activeRagdolls[character]
-	if entry and os.clock() < entry.EndTime then
-		return true
-	end
+	if entry and os.clock() < entry.EndTime then return true end
 	return character:GetAttribute("CombatRagdolled") == true
 end
 
@@ -82,9 +80,7 @@ function CombatRagdoll.Apply(character: Model?, duration: number)
 		local gen = existing.Generation
 		task.delay(duration, function()
 			local cur = activeRagdolls[character]
-			if cur and cur.Generation == gen then
-				CombatRagdoll.Rebuild(character)
-			end
+			if cur and cur.Generation == gen then CombatRagdoll.Rebuild(character) end
 		end)
 		return
 	end
@@ -151,9 +147,7 @@ function CombatRagdoll.Apply(character: Model?, duration: number)
 	}
 
 	entry.CleanupConn = character.AncestryChanged:Connect(function(_, newParent)
-		if not newParent then
-			cleanupTracking(character)
-		end
+		if not newParent then cleanupTracking(character) end
 	end)
 	entry.DiedConn = hum.Died:Connect(function()
 		cleanupTracking(character)
@@ -164,9 +158,7 @@ function CombatRagdoll.Apply(character: Model?, duration: number)
 
 	task.delay(duration, function()
 		local cur = activeRagdolls[character]
-		if cur and cur.Generation == gen then
-			CombatRagdoll.Rebuild(character)
-		end
+		if cur and cur.Generation == gen then CombatRagdoll.Rebuild(character) end
 	end)
 end
 

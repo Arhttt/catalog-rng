@@ -28,15 +28,33 @@ HeavyAndShieldVFX.darkheart = {
 			Duration = 0.26,
 			SparkColor = Color3.fromRGB(165, 65, 255),
 		})
-		P.SpawnTextureBurst(P.GetWeaponOrigin(char, "BladeTip"), VFXTextures.StylizedSmoke, Color3.fromRGB(20, 12, 32), 10, 1.5, 10, 0.42, Vector3.new(0, 4, 0), accent)
+		P.SpawnTextureBurst(
+			P.GetWeaponOrigin(char, "BladeTip"),
+			VFXTextures.StylizedSmoke,
+			Color3.fromRGB(20, 12, 32),
+			10,
+			1.5,
+			10,
+			0.42,
+			Vector3.new(0, 4, 0),
+			accent
+		)
 	end,
 	PlaySkill1 = function(_char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Fenda Abissal: rasgo dimensional negro-roxo no ar
 		task.delay(0.16, function()
 			if not root.Parent then return end
 			local riftCF = root.CFrame * CFrame.new(0, 2.2, -5.0) * CFrame.Angles(0, 0, math.rad(16))
-			local outer = P.MakePart(Vector3.new(0.4, 0.6, 0.4), riftCF, Color3.fromRGB(10, 6, 18), Enum.Material.Neon, Enum.PartType.Block, 0)
-			local inner = P.MakePart(Vector3.new(0.2, 0.4, 0.55), riftCF, accent, Enum.Material.Neon, Enum.PartType.Block, 0.1)
+			local outer = P.MakePart(
+				Vector3.new(0.4, 0.6, 0.4),
+				riftCF,
+				Color3.fromRGB(10, 6, 18),
+				Enum.Material.Neon,
+				Enum.PartType.Block,
+				0
+			)
+			local inner =
+				P.MakePart(Vector3.new(0.2, 0.4, 0.55), riftCF, accent, Enum.Material.Neon, Enum.PartType.Block, 0.1)
 			TweenService:Create(outer, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
 				Size = Vector3.new(1.1, 10.5, 0.45),
 			}):Play()
@@ -45,8 +63,16 @@ HeavyAndShieldVFX.darkheart = {
 			}):Play()
 			P.SpawnTextureBurst(riftCF.Position, VFXTextures.EnergySwirl, accent, 12, 2.0, 12, 0.50, nil, secondary)
 			task.delay(0.35, function()
-				if outer.Parent then TweenService:Create(outer, TweenInfo.new(0.28), { Size = Vector3.new(0.05, 10.5, 0.1), Transparency = 1 }):Play() end
-				if inner.Parent then TweenService:Create(inner, TweenInfo.new(0.28), { Size = Vector3.new(0.02, 9.2, 0.1), Transparency = 1 }):Play() end
+				if outer.Parent then
+					TweenService
+						:Create(outer, TweenInfo.new(0.28), { Size = Vector3.new(0.05, 10.5, 0.1), Transparency = 1 })
+						:Play()
+				end
+				if inner.Parent then
+					TweenService
+						:Create(inner, TweenInfo.new(0.28), { Size = Vector3.new(0.02, 9.2, 0.1), Transparency = 1 })
+						:Play()
+				end
 			end)
 			P.ScheduleDestroy(outer, 0.7)
 			P.ScheduleDestroy(inner, 0.7)
@@ -55,12 +81,21 @@ HeavyAndShieldVFX.darkheart = {
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Vórtice Sombrio: ciclone abissal + GalaxyVortex + orbes orbitando + ImpactFrame
 		local rad = math.clamp(rangeVal, 11, 18)
-		P.SpawnGroundSigil(root.Position, VFXTextures.GalaxyVortex, accent, Color3.fromRGB(18, 10, 30), rad * 0.9, 1.15, -140)
+		P.SpawnGroundSigil(
+			root.Position,
+			VFXTextures.GalaxyVortex,
+			accent,
+			Color3.fromRGB(18, 10, 30),
+			rad * 0.9,
+			1.15,
+			-140
+		)
 		for i = 0, 3 do
 			task.delay(0.11 * i, function()
 				if not root.Parent then return end
 				P.SpawnAnimeSlash({
-					CenterCF = root.CFrame * CFrame.Angles(0, math.rad(i * 90), math.rad(if i % 2 == 0 then 20 else -20)),
+					CenterCF = root.CFrame
+						* CFrame.Angles(0, math.rad(i * 90), math.rad(if i % 2 == 0 then 20 else -20)),
 					Radius = 5.8,
 					Width = 2.4,
 					Accent = accent,
@@ -87,7 +122,17 @@ HeavyAndShieldVFX.rainbow_periastron = {
 			Rainbow = true,
 			SparkColor = Color3.new(1, 1, 1),
 		})
-		P.SpawnTextureBurst(P.GetWeaponOrigin(char, "BladeTip"), VFXTextures.StarFlare, Color3.fromRGB(110, 245, 255), 10, 1.3, 12, 0.28, nil, Color3.fromRGB(255, 100, 210))
+		P.SpawnTextureBurst(
+			P.GetWeaponOrigin(char, "BladeTip"),
+			VFXTextures.StarFlare,
+			Color3.fromRGB(110, 245, 255),
+			10,
+			1.3,
+			12,
+			0.28,
+			nil,
+			Color3.fromRGB(255, 100, 210)
+		)
 	end,
 	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
 		-- Feixe Prismático: 3 anéis prismáticos rotativos -> feixe arco-íris multi-camada + estilhaços
@@ -105,7 +150,14 @@ HeavyAndShieldVFX.rainbow_periastron = {
 		-- Supernova Periastron: implosão 0.15s -> explosão arco-íris + 8 pilares espectrais + ImpactFrame
 		local rad = math.clamp(rangeVal, 12, 22)
 		local center = root.Position
-		local orb = P.MakePart(Vector3.new(6.5, 6.5, 6.5), CFrame.new(center + Vector3.new(0, 3, 0)), Color3.new(1, 1, 1), Enum.Material.Neon, Enum.PartType.Ball, 0.15)
+		local orb = P.MakePart(
+			Vector3.new(6.5, 6.5, 6.5),
+			CFrame.new(center + Vector3.new(0, 3, 0)),
+			Color3.new(1, 1, 1),
+			Enum.Material.Neon,
+			Enum.PartType.Ball,
+			0.15
+		)
 		TweenService:Create(orb, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
 			Size = Vector3.new(0.4, 0.4, 0.4),
 		}):Play()
@@ -147,7 +199,17 @@ HeavyAndShieldVFX.ivory_periastron = {
 			Duration = 0.25,
 			SparkColor = Color3.new(1, 1, 1),
 		})
-		P.SpawnTextureBurst(P.GetWeaponOrigin(char, "BladeTip"), VFXTextures.StarFlare, Color3.fromRGB(255, 245, 200), 12, 1.5, 15, 0.34, nil, secondary)
+		P.SpawnTextureBurst(
+			P.GetWeaponOrigin(char, "BladeTip"),
+			VFXTextures.StarFlare,
+			Color3.fromRGB(255, 245, 200),
+			12,
+			1.5,
+			15,
+			0.34,
+			nil,
+			secondary
+		)
 	end,
 	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
 		-- Raio Estelar: disparo massivo marfim-ouro + hélice dupla de estrelas e raios
@@ -157,19 +219,45 @@ HeavyAndShieldVFX.ivory_periastron = {
 		P.SpawnLightningWeb(startPos, endPos, Color3.new(1, 1, 1), secondary, 4, 0.72, 6)
 		P.SpawnShockRing(startPos, accent, 8.5, 0.34)
 		for i = 1, 4 do
-			P.SpawnTextureBurst(startPos:Lerp(endPos, i * 0.22), VFXTextures.StarFlare, if i % 2 == 0 then secondary else accent, 6, 1.5, 12, 0.35)
+			P.SpawnTextureBurst(
+				startPos:Lerp(endPos, i * 0.22),
+				VFXTextures.StarFlare,
+				if i % 2 == 0 then secondary else accent,
+				6,
+				1.5,
+				12,
+				0.35
+			)
 		end
 	end,
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Supernova de Marfim: esfera armilar de anéis dourados + pilar supernova vertical + chuva de StarFlare + ImpactFrame duplo
 		local rad = math.clamp(rangeVal, 12, 24)
 		local center = root.Position
-		P.SpawnGroundSigil(center, VFXTextures.RuneCircle, Color3.fromRGB(255, 235, 165), secondary, rad * 0.95, 1.35, 105)
+		P.SpawnGroundSigil(
+			center,
+			VFXTextures.RuneCircle,
+			Color3.fromRGB(255, 235, 165),
+			secondary,
+			rad * 0.95,
+			1.35,
+			105
+		)
 		P.SpawnArmillaryRings(center + Vector3.new(0, 4.2, 0), Color3.fromRGB(255, 230, 140), secondary, 9.5, 1.05)
 		task.delay(0.14, function()
 			if not root.Parent then return end
 			P.SpawnEnergyPillar(center, Color3.fromRGB(255, 245, 210), secondary, 3.6, 72, 0.85, 4)
-			P.SpawnTextureBurst(center + Vector3.new(0, 14, 0), VFXTextures.StarFlare, Color3.new(1, 1, 1), 30, 2.2, 24, 1.15, Vector3.new(0, -14, 0), secondary)
+			P.SpawnTextureBurst(
+				center + Vector3.new(0, 14, 0),
+				VFXTextures.StarFlare,
+				Color3.new(1, 1, 1),
+				30,
+				2.2,
+				24,
+				1.15,
+				Vector3.new(0, -14, 0),
+				secondary
+			)
 			P.TriggerAnimeImpactFrame(Color3.fromRGB(255, 238, 175), true, true)
 		end)
 	end,
@@ -202,7 +290,15 @@ HeavyAndShieldVFX.sledge_hammer = {
 			Duration = 0.28,
 		})
 		P.SpawnShockRing((root.CFrame * CFrame.new(0, 0.5, -3.2)).Position, Color3.new(1, 1, 1), 9.5, 0.30)
-		P.SpawnTextureBurst((root.CFrame * CFrame.new(0, 1.6, -3.6)).Position, VFXTextures.ImpactSpike, secondary, 14, 1.7, 22, 0.34)
+		P.SpawnTextureBurst(
+			(root.CFrame * CFrame.new(0, 1.6, -3.6)).Position,
+			VFXTextures.ImpactSpike,
+			secondary,
+			14,
+			1.7,
+			22,
+			0.34
+		)
 	end,
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Impacto Sísmico: cratera 3D de 2 anéis + ondas sísmicas + nuvem densa de poeira
@@ -213,7 +309,15 @@ HeavyAndShieldVFX.sledge_hammer = {
 			P.SpawnCraterDebris(gPos, rad * 0.48, 12, 6, accent, false)
 			P.SpawnShockRing(gPos + Vector3.new(0, 0.2, 0), accent, rad * 1.7, 0.45, Vector3.yAxis)
 			P.SpawnShockRing(gPos + Vector3.new(0, 0.3, 0), secondary, rad * 1.2, 0.35, Vector3.yAxis)
-			P.SpawnTextureBurst(gPos + Vector3.new(0, 1.0, 0), VFXTextures.StylizedSmoke, Color3.fromRGB(165, 160, 150), 20, 2.8, 18, 0.65)
+			P.SpawnTextureBurst(
+				gPos + Vector3.new(0, 1.0, 0),
+				VFXTextures.StylizedSmoke,
+				Color3.fromRGB(165, 160, 150),
+				20,
+				2.8,
+				18,
+				0.65
+			)
 		end)
 	end,
 }
@@ -247,11 +351,30 @@ HeavyAndShieldVFX.ban_hammer = {
 			Duration = 0.28,
 		})
 		P.SpawnGroundSigil(root.Position, VFXTextures.RuneCircle, secondary, accent, 7.0, 0.72, 130)
-		P.SpawnTextureBurst((root.CFrame * CFrame.new(0, 1.8, -3.5)).Position, VFXTextures.ImpactSpike, accent, 16, 2.0, 26, 0.38, Vector3.new(0, 10, 0))
+		P.SpawnTextureBurst(
+			(root.CFrame * CFrame.new(0, 1.8, -3.5)).Position,
+			VFXTextures.ImpactSpike,
+			accent,
+			16,
+			2.0,
+			26,
+			0.38,
+			Vector3.new(0, 10, 0)
+		)
 	end,
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- BANIMENTO!: aura fogo carmesim-ouro -> colisão brutal com cratera gigante, pilar vermelho, selo "BANNED!" + ImpactFrame duplo
-		P.SpawnTextureBurst(root.Position, VFXTextures.SoftGlow, accent, 12, 2.0, 12, 0.35, Vector3.new(0, 16, 0), secondary)
+		P.SpawnTextureBurst(
+			root.Position,
+			VFXTextures.SoftGlow,
+			accent,
+			12,
+			2.0,
+			12,
+			0.35,
+			Vector3.new(0, 16, 0),
+			secondary
+		)
 		task.delay(0.34, function()
 			if not root.Parent then return end
 			local rad = math.clamp(rangeVal, 12, 20)
@@ -285,7 +408,14 @@ HeavyAndShieldVFX.korblox_shield = {
 	PlaySkill1 = function(char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Investida de Escudo: barreira curva holográfica acoplada + cone de ar
 		local shieldPos = P.GetWeaponOrigin(char, "ShieldFace", true)
-		local barrier = P.MakePart(Vector3.new(5.2, 4.6, 0.35), root.CFrame * CFrame.new(-0.4, 0.2, -3.2), accent, Enum.Material.ForceField, Enum.PartType.Block, 0.25)
+		local barrier = P.MakePart(
+			Vector3.new(5.2, 4.6, 0.35),
+			root.CFrame * CFrame.new(-0.4, 0.2, -3.2),
+			accent,
+			Enum.Material.ForceField,
+			Enum.PartType.Block,
+			0.25
+		)
 		TweenService:Create(barrier, TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			CFrame = root.CFrame * CFrame.new(-0.2, 0.2, -16),
 			Transparency = 0.95,
@@ -299,7 +429,14 @@ HeavyAndShieldVFX.korblox_shield = {
 		local rad = math.clamp(rangeVal, 10, 16)
 		local shieldPos = P.GetWeaponOrigin(char, "ShieldFace", true)
 		P.SpawnGroundSigil(root.Position, VFXTextures.RuneCircle, accent, secondary, rad * 0.9, 1.25, 85)
-		local dome = P.MakePart(Vector3.new(3, 3, 3), CFrame.new(root.Position), accent, Enum.Material.ForceField, Enum.PartType.Ball, 0.28)
+		local dome = P.MakePart(
+			Vector3.new(3, 3, 3),
+			CFrame.new(root.Position),
+			accent,
+			Enum.Material.ForceField,
+			Enum.PartType.Ball,
+			0.28
+		)
 		TweenService:Create(dome, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
 			Size = Vector3.new(rad * 1.65, rad * 1.65, rad * 1.65),
 			Transparency = 0.90,

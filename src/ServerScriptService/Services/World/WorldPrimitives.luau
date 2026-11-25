@@ -100,7 +100,13 @@ function WorldPrimitives.AddLight(parent: Instance, color: Color3, range: number
 	light.Parent = parent
 end
 
-function WorldPrimitives.AttachSign(part: BasePart, title: string, subtitle: string, color: Color3, heightOffset: number?)
+function WorldPrimitives.AttachSign(
+	part: BasePart,
+	title: string,
+	subtitle: string,
+	color: Color3,
+	heightOffset: number?
+)
 	local gui = Instance.new("BillboardGui")
 	gui.Size = UDim2.fromScale(13, 3.3)
 	gui.StudsOffset = Vector3.new(0, heightOffset or (part.Size.Y / 2 + 3.4), 0)
@@ -190,13 +196,63 @@ function WorldPrimitives.CreateLanternPost(parent: Instance, cf: CFrame, glowCol
 	local P = WorldPrimitives.Palette
 	local col = glowColor or P.NeonGold
 
-	WorldPrimitives.Part({ Name = "Plinth", Size = Vector3.new(2.0, 1.3, 2.0), CFrame = cf * CFrame.new(0, 0.65, 0), Color = P.RockGrey, Material = Enum.Material.Cobblestone, Parent = m })
-	WorldPrimitives.Part({ Name = "PlinthCap", Size = Vector3.new(1.4, 0.45, 1.4), CFrame = cf * CFrame.new(0, 1.5, 0), Color = P.StoneTrim, Material = Enum.Material.Slate, Parent = m })
-	WorldPrimitives.Part({ Name = "Pole", Size = Vector3.new(0.65, 7.2, 0.65), CFrame = cf * CFrame.new(0, 5.2, 0), Color = P.WoodDark, Material = Enum.Material.Wood, Parent = m })
-	WorldPrimitives.Part({ Name = "Brace", Size = Vector3.new(0.4, 2.0, 0.4), CFrame = cf * CFrame.new(0, 7.5, 0.7) * CFrame.Angles(math.rad(-45), 0, 0), Color = P.WoodWarm, Material = Enum.Material.Wood, Parent = m })
-	WorldPrimitives.Part({ Name = "Arm", Size = Vector3.new(0.5, 0.5, 2.5), CFrame = cf * CFrame.new(0, 8.6, 1.0), Color = P.WoodWarm, Material = Enum.Material.Wood, Parent = m })
-	WorldPrimitives.Part({ Name = "Roof", Size = Vector3.new(1.7, 0.45, 1.7), CFrame = cf * CFrame.new(0, 7.8, 1.9), Color = P.Obsidian, Material = Enum.Material.Metal, Parent = m })
-	local core = WorldPrimitives.Part({ Name = "Core", Size = Vector3.new(1.0, 1.25, 1.0), CFrame = cf * CFrame.new(0, 7.0, 1.9), Color = col, Material = Enum.Material.Neon, CanCollide = false, Parent = m })
+	WorldPrimitives.Part({
+		Name = "Plinth",
+		Size = Vector3.new(2.0, 1.3, 2.0),
+		CFrame = cf * CFrame.new(0, 0.65, 0),
+		Color = P.RockGrey,
+		Material = Enum.Material.Cobblestone,
+		Parent = m,
+	})
+	WorldPrimitives.Part({
+		Name = "PlinthCap",
+		Size = Vector3.new(1.4, 0.45, 1.4),
+		CFrame = cf * CFrame.new(0, 1.5, 0),
+		Color = P.StoneTrim,
+		Material = Enum.Material.Slate,
+		Parent = m,
+	})
+	WorldPrimitives.Part({
+		Name = "Pole",
+		Size = Vector3.new(0.65, 7.2, 0.65),
+		CFrame = cf * CFrame.new(0, 5.2, 0),
+		Color = P.WoodDark,
+		Material = Enum.Material.Wood,
+		Parent = m,
+	})
+	WorldPrimitives.Part({
+		Name = "Brace",
+		Size = Vector3.new(0.4, 2.0, 0.4),
+		CFrame = cf * CFrame.new(0, 7.5, 0.7) * CFrame.Angles(math.rad(-45), 0, 0),
+		Color = P.WoodWarm,
+		Material = Enum.Material.Wood,
+		Parent = m,
+	})
+	WorldPrimitives.Part({
+		Name = "Arm",
+		Size = Vector3.new(0.5, 0.5, 2.5),
+		CFrame = cf * CFrame.new(0, 8.6, 1.0),
+		Color = P.WoodWarm,
+		Material = Enum.Material.Wood,
+		Parent = m,
+	})
+	WorldPrimitives.Part({
+		Name = "Roof",
+		Size = Vector3.new(1.7, 0.45, 1.7),
+		CFrame = cf * CFrame.new(0, 7.8, 1.9),
+		Color = P.Obsidian,
+		Material = Enum.Material.Metal,
+		Parent = m,
+	})
+	local core = WorldPrimitives.Part({
+		Name = "Core",
+		Size = Vector3.new(1.0, 1.25, 1.0),
+		CFrame = cf * CFrame.new(0, 7.0, 1.9),
+		Color = col,
+		Material = Enum.Material.Neon,
+		CanCollide = false,
+		Parent = m,
+	})
 	WorldPrimitives.AddLight(core, col, 22, 1.15)
 end
 
@@ -214,11 +270,32 @@ function WorldPrimitives.CreateFenceRun(parent: Instance, fromPos: Vector3, toPo
 
 	for i = 0, steps do
 		local pos = fromPos:Lerp(toPos, i / steps)
-		WorldPrimitives.Part({ Name = "Post", Size = Vector3.new(0.75, 3.2, 0.75), CFrame = CFrame.new(pos + Vector3.new(0, 1.6, 0)), Color = P.WoodDark, Material = Enum.Material.Wood, Parent = m })
-		WorldPrimitives.Part({ Name = "Cap", Size = Vector3.new(0.95, 0.3, 0.95), CFrame = CFrame.new(pos + Vector3.new(0, 3.3, 0)), Color = P.WoodWarm, Material = Enum.Material.Wood, Parent = m })
+		WorldPrimitives.Part({
+			Name = "Post",
+			Size = Vector3.new(0.75, 3.2, 0.75),
+			CFrame = CFrame.new(pos + Vector3.new(0, 1.6, 0)),
+			Color = P.WoodDark,
+			Material = Enum.Material.Wood,
+			Parent = m,
+		})
+		WorldPrimitives.Part({
+			Name = "Cap",
+			Size = Vector3.new(0.95, 0.3, 0.95),
+			CFrame = CFrame.new(pos + Vector3.new(0, 3.3, 0)),
+			Color = P.WoodWarm,
+			Material = Enum.Material.Wood,
+			Parent = m,
+		})
 	end
 	for _, y in ipairs({ 1.2, 2.45 }) do
-		WorldPrimitives.Part({ Name = "Rail", Size = Vector3.new(0.32, 0.36, dist), CFrame = cf * CFrame.new(0, y, -dist / 2), Color = P.WoodWarm, Material = Enum.Material.Wood, Parent = m })
+		WorldPrimitives.Part({
+			Name = "Rail",
+			Size = Vector3.new(0.32, 0.36, dist),
+			CFrame = cf * CFrame.new(0, y, -dist / 2),
+			Color = P.WoodWarm,
+			Material = Enum.Material.Wood,
+			Parent = m,
+		})
 	end
 end
 
@@ -229,10 +306,31 @@ function WorldPrimitives.CreateBench(parent: Instance, cf: CFrame)
 	m.Parent = parent
 	local P = WorldPrimitives.Palette
 	for _, x in ipairs({ -2.2, 2.2 }) do
-		WorldPrimitives.Part({ Name = "Leg", Size = Vector3.new(0.45, 1.35, 1.85), CFrame = cf * CFrame.new(x, 0.68, 0), Color = P.Obsidian, Material = Enum.Material.Metal, Parent = m })
+		WorldPrimitives.Part({
+			Name = "Leg",
+			Size = Vector3.new(0.45, 1.35, 1.85),
+			CFrame = cf * CFrame.new(x, 0.68, 0),
+			Color = P.Obsidian,
+			Material = Enum.Material.Metal,
+			Parent = m,
+		})
 	end
-	WorldPrimitives.Part({ Name = "Seat", Size = Vector3.new(5.4, 0.36, 1.95), CFrame = cf * CFrame.new(0, 1.48, 0), Color = P.WoodWarm, Material = Enum.Material.WoodPlanks, Parent = m })
-	WorldPrimitives.Part({ Name = "Back", Size = Vector3.new(5.4, 1.45, 0.32), CFrame = cf * CFrame.new(0, 2.4, -0.88) * CFrame.Angles(math.rad(-10), 0, 0), Color = P.WoodDark, Material = Enum.Material.WoodPlanks, Parent = m })
+	WorldPrimitives.Part({
+		Name = "Seat",
+		Size = Vector3.new(5.4, 0.36, 1.95),
+		CFrame = cf * CFrame.new(0, 1.48, 0),
+		Color = P.WoodWarm,
+		Material = Enum.Material.WoodPlanks,
+		Parent = m,
+	})
+	WorldPrimitives.Part({
+		Name = "Back",
+		Size = Vector3.new(5.4, 1.45, 0.32),
+		CFrame = cf * CFrame.new(0, 2.4, -0.88) * CFrame.Angles(math.rad(-10), 0, 0),
+		Color = P.WoodDark,
+		Material = Enum.Material.WoodPlanks,
+		Parent = m,
+	})
 end
 
 function WorldPrimitives.CreateFlowerBed(parent: Instance, cf: CFrame, flowerColor: Color3)
@@ -240,13 +338,45 @@ function WorldPrimitives.CreateFlowerBed(parent: Instance, cf: CFrame, flowerCol
 	m.Name = "FlowerBed"
 	m.Parent = parent
 	local P = WorldPrimitives.Palette
-	WorldPrimitives.Part({ Name = "Curb", Size = Vector3.new(6.8, 0.9, 3.6), CFrame = cf * CFrame.new(0, 0.45, 0), Color = P.StoneTrim, Material = Enum.Material.Cobblestone, Parent = m })
-	WorldPrimitives.Part({ Name = "Soil", Size = Vector3.new(5.8, 0.85, 2.6), CFrame = cf * CFrame.new(0, 0.55, 0), Color = P.CliffDark, Material = Enum.Material.Ground, Parent = m })
+	WorldPrimitives.Part({
+		Name = "Curb",
+		Size = Vector3.new(6.8, 0.9, 3.6),
+		CFrame = cf * CFrame.new(0, 0.45, 0),
+		Color = P.StoneTrim,
+		Material = Enum.Material.Cobblestone,
+		Parent = m,
+	})
+	WorldPrimitives.Part({
+		Name = "Soil",
+		Size = Vector3.new(5.8, 0.85, 2.6),
+		CFrame = cf * CFrame.new(0, 0.55, 0),
+		Color = P.CliffDark,
+		Material = Enum.Material.Ground,
+		Parent = m,
+	})
 	for i = -2, 2 do
 		local fx = i * 1.1
 		local fz = (i % 2) * 0.6 - 0.3
-		WorldPrimitives.Part({ Name = "Bush", Size = Vector3.new(1.1, 0.9, 1.1), CFrame = cf * CFrame.new(fx, 1.15, fz), Color = P.GrassLight, Material = Enum.Material.Grass, Shape = Enum.PartType.Ball, CanCollide = false, Parent = m })
-		WorldPrimitives.Part({ Name = "Bloom", Size = Vector3.new(0.45, 0.45, 0.45), CFrame = cf * CFrame.new(fx, 1.65, fz), Color = flowerColor, Material = Enum.Material.Neon, Shape = Enum.PartType.Ball, CanCollide = false, Parent = m })
+		WorldPrimitives.Part({
+			Name = "Bush",
+			Size = Vector3.new(1.1, 0.9, 1.1),
+			CFrame = cf * CFrame.new(fx, 1.15, fz),
+			Color = P.GrassLight,
+			Material = Enum.Material.Grass,
+			Shape = Enum.PartType.Ball,
+			CanCollide = false,
+			Parent = m,
+		})
+		WorldPrimitives.Part({
+			Name = "Bloom",
+			Size = Vector3.new(0.45, 0.45, 0.45),
+			CFrame = cf * CFrame.new(fx, 1.65, fz),
+			Color = flowerColor,
+			Material = Enum.Material.Neon,
+			Shape = Enum.PartType.Ball,
+			CanCollide = false,
+			Parent = m,
+		})
 	end
 end
 
@@ -256,13 +386,30 @@ function WorldPrimitives.CreateSignpost(parent: Instance, cf: CFrame, arrows: { 
 	m.Name = "Signpost"
 	m.Parent = parent
 	local P = WorldPrimitives.Palette
-	WorldPrimitives.Part({ Name = "Base", Size = Vector3.new(1.4, 0.9, 1.4), CFrame = cf * CFrame.new(0, 0.45, 0), Color = P.RockGrey, Material = Enum.Material.Cobblestone, Parent = m })
-	WorldPrimitives.Part({ Name = "Post", Size = Vector3.new(0.6, 6.8, 0.6), CFrame = cf * CFrame.new(0, 3.6, 0), Color = P.WoodDark, Material = Enum.Material.Wood, Parent = m })
+	WorldPrimitives.Part({
+		Name = "Base",
+		Size = Vector3.new(1.4, 0.9, 1.4),
+		CFrame = cf * CFrame.new(0, 0.45, 0),
+		Color = P.RockGrey,
+		Material = Enum.Material.Cobblestone,
+		Parent = m,
+	})
+	WorldPrimitives.Part({
+		Name = "Post",
+		Size = Vector3.new(0.6, 6.8, 0.6),
+		CFrame = cf * CFrame.new(0, 3.6, 0),
+		Color = P.WoodDark,
+		Material = Enum.Material.Wood,
+		Parent = m,
+	})
 	for idx, arr in ipairs(arrows) do
 		local board = WorldPrimitives.Part({
 			Name = "Arrow_" .. tostring(idx),
 			Size = Vector3.new(4.4, 1.0, 0.25),
-			CFrame = cf * CFrame.new(0, 6.2 - (idx - 1) * 1.3, 0) * CFrame.Angles(0, math.rad(arr.AngleY), 0) * CFrame.new(1.4, 0, 0),
+			CFrame = cf
+				* CFrame.new(0, 6.2 - (idx - 1) * 1.3, 0)
+				* CFrame.Angles(0, math.rad(arr.AngleY), 0)
+				* CFrame.new(1.4, 0, 0),
 			Color = P.WoodWarm,
 			Material = Enum.Material.WoodPlanks,
 			Parent = m,

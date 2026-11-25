@@ -83,9 +83,11 @@ function VoxelVolcano.Build(parent: Instance, center: Vector3, frontAngleRad: nu
 
 					-- Fissuras secundárias estreitas nas laterais
 					local side1Ang = sideFissureAng + math.sin(r * 1.15) * 0.14
-					local onSide1 = (r > 2.8 and r < maxR - 0.5) and wrapAngleDiff(ang, side1Ang) < (0.14 / math.max(0.6, r * 0.24))
+					local onSide1 = (r > 2.8 and r < maxR - 0.5)
+						and wrapAngleDiff(ang, side1Ang) < (0.14 / math.max(0.6, r * 0.24))
 					local side2Ang = sideFissure2Ang + math.cos(r * 1.05) * 0.12
-					local onSide2 = (r > 3.6 and r < maxR - 0.7) and wrapAngleDiff(ang, side2Ang) < (0.12 / math.max(0.6, r * 0.26))
+					local onSide2 = (r > 3.6 and r < maxR - 0.7)
+						and wrapAngleDiff(ang, side2Ang) < (0.12 / math.max(0.6, r * 0.26))
 
 					if onMainRiver then
 						-- Canal de lava principal contínuo em cascata degrau por degrau (sem sobreposição coplanar!)
@@ -104,7 +106,7 @@ function VoxelVolcano.Build(parent: Instance, center: Vector3, frontAngleRad: nu
 							Name = "LavaFlow",
 							Size = Vector3.new(cell - 0.06, flowH, cell - 0.06),
 							CFrame = CFrame.new(wx, center.Y + riverH + 1.8 - flowH * 0.42, wz),
-							Color = if (hash % 4 == 0) then LAVA_HOT else LAVA_CORE,
+							Color = if hash % 4 == 0 then LAVA_HOT else LAVA_CORE,
 							Material = Enum.Material.Neon,
 							CanCollide = false,
 							Parent = model,

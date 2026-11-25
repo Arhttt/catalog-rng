@@ -24,7 +24,10 @@ local editorFilter = "Todos"
 local savedEditorScrollY = 0
 
 local function isSelected(draft: ViewHelpers.DraftSkinState, assetId: number): boolean
-	return draft.HairId == assetId or draft.FaceId == assetId or draft.ShirtId == assetId or draft.PantsId == assetId
+	return draft.HairId == assetId
+		or draft.FaceId == assetId
+		or draft.ShirtId == assetId
+		or draft.PantsId == assetId
 		or table.find(draft.HatIds, assetId) ~= nil
 		or table.find(draft.AccessoryIds, assetId) ~= nil
 end
@@ -40,10 +43,18 @@ local function toggleItem(draft: ViewHelpers.DraftSkinState, category: string, a
 		draft.PantsId = if draft.PantsId == assetId then nil else assetId
 	elseif category == "Hat" then
 		local i = table.find(draft.HatIds, assetId)
-		if i then table.remove(draft.HatIds, i) else table.insert(draft.HatIds, assetId) end
+		if i then
+			table.remove(draft.HatIds, i)
+		else
+			table.insert(draft.HatIds, assetId)
+		end
 	else
 		local i = table.find(draft.AccessoryIds, assetId)
-		if i then table.remove(draft.AccessoryIds, i) else table.insert(draft.AccessoryIds, assetId) end
+		if i then
+			table.remove(draft.AccessoryIds, i)
+		else
+			table.insert(draft.AccessoryIds, assetId)
+		end
 	end
 end
 
@@ -66,7 +77,16 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 	end
 
 	local function clearSkin()
-		ctx.DraftSkin = { Name = "Minha Skin", HairId = nil, HatIds = {}, FaceId = nil, SkinToneId = "ClassicNeutral", ShirtId = nil, PantsId = nil, AccessoryIds = {} }
+		ctx.DraftSkin = {
+			Name = "Minha Skin",
+			HairId = nil,
+			HatIds = {},
+			FaceId = nil,
+			SkinToneId = "ClassicNeutral",
+			ShirtId = nil,
+			PantsId = nil,
+			AccessoryIds = {},
+		}
 		savedEditorScrollY = 0
 		remotes.Cosmetic.ClearSkin:FireServer()
 		ctx.ShowToast("Avatar voltou para Sem Skin.", UITheme.Colors.TextSecondary)
@@ -85,13 +105,12 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 	end
 
 	local function randomizeDraft()
-		local byCat: { [string]: { number } } = { Hair = {}, Hat = {}, Face = {}, Shirt = {}, Pants = {}, Accessory = {} }
+		local byCat: { [string]: { number } } =
+			{ Hair = {}, Hat = {}, Face = {}, Shirt = {}, Pants = {}, Accessory = {} }
 		for _, bucket in pairs(inv.Cosmetics) do
 			for itemId, entry in pairs(bucket) do
 				local item = CatalogItems.Items[itemId]
-				if item and byCat[item.Category] then
-					table.insert(byCat[item.Category], entry.AssetId)
-				end
+				if item and byCat[item.Category] then table.insert(byCat[item.Category], entry.AssetId) end
 			end
 		end
 		local function pick(list: { number }): number?
@@ -258,7 +277,11 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 			sw.ZIndex = 6
 			UITheme.Corner(sw, 6)
 			local isCur = (currentTone == tone.Id)
-			local st = UITheme.Stroke(sw, if isCur then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(36, 40, 52), if isCur then 2.2 else 1.2)
+			local st = UITheme.Stroke(
+				sw,
+				if isCur then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(36, 40, 52),
+				if isCur then 2.2 else 1.2
+			)
 			toneStrokes[tone.Id] = st
 			sw.MouseButton1Click:Connect(function()
 				ctx.DraftSkin.SkinToneId = tone.Id
@@ -351,9 +374,15 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 	UITheme.Corner(nameBox, 9)
 	local nameStroke = UITheme.Stroke(nameBox, Color3.fromRGB(52, 60, 78), 1.2)
 	UITheme.Padding(nameBox, 10)
-	nameBox.Focused:Connect(function() nameStroke.Color = Color3.fromRGB(88, 174, 255) end)
-	nameBox.FocusLost:Connect(function() nameStroke.Color = Color3.fromRGB(52, 60, 78) end)
-	nameBox:GetPropertyChangedSignal("Text"):Connect(function() ctx.DraftSkin.Name = nameBox.Text end)
+	nameBox.Focused:Connect(function()
+		nameStroke.Color = Color3.fromRGB(88, 174, 255)
+	end)
+	nameBox.FocusLost:Connect(function()
+		nameStroke.Color = Color3.fromRGB(52, 60, 78)
+	end)
+	nameBox:GetPropertyChangedSignal("Text"):Connect(function()
+		ctx.DraftSkin.Name = nameBox.Text
+	end)
 	nameBox.Parent = topRow
 
 	local randBtn = Instance.new("TextButton")
@@ -396,7 +425,9 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 				local eq = isSelected(ctx.DraftSkin, entry.AssetId)
 				catCounts.Todos += 1
 				catCounts[item.Category] = (catCounts[item.Category] or 0) + 1
-				if eq then catCounts.Usando += 1 end
+				if eq then
+					catCounts.Usando += 1
+				end
 				table.insert(allOwned, { Item = item, AssetId = entry.AssetId, Equipped = eq })
 			end
 		end
@@ -499,7 +530,11 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 		btn.AutoButtonColor = false
 		btn.BorderSizePixel = 0
 		UITheme.Corner(btn, 14)
-		UITheme.Stroke(btn, if active then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(42, 48, 62), if active then 1.4 else 1)
+		UITheme.Stroke(
+			btn,
+			if active then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(42, 48, 62),
+			if active then 1.4 else 1
+		)
 		local pad = Instance.new("UIPadding")
 		pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 10), UDim.new(0, 10)
 		pad.Parent = btn
@@ -509,13 +544,12 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 			ctx.Refresh()
 		end)
 		btn.Parent = filterBar
-		if cat.Key == "Usando" then
-			usingFilterBtn = btn
-		end
+		if cat.Key == "Usando" then usingFilterBtn = btn end
 	end
 
 	local scrollTop = 86 + compactOverallH
-	local scroll = ViewHelpers.CreateCardGrid(right, UDim2.new(1, 0, 1, -scrollTop), UDim2.fromOffset(0, scrollTop), compact)
+	local scroll =
+		ViewHelpers.CreateCardGrid(right, UDim2.new(1, 0, 1, -scrollTop), UDim2.fromOffset(0, scrollTop), compact)
 	local query = ctx.GetSearchQuery()
 
 	local function updatePreviewAndCounts()
@@ -523,9 +557,7 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 			ViewHelpers.ClearContainer(vpWrap)
 			ViewportPreview.CreateAvatarPreview(vpWrap, ctx.DraftSkin)
 		end
-		if slotsLbl and slotsLbl.Parent then
-			slotsLbl.Text = formatSlotSummary()
-		end
+		if slotsLbl and slotsLbl.Parent then slotsLbl.Text = formatSlotSummary() end
 		if usingFilterBtn and usingFilterBtn.Parent then
 			local usedCount = 0
 			for _, entry in ipairs(allOwned) do
@@ -547,9 +579,7 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 			overallFill.Size = UDim2.fromScale(rating.Progress, 1)
 			overallFill.BackgroundColor3 = rating.Color
 		end
-		if overallStroke and overallStroke.Parent then
-			overallStroke.Color = rating.Color
-		end
+		if overallStroke and overallStroke.Parent then overallStroke.Color = rating.Color end
 	end
 
 	type RenderedCardEntry = {
@@ -569,7 +599,9 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 			Parent = scroll,
 			Name = item.Id,
 			Title = item.DisplayName,
-			Subtitle = CatalogItems.GetCategoryLabel(item.Category) .. " • " .. (if r then r.DisplayName else item.Rarity),
+			Subtitle = CatalogItems.GetCategoryLabel(item.Category) .. " • " .. (if r
+				then r.DisplayName
+				else item.Rarity),
 			SubtitleColor = rColor,
 			GlowColor = rColor,
 			AssetId = item.AssetId,
@@ -584,7 +616,10 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 					if idxInList then table.remove(renderedEntries, idxInList) end
 					rEntry.Card:Destroy()
 					if #renderedEntries == 0 then
-						ViewHelpers.CreateEmptyState(right, "Nenhum item equipado.\nEscolha uma categoria acima para vestir sua skin.")
+						ViewHelpers.CreateEmptyState(
+							right,
+							"Nenhum item equipado.\nEscolha uma categoria acima para vestir sua skin."
+						)
 					end
 					updatePreviewAndCounts()
 					return
@@ -596,9 +631,7 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 					if nowEq ~= other.Equipped then
 						other.Equipped = nowEq
 						other.Rec.Equipped = nowEq
-						if other.Card.Parent then
-							other.Card:Destroy()
-						end
+						if other.Card.Parent then other.Card:Destroy() end
 						createEditorCard(other)
 					end
 				end
@@ -630,9 +663,7 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 	-- Salva e restaura CanvasPosition mesmo se houver Refresh externo (ex: Aleatório / Update de inventário)
 	local restoringScroll = savedEditorScrollY > 0
 	scroll:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
-		if not restoringScroll then
-			savedEditorScrollY = scroll.CanvasPosition.Y
-		end
+		if not restoringScroll then savedEditorScrollY = scroll.CanvasPosition.Y end
 	end)
 
 	if savedEditorScrollY > 0 and shown > 0 then
@@ -687,18 +718,25 @@ function SkinsView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	local compact = ctx.IsCompactLayout()
 
 	local savedNames: { string } = {}
-	for name in pairs(inv.SavedSkins) do table.insert(savedNames, name) end
+	for name in pairs(inv.SavedSkins) do
+		table.insert(savedNames, name)
+	end
 	table.sort(savedNames)
 
-	if ctx.SelectedSkinSlot and inv.SavedSkins[ctx.SelectedSkinSlot] == nil then
-		ctx.SelectedSkinSlot = nil
-	end
-	if ctx.SelectedSkinSlot == nil and #savedNames > 0 then
-		ctx.SelectedSkinSlot = savedNames[1]
-	end
+	if ctx.SelectedSkinSlot and inv.SavedSkins[ctx.SelectedSkinSlot] == nil then ctx.SelectedSkinSlot = nil end
+	if ctx.SelectedSkinSlot == nil and #savedNames > 0 then ctx.SelectedSkinSlot = savedNames[1] end
 
 	local function openNewSkinEditor()
-		ctx.DraftSkin = { Name = "Skin " .. tostring(#savedNames + 1), HairId = nil, HatIds = {}, FaceId = nil, SkinToneId = "ClassicNeutral", ShirtId = nil, PantsId = nil, AccessoryIds = {} }
+		ctx.DraftSkin = {
+			Name = "Skin " .. tostring(#savedNames + 1),
+			HairId = nil,
+			HatIds = {},
+			FaceId = nil,
+			SkinToneId = "ClassicNeutral",
+			ShirtId = nil,
+			PantsId = nil,
+			AccessoryIds = {},
+		}
 		savedEditorScrollY = 0
 		ctx.EditingSkin = true
 		ctx.Refresh()
@@ -728,7 +766,10 @@ function SkinsView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		createCard.Size = UDim2.fromOffset(250, 340)
 		createCard.Position = UDim2.fromScale(0.5, 0.5)
 		createCard.AnchorPoint = Vector2.new(0.5, 0.5)
-		ViewportPreview.CreateAvatarPreview(createArt, { HairId = nil, HatIds = {}, ShirtId = nil, PantsId = nil, AccessoryIds = {} })
+		ViewportPreview.CreateAvatarPreview(
+			createArt,
+			{ HairId = nil, HatIds = {}, ShirtId = nil, PantsId = nil, AccessoryIds = {} }
+		)
 
 		ctx.SetFooterActions({
 			{ Key = "E", Label = "Criar Nova Skin", Callback = openNewSkinEditor },
@@ -840,8 +881,11 @@ function SkinsView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		card.BorderSizePixel = 0
 		card.ClipsDescendants = true
 		UITheme.Corner(card, 12)
-		local idleCol = if isEq then UITheme.Colors.EquippedGreen elseif isSel then UITheme.Colors.BorderActive else UITheme.Colors.Border
-		local stroke = UITheme.Stroke(card, idleCol, if (isEq or isSel) then 2.0 else 1.3)
+		local idleCol = if isEq
+			then UITheme.Colors.EquippedGreen
+			elseif isSel then UITheme.Colors.BorderActive
+			else UITheme.Colors.Border
+		local stroke = UITheme.Stroke(card, idleCol, if isEq or isSel then 2.0 else 1.3)
 		UITheme.HoverScale(card, stroke, idleCol, UITheme.Colors.BorderActive)
 		card.MouseButton1Click:Connect(function()
 			if ctx.SelectedSkinSlot == sName then
@@ -890,7 +934,9 @@ function SkinsView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		statusLbl.Position = UDim2.fromOffset(8, 32)
 		statusLbl.BackgroundTransparency = 1
 		statusLbl.Font = Enum.Font.GothamMedium
-		statusLbl.Text = if isEq then ("Equipada ✓ • " .. tostring(rating.Score) .. " pts") else ("Salva • " .. tostring(rating.Score) .. " pts")
+		statusLbl.Text = if isEq
+			then ("Equipada ✓ • " .. tostring(rating.Score) .. " pts")
+			else ("Salva • " .. tostring(rating.Score) .. " pts")
 		statusLbl.TextColor3 = if isEq then UITheme.Colors.EquippedGreen else UITheme.Colors.TextMuted
 		statusLbl.TextSize = 11
 		statusLbl.ZIndex = 4

@@ -332,13 +332,34 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 	gearTagLbl.TextXAlignment = Enum.TextXAlignment.Left
 	gearTagLbl.Parent = gearCard
 
-	local skill1Slot = makeSlot(hotbar, "Skill1Slot", "E", "Skill 1", "--", Color3.fromRGB(100, 210, 255), 110, 2, function()
-		cbs.OnTriggerSkill(1)
-	end)
-	local skill2Slot = makeSlot(hotbar, "Skill2Slot", "R", "Skill 2", "--", Color3.fromRGB(255, 185, 82), 110, 3, function()
-		cbs.OnTriggerSkill(2)
-	end)
-	local blockSlot = makeSlot(hotbar, "BlockSlot", "F", "Bloqueio", "Segurar", Color3.fromRGB(130, 195, 255), 80, 4, nil)
+	local skill1Slot = makeSlot(
+		hotbar,
+		"Skill1Slot",
+		"E",
+		"Skill 1",
+		"--",
+		Color3.fromRGB(100, 210, 255),
+		110,
+		2,
+		function()
+			cbs.OnTriggerSkill(1)
+		end
+	)
+	local skill2Slot = makeSlot(
+		hotbar,
+		"Skill2Slot",
+		"R",
+		"Skill 2",
+		"--",
+		Color3.fromRGB(255, 185, 82),
+		110,
+		3,
+		function()
+			cbs.OnTriggerSkill(2)
+		end
+	)
+	local blockSlot =
+		makeSlot(hotbar, "BlockSlot", "F", "Bloqueio", "Segurar", Color3.fromRGB(130, 195, 255), 80, 4, nil)
 	local dashSlot = makeSlot(hotbar, "DashSlot", "Q", "Dash", "WASD", Color3.fromRGB(145, 240, 180), 80, 5, nil)
 
 	local inBattleZone = false
@@ -349,9 +370,9 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 	local hpConn: RBXScriptConnection? = nil
 
 	local function updateDockPlacement(gearVisible: boolean)
-		local shouldShow = (inBattleZone or gearVisible) and (not isMenuOpen)
+		local shouldShow = (inBattleZone or gearVisible) and not isMenuOpen
 		root.Visible = shouldShow
-		exitBtn.Visible = inBattleZone and (not isMenuOpen)
+		exitBtn.Visible = inBattleZone and not isMenuOpen
 		if inBattleZone then
 			dock.Position = UDim2.new(0.5, 0, 1, -16)
 			dock.AnchorPoint = Vector2.new(0.5, 1)
@@ -381,12 +402,16 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 			gearStroke.Color = rCol
 
 			skill1Slot.NameLabel.Text = weapon.Skill1.Name
-			skill1Slot.SubLabel.Text = if weapon.Skill1.StaminaCost > 0 then (tostring(weapon.Skill1.StaminaCost) .. " STA") else "GRÁTIS"
+			skill1Slot.SubLabel.Text = if weapon.Skill1.StaminaCost > 0
+				then (tostring(weapon.Skill1.StaminaCost) .. " STA")
+				else "GRÁTIS"
 			skill1Slot.Stroke.Color = weapon.AccentColor
 			skill1Slot.KeyBadge.TextColor3 = weapon.AccentColor
 
 			skill2Slot.NameLabel.Text = weapon.Skill2.Name
-			skill2Slot.SubLabel.Text = if weapon.Skill2.StaminaCost > 0 then (tostring(weapon.Skill2.StaminaCost) .. " STA") else "GRÁTIS"
+			skill2Slot.SubLabel.Text = if weapon.Skill2.StaminaCost > 0
+				then (tostring(weapon.Skill2.StaminaCost) .. " STA")
+				else "GRÁTIS"
 			skill2Slot.Stroke.Color = weapon.SecondaryColor
 			skill2Slot.KeyBadge.TextColor3 = weapon.SecondaryColor
 		else
@@ -448,9 +473,7 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 			lastHp = hum.Health
 			updateHpBar(hum)
 			hpConn = hum.HealthChanged:Connect(function()
-				if trackedHum == hum then
-					updateHpBar(hum)
-				end
+				if trackedHum == hum then updateHpBar(hum) end
 			end)
 		end
 		char:GetAttributeChangedSignal("GearVisible"):Connect(refreshGearCards)
@@ -484,20 +507,40 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 		stamText.Text = string.format("STAMINA %d / %d", math.floor(stam + 0.5), math.floor(maxStam + 0.5))
 
 		local serverNow = workspace:GetServerTimeNow()
-		updateSlotCooldown(skill1Slot, tonumber(char:GetAttribute("Skill1CdEnd")) or 0, tonumber(char:GetAttribute("Skill1CdDur")) or 1, serverNow)
-		updateSlotCooldown(skill2Slot, tonumber(char:GetAttribute("Skill2CdEnd")) or 0, tonumber(char:GetAttribute("Skill2CdDur")) or 1, serverNow)
+		updateSlotCooldown(
+			skill1Slot,
+			tonumber(char:GetAttribute("Skill1CdEnd")) or 0,
+			tonumber(char:GetAttribute("Skill1CdDur")) or 1,
+			serverNow
+		)
+		updateSlotCooldown(
+			skill2Slot,
+			tonumber(char:GetAttribute("Skill2CdEnd")) or 0,
+			tonumber(char:GetAttribute("Skill2CdDur")) or 1,
+			serverNow
+		)
 
 		local isRag = char:GetAttribute("CombatRagdolled") == true
 		if isRag then
 			dashSlot.NameLabel.Text = "EVASIVE"
 			dashSlot.KeyBadge.TextColor3 = UITheme.Colors.Gold
 			dashSlot.Stroke.Color = UITheme.Colors.Gold
-			updateSlotCooldown(dashSlot, tonumber(char:GetAttribute("EvasiveCdEnd")) or 0, tonumber(char:GetAttribute("EvasiveCdDur")) or 25, serverNow)
+			updateSlotCooldown(
+				dashSlot,
+				tonumber(char:GetAttribute("EvasiveCdEnd")) or 0,
+				tonumber(char:GetAttribute("EvasiveCdDur")) or 25,
+				serverNow
+			)
 		else
 			dashSlot.NameLabel.Text = "Dash"
 			dashSlot.KeyBadge.TextColor3 = Color3.fromRGB(145, 240, 180)
 			dashSlot.Stroke.Color = Color3.fromRGB(145, 240, 180)
-			updateSlotCooldown(dashSlot, tonumber(char:GetAttribute("DashCdEnd")) or 0, tonumber(char:GetAttribute("DashCdDur")) or 1.8, serverNow)
+			updateSlotCooldown(
+				dashSlot,
+				tonumber(char:GetAttribute("DashCdEnd")) or 0,
+				tonumber(char:GetAttribute("DashCdDur")) or 1.8,
+				serverNow
+			)
 		end
 
 		local isBlocking = char:GetAttribute("CombatBlocking") == true
@@ -510,9 +553,7 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 			bindCharacter(ch)
 		end)
 	end)
-	if localPlayer.Character then
-		bindCharacter(localPlayer.Character)
-	end
+	if localPlayer.Character then bindCharacter(localPlayer.Character) end
 
 	return {
 		SetZone = function(inBattle: boolean)
@@ -531,7 +572,8 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 			stamStroke.Color = UITheme.Colors.DangerRed
 			stamFill.BackgroundColor3 = UITheme.Colors.DangerRed
 			TweenService:Create(stamStroke, TweenInfo.new(0.35), { Color = Color3.fromRGB(58, 76, 98) }):Play()
-			TweenService:Create(stamFill, TweenInfo.new(0.35), { BackgroundColor3 = Color3.fromRGB(64, 198, 255) }):Play()
+			TweenService:Create(stamFill, TweenInfo.new(0.35), { BackgroundColor3 = Color3.fromRGB(64, 198, 255) })
+				:Play()
 		end,
 		FlashGuardBreak = function()
 			blockSlot.Stroke.Color = UITheme.Colors.DangerRed

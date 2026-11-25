@@ -85,9 +85,7 @@ local cachedRemotes: RemotesMap? = nil
 
 local function ensureFolder(parent: Instance, name: string): Folder
 	local existing = parent:FindFirstChild(name)
-	if existing and existing:IsA("Folder") then
-		return existing
-	end
+	if existing and existing:IsA("Folder") then return existing end
 	local folder = Instance.new("Folder")
 	folder.Name = name
 	folder.Parent = parent
@@ -96,9 +94,7 @@ end
 
 local function ensureRemote(parent: Instance, name: string, className: "RemoteEvent" | "RemoteFunction"): Instance
 	local existing = parent:FindFirstChild(name)
-	if existing and existing.ClassName == className then
-		return existing
-	end
+	if existing and existing.ClassName == className then return existing end
 	local remote = Instance.new(className)
 	remote.Name = name
 	remote.Parent = parent
@@ -108,9 +104,7 @@ end
 local RemotesRegistry = {}
 
 function RemotesRegistry.Get(): RemotesMap
-	if cachedRemotes then
-		return cachedRemotes
-	end
+	if cachedRemotes then return cachedRemotes end
 
 	local built: { [string]: { [string]: Instance } } = {}
 

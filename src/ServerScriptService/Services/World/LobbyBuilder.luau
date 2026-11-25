@@ -63,14 +63,14 @@ function LobbyBuilder.Build()
 
 	-- 4. Trilhas sutis de pedra conectando as 4 escadarias do Santuário de Spawn aos marcos (sem sobrepor degraus!)
 	for _, p in ipairs({
-		{ Vector3.new(0, 0, -21),    Vector3.new(0, 0, -48), 8.5 },
-		{ Vector3.new(-36, 0, 18),   Vector3.new(-82, 0, 34), 6.5 },
-		{ Vector3.new(-36, 0, 12),   Vector3.new(-90, 0, -30), 6.5 },
-		{ Vector3.new(35, 0, 26),    Vector3.new(44, 0, 68), 6.5 },
-		{ Vector3.new(66, 0, 102),   Vector3.new(118, 0, 128), 7.0 },
-		{ Vector3.new(-28, 0, -88),  Vector3.new(-52, 0, -134), 6.5 },
-		{ Vector3.new(28, 0, -88),   Vector3.new(58, 0, -118), 6.5 },
-		{ Vector3.new(0, 0, 82),     Vector3.new(-10, 0, 114), 7.0 },
+		{ Vector3.new(0, 0, -21), Vector3.new(0, 0, -48), 8.5 },
+		{ Vector3.new(-36, 0, 18), Vector3.new(-82, 0, 34), 6.5 },
+		{ Vector3.new(-36, 0, 12), Vector3.new(-90, 0, -30), 6.5 },
+		{ Vector3.new(35, 0, 26), Vector3.new(44, 0, 68), 6.5 },
+		{ Vector3.new(66, 0, 102), Vector3.new(118, 0, 128), 7.0 },
+		{ Vector3.new(-28, 0, -88), Vector3.new(-52, 0, -134), 6.5 },
+		{ Vector3.new(28, 0, -88), Vector3.new(58, 0, -118), 6.5 },
+		{ Vector3.new(0, 0, 82), Vector3.new(-10, 0, 114), 7.0 },
 	}) do
 		WP.CreateCobblePath(propsFolder, p[1] :: Vector3, p[2] :: Vector3, p[3] :: number)
 	end
@@ -85,9 +85,12 @@ function LobbyBuilder.Build()
 		{ Text = "← ILHA GLACIAL", AngleY = 48 },
 	})
 	for _, lPos in ipairs({
-		Vector3.new(-18, 0, -44), Vector3.new(18, 0, -44),
-		Vector3.new(-18, 0, 112), Vector3.new(-2, 0, 112),
-		Vector3.new(-86, 0, 60),  Vector3.new(112, 0, 124),
+		Vector3.new(-18, 0, -44),
+		Vector3.new(18, 0, -44),
+		Vector3.new(-18, 0, 112),
+		Vector3.new(-2, 0, 112),
+		Vector3.new(-86, 0, 60),
+		Vector3.new(112, 0, 124),
 	}) do
 		WP.CreateLanternPost(propsFolder, CFrame.new(lPos), WP.Palette.NeonGold)
 	end
@@ -95,21 +98,34 @@ function LobbyBuilder.Build()
 	-- 5. Moldura florestal sutil e natural nas bordas e terraços (prado central 100% livre + aberturas panorâmicas!)
 	local canopyTrees = {
 		-- Borda Oeste & terraços Oeste (emoldurando a costa sem bloquear o Provador ou a Loja de Poções)
-		{ Vector3.new(-156, 0, -96), 1.12 }, { Vector3.new(-174, 0, -56), 1.02 },
-		{ Vector3.new(-206, 8, -50), 1.18 }, { Vector3.new(-210, 8, -8),  1.05 },
-		{ Vector3.new(-194, 4, 16),  0.96 }, { Vector3.new(-202, 4, 72),  1.15 },
-		{ Vector3.new(-158, 0, 88),  1.04 }, { Vector3.new(-148, 0, 142), 1.18 },
-		{ Vector3.new(-92, 0, 148),  1.02 }, { Vector3.new(-62, 0, 128),  0.92 },
+		{ Vector3.new(-156, 0, -96), 1.12 },
+		{ Vector3.new(-174, 0, -56), 1.02 },
+		{ Vector3.new(-206, 8, -50), 1.18 },
+		{ Vector3.new(-210, 8, -8), 1.05 },
+		{ Vector3.new(-194, 4, 16), 0.96 },
+		{ Vector3.new(-202, 4, 72), 1.15 },
+		{ Vector3.new(-158, 0, 88), 1.04 },
+		{ Vector3.new(-148, 0, 142), 1.18 },
+		{ Vector3.new(-92, 0, 148), 1.02 },
+		{ Vector3.new(-62, 0, 128), 0.92 },
 		-- Borda Norte (emoldurando suavemente atrás dos Leaderboards, Gruta e Index com respiro para as ilhotas)
-		{ Vector3.new(-102, 0, -172), 1.14 }, { Vector3.new(-74, 0, -182), 0.96 },
-		{ Vector3.new(-22, 0, -186),  1.05 }, { Vector3.new(10, 5, -204),  1.12 },
-		{ Vector3.new(48, 5, -196),   1.04 }, { Vector3.new(98, 0, -172),  1.16 },
-		{ Vector3.new(134, 0, -148),  1.08 }, { Vector3.new(146, 0, -108), 0.96 },
+		{ Vector3.new(-102, 0, -172), 1.14 },
+		{ Vector3.new(-74, 0, -182), 0.96 },
+		{ Vector3.new(-22, 0, -186), 1.05 },
+		{ Vector3.new(10, 5, -204), 1.12 },
+		{ Vector3.new(48, 5, -196), 1.04 },
+		{ Vector3.new(98, 0, -172), 1.16 },
+		{ Vector3.new(134, 0, -148), 1.08 },
+		{ Vector3.new(146, 0, -108), 0.96 },
 		-- Terraços Leste & borda Sudeste (bosque volumoso em degraus mantendo vista aberta para o Lago e Vulcão)
-		{ Vector3.new(186, 4, -92),   1.12 }, { Vector3.new(212, 8, -62),  1.18 },
-		{ Vector3.new(216, 8, -16),   1.08 }, { Vector3.new(222, 13, 10),  1.15 },
-		{ Vector3.new(218, 13, 44),   1.10 }, { Vector3.new(184, 0, 74),   1.04 },
-		{ Vector3.new(146, 0, 86),    0.94 }, { Vector3.new(172, 0, -10),  0.92 },
+		{ Vector3.new(186, 4, -92), 1.12 },
+		{ Vector3.new(212, 8, -62), 1.18 },
+		{ Vector3.new(216, 8, -16), 1.08 },
+		{ Vector3.new(222, 13, 10), 1.15 },
+		{ Vector3.new(218, 13, 44), 1.10 },
+		{ Vector3.new(184, 0, 74), 1.04 },
+		{ Vector3.new(146, 0, 86), 0.94 },
+		{ Vector3.new(172, 0, -10), 0.92 },
 	}
 	for _, t in ipairs(canopyTrees) do
 		Nature.CreateStylizedCanopyTree(propsFolder, t[1] :: Vector3, t[2] :: number)

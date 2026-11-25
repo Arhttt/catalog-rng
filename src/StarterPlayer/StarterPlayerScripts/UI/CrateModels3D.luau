@@ -20,8 +20,8 @@ type CrateVFXTheme = {
 
 local VFX_THEMES: { [string]: CrateVFXTheme } = {
 	Cosmetics = { Main = Color3.fromRGB(92, 182, 255), Alt = Color3.fromRGB(212, 238, 255) },
-	Gears     = { Main = Color3.fromRGB(168, 66, 255), Alt = Color3.fromRGB(236, 110, 255) },
-	Special   = { Main = Color3.fromRGB(32, 234, 112), Alt = Color3.fromRGB(255, 212, 74) },
+	Gears = { Main = Color3.fromRGB(168, 66, 255), Alt = Color3.fromRGB(236, 110, 255) },
+	Special = { Main = Color3.fromRGB(32, 234, 112), Alt = Color3.fromRGB(255, 212, 74) },
 }
 
 local ORB_TEX = "rbxasset://textures/particles/fire_sparks_main.dds"
@@ -68,7 +68,15 @@ local function sanitizeClone(root: Instance)
 end
 
 -- Constrói um anel 3D fino e suave para a base do baú no ViewportFrame
-local function buildOrbitalRing(world: WorldModel, name: string, radius: number, thickness: number, color: Color3, trans: number, dashed: boolean): Model
+local function buildOrbitalRing(
+	world: WorldModel,
+	name: string,
+	radius: number,
+	thickness: number,
+	color: Color3,
+	trans: number,
+	dashed: boolean
+): Model
 	local ring = Instance.new("Model")
 	ring.Name = name
 	local pivot = Instance.new("Part")
@@ -102,7 +110,10 @@ local function buildOrbitalRing(world: WorldModel, name: string, radius: number,
 end
 
 -- Cria aura volumétrica, feixes suaves de luz, orbes bokeh, estrelas 4 pontas e filetes de energia
-local function createUIVFXOverlay(parent: Instance, theme: CrateVFXTheme): (ImageLabel, ImageLabel, { RayEntry }, { UIParticle })
+local function createUIVFXOverlay(
+	parent: Instance,
+	theme: CrateVFXTheme
+): (ImageLabel, ImageLabel, { RayEntry }, { UIParticle })
 	local outerAura = Instance.new("ImageLabel")
 	outerAura.Name = "VFX_OuterAura"
 	outerAura.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -133,8 +144,8 @@ local function createUIVFXOverlay(parent: Instance, theme: CrateVFXTheme): (Imag
 	local rays: { RayEntry } = {}
 	for idx, spec in ipairs({
 		{ X = 0.42, Rot = -14, W = 0.22, Col = theme.Main },
-		{ X = 0.50, Rot = 0,   W = 0.28, Col = Color3.fromRGB(255, 255, 255) },
-		{ X = 0.58, Rot = 14,  W = 0.22, Col = theme.Alt },
+		{ X = 0.50, Rot = 0, W = 0.28, Col = Color3.fromRGB(255, 255, 255) },
+		{ X = 0.58, Rot = 14, W = 0.22, Col = theme.Alt },
 	}) do
 		local ray = Instance.new("Frame")
 		ray.Name = "VFX_LightRay_" .. tostring(idx)
@@ -169,14 +180,23 @@ local function createUIVFXOverlay(parent: Instance, theme: CrateVFXTheme): (Imag
 		img.AnchorPoint = Vector2.new(0.5, 0.5)
 		img.BackgroundTransparency = 1
 		img.Image = if kind == "Star" then STAR_TEX else ORB_TEX
-		img.ImageColor3 = if i % 3 == 0 then Color3.fromRGB(255, 255, 255) elseif i % 2 == 0 then theme.Alt else theme.Main
+		img.ImageColor3 = if i % 3 == 0
+			then Color3.fromRGB(255, 255, 255)
+			elseif i % 2 == 0 then theme.Alt
+			else theme.Main
 		img.ImageTransparency = 1
 		img.ScaleType = if kind == "Streak" then Enum.ScaleType.Stretch else Enum.ScaleType.Fit
 		img.ZIndex = if kind == "Streak" or (i % 3 ~= 1) then 4 else 2
 		img.Parent = parent
 
-		local life = if kind == "Streak" then (0.95 + math.random() * 0.6) elseif kind == "Star" then (1.4 + math.random() * 1.1) else (2.1 + math.random() * 1.4)
-		local sz = if kind == "Star" then (32 + math.random() * 30) elseif kind == "Orb" then (22 + math.random() * 26) else (10 + math.random() * 8)
+		local life = if kind == "Streak"
+			then (0.95 + math.random() * 0.6)
+			elseif kind == "Star" then (1.4 + math.random() * 1.1)
+			else (2.1 + math.random() * 1.4)
+		local sz = if kind == "Star"
+			then (32 + math.random() * 30)
+			elseif kind == "Orb" then (22 + math.random() * 26)
+			else (10 + math.random() * 8)
 		table.insert(particles, {
 			Img = img,
 			Kind = kind,
@@ -229,13 +249,9 @@ function CrateModels3D.Create(parent: Instance, machineId: EconomyConfig.Machine
 
 	task.spawn(function()
 		local templates = ReplicatedStorage:WaitForChild("CrateTemplates", 10)
-		if not templates or not vp.Parent then
-			return
-		end
+		if not templates or not vp.Parent then return end
 		local template = templates:WaitForChild(machineId, 10)
-		if not template or not template:IsA("Model") or not vp.Parent then
-			return
-		end
+		if not template or not template:IsA("Model") or not vp.Parent then return end
 
 		local templateBaseCF = template:GetPivot()
 
@@ -245,12 +261,8 @@ function CrateModels3D.Create(parent: Instance, machineId: EconomyConfig.Machine
 		rig.Parent = world
 
 		local childConn = template.ChildAdded:Connect(function(child: Instance)
-			if not vp.Parent or not rig.Parent then
-				return
-			end
-			if rig:FindFirstChild(child.Name) or string.sub(child.Name, 1, 11) == "PixelSpark_" then
-				return
-			end
+			if not vp.Parent or not rig.Parent then return end
+			if rig:FindFirstChild(child.Name) or string.sub(child.Name, 1, 11) == "PixelSpark_" then return end
 			local cloned = child:Clone()
 			sanitizeClone(cloned)
 			if cloned:IsA("Model") and child:IsA("Model") then
@@ -307,9 +319,7 @@ function CrateModels3D.Create(parent: Instance, machineId: EconomyConfig.Machine
 				p.Img.Position = UDim2.fromScale(px, py)
 				p.Img.Size = UDim2.fromOffset(math.max(2, p.MaxW * env), math.max(2, p.MaxH * env))
 				p.Img.ImageTransparency = math.clamp(1 - (1 - p.BaseAlpha) * env, 0, 1)
-				if p.RotSpeed ~= 0 then
-					p.Img.Rotation = (p.Img.Rotation + p.RotSpeed * dt) % 360
-				end
+				if p.RotSpeed ~= 0 then p.Img.Rotation = (p.Img.Rotation + p.RotSpeed * dt) % 360 end
 			end
 		end)
 	end)

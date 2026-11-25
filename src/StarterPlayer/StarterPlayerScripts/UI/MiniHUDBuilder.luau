@@ -117,7 +117,12 @@ local function createIconButton(
 end
 
 -- Buffs compactos/menores no canto inferior esquerdo
-local function createBuffBadge(parent: Instance, name: string, drawIcon: (Instance) -> (), initialText: string): (Frame, TextLabel)
+local function createBuffBadge(
+	parent: Instance,
+	name: string,
+	drawIcon: (Instance) -> (),
+	initialText: string
+): (Frame, TextLabel)
 	local tile = Instance.new("Frame")
 	tile.Name = name
 	tile.Size = UDim2.fromOffset(40, 40)
@@ -230,17 +235,81 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	rGrid.SortOrder = Enum.SortOrder.LayoutOrder
 	rGrid.Parent = rightActions
 
-	local idxBtn = createIconButton(rightActions, "IndexBtn", UDim2.fromOffset(72, 72), "INDEX", HUDIcons.Book, function() cbs.OnOpenTab("Index") end, nil, 13)
+	local idxBtn = createIconButton(
+		rightActions,
+		"IndexBtn",
+		UDim2.fromOffset(72, 72),
+		"INDEX",
+		HUDIcons.Book,
+		function()
+			cbs.OnOpenTab("Index")
+		end,
+		nil,
+		13
+	)
 	idxBtn.LayoutOrder = 1
-	local gearBtn = createIconButton(rightActions, "GearsBtn", UDim2.fromOffset(72, 72), "GEARS", HUDIcons.Sword, function() cbs.OnOpenTab("Gears") end, nil, 13)
+	local gearBtn = createIconButton(
+		rightActions,
+		"GearsBtn",
+		UDim2.fromOffset(72, 72),
+		"GEARS",
+		HUDIcons.Sword,
+		function()
+			cbs.OnOpenTab("Gears")
+		end,
+		nil,
+		13
+	)
 	gearBtn.LayoutOrder = 2
-	local shopBtn = createIconButton(rightActions, "ShopBtn", UDim2.fromOffset(72, 72), "POÇÕES", HUDIcons.Potion, function() cbs.OnOpenTab("Potions") end, nil, 13)
+	local shopBtn = createIconButton(
+		rightActions,
+		"ShopBtn",
+		UDim2.fromOffset(72, 72),
+		"POÇÕES",
+		HUDIcons.Potion,
+		function()
+			cbs.OnOpenTab("Potions")
+		end,
+		nil,
+		13
+	)
 	shopBtn.LayoutOrder = 3
-	local arenaBtn, arenaLbl = createIconButton(rightActions, "ArenaBtn", UDim2.fromOffset(72, 72), "ARENA", HUDIcons.Portal, cbs.OnToggleArena, Color3.fromRGB(255, 118, 118), 13)
+	local arenaBtn, arenaLbl = createIconButton(
+		rightActions,
+		"ArenaBtn",
+		UDim2.fromOffset(72, 72),
+		"ARENA",
+		HUDIcons.Portal,
+		cbs.OnToggleArena,
+		Color3.fromRGB(255, 118, 118),
+		13
+	)
 	arenaBtn.LayoutOrder = 4
-	local skillsBtn = createIconButton(rightActions, "SkillsBtn", UDim2.fromOffset(72, 72), "SKILLS", HUDIcons.SkillTree, function() cbs.OnOpenTab("Skills") end, Color3.fromRGB(130, 255, 175), 13)
+	local skillsBtn = createIconButton(
+		rightActions,
+		"SkillsBtn",
+		UDim2.fromOffset(72, 72),
+		"SKILLS",
+		HUDIcons.SkillTree,
+		function()
+			cbs.OnOpenTab("Skills")
+		end,
+		Color3.fromRGB(130, 255, 175),
+		13
+	)
 	skillsBtn.LayoutOrder = 5
-	local forgeBtn = createIconButton(rightActions, "ForgeBtn", UDim2.fromOffset(72, 72), "FORJA", HUDIcons.Forge, function() cbs.OnOpenTab("Forge") end, Color3.fromRGB(255, 145, 210), 13)
+	local forgeBtn = createIconButton(
+		rightActions,
+		"ForgeBtn",
+		UDim2.fromOffset(72, 72),
+		"FORJA",
+		HUDIcons.Forge,
+		function()
+			cbs.OnOpenTab("Forge")
+		end,
+		Color3.fromRGB(255, 145, 210),
+		13
+	)
 	forgeBtn.LayoutOrder = 6
 
 	-- ── 3. INFERIOR-ESQUERDO (menor/compacto): BUFFS & STATS ────────────────
@@ -262,7 +331,9 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	local _, speedVal = createBuffBadge(buffsRow, "SpeedBuff", HUDIcons.Speed, "0.4s")
 	local potionTile, potionVal = createBuffBadge(buffsRow, "PotionBuff", HUDIcons.Potion, "0s")
 	potionTile.Visible = false
-	local _, rollsVal = createBuffBadge(buffsRow, "RollsStat", function(p) HUDIcons.Die(p, 20) end, "0")
+	local _, rollsVal = createBuffBadge(buffsRow, "RollsStat", function(p)
+		HUDIcons.Die(p, 20)
+	end, "0")
 	speedVal.TextColor3 = Color3.fromRGB(215, 232, 255)
 	rollsVal.TextColor3 = Color3.fromRGB(220, 232, 255)
 
@@ -342,16 +413,12 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 
 	autoBtn.MouseButton1Click:Connect(function()
 		if currentTotalRolls < autoUnlockReq then
-			if cbs.OnToggleAutoRoll then
-				cbs.OnToggleAutoRoll(true, quickMachine)
-			end
+			if cbs.OnToggleAutoRoll then cbs.OnToggleAutoRoll(true, quickMachine) end
 			return
 		end
 		local nextState = not autoEnabled
 		applyAutoVisual(nextState)
-		if cbs.OnToggleAutoRoll then
-			cbs.OnToggleAutoRoll(nextState, quickMachine)
-		end
+		if cbs.OnToggleAutoRoll then cbs.OnToggleAutoRoll(nextState, quickMachine) end
 	end)
 	autoBtn.Parent = miniRow
 
@@ -369,9 +436,18 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	dLayout.Padding = UDim.new(0, 20)
 	dLayout.Parent = dockRow
 
-	local bagBtn = createIconButton(dockRow, "BackpackBtn", UDim2.fromOffset(92, 92), "MOCHILA", HUDIcons.Backpack, function()
-		cbs.OnOpenTab("Cosmetics")
-	end, nil, 16)
+	local bagBtn = createIconButton(
+		dockRow,
+		"BackpackBtn",
+		UDim2.fromOffset(92, 92),
+		"MOCHILA",
+		HUDIcons.Backpack,
+		function()
+			cbs.OnOpenTab("Cosmetics")
+		end,
+		nil,
+		16
+	)
 	bagBtn.LayoutOrder = 1
 
 	local rollBtn, rollLbl = createIconButton(dockRow, "RollHeroBtn", UDim2.fromOffset(118, 112), "GIRAR", function(p)
@@ -467,7 +543,9 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 
 			local total = 0
 			if type(inv.TotalRolls) == "table" then
-				for _, c in pairs(inv.TotalRolls) do total += c end
+				for _, c in pairs(inv.TotalRolls) do
+					total += c
+				end
 			end
 			currentTotalRolls = total
 			rollsVal.Text = formatCompact(total)
@@ -488,7 +566,9 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 			quickMachine = machineId
 			applyAutoVisual(autoEnabled)
 		end,
-		GetQuickMachine = function() return quickMachine end,
+		GetQuickMachine = function()
+			return quickMachine
+		end,
 		ShowToast = function(msg: string, color: Color3?)
 			toastToken += 1
 			local myToken = toastToken

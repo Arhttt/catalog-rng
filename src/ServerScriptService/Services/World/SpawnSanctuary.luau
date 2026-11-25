@@ -113,11 +113,11 @@ local function buildFloatingMonolith(parent: Instance, pos: Vector3, seed: numbe
 
 	-- Blocos voxel escalonados fraturados ao redor do núcleo (silhueta idêntica aos blocos voadores da foto!)
 	local chunks = {
-		{ Off = Vector3.new(1.1, 1.6 * heightScale, 0.4),   Size = Vector3.new(2.2, 3.4 * heightScale, 2.2) },
-		{ Off = Vector3.new(-1.0, 0.65 * heightScale, -0.7),Size = Vector3.new(2.1, 3.6 * heightScale, 2.0) },
+		{ Off = Vector3.new(1.1, 1.6 * heightScale, 0.4), Size = Vector3.new(2.2, 3.4 * heightScale, 2.2) },
+		{ Off = Vector3.new(-1.0, 0.65 * heightScale, -0.7), Size = Vector3.new(2.1, 3.6 * heightScale, 2.0) },
 		{ Off = Vector3.new(0.4, -2.0 * heightScale, -0.8), Size = Vector3.new(1.8, 2.6 * heightScale, 1.9) },
-		{ Off = Vector3.new(-0.7, 3.1 * heightScale, 0.5),  Size = Vector3.new(1.9, 2.1 * heightScale, 1.8) },
-		{ Off = Vector3.new(0.9, -0.6 * heightScale, 1.1),  Size = Vector3.new(1.5, 2.4 * heightScale, 1.5) },
+		{ Off = Vector3.new(-0.7, 3.1 * heightScale, 0.5), Size = Vector3.new(1.9, 2.1 * heightScale, 1.8) },
+		{ Off = Vector3.new(0.9, -0.6 * heightScale, 1.1), Size = Vector3.new(1.5, 2.4 * heightScale, 1.5) },
 	}
 	for idx, ch in ipairs(chunks) do
 		WP.Part({
@@ -133,8 +133,8 @@ local function buildFloatingMonolith(parent: Instance, pos: Vector3, seed: numbe
 
 	-- 3 lascas minúsculas flutuando logo abaixo do monólito (detalhe característico da foto!)
 	local chips = {
-		{ Off = Vector3.new(-0.8, -4.4 * heightScale, 0.6),  Size = Vector3.new(0.85, 1.1, 0.85) },
-		{ Off = Vector3.new(0.9, -5.4 * heightScale, -0.5),  Size = Vector3.new(0.7, 0.9, 0.7) },
+		{ Off = Vector3.new(-0.8, -4.4 * heightScale, 0.6), Size = Vector3.new(0.85, 1.1, 0.85) },
+		{ Off = Vector3.new(0.9, -5.4 * heightScale, -0.5), Size = Vector3.new(0.7, 0.9, 0.7) },
 		{ Off = Vector3.new(-0.2, -6.5 * heightScale, -0.2), Size = Vector3.new(0.55, 0.75, 0.55) },
 	}
 	for idx, cp in ipairs(chips) do
@@ -246,10 +246,14 @@ function SpawnSanctuary.Build(hubFolder: Instance, center: Vector3)
 
 	-- 3. Tufos de grama e musgo crescendo nas frestas do anel interno (idêntico à foto!)
 	for _, gOff in ipairs({
-		Vector3.new(-7.5, topY, -6.5), Vector3.new(7.8, topY, -7.2),
-		Vector3.new(-8.2, topY, 7.0),  Vector3.new(6.8, topY, 7.6),
-		Vector3.new(-12.5, topY, 2.2), Vector3.new(12.2, topY, -2.5),
-		Vector3.new(-3.2, topY, -11.5),Vector3.new(3.8, topY, 11.2),
+		Vector3.new(-7.5, topY, -6.5),
+		Vector3.new(7.8, topY, -7.2),
+		Vector3.new(-8.2, topY, 7.0),
+		Vector3.new(6.8, topY, 7.6),
+		Vector3.new(-12.5, topY, 2.2),
+		Vector3.new(12.2, topY, -2.5),
+		Vector3.new(-3.2, topY, -11.5),
+		Vector3.new(3.8, topY, 11.2),
 	}) do
 		Nature.CreateGrassTuft(plaza, center + gOff)
 	end
@@ -296,12 +300,12 @@ function SpawnSanctuary.Build(hubFolder: Instance, center: Vector3)
 	-- 5. 8 Pilares / Monólitos quebrados LEVITANDO no ar acima das ruínas (com animação suave!)
 	local floatingSpecs = {
 		-- Camada média flutuando logo acima dos muros quebrados
-		{ Deg = 38,  R = 19.0, Y = 23.5, Scale = 1.05 },
+		{ Deg = 38, R = 19.0, Y = 23.5, Scale = 1.05 },
 		{ Deg = 142, R = 19.0, Y = 22.0, Scale = 0.98 },
 		{ Deg = 218, R = 19.0, Y = 24.0, Scale = 1.08 },
 		{ Deg = 322, R = 19.0, Y = 22.5, Scale = 1.00 },
 		-- Camada alta flutuando ainda mais alto (como os 2 pares centrais altos da foto!)
-		{ Deg = 62,  R = 15.8, Y = 31.5, Scale = 0.92 },
+		{ Deg = 62, R = 15.8, Y = 31.5, Scale = 0.92 },
 		{ Deg = 118, R = 15.8, Y = 33.0, Scale = 0.96 },
 		{ Deg = 242, R = 15.8, Y = 32.5, Scale = 0.94 },
 		{ Deg = 298, R = 15.8, Y = 30.8, Scale = 0.90 },

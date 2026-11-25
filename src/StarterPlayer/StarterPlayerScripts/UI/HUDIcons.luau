@@ -6,19 +6,19 @@
 local HUDIcons = {}
 
 HUDIcons.Assets = {
-	Coin     = "rbxassetid://95500140566283",
-	Die      = "rbxassetid://75048430080310",
+	Coin = "rbxassetid://95500140566283",
+	Die = "rbxassetid://75048430080310",
 	Backpack = "rbxassetid://140557089547752",
-	Skins    = "rbxassetid://86040770752762",
-	Shop      = "rbxassetid://84497761279478",
-	Potion    = "rbxassetid://101685416755015",
-	Book     = "rbxassetid://79080066401295",
-	Sword     = "rbxassetid://111660597562816",
-	Portal    = "rbxassetid://129019161684667",
-	Clover    = "rbxassetid://130326657625178",
-	Swap      = "rbxassetid://100916799296655",
+	Skins = "rbxassetid://86040770752762",
+	Shop = "rbxassetid://84497761279478",
+	Potion = "rbxassetid://101685416755015",
+	Book = "rbxassetid://79080066401295",
+	Sword = "rbxassetid://111660597562816",
+	Portal = "rbxassetid://129019161684667",
+	Clover = "rbxassetid://130326657625178",
+	Swap = "rbxassetid://100916799296655",
 	SkillTree = "rbxassetid://87555680044956",
-	Forge     = "rbxassetid://105914056917476",
+	Forge = "rbxassetid://105914056917476",
 }
 
 local function makeIcon(parent: Instance, imageId: string, size: UDim2?): ImageLabel
@@ -80,7 +80,15 @@ function HUDIcons.Swap(parent: Instance)
 	makeIcon(parent, HUDIcons.Assets.Swap, UDim2.fromScale(1, 1))
 end
 
-local function makeBadgeIcon(parent: Instance, symbol: string, bgCol: Color3, borderCol: Color3, textCol: Color3, rot: number?, textSize: number?)
+local function makeBadgeIcon(
+	parent: Instance,
+	symbol: string,
+	bgCol: Color3,
+	borderCol: Color3,
+	textCol: Color3,
+	rot: number?,
+	textSize: number?
+)
 	local box = Instance.new("Frame")
 	box.Size = UDim2.fromScale(0.72, 0.72)
 	box.Position = UDim2.fromScale(0.5, 0.5)
@@ -121,11 +129,26 @@ local function makeBadgeIcon(parent: Instance, symbol: string, bgCol: Color3, bo
 end
 
 function HUDIcons.Diamond(parent: Instance)
-	makeBadgeIcon(parent, "◆", Color3.fromRGB(48, 198, 255), Color3.fromRGB(190, 246, 255), Color3.fromRGB(240, 252, 255), 45)
+	makeBadgeIcon(
+		parent,
+		"◆",
+		Color3.fromRGB(48, 198, 255),
+		Color3.fromRGB(190, 246, 255),
+		Color3.fromRGB(240, 252, 255),
+		45
+	)
 end
 
 function HUDIcons.Speed(parent: Instance)
-	makeBadgeIcon(parent, ">>", Color3.fromRGB(48, 158, 255), Color3.fromRGB(180, 232, 255), Color3.fromRGB(245, 252, 255), 0, 12)
+	makeBadgeIcon(
+		parent,
+		">>",
+		Color3.fromRGB(48, 158, 255),
+		Color3.fromRGB(180, 232, 255),
+		Color3.fromRGB(245, 252, 255),
+		0,
+		12
+	)
 end
 
 function HUDIcons.SkillTree(parent: Instance)

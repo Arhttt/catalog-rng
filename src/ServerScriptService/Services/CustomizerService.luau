@@ -21,6 +21,15 @@ local NEUTRAL_LEGS = Color3.fromRGB(120, 120, 135)
 local CustomizerService = {}
 local gearSelectedListeners: { (player: Player, gearId: string) -> () } = {}
 local appearanceAppliedListeners: { (player: Player) -> () } = {}
+local lastActionClock: { [Player]: number } = {}
+local COSMETIC_RATE_LIMIT = 0.25
+
+local function allowAction(player: Player): boolean
+	local now = os.clock()
+	if now - (lastActionClock[player] or 0) < COSMETIC_RATE_LIMIT then return false end
+	lastActionClock[player] = now
+	return true
+end
 
 function CustomizerService.OnGearSelected(callback: (player: Player, gearId: string) -> ())
 	table.insert(gearSelectedListeners, callback)
@@ -42,14 +51,10 @@ local function updateOverheadSkinRating(player: Player, skinData: SavedSkinData?
 
 	task.spawn(function()
 		local head = character:FindFirstChild("Head") or character:WaitForChild("Head", 5)
-		if not head or not head:IsA("BasePart") or player.Character ~= character then
-			return
-		end
+		if not head or not head:IsA("BasePart") or player.Character ~= character then return end
 
 		local existing = head:FindFirstChild("SkinOverallTag")
-		if existing then
-			existing:Destroy()
-		end
+		if existing then existing:Destroy() end
 
 		local rating = SkinRating.Evaluate(skinData)
 
@@ -107,9 +112,7 @@ end
 local function joinIds(ids: { number }): string
 	local parts: { string } = {}
 	for _, id in ipairs(ids) do
-		if type(id) == "number" and id > 0 then
-			table.insert(parts, tostring(math.floor(id)))
-		end
+		if type(id) == "number" and id > 0 then table.insert(parts, tostring(math.floor(id))) end
 	end
 	return table.concat(parts, ",")
 end
@@ -119,9 +122,7 @@ local function filterOwnedIds(player: Player, list: unknown, cap: number): { num
 	if type(list) ~= "table" then return out end
 	for _, id in ipairs(list :: { any }) do
 		if #out >= cap then break end
-		if type(id) == "number" and ProfileDataService.HasCosmeticAsset(player, id) then
-			table.insert(out, id)
-		end
+		if type(id) == "number" and ProfileDataService.HasCosmeticAsset(player, id) then table.insert(out, id) end
 	end
 	return out
 end
@@ -162,7 +163,8 @@ local function validateSkin(player: Player, raw: any): (SavedSkinData?, string?)
 		ShirtId = shirtId,
 		PantsId = pantsId,
 		AccessoryIds = filterOwnedIds(player, raw.AccessoryIds, 3),
-	}, nil
+	},
+		nil
 end
 
 local function buildDescriptionFromSkin(skinData: SavedSkinData?): HumanoidDescription
@@ -199,7 +201,10 @@ function CustomizerService.ApplyAppearance(player: Player, skinData: SavedSkinDa
 	if not humanoid or humanoid.Health <= 0 then return end
 
 	local desc = buildDescriptionFromSkin(skinData)
-	pcall(function() humanoid:ApplyDescription(desc) end)
+	local ok, err = pcall(function()
+		humanoid:ApplyDescription(desc)
+	end)
+	if not ok then warn("[CustomizerService] ApplyDescription falhou para", player.Name, err) end
 	updateOverheadSkinRating(player, skinData)
 	for _, cb in ipairs(appearanceAppliedListeners) do
 		task.spawn(cb, player)
@@ -222,9 +227,7 @@ local function spawnWithInGameSkin(player: Player)
 	local ok = pcall(function()
 		player:LoadCharacterWithHumanoidDescription(desc)
 	end)
-	if not ok and player.Parent ~= nil then
-		player:LoadCharacter()
-	end
+	if not ok and player.Parent ~= nil then player:LoadCharacter() end
 end
 
 local function onCharacterAdded(player: Player, character: Model)
@@ -237,9 +240,7 @@ local function onCharacterAdded(player: Player, character: Model)
 
 	humanoid.Died:Connect(function()
 		task.delay(math.max(1.5, Players.RespawnTime), function()
-			if player.Parent ~= nil and player.Character == character then
-				spawnWithInGameSkin(player)
-			end
+			if player.Parent ~= nil and player.Character == character then spawnWithInGameSkin(player) end
 		end)
 	end)
 end
@@ -248,9 +249,7 @@ local function bindPlayer(player: Player)
 	player.CharacterAdded:Connect(function(char: Model)
 		task.spawn(onCharacterAdded, player, char)
 	end)
-	if player.Character then
-		task.spawn(onCharacterAdded, player, player.Character)
-	end
+	if player.Character then task.spawn(onCharacterAdded, player, player.Character) end
 end
 
 function CustomizerService.Init()
@@ -260,6 +259,7 @@ function CustomizerService.Init()
 	local remotes = RemotesRegistry.Get()
 
 	remotes.Cosmetic.SaveSkin.OnServerInvoke = function(player: Player, rawSkin: unknown)
+		if not allowAction(player) then return { Success = false, Error = "Aguarde um instante." } end
 		local valid, err = validateSkin(player, rawSkin)
 		if not valid then return { Success = false, Error = err } end
 		local ok, saveErr = ProfileDataService.SaveSkin(player, valid.Name, valid)
@@ -274,6 +274,7 @@ function CustomizerService.Init()
 	end
 
 	remotes.Cosmetic.DeleteSkin.OnServerInvoke = function(player: Player, skinName: unknown)
+		if not allowAction(player) then return { Success = false } end
 		if type(skinName) ~= "string" then return { Success = false } end
 		local ok = ProfileDataService.DeleteSkin(player, skinName)
 		if ok then applyCurrentSkin(player) end
@@ -281,6 +282,7 @@ function CustomizerService.Init()
 	end
 
 	remotes.Cosmetic.ApplySkin.OnServerEvent:Connect(function(player: Player, skinName: unknown)
+		if not allowAction(player) then return end
 		if type(skinName) ~= "string" then return end
 		local inv = ProfileDataService.GetInventory(player)
 		if not inv or not inv.SavedSkins[skinName] then return end
@@ -290,6 +292,7 @@ function CustomizerService.Init()
 	end)
 
 	remotes.Cosmetic.ClearSkin.OnServerEvent:Connect(function(player: Player)
+		if not allowAction(player) then return end
 		local inv = ProfileDataService.GetInventory(player)
 		if inv then
 			inv.EquippedSkin = nil
@@ -299,7 +302,12 @@ function CustomizerService.Init()
 	end)
 
 	remotes.Combat.SelectGear.OnServerInvoke = function(player: Player, gearId: unknown)
-		if type(gearId) ~= "string" or not WeaponsData.GetById(gearId) or not ProfileDataService.HasGear(player, gearId) then
+		if not allowAction(player) then return { Success = false, Error = "Aguarde um instante." } end
+		if
+			type(gearId) ~= "string"
+			or not WeaponsData.GetById(gearId)
+			or not ProfileDataService.HasGear(player, gearId)
+		then
 			return { Success = false, Error = "Gear inválida ou não possuída." }
 		end
 		local inv = ProfileDataService.GetInventory(player)
@@ -313,7 +321,12 @@ function CustomizerService.Init()
 	end
 
 	Players.PlayerAdded:Connect(bindPlayer)
-	for _, player in ipairs(Players:GetPlayers()) do bindPlayer(player) end
+	Players.PlayerRemoving:Connect(function(player: Player)
+		lastActionClock[player] = nil
+	end)
+	for _, player in ipairs(Players:GetPlayers()) do
+		bindPlayer(player)
+	end
 	ProfileDataService.OnProfileLoaded(function(player: Player)
 		spawnWithInGameSkin(player)
 	end)

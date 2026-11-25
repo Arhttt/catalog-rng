@@ -219,7 +219,11 @@ function AdminPanelUI.Create(playerGui: PlayerGui, runCommand: RunCommandFn)
 		statusLbl.TextColor3 = if res.Success then UITheme.Colors.EquippedGreen else UITheme.Colors.DangerRed
 	end
 
-	local function addSection(order: number, secTitle: string, buttons: { { Label: string, Color: Color3, Cmd: string, Val: any? } })
+	local function addSection(
+		order: number,
+		secTitle: string,
+		buttons: { { Label: string, Color: Color3, Cmd: string, Val: any? } }
+	)
 		local sec = Instance.new("Frame")
 		sec.LayoutOrder = order
 		sec.Size = UDim2.new(1, -8, 0, 0)
@@ -276,35 +280,35 @@ function AdminPanelUI.Create(playerGui: PlayerGui, runCommand: RunCommandFn)
 	local slate = Color3.fromRGB(52, 60, 78)
 
 	addSection(1, "MODERAÇÃO", {
-		{ Label = "Kickar",           Color = orange, Cmd = "Kick" },
-		{ Label = "Banir Permanente", Color = red,    Cmd = "Ban" },
-		{ Label = "Desbanir (UserId)",Color = slate,  Cmd = "Unban" },
-		{ Label = "Congelar / Soltar",Color = blue,   Cmd = "Freeze" },
-		{ Label = "Eliminar (Kill)",  Color = red,    Cmd = "Kill" },
-		{ Label = "Curar (100% HP)",  Color = green,  Cmd = "Heal" },
+		{ Label = "Kickar", Color = orange, Cmd = "Kick" },
+		{ Label = "Banir Permanente", Color = red, Cmd = "Ban" },
+		{ Label = "Desbanir (UserId)", Color = slate, Cmd = "Unban" },
+		{ Label = "Congelar / Soltar", Color = blue, Cmd = "Freeze" },
+		{ Label = "Eliminar (Kill)", Color = red, Cmd = "Kill" },
+		{ Label = "Curar (100% HP)", Color = green, Cmd = "Heal" },
 	})
 
 	addSection(2, "ECONOMIA & RNG", {
-		{ Label = "+100 Coins",       Color = green,  Cmd = "GiveCoins", Val = 100 },
-		{ Label = "+1.000 Coins",     Color = green,  Cmd = "GiveCoins", Val = 1000 },
-		{ Label = "Dar Coins (Valor)",Color = blue,   Cmd = "GiveCoins" },
-		{ Label = "+25 Diamantes",    Color = Color3.fromRGB(36, 168, 212), Cmd = "GiveDiamonds", Val = 25 },
-		{ Label = "+250 Diamantes",   Color = Color3.fromRGB(36, 168, 212), Cmd = "GiveDiamonds", Val = 250 },
-		{ Label = "Dar Diamantes",    Color = blue,   Cmd = "GiveDiamonds" },
+		{ Label = "+100 Coins", Color = green, Cmd = "GiveCoins", Val = 100 },
+		{ Label = "+1.000 Coins", Color = green, Cmd = "GiveCoins", Val = 1000 },
+		{ Label = "Dar Coins (Valor)", Color = blue, Cmd = "GiveCoins" },
+		{ Label = "+25 Diamantes", Color = Color3.fromRGB(36, 168, 212), Cmd = "GiveDiamonds", Val = 25 },
+		{ Label = "+250 Diamantes", Color = Color3.fromRGB(36, 168, 212), Cmd = "GiveDiamonds", Val = 250 },
+		{ Label = "Dar Diamantes", Color = blue, Cmd = "GiveDiamonds" },
 		{ Label = "+5 Frags Imposs.", Color = Color3.fromRGB(205, 42, 128), Cmd = "GiveFragments", Val = 5 },
-		{ Label = "+50 Giros",        Color = purple, Cmd = "GiveRolls", Val = 50 },
-		{ Label = "Sorte x10",        Color = purple, Cmd = "SetLuck",   Val = 10 },
-		{ Label = "Sorte x100",       Color = orange, Cmd = "SetLuck",   Val = 100 },
-		{ Label = "Resetar Sorte x1", Color = slate,  Cmd = "SetLuck",   Val = 1 },
+		{ Label = "+50 Giros", Color = purple, Cmd = "GiveRolls", Val = 50 },
+		{ Label = "Sorte x10", Color = purple, Cmd = "SetLuck", Val = 10 },
+		{ Label = "Sorte x100", Color = orange, Cmd = "SetLuck", Val = 100 },
+		{ Label = "Resetar Sorte x1", Color = slate, Cmd = "SetLuck", Val = 1 },
 		{ Label = "Desbloquear Tudo", Color = Color3.fromRGB(178, 134, 28), Cmd = "UnlockAll" },
 	})
 
 	addSection(3, "MOVIMENTO & SERVIDOR", {
-		{ Label = "Ir Até (Goto)",    Color = blue,   Cmd = "Goto" },
-		{ Label = "Puxar (Bring)",    Color = blue,   Cmd = "Bring" },
-		{ Label = "Velocidade 50",    Color = green,  Cmd = "SetSpeed", Val = 50 },
-		{ Label = "Velocidade 16",    Color = slate,  Cmd = "SetSpeed", Val = 16 },
-		{ Label = "Anúncio Global",   Color = orange, Cmd = "Announce" },
+		{ Label = "Ir Até (Goto)", Color = blue, Cmd = "Goto" },
+		{ Label = "Puxar (Bring)", Color = blue, Cmd = "Bring" },
+		{ Label = "Velocidade 50", Color = green, Cmd = "SetSpeed", Val = 50 },
+		{ Label = "Velocidade 16", Color = slate, Cmd = "SetSpeed", Val = 16 },
+		{ Label = "Anúncio Global", Color = orange, Cmd = "Announce" },
 	})
 
 	local function setOpen(open: boolean)
@@ -312,20 +316,28 @@ function AdminPanelUI.Create(playerGui: PlayerGui, runCommand: RunCommandFn)
 		if open then
 			refreshPlayers()
 			winScale.Scale = 0.95
-			TweenService:Create(winScale, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+			TweenService
+				:Create(winScale, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 })
+				:Play()
 		end
 	end
 
-	openBtn.MouseButton1Click:Connect(function() setOpen(not win.Visible) end)
-	closeBtn.MouseButton1Click:Connect(function() setOpen(false) end)
-	Players.PlayerAdded:Connect(function() if win.Visible then refreshPlayers() end end)
-	Players.PlayerRemoving:Connect(function() if win.Visible then task.defer(refreshPlayers) end end)
+	openBtn.MouseButton1Click:Connect(function()
+		setOpen(not win.Visible)
+	end)
+	closeBtn.MouseButton1Click:Connect(function()
+		setOpen(false)
+	end)
+	Players.PlayerAdded:Connect(function()
+		if win.Visible then refreshPlayers() end
+	end)
+	Players.PlayerRemoving:Connect(function()
+		if win.Visible then task.defer(refreshPlayers) end
+	end)
 
 	UserInputService.InputBegan:Connect(function(input: InputObject, gp: boolean)
 		if gp then return end
-		if input.KeyCode == Enum.KeyCode.F2 then
-			setOpen(not win.Visible)
-		end
+		if input.KeyCode == Enum.KeyCode.F2 then setOpen(not win.Visible) end
 	end)
 end
 

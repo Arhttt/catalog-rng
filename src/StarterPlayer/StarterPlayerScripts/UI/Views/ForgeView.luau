@@ -50,9 +50,13 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 
 	ctx.SetHeaderTitle("Forja Impossível  •  ◆ " .. tostring(diamonds) .. " Diamantes")
 	ctx.SetFooterActions({
-		{ Key = "E", Label = "Ir para Caixas", Callback = function()
-			if ctx.OpenTab then ctx.OpenTab("Roll") end
-		end },
+		{
+			Key = "E",
+			Label = "Ir para Caixas",
+			Callback = function()
+				if ctx.OpenTab then ctx.OpenTab("Roll") end
+			end,
+		},
 	})
 
 	local scroll = Instance.new("ScrollingFrame")
@@ -93,7 +97,8 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	bText.Font = Enum.Font.GothamMedium
 	bText.Text = string.format(
 		"RARIDADE IMPOSSÍVEL (1/1.000.000): Ao cair um item Impossível nas Caixas, você ganha Fragmentos dele. Colete %d/%d Fragmentos para Forjar o item completo!",
-		reqFrags, reqFrags
+		reqFrags,
+		reqFrags
 	)
 	bText.TextColor3 = Color3.fromRGB(255, 200, 228)
 	bText.TextSize = if compact then 11 else 12
@@ -165,7 +170,12 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 			then UITheme.Colors.EquippedGreen
 			elseif ready then Color3.fromRGB(255, 215, 95)
 			else impColor
-		UITheme.Stroke(card, borderCol, if (ready or entry.Owned) then 1.8 else 1.2, if entry.Owned or ready then 0 else 0.4)
+		UITheme.Stroke(
+			card,
+			borderCol,
+			if ready or entry.Owned then 1.8 else 1.2,
+			if entry.Owned or ready then 0 else 0.4
+		)
 		UITheme.ApplySoftGlow(card, if entry.Owned then UITheme.Colors.EquippedGreen else impColor, 0.86)
 		card.Parent = gridWrap
 
@@ -182,7 +192,8 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		badge.ZIndex = 5
 		badge.Parent = card
 
-		local thumb = ViewportPreview.CreateAssetThumbnail(card, entry.AssetId, not entry.Owned and entry.Fragments == 0)
+		local thumb =
+			ViewportPreview.CreateAssetThumbnail(card, entry.AssetId, not entry.Owned and entry.Fragments == 0)
 		thumb.Size = UDim2.new(0.7, 0, 0.42, 0)
 		thumb.Position = UDim2.fromScale(0.5, 0.34)
 		thumb.ZIndex = 4
@@ -212,7 +223,10 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		local ratio = if entry.Owned then 1 else math.clamp(entry.Fragments / reqFrags, 0, 1)
 		local barFill = Instance.new("Frame")
 		barFill.Size = UDim2.fromScale(ratio, 1)
-		barFill.BackgroundColor3 = if entry.Owned then UITheme.Colors.EquippedGreen elseif ready then Color3.fromRGB(255, 204, 64) else impColor
+		barFill.BackgroundColor3 = if entry.Owned
+			then UITheme.Colors.EquippedGreen
+			elseif ready then Color3.fromRGB(255, 204, 64)
+			else impColor
 		barFill.BorderSizePixel = 0
 		barFill.ZIndex = 6
 		UITheme.Corner(barFill, 7)
@@ -255,7 +269,10 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 			craftBtn.MouseButton1Click:Connect(function()
 				local res = RollController.CraftImpossible(entry.Id)
 				if res.Success then
-					ctx.ShowToast("FORJADO! " .. tostring(res.DisplayName) .. " adicionado ao inventário!", UITheme.Colors.Gold)
+					ctx.ShowToast(
+						"FORJADO! " .. tostring(res.DisplayName) .. " adicionado ao inventário!",
+						UITheme.Colors.Gold
+					)
 				else
 					ctx.ShowToast(res.Error or "Não foi possível forjar.", UITheme.Colors.DangerRed)
 				end
@@ -289,9 +306,7 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 
 	local sLayout = Instance.new("UIListLayout")
 	sLayout.FillDirection = if compact then Enum.FillDirection.Vertical else Enum.FillDirection.Horizontal
-	if not compact then
-		sLayout.HorizontalFlex = Enum.UIFlexAlignment.Fill
-	end
+	if not compact then sLayout.HorizontalFlex = Enum.UIFlexAlignment.Fill end
 	sLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	sLayout.Padding = UDim.new(0, 12)
 	sLayout.Parent = shopRow
@@ -358,7 +373,8 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		buyBtn.AutoButtonColor = false
 		buyBtn.BorderSizePixel = 0
 		UITheme.Corner(buyBtn, 8)
-		local bSt = UITheme.Stroke(buyBtn, if afford then Color3.fromRGB(160, 240, 255) else Color3.fromRGB(56, 62, 80), 1.2)
+		local bSt =
+			UITheme.Stroke(buyBtn, if afford then Color3.fromRGB(160, 240, 255) else Color3.fromRGB(56, 62, 80), 1.2)
 		UITheme.HoverScale(buyBtn, bSt, bSt.Color, UITheme.Colors.BorderActive)
 		buyBtn.MouseButton1Click:Connect(function()
 			local res = RollController.BuyDiamondItem(offer.Id)

@@ -1480,9 +1480,7 @@ end
 function WeaponsData.GetByRarity(rarity: string): { WeaponEntry }
 	local result: { WeaponEntry } = {}
 	for _, weapon in pairs(WeaponsData.Items) do
-		if weapon.Rarity == rarity then
-			table.insert(result, weapon)
-		end
+		if weapon.Rarity == rarity then table.insert(result, weapon) end
 	end
 	return result
 end

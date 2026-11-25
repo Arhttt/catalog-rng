@@ -23,9 +23,17 @@ local InventoryViews = {}
 function InventoryViews.RenderGears(container: Frame, ctx: ViewHelpers.ViewContext)
 	ViewHelpers.ClearContainer(container)
 	ctx.SetFooterActions({
-		{ Key = "E", Label = if ZoneController.IsInBattleZone() then "Sair da Arena" else "Entrar na Arena", Callback = function()
-			if ZoneController.IsInBattleZone() then ZoneController.RequestExitArena() else ZoneController.RequestEnterArena() end
-		end },
+		{
+			Key = "E",
+			Label = if ZoneController.IsInBattleZone() then "Sair da Arena" else "Entrar na Arena",
+			Callback = function()
+				if ZoneController.IsInBattleZone() then
+					ZoneController.RequestExitArena()
+				else
+					ZoneController.RequestEnterArena()
+				end
+			end,
+		},
 	})
 
 	local inv = ctx.GetInventory()
@@ -83,7 +91,11 @@ function InventoryViews.RenderGears(container: Frame, ctx: ViewHelpers.ViewConte
 		btn.AutoButtonColor = false
 		btn.BorderSizePixel = 0
 		UITheme.Corner(btn, 14)
-		UITheme.Stroke(btn, if active then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(42, 48, 62), if active then 1.4 else 1)
+		UITheme.Stroke(
+			btn,
+			if active then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(42, 48, 62),
+			if active then 1.4 else 1
+		)
 		local pad = Instance.new("UIPadding")
 		pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 12), UDim.new(0, 12)
 		pad.Parent = btn
@@ -124,7 +136,8 @@ function InventoryViews.RenderGears(container: Frame, ctx: ViewHelpers.ViewConte
 	end)
 	lobbyToggle.Parent = filterBar
 
-	local scroll = ViewHelpers.CreateCardGrid(container, UDim2.new(1, 0, 1, -44), UDim2.fromOffset(0, 44), ctx.IsCompactLayout())
+	local scroll =
+		ViewHelpers.CreateCardGrid(container, UDim2.new(1, 0, 1, -44), UDim2.fromOffset(0, 44), ctx.IsCompactLayout())
 	local remotes = RemotesRegistry.Get()
 	local query = ctx.GetSearchQuery()
 
@@ -135,7 +148,9 @@ function InventoryViews.RenderGears(container: Frame, ctx: ViewHelpers.ViewConte
 		if ctx.GearFilter ~= "Todos" and WeaponsData.GetArchetypeCategory(weapon.Archetype) ~= ctx.GearFilter then
 			continue
 		end
-		if not ViewHelpers.MatchesSearch(weapon.DisplayName .. " " .. weapon.Rarity .. " " .. weapon.RoleTag, query) then
+		if
+			not ViewHelpers.MatchesSearch(weapon.DisplayName .. " " .. weapon.Rarity .. " " .. weapon.RoleTag, query)
+		then
 			continue
 		end
 		table.insert(listItems, { Weapon = weapon, Entry = entry })
@@ -170,7 +185,10 @@ function InventoryViews.RenderGears(container: Frame, ctx: ViewHelpers.ViewConte
 				local res = remotes.Combat.SelectGear:InvokeServer(weapon.Id)
 				if res and res.Success then
 					local handHint = if inv.ShowGearInLobby ~= false then " — visível na mão!" else ""
-					ctx.ShowToast("Gear equipada: " .. weapon.DisplayName .. " (" .. weapon.RoleTag .. ")" .. handHint, UITheme.Colors.EquippedGreen)
+					ctx.ShowToast(
+						"Gear equipada: " .. weapon.DisplayName .. " (" .. weapon.RoleTag .. ")" .. handHint,
+						UITheme.Colors.EquippedGreen
+					)
 				end
 			end,
 		})
@@ -252,7 +270,11 @@ function InventoryViews.RenderCosmetics(container: Frame, ctx: ViewHelpers.ViewC
 		btn.AutoButtonColor = false
 		btn.BorderSizePixel = 0
 		UITheme.Corner(btn, 14)
-		UITheme.Stroke(btn, if active then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(42, 48, 62), if active then 1.4 else 1)
+		UITheme.Stroke(
+			btn,
+			if active then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(42, 48, 62),
+			if active then 1.4 else 1
+		)
 		local pad = Instance.new("UIPadding")
 		pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 12), UDim.new(0, 12)
 		pad.Parent = btn
@@ -263,7 +285,8 @@ function InventoryViews.RenderCosmetics(container: Frame, ctx: ViewHelpers.ViewC
 		btn.Parent = filterBar
 	end
 
-	local scroll = ViewHelpers.CreateCardGrid(container, UDim2.new(1, 0, 1, -44), UDim2.fromOffset(0, 44), ctx.IsCompactLayout())
+	local scroll =
+		ViewHelpers.CreateCardGrid(container, UDim2.new(1, 0, 1, -44), UDim2.fromOffset(0, 44), ctx.IsCompactLayout())
 	local query = ctx.GetSearchQuery()
 	local shown = 0
 
@@ -281,7 +304,9 @@ function InventoryViews.RenderCosmetics(container: Frame, ctx: ViewHelpers.ViewC
 				Parent = scroll,
 				Name = itemId,
 				Title = item.DisplayName,
-				Subtitle = CatalogItems.GetCategoryLabel(item.Category) .. " • " .. (if r then r.DisplayName else item.Rarity),
+				Subtitle = CatalogItems.GetCategoryLabel(item.Category) .. " • " .. (if r
+					then r.DisplayName
+					else item.Rarity),
 				SubtitleColor = rColor,
 				GlowColor = rColor,
 				AssetId = item.AssetId,
@@ -293,7 +318,10 @@ function InventoryViews.RenderCosmetics(container: Frame, ctx: ViewHelpers.ViewC
 
 	if shown == 0 then
 		if #query > 0 then
-			ViewHelpers.CreateEmptyState(container, "Nenhum resultado encontrado.\nTente limpar o filtro de busca acima.")
+			ViewHelpers.CreateEmptyState(
+				container,
+				"Nenhum resultado encontrado.\nTente limpar o filtro de busca acima."
+			)
 		else
 			ViewHelpers.CreateEmptyState(
 				container,
@@ -317,9 +345,13 @@ local POTION_COLORS: { [string]: Color3 } = {
 function InventoryViews.RenderItems(container: Frame, ctx: ViewHelpers.ViewContext)
 	ViewHelpers.ClearContainer(container)
 	ctx.SetFooterActions({
-		{ Key = "E", Label = "Loja de Poções", Callback = function()
-			if ctx.OpenTab then ctx.OpenTab("Potions") end
-		end },
+		{
+			Key = "E",
+			Label = "Loja de Poções",
+			Callback = function()
+				if ctx.OpenTab then ctx.OpenTab("Potions") end
+			end,
+		},
 	})
 
 	local inv = ctx.GetInventory()

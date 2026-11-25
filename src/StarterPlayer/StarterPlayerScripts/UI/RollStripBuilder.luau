@@ -58,7 +58,10 @@ local function createBorderlessSlot(parent: Instance, item: StripItem, index: nu
 	slot.Name = "Slot_" .. tostring(index)
 	slot.Size = UDim2.fromOffset(RollStripBuilder.CARD_WIDTH, RollStripBuilder.CARD_HEIGHT)
 	slot.AnchorPoint = Vector2.new(0.5, 0.5)
-	slot.Position = UDim2.fromOffset((index - 1) * RollStripBuilder.CARD_STEP + RollStripBuilder.CARD_WIDTH * 0.5, RollStripBuilder.CARD_HEIGHT * 0.5)
+	slot.Position = UDim2.fromOffset(
+		(index - 1) * RollStripBuilder.CARD_STEP + RollStripBuilder.CARD_WIDTH * 0.5,
+		RollStripBuilder.CARD_HEIGHT * 0.5
+	)
 	slot.BackgroundTransparency = 1
 	slot.BorderSizePixel = 0
 	slot.ClipsDescendants = false
@@ -118,19 +121,15 @@ function RollStripBuilder.Populate(
 
 	for i = 1, RollStripBuilder.TOTAL_SLOTS do
 		local chosen: StripItem
-		if i == RollStripBuilder.WINNER_INDEX then
+		if i == RollStripBuilder.WINNER_INDEX or #pool == 0 then
 			chosen = winner
-		elseif #pool > 0 then
+		else
 			local picked = pool[math.random(1, #pool)]
 			chosen = { DisplayName = picked.DisplayName, AssetId = picked.AssetId, Rarity = picked.Rarity }
-		else
-			chosen = winner
 		end
 		local card = createBorderlessSlot(strip, chosen, i)
 		table.insert(allCards, card)
-		if i == RollStripBuilder.WINNER_INDEX then
-			winnerCard = card
-		end
+		if i == RollStripBuilder.WINNER_INDEX then winnerCard = card end
 	end
 
 	return winnerCard, allCards

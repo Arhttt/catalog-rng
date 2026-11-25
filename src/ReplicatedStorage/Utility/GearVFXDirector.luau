@@ -22,10 +22,43 @@ local PotionsVFX = require(GearVFXFolder:WaitForChild("PotionsVFX"))
 local GearVFXDirector = {}
 
 export type GearVFXHandler = {
-	PlayAttack: (char: Model, root: BasePart, kind: string, step: number, variant: string?, rangeVal: number, accent: Color3, secondary: Color3) -> (),
-	PlaySkill1: (char: Model, root: BasePart, rangeVal: number, startPos: Vector3, targetPos: Vector3?, accent: Color3, secondary: Color3) -> (),
-	PlaySkill2: (char: Model, root: BasePart, rangeVal: number, startPos: Vector3, targetPos: Vector3?, accent: Color3, secondary: Color3) -> (),
-	PlayHit: ((target: Model?, pos: Vector3, isFinisher: boolean, variant: string?, attacker: Model?, accent: Color3, secondary: Color3) -> ())?,
+	PlayAttack: (
+		char: Model,
+		root: BasePart,
+		kind: string,
+		step: number,
+		variant: string?,
+		rangeVal: number,
+		accent: Color3,
+		secondary: Color3
+	) -> (),
+	PlaySkill1: (
+		char: Model,
+		root: BasePart,
+		rangeVal: number,
+		startPos: Vector3,
+		targetPos: Vector3?,
+		accent: Color3,
+		secondary: Color3
+	) -> (),
+	PlaySkill2: (
+		char: Model,
+		root: BasePart,
+		rangeVal: number,
+		startPos: Vector3,
+		targetPos: Vector3?,
+		accent: Color3,
+		secondary: Color3
+	) -> (),
+	PlayHit: ((
+		target: Model?,
+		pos: Vector3,
+		isFinisher: boolean,
+		variant: string?,
+		attacker: Model?,
+		accent: Color3,
+		secondary: Color3
+	) -> ())?,
 }
 
 local HANDLERS: { [string]: GearVFXHandler } = {}
@@ -72,7 +105,9 @@ function GearVFXDirector.PlayAttackVFX(
 		handler.PlayAttack(char, root, kind, step, variant, rVal, accent, secondary)
 	else
 		VFXPrimitives.SpawnAnimeSlash({
-			CenterCF = root.CFrame * CFrame.new(0, 0.25, -2.5) * CFrame.Angles(0, 0, math.rad(if step % 2 == 1 then -24 else 24)),
+			CenterCF = root.CFrame
+				* CFrame.new(0, 0.25, -2.5)
+				* CFrame.Angles(0, 0, math.rad(if step % 2 == 1 then -24 else 24)),
 			Radius = 3.2,
 			Width = 1.45,
 			Accent = accent,
@@ -160,9 +195,7 @@ function GearVFXDirector.PlayHitVFX(
 		VFXPrimitives.TriggerAnimeImpactFrame(accent, true, false)
 	elseif variant == "Uppercut" or isFinisher then
 		VFXPrimitives.SpawnShockRing(pos, accent, 10, 0.32)
-		if isFinisher then
-			VFXPrimitives.TriggerAnimeImpactFrame(accent, false, false)
-		end
+		if isFinisher then VFXPrimitives.TriggerAnimeImpactFrame(accent, false, false) end
 	end
 end
 

@@ -45,29 +45,41 @@ export type LayerSpec = {
 	VolumeScale: number?,
 }
 
-local SOUND_LIBRARY: { [SoundEffect]: { SoundId: string, Volume: number, BasePitch: number, SoftEQ: boolean?, Category: string? } } = {
-	SwordSwing = { SoundId = "rbxassetid://12222216", Volume = 0.50, BasePitch = 1.05, Category = "Combat" },
-	HeavySwing = { SoundId = "rbxassetid://102467795158298", Volume = 0.68, BasePitch = 0.78, Category = "Combat" },
-	DaggerSlash = { SoundId = "rbxassetid://102467795158298", Volume = 0.55, BasePitch = 1.02, Category = "Combat" },
-	HitImpact = { SoundId = "rbxassetid://6361963422", Volume = 0.75, BasePitch = 1.0, Category = "Combat" },
-	FinisherImpact = { SoundId = "rbxassetid://17873732848", Volume = 0.85, BasePitch = 1.0, Category = "Combat" },
-	DownslamImpact = { SoundId = "rbxassetid://9118613208", Volume = 0.88, BasePitch = 1.0, Category = "Combat" },
-	ParryClang = { SoundId = "rbxassetid://4306994267", Volume = 0.80, BasePitch = 1.0, Category = "Combat" },
-	DashWhoosh = { SoundId = "rbxassetid://5989939664", Volume = 0.72, BasePitch = 1.0, Category = "Combat" },
-	LaserShot = { SoundId = "rbxassetid://12221990", Volume = 0.65, BasePitch = 1.4, Category = "Combat" },
-	RocketBoom = { SoundId = "rbxassetid://12222084", Volume = 0.95, BasePitch = 0.68, Category = "Combat" },
-	MagicCast = { SoundId = "rbxassetid://12222065", Volume = 0.75, BasePitch = 1.25, Category = "Combat" },
-	PotionDrink = { SoundId = "rbxassetid://12221976", Volume = 0.65, BasePitch = 0.85, Category = "Combat" },
-	HealChime = { SoundId = "rbxassetid://12221990", Volume = 0.45, BasePitch = 1.35, SoftEQ = true, Category = "Combat" },
-	StunCrack = { SoundId = "rbxassetid://7140152893", Volume = 0.88, BasePitch = 1.0, Category = "Combat" },
-	SkillCast = { SoundId = "rbxassetid://12222065", Volume = 0.82, BasePitch = 1.02, Category = "Combat" },
-	ShieldBash = { SoundId = "rbxassetid://12221984", Volume = 0.92, BasePitch = 0.72, Category = "Combat" },
-	CoilZap = { SoundId = "rbxassetid://12222124", Volume = 0.68, BasePitch = 1.25, Category = "Combat" },
-	EquipDraw = { SoundId = "rbxassetid://12222225", Volume = 0.55, BasePitch = 1.0, Category = "Combat" },
-	RollTick = { SoundId = "rbxassetid://12221976", Volume = 0.16, BasePitch = 1.2, SoftEQ = true, Category = "UI" },
-	RollSuccess = { SoundId = "rbxassetid://117904822279498", Volume = 0.36, BasePitch = 1.0, Category = "UI" },
-	LegendaryChime = { SoundId = "rbxassetid://120005759558278", Volume = 0.45, BasePitch = 1.0, Category = "Cutscene" },
-}
+local SOUND_LIBRARY: { [SoundEffect]: { SoundId: string, Volume: number, BasePitch: number, SoftEQ: boolean?, Category: string? } } =
+	{
+		SwordSwing = { SoundId = "rbxassetid://12222216", Volume = 0.50, BasePitch = 1.05, Category = "Combat" },
+		HeavySwing = { SoundId = "rbxassetid://102467795158298", Volume = 0.68, BasePitch = 0.78, Category = "Combat" },
+		DaggerSlash = { SoundId = "rbxassetid://102467795158298", Volume = 0.55, BasePitch = 1.02, Category = "Combat" },
+		HitImpact = { SoundId = "rbxassetid://6361963422", Volume = 0.75, BasePitch = 1.0, Category = "Combat" },
+		FinisherImpact = { SoundId = "rbxassetid://17873732848", Volume = 0.85, BasePitch = 1.0, Category = "Combat" },
+		DownslamImpact = { SoundId = "rbxassetid://9118613208", Volume = 0.88, BasePitch = 1.0, Category = "Combat" },
+		ParryClang = { SoundId = "rbxassetid://4306994267", Volume = 0.80, BasePitch = 1.0, Category = "Combat" },
+		DashWhoosh = { SoundId = "rbxassetid://5989939664", Volume = 0.72, BasePitch = 1.0, Category = "Combat" },
+		LaserShot = { SoundId = "rbxassetid://12221990", Volume = 0.65, BasePitch = 1.4, Category = "Combat" },
+		RocketBoom = { SoundId = "rbxassetid://12222084", Volume = 0.95, BasePitch = 0.68, Category = "Combat" },
+		MagicCast = { SoundId = "rbxassetid://12222065", Volume = 0.75, BasePitch = 1.25, Category = "Combat" },
+		PotionDrink = { SoundId = "rbxassetid://12221976", Volume = 0.65, BasePitch = 0.85, Category = "Combat" },
+		HealChime = {
+			SoundId = "rbxassetid://12221990",
+			Volume = 0.45,
+			BasePitch = 1.35,
+			SoftEQ = true,
+			Category = "Combat",
+		},
+		StunCrack = { SoundId = "rbxassetid://7140152893", Volume = 0.88, BasePitch = 1.0, Category = "Combat" },
+		SkillCast = { SoundId = "rbxassetid://12222065", Volume = 0.82, BasePitch = 1.02, Category = "Combat" },
+		ShieldBash = { SoundId = "rbxassetid://12221984", Volume = 0.92, BasePitch = 0.72, Category = "Combat" },
+		CoilZap = { SoundId = "rbxassetid://12222124", Volume = 0.68, BasePitch = 1.25, Category = "Combat" },
+		EquipDraw = { SoundId = "rbxassetid://12222225", Volume = 0.55, BasePitch = 1.0, Category = "Combat" },
+		RollTick = { SoundId = "rbxassetid://12221976", Volume = 0.16, BasePitch = 1.2, SoftEQ = true, Category = "UI" },
+		RollSuccess = { SoundId = "rbxassetid://117904822279498", Volume = 0.36, BasePitch = 1.0, Category = "UI" },
+		LegendaryChime = {
+			SoundId = "rbxassetid://120005759558278",
+			Volume = 0.45,
+			BasePitch = 1.0,
+			Category = "Cutscene",
+		},
+	}
 
 local MAX_VOICES_PER_CATEGORY = 8
 local MIN_SOUND_COOLDOWN = 0.035
@@ -79,14 +91,10 @@ local anchorCache: any = nil
 local soundGroups: { [string]: SoundGroup }? = nil
 
 local function ensureGroups(): { [string]: SoundGroup }
-	if soundGroups then
-		return soundGroups
-	end
+	if soundGroups then return soundGroups end
 	local function getOrMake(parent: Instance, name: string): SoundGroup
 		local ex = parent:FindFirstChild(name)
-		if ex and ex:IsA("SoundGroup") then
-			return ex
-		end
+		if ex and ex:IsA("SoundGroup") then return ex end
 		local sg = Instance.new("SoundGroup")
 		sg.Name = name
 		sg.Volume = 1
@@ -113,9 +121,7 @@ function SoundManager.SetCombatVolume(volume: number)
 end
 
 local function getAnchorCache(): any
-	if anchorCache then
-		return anchorCache
-	end
+	if anchorCache then return anchorCache end
 	local template = Instance.new("Part")
 	template.Name = "PooledSoundAnchor"
 	template.Size = Vector3.new(0.2, 0.2, 0.2)
@@ -138,12 +144,8 @@ end
 local function canPlayVoice(tag: string, category: string): boolean
 	local now = os.clock()
 	local prev = lastPlayedAt[tag]
-	if prev and (now - prev) < MIN_SOUND_COOLDOWN then
-		return false
-	end
-	if (activeCounts[category] or 0) >= MAX_VOICES_PER_CATEGORY then
-		return false
-	end
+	if prev and (now - prev) < MIN_SOUND_COOLDOWN then return false end
+	if (activeCounts[category] or 0) >= MAX_VOICES_PER_CATEGORY then return false end
 	lastPlayedAt[tag] = now
 	activeCounts[category] = (activeCounts[category] or 0) + 1
 	return true
@@ -166,9 +168,7 @@ function SoundManager.PlaySound3D(
 	if not config then return end
 
 	local cat = config.Category or "Combat"
-	if not canPlayVoice(soundName, cat) then
-		return
-	end
+	if not canPlayVoice(soundName, cat) then return end
 
 	local groups = ensureGroups()
 	local cache = getAnchorCache()
@@ -219,9 +219,11 @@ end
 function SoundManager.DuckForImpact(holdSeconds: number)
 	local groups = ensureGroups()
 	local amb = groups.Ambience
-	TweenService:Create(amb, TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Volume = 0.25 }):Play()
+	TweenService:Create(amb, TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Volume = 0.25 })
+		:Play()
 	task.delay(math.clamp(holdSeconds, 0.15, 2.0), function()
-		TweenService:Create(amb, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Volume = 1.0 }):Play()
+		TweenService:Create(amb, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Volume = 1.0 })
+			:Play()
 	end)
 end
 
