@@ -2,14 +2,19 @@
 -- VFXHelper.luau
 -- Gerenciador utilitário de câmera shake, punch de FOV, Parry e faíscas base.
 
-local TweenService = game:GetService("TweenService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Debris = game:GetService("Debris")
+local TweenService = game:GetService("TweenService")
 
 local Packages = ReplicatedStorage:WaitForChild("Packages")
-local spr = require(Packages:WaitForChild("spr"))
 local CameraShaker = require(Packages:WaitForChild("CameraShaker"))
 local CameraShakePresets = require(Packages:WaitForChild("CameraShaker"):WaitForChild("CameraShakePresets"))
+local spr = require(Packages:WaitForChild("spr"))
+
+local Utility = ReplicatedStorage:WaitForChild("Utility")
+local VFXPrimitives = require(Utility:WaitForChild("VFXPrimitives"))
+local VFXTextures = require(Utility:WaitForChild("VFXTextures"))
+
+-- Nota: InitCameraShaker é mantido apenas para compatibilidade legada; o feedback padrão ativo usa PunchFOV.
 
 local VFXHelper = {}
 
@@ -105,34 +110,29 @@ function VFXHelper.ImpactFlash(character: Model?, color: Color3?, duration: numb
 end
 
 function VFXHelper.PlayHitSpark(position: Vector3, color: Color3?)
-	local part = Instance.new("Part")
-	part.Size = Vector3.new(0.2, 0.2, 0.2)
-	part.Position = position
-	part.Anchored = true
-	part.CanCollide = false
-	part.CanQuery = false
-	part.CanTouch = false
-	part.CastShadow = false
-	part.Transparency = 1
-	part.Parent = workspace
-
-	local attachment = Instance.new("Attachment")
-	attachment.Parent = part
-
-	local particles = Instance.new("ParticleEmitter")
-	particles.Color = ColorSequence.new(color or Color3.fromRGB(255, 200, 80))
-	particles.Size = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.8),
-		NumberSequenceKeypoint.new(1, 0),
+	local count = if VFXPrimitives.IsLowEndVFXBudget() then 12 else 20
+	local sparkCol = color or Color3.fromRGB(255, 200, 80)
+	VFXPrimitives.SpawnFourLayerFlipbook({
+		OriginCF = CFrame.new(position),
+		Textures = VFXPrimitives.ImpactTextures,
+		AccentColor = sparkCol,
+		SecondaryColor = Color3.new(1, 1, 1),
+		DarkRimColor = sparkCol:Lerp(Color3.fromRGB(18, 20, 30), 0.75),
+		Size = 3.2,
+		Duration = 0.22,
+		Orientation = Enum.ParticleOrientation.FacingCamera,
 	})
-	particles.Speed = NumberRange.new(12, 22)
-	particles.SpreadAngle = Vector2.new(180, 180)
-	particles.Lifetime = NumberRange.new(0.15, 0.3)
-	particles.Rate = 0
-	particles.Parent = attachment
-
-	particles:Emit(25)
-	Debris:AddItem(part, 0.5)
+	VFXPrimitives.SpawnTextureBurst(
+		position,
+		VFXTextures.StarFlare,
+		sparkCol,
+		count,
+		0.95,
+		18,
+		0.28,
+		nil,
+		Color3.new(1, 1, 1)
+	)
 end
 
 return VFXHelper

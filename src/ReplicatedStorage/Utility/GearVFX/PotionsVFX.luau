@@ -31,15 +31,15 @@ PotionsVFX.bloxy_cola = {
 		local dest = targetPos or (root.CFrame * CFrame.new(0, 0, -14)).Position
 		P.SpawnProjectile3D(origin, dest, "Can", accent, secondary, 0.16, 3.0, function(hp)
 			P.SpawnShockRing(hp, accent, math.clamp(rangeVal, 9, 16) * 1.4, 0.42)
-			P.SpawnTextureBurst(
+			P.SpawnSmokePuff(
 				hp,
-				VFXTextures.StylizedSmoke,
 				Color3.new(1, 1, 1),
-				18,
-				2.2,
-				16,
-				0.62,
-				Vector3.new(0, 18, 0)
+				Color3.fromRGB(240, 240, 245),
+				11,
+				2.8,
+				15,
+				0.65,
+				Vector3.new(0, 14, 0)
 			)
 			P.SpawnTextureBurst(hp, VFXTextures.SoftGlow, accent, 16, 1.2, 14, 0.72, Vector3.new(0, 20, 0), secondary)
 		end)
@@ -119,23 +119,25 @@ PotionsVFX.healing_potion = {
 -- 28. ninja_blink_potion (Epic)
 PotionsVFX.ninja_blink_potion = {
 	PlayAttack = function(char, root, _kind, step, _variant, _rangeVal, accent, secondary)
-		P.SpawnAnimeSlash({
-			CenterCF = root.CFrame
-				* CFrame.new(0, 0.25, -2.4)
+		P.SpawnFourLayerFlipbook({
+			OriginCF = root.CFrame
+				* CFrame.new(0, 0.25, -2.0)
 				* CFrame.Angles(0, 0, math.rad(if step % 2 == 1 then -28 else 28)),
-			Radius = 3.2,
-			Width = 1.4,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.19,
+			Textures = P.SlashTextures,
+			AccentColor = accent,
+			SecondaryColor = secondary,
+			DarkRimColor = Color3.fromRGB(36, 14, 58),
+			Size = 6.6,
+			Duration = 0.20,
+			RotationDeg = if step % 2 == 0 then 116 else 96,
 		})
-		P.SpawnTextureBurst(P.GetWeaponOrigin(char, "GripPoint"), VFXTextures.StylizedSmoke, accent, 8, 1.3, 10, 0.34)
+		P.SpawnSmokePuff(P.GetWeaponOrigin(char, "GripPoint"), accent, Color3.fromRGB(45, 18, 70), 5, 1.8, 9, 0.36)
 	end,
 	PlaySkill1 = function(char, root, _rangeVal, startPos, targetPos, accent, secondary)
-		-- Passo das Sombras: poof ninja roxo-escuro + 3 afterimages + shuriken neon giratória no destino
+		-- Passo das Sombras: poof ninja roxo-escuro cel-shaded + 3 afterimages + shuriken neon no destino
 		local dest = targetPos or (root.CFrame * CFrame.new(0, 0, -20)).Position
 		local baseRot = root.CFrame - root.CFrame.Position
-		P.SpawnTextureBurst(startPos, VFXTextures.StylizedSmoke, Color3.fromRGB(45, 18, 70), 16, 2.6, 14, 0.48)
+		P.SpawnSmokePuff(startPos, Color3.fromRGB(45, 18, 70), accent, 10, 3.0, 14, 0.50)
 		for i = 0, 2 do
 			P.SpawnAfterimage(
 				char,
@@ -163,15 +165,7 @@ PotionsVFX.ninja_blink_potion = {
 		-- Bomba de Fumaça: nuvem roxo-preta expansiva + anel de 6 shurikens neon radiais + selo ninja
 		local rad = math.clamp(rangeVal, 10, 16)
 		P.SpawnGroundSigil(root.Position, VFXTextures.RuneCircle, accent, secondary, rad * 0.85, 1.05, 130)
-		P.SpawnTextureBurst(
-			root.Position + Vector3.new(0, 1.0, 0),
-			VFXTextures.StylizedSmoke,
-			Color3.fromRGB(35, 14, 58),
-			26,
-			3.4,
-			18,
-			0.72
-		)
+		P.SpawnSmokePuff(root.Position + Vector3.new(0, 1.0, 0), Color3.fromRGB(35, 14, 58), accent, 14, 4.0, 16, 0.76)
 		for i = 1, 6 do
 			local ang = (i / 6) * math.pi * 2
 			local sOrigin = root.Position + Vector3.new(0, 0.4, 0)
@@ -181,48 +175,29 @@ PotionsVFX.ninja_blink_potion = {
 	end,
 }
 
--- 29. epicsauce (Legendary)
+-- 29. epicsauce (Legendary) — Regra do Vermelho segura: línguas contínuas de chama + fumaça
 PotionsVFX.epicsauce = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
-		P.SpawnAnimeSlash({
-			CenterCF = root.CFrame
-				* CFrame.new(0, 0.3, -2.5)
+	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, secondary)
+		P.SpawnFourLayerFlipbook({
+			OriginCF = root.CFrame
+				* CFrame.new(0, 0.3, -2.0)
 				* CFrame.Angles(0, 0, math.rad(if step % 2 == 1 then -24 else 24)),
-			Radius = if kind == "M2" then 4.0 else 3.4,
-			Width = 1.65,
-			Accent = accent,
-			Secondary = secondary,
+			Textures = P.SlashTextures,
+			AccentColor = accent,
+			SecondaryColor = secondary,
+			DarkRimColor = Color3.fromRGB(58, 18, 12),
+			Size = if kind == "M2" then 8.2 else 7.0,
 			Duration = 0.22,
+			RotationDeg = if step % 2 == 0 then 116 else 96,
 		})
-		P.SpawnTextureBurst(
-			P.GetWeaponOrigin(char, "GripPoint"),
-			VFXTextures.SoftGlow,
-			accent,
-			10,
-			1.2,
-			12,
-			0.36,
-			Vector3.new(0, 12, 0),
-			secondary
-		)
 	end,
 	PlaySkill1 = function(_char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Fúria Picante: explosão em aura flamejante anime (chamas subindo ao redor do corpo)
+		-- Fúria Picante: explosão em aura flamejante anime segura (chamas contínuas subindo)
 		P.SpawnEnergyPillar(root.Position - Vector3.new(0, 2.2, 0), accent, secondary, 3.0, 20, 0.55, 2)
-		P.SpawnTextureBurst(
-			root.Position,
-			VFXTextures.SoftGlow,
-			accent,
-			22,
-			1.8,
-			16,
-			0.65,
-			Vector3.new(0, 18, 0),
-			secondary
-		)
+		P.SpawnFlameBurst(root.Position, accent, secondary, 9, 2.8, 14, 0.65)
 	end,
 	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Baforada Infernal: baforada de dragão saindo da altura da cabeça/boca em cone largo
+		-- Baforada Infernal: baforada de dragão saindo da cabeça em cone de chamas contínuas + fumaça escura
 		local head = char:FindFirstChild("Head")
 		local mouthPos = if head and head:IsA("BasePart")
 			then (head.Position + root.CFrame.LookVector * 1.1)
@@ -232,27 +207,16 @@ PotionsVFX.epicsauce = {
 		for i = 1, 4 do
 			local conePos = mouthPos + fwd * (i * (reach * 0.22))
 			task.delay((i - 1) * 0.04, function()
-				P.SpawnTextureBurst(
+				P.SpawnFlameBurst(conePos, accent, secondary, 5, 2.2 + i * 0.45, 14, 0.46)
+				P.SpawnSmokePuff(
 					conePos,
-					VFXTextures.SoftGlow,
-					secondary,
-					10,
-					1.8 + i * 0.6,
-					16,
-					0.42,
-					Vector3.new(0, 8, 0),
-					accent
-				)
-				P.SpawnTextureBurst(
-					conePos,
-					VFXTextures.StylizedSmoke,
 					Color3.fromRGB(35, 12, 12),
-					7,
-					2.0 + i * 0.6,
-					12,
-					0.48,
-					Vector3.new(0, 6, 0),
-					accent
+					accent,
+					4,
+					2.4 + i * 0.45,
+					10,
+					0.52,
+					Vector3.new(0, 6, 0)
 				)
 			end)
 		end

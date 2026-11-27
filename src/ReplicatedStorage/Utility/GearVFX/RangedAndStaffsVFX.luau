@@ -74,7 +74,7 @@ RangedAndStaffsVFX.bamboo_blowgun = {
 		local dest = resolveAimPos(root, muzzle, rangeVal, nil)
 		P.SpawnShockRing(muzzle, secondary, 2.8, 0.16)
 		P.SpawnProjectile3D(muzzle, dest, "Dart", accent, secondary, 0.14, 0, function(hp)
-			P.SpawnTextureBurst(hp, VFXTextures.StylizedSmoke, accent, 8, 1.3, 10, 0.32)
+			P.SpawnSmokePuff(hp, accent, secondary, 6, 1.8, 10, 0.36)
 		end)
 	end,
 	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, accent, _secondary)
@@ -105,7 +105,7 @@ RangedAndStaffsVFX.bamboo_blowgun = {
 			local spreadDir = (baseCF * CFrame.Angles(0, math.rad(i * 6.5), 0)).LookVector
 			local dest = muzzle + spreadDir * dist
 			P.SpawnProjectile3D(muzzle, dest, "Dart", accent, secondary, 0.16, 0, function(hp)
-				P.SpawnTextureBurst(hp, VFXTextures.StylizedSmoke, accent, 6, 1.6, 11, 0.42, Vector3.new(0, 3, 0))
+				P.SpawnSmokePuff(hp, accent, secondary, 5, 2.0, 10, 0.45, Vector3.new(0, 3, 0))
 			end)
 		end
 	end,
@@ -156,25 +156,26 @@ RangedAndStaffsVFX.rocket_launcher = {
 	PlayAttack = function(char, root, _kind, _step, _variant, rangeVal, accent, secondary)
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
 		local dest = resolveAimPos(root, muzzle, rangeVal, nil)
-		P.SpawnTextureBurst(
+		P.SpawnSmokePuff(
 			(root.CFrame * CFrame.new(0.4, 1.0, 1.6)).Position,
-			VFXTextures.StylizedSmoke,
 			Color3.fromRGB(190, 190, 200),
-			10,
-			1.7,
+			Color3.fromRGB(140, 140, 150),
+			7,
+			2.2,
 			12,
-			0.38
+			0.42
 		)
 		P.SpawnProjectile3D(muzzle, dest, "Rocket", accent, secondary, 0.22, 0.5, function(hp)
 			P.SpawnShockRing(hp, accent, 13.5, 0.38)
-			P.SpawnTextureBurst(hp, VFXTextures.StylizedSmoke, secondary, 14, 2.4, 16, 0.48)
+			P.SpawnFlameBurst(hp, accent, secondary, 5, 2.4, 12, 0.42)
+			P.SpawnSmokePuff(hp, secondary, Color3.fromRGB(150, 140, 135), 9, 2.8, 14, 0.52)
 		end)
 	end,
 	PlaySkill1 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Salto de Foguete: detonação sob os pés + anéis propulsores no voo
 		local gPos = root.Position - Vector3.new(0, 2.2, 0)
 		P.SpawnShockRing(gPos, accent, math.clamp(rangeVal, 10, 16) * 1.4, 0.40, Vector3.yAxis)
-		P.SpawnTextureBurst(gPos, VFXTextures.StylizedSmoke, Color3.fromRGB(205, 195, 180), 16, 2.4, 18, 0.52)
+		P.SpawnSmokePuff(gPos, Color3.fromRGB(205, 195, 180), Color3.fromRGB(145, 135, 130), 10, 2.8, 16, 0.55)
 		for i = 1, 3 do
 			task.delay(i * 0.08, function()
 				if root.Parent then P.SpawnShockRing(root.Position - Vector3.new(0, 1.8, 0), secondary, 6.5, 0.26) end
@@ -182,7 +183,7 @@ RangedAndStaffsVFX.rocket_launcher = {
 		end
 	end,
 	PlaySkill2 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
-		-- Míssil Termobárico: ogiva maior + esfera incandescente + 2 ondas + cratera + ImpactFrame
+		-- Míssil Termobárico: ogiva maior + chamas contínuas + 2 ondas anti-N64 + cratera + ImpactFrame
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
 		local dest = resolveAimPos(root, muzzle, rangeVal, targetPos)
 		P.SpawnProjectile3D(muzzle, dest, "Rocket", accent, Color3.fromRGB(255, 235, 130), 0.18, 1.2, function(hp)
@@ -195,29 +196,51 @@ RangedAndStaffsVFX.rocket_launcher = {
 			P.ScheduleDestroy(fireBall, 0.36)
 			P.SpawnShockRing(hp, accent, 20, 0.45)
 			P.SpawnShockRing(hp, secondary, 14, 0.36)
-			P.SpawnTextureBurst(hp, VFXTextures.StylizedSmoke, Color3.fromRGB(140, 125, 120), 22, 3.2, 20, 0.65)
+			P.SpawnFlameBurst(hp, accent, Color3.fromRGB(255, 240, 165), 8, 3.2, 16, 0.58)
+			P.SpawnSmokePuff(hp, Color3.fromRGB(140, 125, 120), Color3.fromRGB(95, 85, 85), 14, 3.6, 18, 0.70)
 			P.SpawnCraterDebris(hp, 5.0, 10, 6, accent, false)
 			P.TriggerAnimeImpactFrame(accent, false, true)
 		end)
 	end,
 }
 
--- 22. red_hyperlaser (Mythic)
+-- 22. red_hyperlaser (Mythic) — Regra do Vermelho segura: faíscas estelares âmbar-brancas + FlameBurst contínuo
 RangedAndStaffsVFX.red_hyperlaser = {
 	PlayAttack = function(char, root, _kind, _step, _variant, rangeVal, accent, _secondary)
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
 		local dest = resolveAimPos(root, muzzle, rangeVal, nil)
 		P.SpawnShockRing(muzzle, accent, 5.0, 0.18)
 		P.SpawnLightningWeb(muzzle, dest, accent, Color3.new(1, 1, 1), 2, 0.55, 7)
-		P.SpawnTextureBurst(dest, VFXTextures.ImpactSpike, accent, 10, 1.5, 16, 0.28)
+		P.SpawnTextureBurst(
+			dest,
+			VFXTextures.StarFlare,
+			Color3.fromRGB(255, 220, 140),
+			10,
+			1.5,
+			16,
+			0.28,
+			nil,
+			Color3.new(1, 1, 1)
+		)
 	end,
 	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
-		-- Sobrecarga Carmesim: feixe grosso carmesim-branco + LightningBeams vermelhos + estilhaços
+		-- Sobrecarga Carmesim: feixe grosso carmesim-branco + chamas contínuas + faíscas estelares seguras
 		local muzzle = P.GetWeaponOrigin(char, "MuzzlePoint")
 		local dest = resolveAimPos(root, muzzle, rangeVal, targetPos)
 		P.SpawnShockRing(muzzle, Color3.new(1, 1, 1), 7.2, 0.26)
 		P.SpawnLightningWeb(muzzle, dest, accent, secondary, 4, 0.78, 6)
-		P.SpawnTextureBurst(dest, VFXTextures.ImpactSpike, accent, 18, 2.1, 24, 0.38)
+		P.SpawnFlameBurst(dest, accent, Color3.fromRGB(255, 230, 150), 6, 2.4, 14, 0.42)
+		P.SpawnTextureBurst(
+			dest,
+			VFXTextures.StarFlare,
+			Color3.fromRGB(255, 225, 145),
+			14,
+			2.0,
+			22,
+			0.38,
+			nil,
+			Color3.new(1, 1, 1)
+		)
 	end,
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, targetPos, accent, secondary)
 		-- Canhão Orbital: sigilo/mira tática pulsante no chão -> pilar orbital colossal do céu + 3 anéis + ImpactFrame duplo
@@ -319,23 +342,23 @@ RangedAndStaffsVFX.ice_staff = {
 		end)
 	end,
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Tempestade Polar: sigilo de gelo giratório + redemoinho de cristais/neve + lótus dupla 3D
+		-- Tempestade Polar: sigilo de gelo giratório + redemoinho de névoa cel-shaded + lótus dupla 3D
 		local rad = math.clamp(rangeVal, 11, 18)
 		P.SpawnGroundSigil(root.Position, VFXTextures.RuneCircle, accent, secondary, rad * 0.9, 1.25, 100)
 		P.SpawnCrystalLotus(root.Position - Vector3.new(0, 2.2, 0), accent, secondary, 7, 1.25, true)
-		P.SpawnTextureBurst(
+		P.SpawnSmokePuff(
 			root.Position + Vector3.new(0, 1.5, 0),
-			VFXTextures.StylizedSmoke,
 			Color3.fromRGB(215, 250, 255),
-			22,
-			2.8,
-			18,
-			0.72
+			accent,
+			14,
+			3.4,
+			16,
+			0.75
 		)
 	end,
 }
 
--- 25. crimson_staff (Legendary)
+-- 25. crimson_staff (Legendary) — Regra do Vermelho segura: línguas contínuas de chama + fumaça escura
 RangedAndStaffsVFX.crimson_staff = {
 	PlayAttack = function(char, root, _kind, _step, _variant, rangeVal, accent, secondary)
 		local staffTip = P.GetWeaponOrigin(char, "StaffTip")
@@ -343,39 +366,39 @@ RangedAndStaffsVFX.crimson_staff = {
 		P.SpawnTextureBurst(staffTip, VFXTextures.RuneCircle, accent, 2, 2.8, 1, 0.28)
 		P.SpawnProjectile3D(staffTip, dest, "ChaosOrb", accent, Color3.fromRGB(25, 10, 15), 0.20, 0, function(hp)
 			P.SpawnShockRing(hp, accent, 8.5, 0.30)
-			P.SpawnTextureBurst(hp, VFXTextures.ImpactSpike, secondary, 12, 1.7, 18, 0.34)
+			P.SpawnFlameBurst(hp, accent, Color3.fromRGB(255, 225, 130), 5, 2.2, 14, 0.38)
+			P.SpawnTextureBurst(
+				hp,
+				VFXTextures.StarFlare,
+				Color3.fromRGB(255, 220, 120),
+				8,
+				1.4,
+				15,
+				0.30,
+				nil,
+				secondary
+			)
 		end)
 	end,
 	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
-		-- Chamas do Caos: jato cônico volumoso de chamas carmesim-negras + runas saindo do StaffTip
+		-- Chamas do Caos: jato cônico volumoso de chamas carmesim contínuas + fumaça cel-shaded + runas
 		local staffTip = P.GetWeaponOrigin(char, "StaffTip")
 		local dest = resolveAimPos(root, staffTip, rangeVal, targetPos)
 		P.SpawnTextureBurst(staffTip, VFXTextures.RuneCircle, accent, 2, 3.6, 1, 0.34)
 		for i = 1, 4 do
 			local p = staffTip:Lerp(dest, i / 4.2)
 			task.delay((i - 1) * 0.04, function()
-				P.SpawnTextureBurst(
+				P.SpawnSmokePuff(
 					p,
-					VFXTextures.StylizedSmoke,
-					Color3.fromRGB(25, 10, 14),
-					8,
-					2.2 + i * 0.5,
-					14,
-					0.45,
-					Vector3.new(0, 8, 0),
-					accent
-				)
-				P.SpawnTextureBurst(
-					p,
-					VFXTextures.SoftGlow,
+					Color3.fromRGB(32, 12, 16),
 					accent,
-					8,
-					1.8 + i * 0.4,
-					16,
-					0.40,
-					Vector3.new(0, 12, 0),
-					secondary
+					5,
+					2.6 + i * 0.45,
+					12,
+					0.48,
+					Vector3.new(0, 7, 0)
 				)
+				P.SpawnFlameBurst(p, accent, secondary, 5, 2.2 + i * 0.4, 14, 0.44)
 			end)
 		end
 	end,

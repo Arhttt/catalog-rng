@@ -1,0 +1,35 @@
+{
+  "asset_name": "anime_slash_4layer",
+  "category": "vfx",
+  "target_rig": "R6",
+  "provenance": {
+    "source_type": "procedural_code_or_mcp",
+    "tool": "Python Pillow + NumPy (assets/scripts/generate_slash_4layer_flipbook.py)",
+    "model_or_generator": "manual_parametric_or_agent_code",
+    "license": "Project-Owned",
+    "commercial_use_allowed": true,
+    "prompt_or_seed": "seed=23; 4 white layers (Glow, Rim, Body, HotCore); Grid4x4 1024x1024; asymmetrical head-thick / tail-tapered; zero flat-ends"
+  },
+  "technical_qa": {
+    "resolution": "1024x1024",
+    "triangles": 0,
+    "edge_hits_passed": true,
+    "alpha_bleed_applied": true,
+    "r6_verified": true,
+    "red_rule_checked": true,
+    "mobile_lod_checked": true,
+    "mobile_max_layers": 2,
+    "mobile_max_particles_per_burst": 18
+  },
+  "preview_gate": {
+    "preview_path": "assets/previews/vfx/anime_slash_4layer/",
+    "approved_by_human": true,
+    "notes": "Aprovado pelo usuario em 2026-11-25 para Etapa R1 Fase 2",
+    "uploaded_assets": {
+      "SlashGlow4x4": "rbxassetid://94497705618350",
+      "SlashRim4x4": "rbxassetid://108768762037082",
+      "SlashBody4x4": "rbxassetid://129429920246009",
+      "SlashCore4x4": "rbxassetid://111876385885983"
+    }
+  }
+}

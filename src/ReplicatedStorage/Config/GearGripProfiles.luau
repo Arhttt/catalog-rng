@@ -57,7 +57,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AnimFamily = "Sword",
 		AttachmentKind = "Blade",
 		RightAdjustC0 = CFrame.new(0, 0, 0),
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.22,
 	},
 	firebrand = {
@@ -65,7 +65,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AnimFamily = "Sword",
 		AttachmentKind = "Blade",
 		RightAdjustC0 = CFrame.new(0, 0, 0),
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.26,
 	},
 	ronin_katana = {
@@ -73,7 +73,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AnimFamily = "Katana",
 		AttachmentKind = "Blade",
 		RightAdjustC0 = CFrame.new(0, 0, -0.10),
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.20,
 	},
 	venomshank = {
@@ -81,7 +81,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AnimFamily = "Sword",
 		AttachmentKind = "Blade",
 		RightAdjustC0 = CFrame.new(0, 0, 0),
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.24,
 	},
 	illumina = {
@@ -89,7 +89,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AnimFamily = "Sword",
 		AttachmentKind = "Blade",
 		RightAdjustC0 = CFrame.new(0, 0, 0),
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.24,
 	},
 	azure_periastron = {
@@ -97,7 +97,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AnimFamily = "Sword",
 		AttachmentKind = "Blade",
 		RightAdjustC0 = CFrame.new(0, 0, -0.08),
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.24,
 	},
 
@@ -109,7 +109,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AnimFamily = "Greatsword",
 		AttachmentKind = "Blade",
 		RightAdjustC0 = CFrame.new(0, 0, -0.10),
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.28,
 	},
 	rainbow_periastron = {
@@ -117,7 +117,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AnimFamily = "Greatsword",
 		AttachmentKind = "Blade",
 		RightAdjustC0 = CFrame.new(0, 0, -0.10),
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.30,
 	},
 	ivory_periastron = {
@@ -125,7 +125,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AnimFamily = "Greatsword",
 		AttachmentKind = "Blade",
 		RightAdjustC0 = CFrame.new(0, 0, -0.12),
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.30,
 	},
 
@@ -138,7 +138,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AttachmentKind = "Blade",
 		RightAdjustC0 = CFrame.Angles(0, math.rad(6), 0),
 		LeftAdjustC0 = CFrame.Angles(0, math.rad(-6), 0),
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.18,
 	},
 	dual_darkhearts = {
@@ -149,7 +149,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		IgnoreParts = { "FakeHandle" },
 		RightAdjustC0 = CFrame.Angles(0, math.rad(7), 0),
 		LeftAdjustC0 = CFrame.Angles(0, math.rad(-7), 0),
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.20,
 	},
 
@@ -161,7 +161,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AnimFamily = "Hammer",
 		AttachmentKind = "Hammer",
 		RightAdjustC0 = CFrame.identity,
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.28,
 	},
 	ban_hammer = {
@@ -169,7 +169,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 		AnimFamily = "Hammer",
 		AttachmentKind = "Hammer",
 		RightAdjustC0 = CFrame.identity,
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.30,
 	},
 
@@ -192,7 +192,7 @@ local PROFILES: { [string]: GearGripProfile } = {
 			Color = Color3.fromRGB(70, 120, 200),
 			Material = Enum.Material.Metal,
 		},
-		UseTrail = true,
+		UseTrail = false,
 		TrailLifetime = 0.24,
 	},
 

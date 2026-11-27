@@ -9,6 +9,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Packages = ReplicatedStorage:WaitForChild("Packages")
 local ObjectCache = require(Packages:WaitForChild("ObjectCache"))
@@ -45,8 +46,44 @@ export type ProjectileStyle =
 	| "Can"
 	| "Shuriken"
 
+export type FourLayerTextures = {
+	Glow: string,
+	Rim: string,
+	Body: string,
+	HotCore: string,
+}
+
+export type FourLayerFlipbookOpts = {
+	OriginCF: CFrame,
+	Textures: FourLayerTextures,
+	AccentColor: Color3,
+	SecondaryColor: Color3,
+	DarkRimColor: Color3?,
+	Size: number,
+	Duration: number,
+	FlipbookFramerate: number?,
+	RotationDeg: number?,
+	Orientation: Enum.ParticleOrientation?,
+	ForceAllLayers: boolean?,
+}
+
 local MAX_PARTICLES_PER_BURST = 36
+local MOBILE_MAX_PARTICLES_PER_BURST = 18
 local MAX_EFFECT_LIFETIME = 3.5
+
+VFXPrimitives.SlashTextures = {
+	Glow = VFXTextures.SlashGlow4x4,
+	Rim = VFXTextures.SlashRim4x4,
+	Body = VFXTextures.SlashBody4x4,
+	HotCore = VFXTextures.SlashCore4x4,
+} :: FourLayerTextures
+
+VFXPrimitives.ImpactTextures = {
+	Glow = VFXTextures.ImpactGlow4x4,
+	Rim = VFXTextures.ImpactRim4x4,
+	Body = VFXTextures.ImpactBody4x4,
+	HotCore = VFXTextures.ImpactCore4x4,
+} :: FourLayerTextures
 
 local activeFolder: Folder? = nil
 local poolCache: any = nil
@@ -206,6 +243,15 @@ function VFXPrimitives.EmitPooled(pos: Vector3, configure: (Attachment) -> (), d
 	end)
 end
 
+function VFXPrimitives.IsLowEndVFXBudget(): boolean
+	if UserInputService.TouchEnabled then return true end
+	local ok, qualityVal = pcall(function()
+		return UserSettings():GetService("UserGameSettings").SavedQualityLevel.Value
+	end)
+	if ok and type(qualityVal) == "number" and qualityVal > 0 and qualityVal <= 3 then return true end
+	return false
+end
+
 function VFXPrimitives.SpawnTextureBurst(
 	pos: Vector3,
 	tex: string,
@@ -219,7 +265,10 @@ function VFXPrimitives.SpawnTextureBurst(
 	spreadX: number?,
 	spreadY: number?
 )
-	local clampedCount = math.clamp(math.floor(count + 0.5), 1, MAX_PARTICLES_PER_BURST)
+	local burstCap = if VFXPrimitives.IsLowEndVFXBudget()
+		then MOBILE_MAX_PARTICLES_PER_BURST
+		else MAX_PARTICLES_PER_BURST
+	local clampedCount = math.clamp(math.floor(count + 0.5), 1, burstCap)
 	local safeDur = math.clamp(dur, 0.1, 2.2)
 	VFXPrimitives.EmitPooled(pos, function(att: Attachment)
 		local pe = Instance.new("ParticleEmitter")
@@ -249,63 +298,23 @@ function VFXPrimitives.SpawnTextureBurst(
 end
 
 function VFXPrimitives.SpawnShockRing(pos: Vector3, color: Color3, maxSize: number, dur: number, normal: Vector3?)
-	local safeDur = math.clamp(dur, 0.12, 1.4)
-	if normal then
-		local disk = VFXPrimitives.MakePart(
-			Vector3.new(maxSize * 0.2, 0.06, maxSize * 0.2),
-			CFrame.lookAt(pos, pos + normal) * CFrame.Angles(math.rad(-90), 0, 0),
-			color,
-			Enum.Material.Neon,
-			Enum.PartType.Block,
-			1
-		)
-		local sg = Instance.new("SurfaceGui")
-		sg.Face = Enum.NormalId.Top
-		sg.LightInfluence = 0
-		sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-		sg.PixelsPerStud = 32
-		sg.Parent = disk
-
-		local img = Instance.new("ImageLabel")
-		img.Size = UDim2.fromScale(1, 1)
-		img.BackgroundTransparency = 1
-		img.Image = VFXTextures.ShockRing
-		img.ImageColor3 = color
-		img.ImageTransparency = 0.08
-		img.Parent = sg
-
-		TweenService:Create(disk, TweenInfo.new(safeDur, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-			Size = Vector3.new(maxSize, 0.06, maxSize),
-		}):Play()
-		TweenService:Create(img, TweenInfo.new(safeDur, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-			ImageTransparency = 1,
-		}):Play()
-		VFXPrimitives.ScheduleDestroy(disk, safeDur + 0.05)
-		return
-	end
-
-	VFXPrimitives.EmitPooled(pos, function(att: Attachment)
-		local pe = Instance.new("ParticleEmitter")
-		pe.Texture = VFXTextures.ShockRing
-		pe.Color = ColorSequence.new(color)
-		pe.Orientation = Enum.ParticleOrientation.VelocityPerpendicular
-		pe.Size = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, maxSize * 0.18),
-			NumberSequenceKeypoint.new(0.55, maxSize * 0.86),
-			NumberSequenceKeypoint.new(1, maxSize),
-		})
-		pe.Transparency = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 0.08),
-			NumberSequenceKeypoint.new(0.75, 0.55),
-			NumberSequenceKeypoint.new(1, 1),
-		})
-		pe.Lifetime = NumberRange.new(safeDur)
-		pe.Speed = NumberRange.new(0.04)
-		pe.LightEmission = 0.88
-		pe.Rate = 0
-		pe.Parent = att
-		pe:Emit(1)
-	end, safeDur + 0.15)
+	local safeDur = math.clamp(dur, 0.14, 1.4)
+	local originCF = if normal
+		then CFrame.lookAt(pos, pos + normal) * CFrame.Angles(math.rad(-90), 0, 0)
+		else CFrame.new(pos)
+	local orient = if normal
+		then Enum.ParticleOrientation.VelocityPerpendicular
+		else Enum.ParticleOrientation.FacingCamera
+	VFXPrimitives.SpawnFourLayerFlipbook({
+		OriginCF = originCF,
+		Textures = VFXPrimitives.ImpactTextures,
+		AccentColor = color,
+		SecondaryColor = Color3.new(1, 1, 1),
+		DarkRimColor = color:Lerp(Color3.fromRGB(16, 18, 28), 0.72),
+		Size = math.max(2.2, maxSize * 0.74),
+		Duration = safeDur,
+		Orientation = orient,
+	})
 end
 
 -- 4-Layer Cel-Shaded Anime Slash (DarkUnder + Saturated Aura/Rainbow + White Core + Wind/Star Sparks)
@@ -1592,6 +1601,271 @@ function VFXPrimitives.AttachPassiveGearAura(char: Model?, weaponId: string?)
 	pe.LightEmission = 0.85
 	pe.Rate = auraSpec.Rate
 	pe.Parent = parentAtt
+end
+
+local function isValidAssetUri(uri: string?): boolean
+	return type(uri) == "string" and string.sub(uri, 1, 13) == "rbxassetid://"
+end
+
+local function emitFlipbookLayer(
+	parentAtt: Attachment,
+	textureId: string,
+	color: ColorSequence,
+	sizeScale: number,
+	lightEmission: number,
+	brightness: number,
+	zOffset: number,
+	duration: number,
+	fps: number,
+	rotationDeg: number,
+	orientation: Enum.ParticleOrientation
+)
+	local pe = Instance.new("ParticleEmitter")
+	pe.Texture = textureId
+	pe.Color = color
+	pe.Size = NumberSequence.new(sizeScale)
+	pe.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.04),
+		NumberSequenceKeypoint.new(0.82, 0.22),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	pe.Lifetime = NumberRange.new(duration)
+	pe.Speed = NumberRange.new(0.01)
+	pe.SpreadAngle = Vector2.zero
+	pe.EmissionDirection = Enum.NormalId.Top
+	pe.Orientation = orientation
+	pe.Rotation = NumberRange.new(rotationDeg)
+	pe.Rate = 0
+	pe.LockedToPart = true
+	pe.LightEmission = lightEmission
+	pe.Brightness = brightness
+	pe.ZOffset = zOffset
+	pe.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+	pe.FlipbookMode = Enum.ParticleFlipbookMode.OneShot
+	pe.FlipbookStartRandom = false
+	pe.FlipbookFramerate = NumberRange.new(fps)
+	pe.Parent = parentAtt
+	pe:Emit(1)
+end
+
+-- Empilha até 4 camadas brancas de Flipbook 4x4 (Glow, Rim, Body, Hot Core) com LOD mobile (<= 2 camadas)
+function VFXPrimitives.SpawnFourLayerFlipbook(opts: FourLayerFlipbookOpts)
+	if not (isValidAssetUri(opts.Textures.Body) and isValidAssetUri(opts.Textures.HotCore)) then return end
+
+	local safeDur = math.clamp(opts.Duration, 0.14, MAX_EFFECT_LIFETIME - 0.25)
+	local fps = opts.FlipbookFramerate or math.clamp(math.floor(16 / safeDur + 0.5), 16, 60)
+	local rotDeg = opts.RotationDeg or 0
+	local orient = opts.Orientation or Enum.ParticleOrientation.VelocityPerpendicular
+	local lowEnd = VFXPrimitives.IsLowEndVFXBudget() and not opts.ForceAllLayers
+
+	local cache = getPool()
+	local part = cache:GetPart(opts.OriginCF) :: BasePart
+	safePart(part)
+
+	local att = Instance.new("Attachment")
+	att.CFrame = CFrame.identity
+	att.Parent = part
+
+	local clean = Trove.new()
+	clean:Add(att)
+
+	if not lowEnd then
+		if isValidAssetUri(opts.Textures.Glow) then
+			emitFlipbookLayer(
+				att,
+				opts.Textures.Glow,
+				ColorSequence.new(opts.AccentColor),
+				opts.Size * 1.16,
+				0.85,
+				2.0,
+				-0.14,
+				safeDur,
+				fps,
+				rotDeg,
+				orient
+			)
+		end
+		if isValidAssetUri(opts.Textures.Rim) then
+			local rimCol = opts.DarkRimColor or opts.AccentColor
+			local rimLight = if opts.DarkRimColor then 0 else 0.45
+			local rimBright = if opts.DarkRimColor then 1.0 else 1.6
+			emitFlipbookLayer(
+				att,
+				opts.Textures.Rim,
+				ColorSequence.new(rimCol),
+				opts.Size * 1.05,
+				rimLight,
+				rimBright,
+				-0.05,
+				safeDur,
+				fps,
+				rotDeg,
+				orient
+			)
+		end
+	end
+
+	emitFlipbookLayer(
+		att,
+		opts.Textures.Body,
+		ColorSequence.new(opts.AccentColor, opts.SecondaryColor),
+		opts.Size,
+		0.85,
+		2.8,
+		0,
+		safeDur,
+		fps,
+		rotDeg,
+		orient
+	)
+	emitFlipbookLayer(
+		att,
+		opts.Textures.HotCore,
+		ColorSequence.new(Color3.new(1, 1, 1), opts.SecondaryColor),
+		opts.Size * 0.90,
+		1.0,
+		4.0,
+		0.08,
+		safeDur,
+		fps,
+		rotDeg,
+		orient
+	)
+
+	task.delay(safeDur + 0.15, function()
+		clean:Destroy()
+		if part.Parent then cache:ReturnPart(part) end
+	end)
+end
+
+-- Emite rajada de flipbook 4x4 (fogo/fumaça estilizada) via ObjectCache pool com teto mobile
+function VFXPrimitives.SpawnFlipbookPuff(
+	pos: Vector3,
+	tex: string,
+	color: Color3,
+	count: number,
+	size: number,
+	speed: number,
+	dur: number,
+	gravity: Vector3?,
+	endColor: Color3?,
+	lightEmission: number?
+)
+	if not isValidAssetUri(tex) then return end
+	local lowEnd = VFXPrimitives.IsLowEndVFXBudget()
+	local maxCount = if lowEnd then 10 else 18
+	local clampedCount = math.clamp(math.floor(count + 0.5), 1, maxCount)
+	local safeDur = math.clamp(dur, 0.18, MAX_EFFECT_LIFETIME - 0.35)
+	local fps = math.clamp(math.floor(16 / safeDur + 0.5), 14, 48)
+
+	VFXPrimitives.EmitPooled(pos, function(att: Attachment)
+		local pe = Instance.new("ParticleEmitter")
+		pe.Texture = tex
+		pe.Color = if endColor then ColorSequence.new(color, endColor) else ColorSequence.new(color)
+		pe.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, size * 0.65),
+			NumberSequenceKeypoint.new(0.35, size * 1.1),
+			NumberSequenceKeypoint.new(1, size * 1.35),
+		})
+		pe.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.08),
+			NumberSequenceKeypoint.new(0.72, 0.38),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		pe.Speed = NumberRange.new(speed * 0.45, speed * 1.15)
+		pe.SpreadAngle = Vector2.new(140, 140)
+		pe.Lifetime = NumberRange.new(safeDur * 0.78, safeDur)
+		pe.Rotation = NumberRange.new(-28, 28)
+		pe.RotSpeed = NumberRange.new(-45, 45)
+		pe.Drag = 3.2
+		pe.LightEmission = lightEmission or 0.35
+		pe.Brightness = if (lightEmission or 0.35) > 0.6 then 2.2 else 1.2
+		pe.Acceleration = gravity or Vector3.new(0, 6, 0)
+		pe.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+		pe.FlipbookMode = Enum.ParticleFlipbookMode.OneShot
+		pe.FlipbookStartRandom = false
+		pe.FlipbookFramerate = NumberRange.new(fps)
+		pe.Rate = 0
+		pe.Parent = att
+		pe:Emit(clampedCount)
+	end, safeDur + 0.25)
+end
+
+-- Chama contínua segura (Regra do Vermelho: zero gotículas, apenas línguas de fogo em pool)
+function VFXPrimitives.SpawnFlameBurst(
+	pos: Vector3,
+	accent: Color3,
+	coreColor: Color3?,
+	count: number,
+	size: number,
+	speed: number,
+	dur: number
+)
+	local lowEnd = VFXPrimitives.IsLowEndVFXBudget()
+	local coreCol = coreColor or Color3.fromRGB(255, 238, 165)
+	if not lowEnd then
+		VFXPrimitives.SpawnFlipbookPuff(
+			pos,
+			VFXTextures.FlameGlow4x4,
+			accent,
+			math.max(1, math.floor(count * 0.5)),
+			size * 1.18,
+			speed * 0.75,
+			dur,
+			Vector3.new(0, 10, 0),
+			nil,
+			0.75
+		)
+	end
+	VFXPrimitives.SpawnFlipbookPuff(
+		pos,
+		VFXTextures.FlameBody4x4,
+		accent,
+		count,
+		size,
+		speed,
+		dur,
+		Vector3.new(0, 12, 0),
+		nil,
+		0.85
+	)
+	VFXPrimitives.SpawnFlipbookPuff(
+		pos,
+		VFXTextures.FlameCore4x4,
+		coreCol,
+		math.max(1, math.floor(count * 0.75)),
+		size * 0.72,
+		speed * 0.9,
+		dur * 0.92,
+		Vector3.new(0, 13, 0),
+		Color3.new(1, 1, 1),
+		1.0
+	)
+end
+
+-- Nuvem de fumaça/névoa cel-shaded 4x4 via ObjectCache pool
+function VFXPrimitives.SpawnSmokePuff(
+	pos: Vector3,
+	color: Color3,
+	endColor: Color3?,
+	count: number,
+	size: number,
+	speed: number,
+	dur: number,
+	gravity: Vector3?
+)
+	VFXPrimitives.SpawnFlipbookPuff(
+		pos,
+		VFXTextures.SmokeBillow4x4,
+		color,
+		count,
+		size,
+		speed,
+		dur,
+		gravity or Vector3.new(0, 4, 0),
+		endColor,
+		0.20
+	)
 end
 
 return VFXPrimitives

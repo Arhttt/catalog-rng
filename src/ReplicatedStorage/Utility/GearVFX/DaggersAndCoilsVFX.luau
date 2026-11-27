@@ -18,46 +18,55 @@ local DaggersAndCoilsVFX: { [string]: GearVFXHandler } = {}
 DaggersAndCoilsVFX.ice_dagger = {
 	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
 		local roll = if step == 1 then -26 elseif step == 2 then 26 else 0
-		P.SpawnAnimeSlash({
-			CenterCF = root.CFrame * CFrame.new(0, 0.25, -2.3) * CFrame.Angles(0, 0, math.rad(roll)),
-			Radius = 2.8,
-			Width = 1.25,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.17,
+		local cf = root.CFrame * CFrame.new(0, 0.25, -1.9) * CFrame.Angles(0, 0, math.rad(roll))
+		local darkRim = Color3.fromRGB(16, 40, 62)
+		P.SpawnFourLayerFlipbook({
+			OriginCF = cf,
+			Textures = P.SlashTextures,
+			AccentColor = accent,
+			SecondaryColor = secondary,
+			DarkRimColor = darkRim,
+			Size = 5.6,
+			Duration = 0.18,
+			RotationDeg = if step == 2 then 118 else 96,
 		})
 		if step >= 3 or kind == "M2" then
-			P.SpawnAnimeSlash({
-				CenterCF = root.CFrame * CFrame.new(0, 0.25, -2.3) * CFrame.Angles(0, 0, math.rad(-32)),
-				Radius = 2.8,
-				Width = 1.25,
-				Accent = secondary,
-				Secondary = accent,
-				Duration = 0.17,
-				SpinDeg = -65,
+			P.SpawnFourLayerFlipbook({
+				OriginCF = root.CFrame * CFrame.new(0, 0.25, -1.9) * CFrame.Angles(0, 0, math.rad(-32)),
+				Textures = P.SlashTextures,
+				AccentColor = secondary,
+				SecondaryColor = accent,
+				DarkRimColor = darkRim,
+				Size = 6.0,
+				Duration = 0.19,
+				RotationDeg = 112,
 			})
 		end
 		P.SpawnTextureBurst(P.GetWeaponOrigin(char, "BladeTip"), VFXTextures.ImpactSpike, secondary, 8, 1.0, 14, 0.26)
 	end,
 	PlaySkill1 = function(_char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Passo Congelante: trilha de gelo e cristais + X-slash duplo
-		local baseCF = root.CFrame * CFrame.new(0, 0.25, -3.2)
-		P.SpawnAnimeSlash({
-			CenterCF = baseCF * CFrame.Angles(0, 0, math.rad(32)),
-			Radius = 3.4,
-			Width = 1.4,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.20,
+		-- Passo Congelante: trilha de gelo e cristais + X-slash duplo 4 camadas
+		local baseCF = root.CFrame * CFrame.new(0, 0.25, -2.4)
+		local darkRim = Color3.fromRGB(16, 40, 62)
+		P.SpawnFourLayerFlipbook({
+			OriginCF = baseCF * CFrame.Angles(0, 0, math.rad(32)),
+			Textures = P.SlashTextures,
+			AccentColor = accent,
+			SecondaryColor = secondary,
+			DarkRimColor = darkRim,
+			Size = 7.2,
+			Duration = 0.21,
+			RotationDeg = 96,
 		})
-		P.SpawnAnimeSlash({
-			CenterCF = baseCF * CFrame.Angles(0, 0, math.rad(-32)),
-			Radius = 3.4,
-			Width = 1.4,
-			Accent = secondary,
-			Secondary = accent,
-			Duration = 0.20,
-			SpinDeg = -68,
+		P.SpawnFourLayerFlipbook({
+			OriginCF = baseCF * CFrame.Angles(0, 0, math.rad(-32)),
+			Textures = P.SlashTextures,
+			AccentColor = secondary,
+			SecondaryColor = accent,
+			DarkRimColor = darkRim,
+			Size = 7.2,
+			Duration = 0.21,
+			RotationDeg = 115,
 		})
 		for i = 0, 2 do
 			task.delay(0.05 * i, function()
@@ -67,11 +76,11 @@ DaggersAndCoilsVFX.ice_dagger = {
 		end
 	end,
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Zero Absoluto: anel hexagonal gélido + lótus dupla de 12 espinhos de gelo 3D + névoa criogênica
+		-- Zero Absoluto: anel hexagonal gélido + lótus dupla de 12 espinhos de gelo 3D + névoa criogênica cel-shaded
 		local rad = math.clamp(rangeVal, 10, 16)
 		P.SpawnGroundSigil(root.Position, VFXTextures.RuneCircle, accent, secondary, rad * 0.9, 1.15, 75)
 		P.SpawnCrystalLotus(root.Position - Vector3.new(0, 2.2, 0), accent, secondary, 6, 1.15, true)
-		P.SpawnTextureBurst(root.Position, VFXTextures.StylizedSmoke, Color3.fromRGB(205, 248, 255), 20, 2.8, 16, 0.65)
+		P.SpawnSmokePuff(root.Position, Color3.fromRGB(205, 248, 255), accent, 12, 3.2, 15, 0.68)
 		P.TriggerAnimeImpactFrame(accent, false, true)
 	end,
 }
@@ -79,26 +88,29 @@ DaggersAndCoilsVFX.ice_dagger = {
 -- 14. dual_darkhearts (Legendary)
 DaggersAndCoilsVFX.dual_darkhearts = {
 	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, secondary)
-		P.SpawnAnimeSlash({
-			CenterCF = root.CFrame
-				* CFrame.new(0, 0.25, -2.4)
+		local darkRim = Color3.fromRGB(38, 10, 28)
+		P.SpawnFourLayerFlipbook({
+			OriginCF = root.CFrame
+				* CFrame.new(0, 0.25, -2.0)
 				* CFrame.Angles(0, 0, math.rad(if step == 1 then -28 else 28)),
-			Radius = 3.1,
-			Width = 1.4,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.19,
-			SparkColor = Color3.fromRGB(255, 60, 95),
+			Textures = P.SlashTextures,
+			AccentColor = accent,
+			SecondaryColor = secondary,
+			DarkRimColor = darkRim,
+			Size = 6.2,
+			Duration = 0.20,
+			RotationDeg = if step == 2 then 118 else 96,
 		})
 		if step == 2 or step >= 3 or kind == "M2" then
-			P.SpawnAnimeSlash({
-				CenterCF = root.CFrame * CFrame.new(0, 0.25, -2.4) * CFrame.Angles(0, 0, math.rad(-28)),
-				Radius = 3.1,
-				Width = 1.4,
-				Accent = secondary,
-				Secondary = accent,
-				Duration = 0.19,
-				SpinDeg = -66,
+			P.SpawnFourLayerFlipbook({
+				OriginCF = root.CFrame * CFrame.new(0, 0.25, -2.0) * CFrame.Angles(0, 0, math.rad(-28)),
+				Textures = P.SlashTextures,
+				AccentColor = secondary,
+				SecondaryColor = accent,
+				DarkRimColor = darkRim,
+				Size = 6.4,
+				Duration = 0.20,
+				RotationDeg = 112,
 			})
 		end
 	end,
@@ -117,22 +129,26 @@ DaggersAndCoilsVFX.dual_darkhearts = {
 		end
 		task.delay(0.09, function()
 			local cf = CFrame.new(dest + Vector3.new(0, 0.3, 0)) * baseRot
-			P.SpawnAnimeSlash({
-				CenterCF = cf * CFrame.Angles(0, 0, math.rad(35)),
-				Radius = 3.8,
-				Width = 1.65,
-				Accent = accent,
-				Secondary = secondary,
+			local darkRim = Color3.fromRGB(38, 10, 28)
+			P.SpawnFourLayerFlipbook({
+				OriginCF = cf * CFrame.Angles(0, 0, math.rad(35)),
+				Textures = P.SlashTextures,
+				AccentColor = accent,
+				SecondaryColor = secondary,
+				DarkRimColor = darkRim,
+				Size = 7.8,
 				Duration = 0.22,
+				RotationDeg = 96,
 			})
-			P.SpawnAnimeSlash({
-				CenterCF = cf * CFrame.Angles(0, 0, math.rad(-35)),
-				Radius = 3.8,
-				Width = 1.65,
-				Accent = secondary,
-				Secondary = accent,
+			P.SpawnFourLayerFlipbook({
+				OriginCF = cf * CFrame.Angles(0, 0, math.rad(-35)),
+				Textures = P.SlashTextures,
+				AccentColor = secondary,
+				SecondaryColor = accent,
+				DarkRimColor = darkRim,
+				Size = 7.8,
 				Duration = 0.22,
-				SpinDeg = -68,
+				RotationDeg = 115,
 			})
 		end)
 	end,
@@ -171,13 +187,15 @@ DaggersAndCoilsVFX.dual_darkhearts = {
 			task.delay(i * 0.08, function()
 				if not root.Parent then return end
 				local cf = root.CFrame * CFrame.Angles(0, math.rad(i * 60), math.rad(if i % 2 == 0 then 30 else -30))
-				P.SpawnAnimeSlash({
-					CenterCF = cf,
-					Radius = 4.5,
-					Width = 1.65,
-					Accent = accent,
-					Secondary = secondary,
-					Duration = 0.20,
+				P.SpawnFourLayerFlipbook({
+					OriginCF = cf,
+					Textures = P.SlashTextures,
+					AccentColor = accent,
+					SecondaryColor = secondary,
+					DarkRimColor = Color3.fromRGB(38, 10, 28),
+					Size = 8.4,
+					Duration = 0.22,
+					RotationDeg = 96,
 				})
 			end)
 		end

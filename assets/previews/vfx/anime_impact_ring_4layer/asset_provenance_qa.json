@@ -1,0 +1,35 @@
+{
+  "asset_name": "anime_impact_ring_4layer",
+  "category": "vfx",
+  "target_rig": "R6",
+  "provenance": {
+    "source_type": "procedural_code_or_mcp",
+    "tool": "Python Pillow + NumPy (assets/scripts/generate_impact_ring_4layer_flipbook.py)",
+    "model_or_generator": "manual_parametric_or_agent_code",
+    "license": "Project-Owned",
+    "commercial_use_allowed": true,
+    "prompt_or_seed": "seed=41; anti-N64 broken organic shock ring + 16 radial spears; 4 white layers Grid4x4 1024x1024"
+  },
+  "technical_qa": {
+    "resolution": "1024x1024",
+    "triangles": 0,
+    "edge_hits_passed": true,
+    "alpha_bleed_applied": true,
+    "r6_verified": true,
+    "red_rule_checked": true,
+    "mobile_lod_checked": true,
+    "mobile_max_layers": 2,
+    "mobile_max_particles_per_burst": 18
+  },
+  "preview_gate": {
+    "preview_path": "assets/previews/vfx/anime_impact_ring_4layer/",
+    "approved_by_human": true,
+    "notes": "Aprovado pelo usuario em 2026-11-25 para Etapa R2 Fase 2",
+    "uploaded_assets": {
+      "ImpactGlow4x4": "rbxassetid://125660805082130",
+      "ImpactRim4x4": "rbxassetid://136406394300266",
+      "ImpactBody4x4": "rbxassetid://96683477545137",
+      "ImpactCore4x4": "rbxassetid://140241944812518"
+    }
+  }
+}

@@ -47,40 +47,57 @@ export type GearVFXHandler = {
 	) -> ())?,
 }
 
-local function slashCF(root: BasePart, step: number, kind: string): CFrame
+local SLASH_4LAYER = P.SlashTextures
+
+local function playFlipbookSlash(
+	root: BasePart,
+	kind: string,
+	step: number,
+	accent: Color3,
+	secondary: Color3,
+	darkRim: Color3,
+	sizeNormal: number,
+	sizeHeavy: number,
+	durNormal: number,
+	durHeavy: number
+)
+	local isHeavy = kind == "M2" or step == 4
 	local rollDeg = if kind == "M2"
 		then 86
 		elseif step == 1 then -28
 		elseif step == 2 then 28
 		elseif step == 3 then 78
 		else 6
-	return root.CFrame * CFrame.new(0, 0.25, -2.5) * CFrame.Angles(0, 0, math.rad(rollDeg))
+	local cf = root.CFrame * CFrame.new(0, 0.30, -2.1) * CFrame.Angles(0, 0, math.rad(rollDeg))
+	local rotDeg = if step == 2 then 118 elseif step == 4 then 88 else 96
+	P.SpawnFourLayerFlipbook({
+		OriginCF = cf,
+		Textures = SLASH_4LAYER,
+		AccentColor = accent,
+		SecondaryColor = secondary,
+		DarkRimColor = darkRim,
+		Size = if isHeavy then sizeHeavy else sizeNormal,
+		Duration = if isHeavy then durHeavy else durNormal,
+		RotationDeg = rotDeg,
+	})
 end
 
 local SwordsVFX: { [string]: GearVFXHandler } = {}
 
 -- 1. classic_sword (Common)
 SwordsVFX.classic_sword = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
-		local cf = slashCF(root, step, kind)
-		local isHeavy = kind == "M2" or step == 4
-		P.SpawnAnimeSlash({
-			CenterCF = cf,
-			Radius = if isHeavy then 3.9 else 3.2,
-			Width = if isHeavy then 2.0 else 1.45,
-			Accent = accent,
-			Secondary = Color3.fromRGB(220, 238, 255),
-			Duration = if isHeavy then 0.25 else 0.20,
-			SparkColor = Color3.fromRGB(255, 220, 95),
-		})
-		P.SpawnTextureBurst(
-			P.GetWeaponOrigin(char, "BladeTip"),
-			VFXTextures.StarFlare,
-			secondary,
-			if isHeavy then 10 else 6,
-			0.9,
-			10,
-			0.25
+	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, _accent, _secondary)
+		playFlipbookSlash(
+			root,
+			kind,
+			step,
+			Color3.fromRGB(145, 195, 255),
+			Color3.new(1, 1, 1),
+			Color3.fromRGB(22, 34, 58),
+			6.8,
+			8.4,
+			0.22,
+			0.27
 		)
 	end,
 	PlaySkill1 = function(char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
@@ -114,26 +131,28 @@ SwordsVFX.classic_sword = {
 		)
 	end,
 	PlaySkill2 = function(_char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Corte Cruzado: duplo corte X brilhante + estrela dourada
-		local baseCF = root.CFrame * CFrame.new(0, 0.35, -3.0)
-		P.SpawnAnimeSlash({
-			CenterCF = baseCF * CFrame.Angles(0, 0, math.rad(38)),
-			Radius = 4.2,
-			Width = 1.9,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.24,
-			SparkColor = Color3.fromRGB(255, 220, 80),
+		-- Corte Cruzado: duplo corte X brilhante (4 camadas) + estrela dourada
+		local baseCF = root.CFrame * CFrame.new(0, 0.35, -2.1)
+		local darkRim = Color3.fromRGB(22, 34, 58)
+		P.SpawnFourLayerFlipbook({
+			OriginCF = baseCF * CFrame.Angles(0, 0, math.rad(38)),
+			Textures = SLASH_4LAYER,
+			AccentColor = accent,
+			SecondaryColor = secondary,
+			DarkRimColor = darkRim,
+			Size = 8.8,
+			Duration = 0.26,
+			RotationDeg = 96,
 		})
-		P.SpawnAnimeSlash({
-			CenterCF = baseCF * CFrame.Angles(0, 0, math.rad(-38)),
-			Radius = 4.2,
-			Width = 1.9,
-			Accent = secondary,
-			Secondary = accent,
-			Duration = 0.24,
-			SpinDeg = -68,
-			SparkColor = Color3.fromRGB(255, 220, 80),
+		P.SpawnFourLayerFlipbook({
+			OriginCF = baseCF * CFrame.Angles(0, 0, math.rad(-38)),
+			Textures = SLASH_4LAYER,
+			AccentColor = secondary,
+			SecondaryColor = accent,
+			DarkRimColor = darkRim,
+			Size = 8.8,
+			Duration = 0.26,
+			RotationDeg = 112,
 		})
 		task.delay(0.14, function()
 			if root.Parent then
@@ -151,55 +170,28 @@ SwordsVFX.classic_sword = {
 	end,
 }
 
--- 2. firebrand (Uncommon)
+-- 2. firebrand (Uncommon) — Regra do Vermelho segura: apenas Flame contínua + Glow + Smoke
 SwordsVFX.firebrand = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
-		local isHeavy = kind == "M2" or step == 4
-		P.SpawnAnimeSlash({
-			CenterCF = slashCF(root, step, kind),
-			Radius = if isHeavy then 4.2 else 3.4,
-			Width = if isHeavy then 2.1 else 1.6,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.24,
-		})
-		P.SpawnTextureBurst(
-			P.GetWeaponOrigin(char, "BladeTip"),
-			VFXTextures.SoftGlow,
-			accent,
-			10,
-			1.3,
-			12,
-			0.40,
-			Vector3.new(0, 12, 0),
-			secondary
-		)
+	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, secondary)
+		playFlipbookSlash(root, kind, step, accent, secondary, Color3.fromRGB(58, 20, 12), 7.2, 8.8, 0.23, 0.28)
 	end,
 	PlaySkill1 = function(_char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Corte Flamejante: avanço deixando rastro de fogo no chão + arco laranja-ouro
-		P.SpawnAnimeSlash({
-			CenterCF = root.CFrame * CFrame.new(0, 0.3, -2.8) * CFrame.Angles(0, 0, math.rad(-22)),
-			Radius = 4.2,
-			Width = 2.0,
-			Accent = accent,
-			Secondary = secondary,
+		-- Corte Flamejante: avanço deixando línguas de fogo contínuas no chão + arco laranja-ouro
+		P.SpawnFourLayerFlipbook({
+			OriginCF = root.CFrame * CFrame.new(0, 0.3, -2.2) * CFrame.Angles(0, 0, math.rad(-22)),
+			Textures = SLASH_4LAYER,
+			AccentColor = accent,
+			SecondaryColor = secondary,
+			DarkRimColor = Color3.fromRGB(58, 20, 12),
+			Size = 8.8,
 			Duration = 0.26,
+			RotationDeg = 96,
 		})
 		for i = 0, 2 do
 			task.delay(0.06 * i, function()
 				if not root.Parent then return end
 				local gPos = root.Position - Vector3.new(0, 2.2, 0)
-				P.SpawnTextureBurst(
-					gPos,
-					VFXTextures.SoftGlow,
-					accent,
-					8,
-					1.6,
-					6,
-					0.50,
-					Vector3.new(0, 10, 0),
-					secondary
-				)
+				P.SpawnFlameBurst(gPos, accent, secondary, 5, 2.2, 7, 0.48)
 				P.SpawnShockRing(gPos, secondary, 5.5, 0.28, Vector3.yAxis)
 			end)
 		end
@@ -216,6 +208,7 @@ SwordsVFX.firebrand = {
 				local ang = (i / 3) * math.pi * 2
 				local pPos = groundPos + Vector3.new(math.cos(ang) * 5.2, 0, math.sin(ang) * 5.2)
 				P.SpawnEnergyPillar(pPos, accent, secondary, 2.2, 18, 0.55, 2)
+				P.SpawnFlameBurst(pPos, accent, secondary, 4, 2.5, 9, 0.52)
 			end
 			P.SpawnCraterDebris(groundPos, 4.5, 8, 4, accent, false)
 		end)
@@ -224,29 +217,9 @@ SwordsVFX.firebrand = {
 
 -- 3. ronin_katana (Rare)
 SwordsVFX.ronin_katana = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, _accent, secondary)
+	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, _accent, secondary)
 		local sakuraPink = Color3.fromRGB(255, 175, 215)
-		P.SpawnAnimeSlash({
-			CenterCF = slashCF(root, step, kind),
-			Radius = if kind == "M2" then 4.2 else 3.7,
-			Width = if kind == "M2" then 1.35 else 1.0,
-			Accent = secondary,
-			Secondary = sakuraPink,
-			Duration = 0.17,
-			ThinCore = true,
-			SparkColor = sakuraPink,
-		})
-		P.SpawnTextureBurst(
-			P.GetWeaponOrigin(char, "BladeTip"),
-			VFXTextures.StarFlare,
-			sakuraPink,
-			9,
-			0.85,
-			8,
-			0.60,
-			Vector3.new(0, -4, 0),
-			Color3.new(1, 1, 1)
-		)
+		playFlipbookSlash(root, kind, step, sakuraPink, secondary, Color3.fromRGB(54, 18, 38), 7.2, 8.6, 0.19, 0.23)
 	end,
 	PlaySkill1 = function(char, root, _rangeVal, startPos, targetPos, accent, secondary)
 		-- Corte Relâmpago (Iaijutsu): 3 afterimages + traço + atraso 0.12s + 4 cortes cruzados Judgement Cut
@@ -270,22 +243,22 @@ SwordsVFX.ronin_katana = {
 			for j = 1, 4 do
 				local ang =
 					CFrame.Angles(math.rad(math.random(-35, 35)), math.rad(j * 45), math.rad(math.random(-65, 65)))
-				P.SpawnAnimeSlash({
-					CenterCF = center * ang,
-					Radius = 4.6,
-					Width = 0.95,
-					Accent = Color3.new(1, 1, 1),
-					Secondary = accent,
-					Duration = 0.20,
-					ThinCore = true,
-					SparkColor = sakuraPink,
+				P.SpawnFourLayerFlipbook({
+					OriginCF = center * ang,
+					Textures = SLASH_4LAYER,
+					AccentColor = sakuraPink,
+					SecondaryColor = Color3.new(1, 1, 1),
+					DarkRimColor = Color3.fromRGB(54, 18, 38),
+					Size = 8.4,
+					Duration = 0.21,
+					RotationDeg = 85 + j * 25,
 				})
 			end
 			P.SpawnShockRing(dest, sakuraPink, 11, 0.35)
 		end)
 	end,
 	PlaySkill2 = function(_char, root, _rangeVal, _startPos, _targetPos, _accent, _secondary)
-		-- Lâmina das Pétalas: ciclone de 8 arcos ultrafinos + tempestade giratória de pétalas rosa-brancas
+		-- Lâmina das Pétalas: ciclone de 8 cortes 4-camadas + tempestade de estrelas rosa-brancas
 		local sakuraPink = Color3.fromRGB(255, 175, 215)
 		P.SpawnGroundSigil(root.Position, VFXTextures.EnergySwirl, sakuraPink, Color3.new(1, 1, 1), 7.5, 0.85, 140)
 		for i = 0, 7 do
@@ -297,14 +270,15 @@ SwordsVFX.ronin_katana = {
 						math.rad(i * 65),
 						math.rad(if i % 2 == 0 then 28 else -28)
 					)
-				P.SpawnAnimeSlash({
-					CenterCF = cf,
-					Radius = 5.6,
-					Width = 1.05,
-					Accent = Color3.new(1, 1, 1),
-					Secondary = sakuraPink,
-					Duration = 0.19,
-					ThinCore = true,
+				P.SpawnFourLayerFlipbook({
+					OriginCF = cf,
+					Textures = SLASH_4LAYER,
+					AccentColor = sakuraPink,
+					SecondaryColor = Color3.new(1, 1, 1),
+					DarkRimColor = Color3.fromRGB(54, 18, 38),
+					Size = 9.4,
+					Duration = 0.20,
+					RotationDeg = 96,
 				})
 			end)
 		end
@@ -324,47 +298,28 @@ SwordsVFX.ronin_katana = {
 
 -- 4. venomshank (Rare)
 SwordsVFX.venomshank = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
-		P.SpawnAnimeSlash({
-			CenterCF = slashCF(root, step, kind),
-			Radius = if kind == "M2" then 4.0 else 3.4,
-			Width = if kind == "M2" then 2.0 else 1.5,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.23,
-		})
-		P.SpawnTextureBurst(
-			P.GetWeaponOrigin(char, "BladeTip"),
-			VFXTextures.SoftGlow,
-			accent,
-			8,
-			0.9,
-			6,
-			0.45,
-			Vector3.new(0, -16, 0),
-			secondary
-		)
+	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, secondary)
+		playFlipbookSlash(root, kind, step, accent, secondary, Color3.fromRGB(14, 46, 20), 7.0, 8.6, 0.23, 0.27)
 	end,
 	PlaySkill1 = function(_char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Golpe Tóxico: hélice dupla verde-ácida + respingo corrosivo
+		-- Golpe Tóxico: hélice dupla verde-ácida + nuvem de fumaça cel-shaded
 		local origin = (root.CFrame * CFrame.new(0, 0.2, -1.8)).Position
 		local dest = (root.CFrame * CFrame.new(0, 0.2, -12)).Position
 		P.SpawnLightningWeb(origin, dest, accent, secondary, 2, 0.42, 7)
 		P.SpawnShockRing((root.CFrame * CFrame.new(0, 0.2, -4.5)).Position, accent, 8.0, 0.30)
-		P.SpawnTextureBurst(
+		P.SpawnSmokePuff(
 			(root.CFrame * CFrame.new(0, 0.2, -6.5)).Position,
-			VFXTextures.StylizedSmoke,
 			accent,
-			14,
-			1.8,
-			14,
-			0.45,
-			Vector3.new(0, -8, 0),
-			secondary
+			secondary,
+			8,
+			2.4,
+			12,
+			0.52,
+			Vector3.new(0, -4, 0)
 		)
 	end,
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Nuvem Venenosa: sigilo bio-tóxico + domo verde-escuro + bolhas venenosas subindo
+		-- Nuvem Venenosa: sigilo bio-tóxico + domo verde-escuro + fumaça venenosa cel-shaded
 		local rad = math.clamp(rangeVal, 9, 18)
 		local gPos = root.Position - Vector3.new(0, 2.2, 0)
 		P.SpawnGroundSigil(gPos, VFXTextures.RuneCircle, accent, secondary, rad * 0.85, 1.15, -90)
@@ -383,17 +338,7 @@ SwordsVFX.venomshank = {
 			})
 			:Play()
 		P.ScheduleDestroy(dome, 0.85)
-		P.SpawnTextureBurst(
-			gPos + Vector3.new(0, 0.8, 0),
-			VFXTextures.StylizedSmoke,
-			secondary,
-			18,
-			2.6,
-			12,
-			0.78,
-			Vector3.new(0, 4, 0),
-			accent
-		)
+		P.SpawnSmokePuff(gPos + Vector3.new(0, 0.8, 0), secondary, accent, 12, 3.2, 12, 0.82, Vector3.new(0, 4, 0))
 		P.SpawnTextureBurst(
 			gPos + Vector3.new(0, 0.5, 0),
 			VFXTextures.SoftGlow,
@@ -409,26 +354,18 @@ SwordsVFX.venomshank = {
 
 -- 5. illumina (Mythic)
 SwordsVFX.illumina = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, _secondary)
-		P.SpawnAnimeSlash({
-			CenterCF = slashCF(root, step, kind),
-			Radius = if kind == "M2" then 4.3 else 3.6,
-			Width = if kind == "M2" then 2.1 else 1.55,
-			Accent = accent,
-			Secondary = Color3.new(1, 1, 1),
-			Duration = 0.22,
-			SparkColor = Color3.fromRGB(255, 240, 155),
-		})
-		P.SpawnTextureBurst(
-			P.GetWeaponOrigin(char, "BladeTip"),
-			VFXTextures.StarFlare,
+	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, _secondary)
+		playFlipbookSlash(
+			root,
+			kind,
+			step,
+			accent,
 			Color3.new(1, 1, 1),
-			10,
-			1.45,
-			14,
-			0.30,
-			nil,
-			accent
+			Color3.fromRGB(64, 46, 14),
+			7.4,
+			9.0,
+			0.23,
+			0.28
 		)
 	end,
 	PlaySkill1 = function(char, root, _rangeVal, startPos, targetPos, accent, secondary)
@@ -485,25 +422,8 @@ SwordsVFX.illumina = {
 
 -- 6. azure_periastron (Impossible)
 SwordsVFX.azure_periastron = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
-		P.SpawnAnimeSlash({
-			CenterCF = slashCF(root, step, kind),
-			Radius = if kind == "M2" then 4.5 else 3.7,
-			Width = if kind == "M2" then 2.2 else 1.65,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.23,
-			SparkColor = secondary,
-		})
-		P.SpawnLightningWeb(
-			P.GetWeaponOrigin(char, "BladeTip"),
-			(root.CFrame * CFrame.new(0, 0.4, -5.4)).Position,
-			accent,
-			secondary,
-			1,
-			0.30,
-			8
-		)
+	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, secondary)
+		playFlipbookSlash(root, kind, step, accent, secondary, Color3.fromRGB(14, 28, 66), 7.6, 9.4, 0.24, 0.29)
 	end,
 	PlaySkill1 = function(char, root, _rangeVal, startPos, targetPos, accent, secondary)
 		-- Passo Estelar: 4 afterimages constelares + raio safira + corte crescente estelar
@@ -521,13 +441,15 @@ SwordsVFX.azure_periastron = {
 		P.SpawnLightningWeb(startPos, dest, accent, secondary, 3, 0.45, 7)
 		task.delay(0.10, function()
 			if not root.Parent then return end
-			P.SpawnAnimeSlash({
-				CenterCF = CFrame.new(dest + Vector3.new(0, 0.3, 0)) * baseRot,
-				Radius = 5.0,
-				Width = 2.0,
-				Accent = accent,
-				Secondary = secondary,
-				Duration = 0.24,
+			P.SpawnFourLayerFlipbook({
+				OriginCF = CFrame.new(dest + Vector3.new(0, 0.3, 0)) * baseRot,
+				Textures = SLASH_4LAYER,
+				AccentColor = accent,
+				SecondaryColor = secondary,
+				DarkRimColor = Color3.fromRGB(14, 28, 66),
+				Size = 10.2,
+				Duration = 0.26,
+				RotationDeg = 96,
 			})
 			P.SpawnShockRing(dest, secondary, 12, 0.34)
 		end)

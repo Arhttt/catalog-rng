@@ -14,33 +14,46 @@ type GearVFXHandler = SwordsVFX.GearVFXHandler
 
 local HeavyAndShieldVFX: { [string]: GearVFXHandler } = {}
 
-local function heavySlashCF(root: BasePart, step: number, kind: string): CFrame
-	local rollDeg = if kind == "M2" or step == 4 then 88 elseif step == 1 then -34 elseif step == 2 then 34 else 72
-	return root.CFrame * CFrame.new(0, 0.35, -2.8) * CFrame.Angles(0, 0, math.rad(rollDeg))
+local function playHeavyFlipbookSlash(
+	root: BasePart,
+	kind: string,
+	step: number,
+	accent: Color3,
+	secondary: Color3,
+	darkRim: Color3,
+	sizeNormal: number,
+	sizeHeavy: number,
+	durSec: number
+)
+	local isHeavy = kind == "M2" or step == 4
+	local rollDeg = if isHeavy then 88 elseif step == 1 then -34 elseif step == 2 then 34 else 72
+	local cf = root.CFrame * CFrame.new(0, 0.35, -2.3) * CFrame.Angles(0, 0, math.rad(rollDeg))
+	local rotDeg = if step == 2 then 118 elseif step == 4 then 88 else 96
+	P.SpawnFourLayerFlipbook({
+		OriginCF = cf,
+		Textures = P.SlashTextures,
+		AccentColor = accent,
+		SecondaryColor = secondary,
+		DarkRimColor = darkRim,
+		Size = if isHeavy then sizeHeavy else sizeNormal,
+		Duration = durSec,
+		RotationDeg = rotDeg,
+	})
 end
 
 -- 7. darkheart (Legendary)
 HeavyAndShieldVFX.darkheart = {
 	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
-		P.SpawnAnimeSlash({
-			CenterCF = heavySlashCF(root, step, kind),
-			Radius = 4.5,
-			Width = 2.35,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.26,
-			SparkColor = Color3.fromRGB(165, 65, 255),
-		})
-		P.SpawnTextureBurst(
+		playHeavyFlipbookSlash(root, kind, step, accent, secondary, Color3.fromRGB(28, 10, 48), 8.8, 10.2, 0.27)
+		P.SpawnSmokePuff(
 			P.GetWeaponOrigin(char, "BladeTip"),
-			VFXTextures.StylizedSmoke,
-			Color3.fromRGB(20, 12, 32),
-			10,
-			1.5,
-			10,
-			0.42,
-			Vector3.new(0, 4, 0),
-			accent
+			Color3.fromRGB(28, 14, 44),
+			accent,
+			6,
+			1.9,
+			9,
+			0.45,
+			Vector3.new(0, 4, 0)
 		)
 	end,
 	PlaySkill1 = function(_char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
@@ -96,14 +109,16 @@ HeavyAndShieldVFX.darkheart = {
 		for i = 0, 3 do
 			task.delay(0.11 * i, function()
 				if not root.Parent then return end
-				P.SpawnAnimeSlash({
-					CenterCF = root.CFrame
+				P.SpawnFourLayerFlipbook({
+					OriginCF = root.CFrame
 						* CFrame.Angles(0, math.rad(i * 90), math.rad(if i % 2 == 0 then 20 else -20)),
-					Radius = 5.8,
-					Width = 2.4,
-					Accent = accent,
-					Secondary = secondary,
-					Duration = 0.24,
+					Textures = P.SlashTextures,
+					AccentColor = accent,
+					SecondaryColor = secondary,
+					DarkRimColor = Color3.fromRGB(24, 10, 42),
+					Size = 10.6,
+					Duration = 0.26,
+					RotationDeg = 96,
 				})
 			end)
 		end
@@ -114,27 +129,25 @@ HeavyAndShieldVFX.darkheart = {
 
 -- 8. rainbow_periastron (Godly)
 HeavyAndShieldVFX.rainbow_periastron = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
-		P.SpawnAnimeSlash({
-			CenterCF = heavySlashCF(root, step, kind),
-			Radius = 4.6,
-			Width = 2.35,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.26,
-			Rainbow = true,
-			SparkColor = Color3.new(1, 1, 1),
-		})
-		P.SpawnTextureBurst(
-			P.GetWeaponOrigin(char, "BladeTip"),
-			VFXTextures.StarFlare,
-			Color3.fromRGB(110, 245, 255),
-			10,
-			1.3,
-			12,
-			0.28,
-			nil,
-			Color3.fromRGB(255, 100, 210)
+	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, _accent, _secondary)
+		local prismAcc = {
+			Color3.fromRGB(255, 75, 130),
+			Color3.fromRGB(65, 230, 255),
+			Color3.fromRGB(255, 215, 70),
+			Color3.fromRGB(175, 95, 255),
+		}
+		local cIdx = ((step - 1) % #prismAcc) + 1
+		local cNext = (cIdx % #prismAcc) + 1
+		playHeavyFlipbookSlash(
+			root,
+			kind,
+			step,
+			prismAcc[cIdx],
+			prismAcc[cNext],
+			Color3.fromRGB(24, 22, 46),
+			9.0,
+			10.6,
+			0.27
 		)
 	end,
 	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, _accent, _secondary)
@@ -192,27 +205,8 @@ HeavyAndShieldVFX.rainbow_periastron = {
 
 -- 9. ivory_periastron (Impossible)
 HeavyAndShieldVFX.ivory_periastron = {
-	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
-		P.SpawnAnimeSlash({
-			CenterCF = heavySlashCF(root, step, kind),
-			Radius = 4.7,
-			Width = 2.4,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.25,
-			SparkColor = Color3.new(1, 1, 1),
-		})
-		P.SpawnTextureBurst(
-			P.GetWeaponOrigin(char, "BladeTip"),
-			VFXTextures.StarFlare,
-			Color3.fromRGB(255, 245, 200),
-			12,
-			1.5,
-			15,
-			0.34,
-			nil,
-			secondary
-		)
+	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, secondary)
+		playHeavyFlipbookSlash(root, kind, step, accent, secondary, Color3.fromRGB(64, 50, 18), 9.2, 10.8, 0.26)
 	end,
 	PlaySkill1 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
 		-- Raio Estelar: disparo massivo marfim-ouro + hélice dupla de estrelas e raios
@@ -269,28 +263,23 @@ HeavyAndShieldVFX.ivory_periastron = {
 -- 10. sledge_hammer (Uncommon)
 HeavyAndShieldVFX.sledge_hammer = {
 	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, secondary)
-		P.SpawnAnimeSlash({
-			CenterCF = heavySlashCF(root, step, kind),
-			Radius = 4.3,
-			Width = 2.2,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.26,
-		})
+		playHeavyFlipbookSlash(root, kind, step, accent, secondary, Color3.fromRGB(36, 36, 46), 8.2, 9.8, 0.26)
 		if step == 4 or kind == "M2" then
 			local gPos = (root.CFrame * CFrame.new(0, -2.2, -3.5)).Position
 			P.SpawnCraterDebris(gPos, 3.4, 7, 3, accent, false)
 		end
 	end,
 	PlaySkill1 = function(_char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Gancho Demolidor: uppercut esmagador + cone de ar branco-âmbar + faíscas
-		P.SpawnAnimeSlash({
-			CenterCF = root.CFrame * CFrame.new(0, 1.2, -2.5) * CFrame.Angles(0, 0, math.rad(86)),
-			Radius = 4.6,
-			Width = 2.4,
-			Accent = accent,
-			Secondary = Color3.new(1, 1, 1),
+		-- Gancho Demolidor: uppercut esmagador + onda de choque anti-N64 + faíscas
+		P.SpawnFourLayerFlipbook({
+			OriginCF = root.CFrame * CFrame.new(0, 1.2, -2.2) * CFrame.Angles(0, 0, math.rad(86)),
+			Textures = P.SlashTextures,
+			AccentColor = accent,
+			SecondaryColor = Color3.new(1, 1, 1),
+			DarkRimColor = Color3.fromRGB(36, 36, 46),
+			Size = 9.4,
 			Duration = 0.28,
+			RotationDeg = 96,
 		})
 		P.SpawnShockRing((root.CFrame * CFrame.new(0, 0.5, -3.2)).Position, Color3.new(1, 1, 1), 9.5, 0.30)
 		P.SpawnTextureBurst(
@@ -304,7 +293,7 @@ HeavyAndShieldVFX.sledge_hammer = {
 		)
 	end,
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Impacto Sísmico: cratera 3D de 2 anéis + ondas sísmicas + nuvem densa de poeira
+		-- Impacto Sísmico: cratera 3D de 2 anéis + ondas sísmicas + nuvem densa de poeira cel-shaded
 		task.delay(0.22, function()
 			if not root.Parent then return end
 			local rad = math.clamp(rangeVal, 10, 16)
@@ -312,31 +301,23 @@ HeavyAndShieldVFX.sledge_hammer = {
 			P.SpawnCraterDebris(gPos, rad * 0.48, 12, 6, accent, false)
 			P.SpawnShockRing(gPos + Vector3.new(0, 0.2, 0), accent, rad * 1.7, 0.45, Vector3.yAxis)
 			P.SpawnShockRing(gPos + Vector3.new(0, 0.3, 0), secondary, rad * 1.2, 0.35, Vector3.yAxis)
-			P.SpawnTextureBurst(
+			P.SpawnSmokePuff(
 				gPos + Vector3.new(0, 1.0, 0),
-				VFXTextures.StylizedSmoke,
 				Color3.fromRGB(165, 160, 150),
-				20,
-				2.8,
-				18,
-				0.65
+				Color3.fromRGB(125, 120, 115),
+				12,
+				3.4,
+				14,
+				0.68
 			)
 		end)
 	end,
 }
 
--- 11. ban_hammer (Epic)
+-- 11. ban_hammer (Epic) — Regra do Vermelho segura (chamas contínuas + faíscas StarFlare douradas)
 HeavyAndShieldVFX.ban_hammer = {
 	PlayAttack = function(_char, root, kind, step, _variant, _rangeVal, accent, secondary)
-		P.SpawnAnimeSlash({
-			CenterCF = heavySlashCF(root, step, kind),
-			Radius = 4.5,
-			Width = 2.35,
-			Accent = accent,
-			Secondary = secondary,
-			Duration = 0.27,
-			SparkColor = Color3.fromRGB(255, 210, 75),
-		})
+		playHeavyFlipbookSlash(root, kind, step, accent, secondary, Color3.fromRGB(52, 12, 16), 8.6, 10.2, 0.27)
 		if step == 4 or kind == "M2" then
 			local gPos = (root.CFrame * CFrame.new(0, -2.3, -3.6)).Position
 			P.SpawnShockRing(gPos, accent, 12, 0.36, Vector3.yAxis)
@@ -344,40 +325,33 @@ HeavyAndShieldVFX.ban_hammer = {
 		end
 	end,
 	PlaySkill1 = function(_char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
-		-- Martelada do Juiz: uppercut com selo circular dourado + fonte de faíscas vermelhas
-		P.SpawnAnimeSlash({
-			CenterCF = root.CFrame * CFrame.new(0, 1.2, -2.6) * CFrame.Angles(0, 0, math.rad(88)),
-			Radius = 4.6,
-			Width = 2.4,
-			Accent = accent,
-			Secondary = secondary,
+		-- Martelada do Juiz: uppercut com selo circular dourado + faíscas estelares âmbar-ouro
+		P.SpawnFourLayerFlipbook({
+			OriginCF = root.CFrame * CFrame.new(0, 1.2, -2.2) * CFrame.Angles(0, 0, math.rad(88)),
+			Textures = P.SlashTextures,
+			AccentColor = accent,
+			SecondaryColor = secondary,
+			DarkRimColor = Color3.fromRGB(52, 12, 16),
+			Size = 9.6,
 			Duration = 0.28,
+			RotationDeg = 96,
 		})
 		P.SpawnGroundSigil(root.Position, VFXTextures.RuneCircle, secondary, accent, 7.0, 0.72, 130)
 		P.SpawnTextureBurst(
 			(root.CFrame * CFrame.new(0, 1.8, -3.5)).Position,
-			VFXTextures.ImpactSpike,
-			accent,
-			16,
-			2.0,
-			26,
+			VFXTextures.StarFlare,
+			Color3.fromRGB(255, 215, 95),
+			14,
+			1.9,
+			24,
 			0.38,
-			Vector3.new(0, 10, 0)
+			Vector3.new(0, 10, 0),
+			Color3.new(1, 1, 1)
 		)
 	end,
 	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
-		-- BANIMENTO!: aura fogo carmesim-ouro -> colisão brutal com cratera gigante, pilar vermelho, selo "BANNED!" + ImpactFrame duplo
-		P.SpawnTextureBurst(
-			root.Position,
-			VFXTextures.SoftGlow,
-			accent,
-			12,
-			2.0,
-			12,
-			0.35,
-			Vector3.new(0, 16, 0),
-			secondary
-		)
+		-- BANIMENTO!: aura fogo carmesim-ouro contínua -> cratera gigante, pilar, selo "BANNED!" + ImpactFrame
+		P.SpawnFlameBurst(root.Position, accent, secondary, 7, 2.8, 12, 0.48)
 		task.delay(0.34, function()
 			if not root.Parent then return end
 			local rad = math.clamp(rangeVal, 12, 20)
@@ -398,14 +372,7 @@ HeavyAndShieldVFX.korblox_shield = {
 			P.SpawnShockRing(shieldPos, accent, 9.5, 0.30)
 			P.SpawnTextureBurst(shieldPos, VFXTextures.RuneCircle, secondary, 2, 3.8, 0.5, 0.35)
 		else
-			P.SpawnAnimeSlash({
-				CenterCF = heavySlashCF(root, step, kind) * CFrame.new(0, 0, 0.2),
-				Radius = 3.6,
-				Width = 1.65,
-				Accent = accent,
-				Secondary = secondary,
-				Duration = 0.22,
-			})
+			playHeavyFlipbookSlash(root, kind, step, accent, secondary, Color3.fromRGB(14, 28, 62), 6.8, 8.2, 0.22)
 		end
 	end,
 	PlaySkill1 = function(char, root, _rangeVal, _startPos, _targetPos, accent, secondary)
