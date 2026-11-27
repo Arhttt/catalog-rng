@@ -2,7 +2,7 @@
 name: catalog-rng-animation-upgrade
 description: >-
   Use this skill when creating, retargeting, or upgrading character/weapon/crate
-  animations and Luau game feel in Catalog RNG (28 Gears M1/M2/Skills, R6/R15
+  animations and Luau game feel in Catalog RNG (29 Gears M1/M2/Skills, R6
   locomotion, mocap/Mixamo retargeting in Blender, Keyframe Markers, Hitstop,
   springs, ShapecastHitbox, and Mythic/Godly/Impossible RNG cutscenes & UI
   roll-strip springs). Do NOT use for static 3D asset modeling, VFX
@@ -16,7 +16,7 @@ description: >-
 > [`docs/skills/blender/blender-animation.md`](../../docs/skills/blender/blender-animation.md)
 > (4 fases de animação, prioridades e contrato de Markers),
 > [`docs/skills/combat/gears-vfx-and-animations.md`](../../docs/skills/combat/gears-vfx-and-animations.md)
-> (matriz das 28 Gears e regras Motor6D R6) e
+> (matriz das 29 Gears e regras Motor6D R6) e
 > [`docs/skills/blender/blender-preview.md`](../../docs/skills/blender/blender-preview.md)
 > (Staging / Preview Gate obrigatório).
 
@@ -74,12 +74,12 @@ uv pip install freemocap
 
 ## 3. Fluxo de Trabalho End-to-End (Catalog RNG)
 
-1. **Escolha do Rig-Alvo (R6 vs R15):**
-   - Personagens de combate atuais usam **R6** (`LocomotionController.luau`, `GearVisualService.luau`, `assets/scripts/build_linked_sword_fk_r6.py`) com FK puro e conjugação `c0Rot:Inverse() * R * c0Rot`.
-   - Rigs customizados de **Baús Gacha**, boss ou extensões R15 usam ossos nomeados e importação via `Cautioned/Blender-Animations-Plugin`.
+1. **Rig-Alvo Oficial (100% R6 para Personagens):**
+   - Personagens de combate e locomoção usam exclusivamente **R6** (`LocomotionController.luau`, `GearVisualService.luau`, `assets/scripts/build_linked_sword_fk_r6.py`) com FK puro e conjugação `c0Rot:Inverse() * R * c0Rot` (nunca gere animações R15 para jogadores).
+   - Rigs customizados são usados apenas para **Baús Gacha** ou props especiais importados via `Cautioned/Blender-Animations-Plugin`.
 2. **Captura ou Base de Movimento (Blender):**
    - *Manual/FK (recomendado para golpes rápidos 0.35–0.65s):* crie 5 poses (`Guard → Anticipation → Contact → Follow-Through → Recovery`) como em `assets/scripts/build_linked_sword_fk_r6.py`.
-   - *Mixamo/Mocap:* importe FBX/BVH e use **Rokoko Retargeting** para mapear para o rig R6/R15; limpe giros de >140° entre keyframes vizinhos.
+   - *Mixamo/Mocap:* importe FBX/BVH e use **Rokoko Retargeting** ou `retarget_mixamo_to_r6.py` para mapear para o rig **R6**; limpe giros de >140° entre keyframes vizinhos.
    - *Secondary Motion:* aplique **Wiggle 2** em ossos de capa, fita ou tampa de baú e clique em **Bake Wiggle to Keyframes** antes de exportar.
 3. **Preview Gate Obrigatório (ANTES de exportar `.fbx`):**
    ```powershell

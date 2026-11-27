@@ -1,6 +1,6 @@
 """
 blender_preview.py — Sistema automático de Staging / Pré-visualização (Etapa 5).
-Gera renders multi-ângulo + boneco R15 de escala + Wireframe + Face Orientation (normais)
+Gera renders multi-ângulo + boneco R6 de escala + Wireframe + Face Orientation (normais)
 + relatório JSON de QA para modelos 3D, ou sequência animada em fundo escuro neutro para VFX/Animações.
 
 Uso no Blender:
@@ -207,8 +207,8 @@ def analyze_geometry(mesh_objects, budget_key: str) -> dict:
     }
 
 
-def spawn_r15_reference(offset_x: float, base_z: float) -> list:
-    """Cria um manequim R15 simplificado (5.0 unidades/studs de altura) para validar escala."""
+def spawn_r6_reference(offset_x: float, base_z: float) -> list:
+    """Cria um manequim R6 simplificado (5.0 unidades/studs de altura) para validar escala."""
     parts = [
         ("Torso", (0, 0, base_z + 3.0), (1.0, 0.5, 1.0)),
         ("Head", (0, 0, base_z + 4.45), (0.62, 0.62, 0.62)),
@@ -217,7 +217,7 @@ def spawn_r15_reference(offset_x: float, base_z: float) -> list:
         ("ArmL", (-1.52, 0, base_z + 3.0), (0.45, 0.45, 1.0)),
         ("ArmR", (1.52, 0, base_z + 3.0), (0.45, 0.45, 1.0)),
     ]
-    mat = bpy.data.materials.new("__PREVIEW_R15_Mat")
+    mat = bpy.data.materials.new("__PREVIEW_R6_Mat")
     enable_nodes_safe(mat)
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
     if bsdf:
@@ -228,7 +228,7 @@ def spawn_r15_reference(offset_x: float, base_z: float) -> list:
     for suffix, loc, scale in parts:
         bpy.ops.mesh.primitive_cube_add(size=2.0, location=(loc[0] + offset_x, loc[1], loc[2]))
         obj = bpy.context.active_object
-        obj.name = f"__PREVIEW_R15_{suffix}"
+        obj.name = f"__PREVIEW_R6_{suffix}"
         obj.scale = (scale[0] * 0.5, scale[1] * 0.5, scale[2])
         obj.data.materials.append(mat)
         created.append(obj)
@@ -474,25 +474,25 @@ def render_model_mode(args, out_dir: str):
     floor = spawn_studio_floor(min_z)
     temp_objs.append(floor)
 
-    r15_offset_x = max(dims.x * 0.75 + 2.4, 3.3)
-    r15_objs = spawn_r15_reference(offset_x=r15_offset_x, base_z=min_z)
-    temp_objs.extend(r15_objs)
+    r6_offset_x = max(dims.x * 0.75 + 2.4, 3.3)
+    r6_objs = spawn_r6_reference(offset_x=r6_offset_x, base_z=min_z)
+    temp_objs.extend(r6_objs)
 
     scene = bpy.context.scene
     rendered = []
 
-    # 1. Front + R15 Scale (enquadramento combinado entre asset e boneco R15)
+    # 1. Front + R6 Scale (enquadramento combinado entre asset e boneco R6)
     combined_height = max(dims.z, 5.0)
-    combined_span = dims.x * 0.5 + r15_offset_x + 2.0
-    front_target = Vector(((center.x + r15_offset_x) * 0.5, center.y, min_z + combined_height * 0.48))
+    combined_span = dims.x * 0.5 + r6_offset_x + 2.0
+    front_target = Vector(((center.x + r6_offset_x) * 0.5, center.y, min_z + combined_height * 0.48))
     front_dist = max(combined_span, combined_height) * 1.9 + 2.2
     aim_camera(cam, front_target, Vector((front_target.x, center.y - front_dist, front_target.z + 0.35)))
     front_path = os.path.join(out_dir, "front.png")
     render_still_safe(scene, front_path)
-    rendered.append(("Front + R15 Scale", front_path))
+    rendered.append(("Front + R6 Scale", front_path))
 
-    # Esconder manequim R15 nas demais vistas
-    for obj in r15_objs:
+    # Esconder manequim R6 nas demais vistas
+    for obj in r6_objs:
         obj.hide_render = True
 
     hero_cam_pos = Vector((center.x + radius * 1.55, center.y - radius * 1.55, center.z + radius * 0.65))

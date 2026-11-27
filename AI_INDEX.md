@@ -20,9 +20,16 @@
 
 ## Documentação de Design & Roadmap (`docs/`)
 
-- `docs/MASTER_DESIGN_DOCUMENT.md` — visão de Game Design (para números implementados, consulte `src/ReplicatedStorage/Config/`)
-- `docs/workflow/PROJECT_AUDIT.md` & `docs/workflow/CATALOG_RNG_ROADMAP.md` — auditoria técnica anterior e roadmap VFX/hardening
+- `docs/MASTER_DESIGN_DOCUMENT.md` — visão de Game Design alinhada ao R6 (para números implementados, consulte `src/ReplicatedStorage/Config/`)
 - `CATALOG_RNG_DEVELOPMENT_AUDIT.md` — auditoria completa de desenvolvimento assistido por IA
+
+### Documentação de Workflow & Auditoria (`docs/workflow/`)
+- `docs/workflow/VIDEO_WORKFLOW_ANALYSIS.md` — Engenharia reversa do workflow procedural (PhotoCraft MCP + 4 camadas brancas + flipbook 4×4 + QA) aplicado ao Catalog RNG
+- `docs/workflow/PROJECT_AUDIT.md` — Auditoria técnica e de riscos do projeto (Config, Bootstrap, VFX, R6, Servidor Real, Mobile; mapa apenas registrado como intocável)
+- `docs/workflow/CATALOG_RNG_ROADMAP.md` — Roadmap R1–R6 concluído em etapas independentes (sem alterações no mapa)
+- `docs/workflow/CATALOG_R6_AUDIT_REPORT.md` — Relatório completo da auditoria dos 136 itens de `CatalogItems.luau` em rig R6 (incluindo os 18 UGC `> 10B`)
+- `docs/workflow/references/photocraft-mcp-and-layer-spec.md` — Especificação de camadas brancas, flipbook 4×4 e regra `edge_hits >= 4px` / vermelho
+- `docs/workflow/prompts/video-prompts-and-adaptations.md` — Prompts literais do estudo e templates adaptados para o Catalog RNG
 
 ## Não Leia (Pesado / Terceiros)
 

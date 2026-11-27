@@ -7,13 +7,13 @@ Leia esta skill para criar, exportar e sincronizar **animações autorais feitas
 ## 1. Substituição do Padrão Antigo
 
 - **Padrão Legado (`CombatAnimPoses.luau`):** keyframes procedurais em `CFrame` rígidos aplicados via `Motor6D.Transform` no `Stepped` servem apenas como *fallback* enquanto cada arma migra para o Blender.
-- **Padrão Moderno:** Animações autorais em **R15** (ou rig custom de baú/boss) criadas no **Graph Editor** do Blender, importadas como `Animation` (`AnimationTrack`) e sincronizadas no Luau com **Markers**, **Hitstop**, **CameraShaker** e **Spring**.
+- **Padrão Moderno:** Animações autorais em **R6** (ou rig custom de baú/boss) criadas no **Graph Editor** do Blender, importadas como `Animation` (`AnimationTrack`) e sincronizadas no Luau com **Markers**, **Hitstop**, **CameraShaker** e **Spring**.
 
 ---
 
 ## 2. Ferramentas Recomendadas no Blender
 
-- **RBX_Toolbox / Blender-Animations-Plugin (Bridge):** importa o rig R15 do projeto direto para o Blender e exporta keyframes prontos para o **Animation Editor** do Roblox Studio.
+- **RBX_Toolbox / Blender-Animations-Plugin (Bridge):** importa o rig R6 do projeto direto para o Blender e exporta keyframes prontos para o **Animation Editor** do Roblox Studio.
 - **Auto-Rig Pro + Animation Layers:** camadas não-destrutivas (base de respiração/idle + camada de golpe superior + camada de arma).
 - **Graph Editor & NLA:** nunca deixe curvas lineares! Use *Bézier handles* com *ease-out* acentuado na antecipação e *ease-in* explosivo no impacto.
 
@@ -21,7 +21,7 @@ Leia esta skill para criar, exportar e sincronizar **animações autorais feitas
 
 ## 3. Anatomia Obrigatória de uma Animação Moderna (4 Fases + Peso Corporal)
 
-1. **Anticipation (20–30% do clip):** Torção oposta de quadril (`LowerTorso`/`UpperTorso`), ombro recuado, cabeça focada no alvo; armas pesadas (`Ban Hammer`, `Darkheart`) demonstram massa antes de acelerar.
+1. **Anticipation (20–30% do clip):** Torção oposta de quadril (`RootJoint`/`Torso`), ombro recuado, cabeça focada no alvo; armas pesadas (`Ban Hammer`, `Darkheart`) demonstram massa antes de acelerar.
 2. **Active Strike + Smear/Overshoot (10–15%):** Passagem rapidíssima (2–4 frames a `60 FPS` no Blender) com leve extensão além do arco final (*overshoot*) para passar velocidade extrema.
 3. **Impact Hold / Follow-Through (20–30%):** Pausa de compressão corporal no ponto de contato + desaceleração orgânica do braço e da arma.
 4. **Clean Recovery (25–35%):** Retorno fluido à *Combat Idle Stance* (com interpolação suave usando `FadeTime = 0.08..0.15` no `:Play()`).

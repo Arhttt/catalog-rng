@@ -1,7 +1,7 @@
 --!strict
 -- WeaponsData.luau
--- 26 Gears oficiais do Catálogo Roblox (AssetType 19 + CreatorId 1 + Thumbnail Completed).
--- Usadas estritamente como modelo visual 3D; animações R15, hit-stun, VFX e skills são 100% customizadas.
+-- 29 Gears oficiais do Catálogo Roblox (AssetType 19 + CreatorId 1 + Thumbnail Completed).
+-- Usadas estritamente como modelo visual 3D; animações R6 FK, hit-stun, VFX e skills são 100% customizadas.
 
 export type Archetype =
 	| "Sword"

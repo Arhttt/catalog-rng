@@ -13,7 +13,7 @@ Esta skill define a **Etapa 5 obrigatória** da pipeline visual do projeto: **ne
      blender --background assets/blend/weapons/ban_hammer.blend --python assets/scripts/blender_preview.py -- --mode model --name ban_hammer --budget weapon --turntable
      ```
      *Saída em [`assets/previews/models/<name>/`](../../../assets/previews/models/):*
-     - `front.png` (com **boneco R15 padrão de 5 studs** ao lado para validar escala)
+     - `front.png` (com **boneco R6 padrão de 5 studs** ao lado para validar escala)
      - `side.png`, `three_quarter.png`, `closeup.png`
      - `wireframe.png` (topologia e densidade)
      - `face_orientation.png` (**azul = normal para fora**, qualquer vermelho = normal invertida!)
@@ -24,7 +24,7 @@ Esta skill define a **Etapa 5 obrigatória** da pipeline visual do projeto: **ne
      ```powershell
      python assets/scripts/preview_server.py --port 8765
      ```
-     Abra `http://127.0.0.1:8765/` para girar em 360°, dar zoom/pan, alternar `Material (PBR)` / `Solid` / `Wireframe` / `Normals (Azul/Vermelho)` (teclas `1`–`4`), visualizar o manequim **R15 (5 studs)** e os **Attachments** (`Handle`, `DmgPoint_*`), e usar o **Chat Refinador de Prompts** (tecla `C`) para transformar pedidos de ajuste em prompts técnicos e salvar em [`assets/previews/pending_prompt.md`](../../../assets/previews/pending_prompt.md).
+     Abra `http://127.0.0.1:8765/` para girar em 360°, dar zoom/pan, alternar `Material (PBR)` / `Solid` / `Wireframe` / `Normals (Azul/Vermelho)` (teclas `1`–`4`), visualizar o manequim **R6 (5 studs)** e os **Attachments** (`Handle`, `DmgPoint_*`), e usar o **Chat Refinador de Prompts** (tecla `C`) para transformar pedidos de ajuste em prompts técnicos e salvar em [`assets/previews/pending_prompt.md`](../../../assets/previews/pending_prompt.md).
    - **Para VFX 3D / Flipbooks (`--mode vfx`) e Animações (`--mode anim`):**
      ```powershell
      blender --background assets/blend/vfx/ban_slash.blend --python assets/scripts/blender_preview.py -- --mode vfx --name ban_slash --frames 8
@@ -41,7 +41,7 @@ Esta skill define a **Etapa 5 obrigatória** da pipeline visual do projeto: **ne
 
 ## 2. Checklist de Inspeção Antes de Apresentar ao Usuário
 
-- [ ] **Escala real:** Proporção coerente ao lado do boneco R15 padrão (espadas ~3.5–5 studs; Ban Hammer ~4.5–5.5 studs; baús ~4.5–5.5 studs de largura).
+- [ ] **Escala real:** Proporção coerente ao lado do boneco R6 padrão (espadas ~3.5–5 studs; Ban Hammer ~4.5–5.5 studs; baús ~4.5–5.5 studs de largura).
 - [ ] **Orçamento de triângulos:** Dentro do alvo (`<= 1.5k` VFX, `<= 4k` armas, `<= 6k` baús/props) e sempre abaixo de `10.000 tris`.
 - [ ] **Face Orientation:** Zero faces vermelhas (normais invertidas).
 - [ ] **UV & PBR:** Sem esticamento evidente no `closeup.png`; mapas `_Color`, `_Normal` (+Y OpenGL), `_Roughness` e `_Metalness` conectados.
@@ -57,6 +57,6 @@ Crie [NOME DO ASSET / VFX / ANIMAÇÃO] para o Catalog RNG seguindo a pipeline m
 REGRAS OBRIGATÓRIAS DE STAGING (NÃO PULE):
 1. Modele / anime primeiro no Blender salvando o arquivo fonte em assets/blend/<categoria>/<nome>.blend.
 2. NÃO exporte para .fbx nem importe no Roblox Studio ainda.
-3. Execute assets/scripts/blender_preview.py para gerar a pré-visualização completa em assets/previews/ (com boneco R15 de referência, renders multi-ângulo/close-up, wireframe, Face Orientation, qa_report.json — ou frames em fundo escuro para VFX/animação).
+3. Execute assets/scripts/blender_preview.py para gerar a pré-visualização completa em assets/previews/ (com boneco R6 de referência, renders multi-ângulo/close-up, wireframe, Face Orientation, qa_report.json — ou frames em fundo escuro para VFX/animação).
 4. Me mostre as imagens/prancha do preview e o resumo técnico (triângulos, escala, PBR/curvas) e AGUARDE minha aprovação antes de gerar o .fbx final e integrar ao jogo.
 ```

@@ -3,7 +3,7 @@
 -- Previews para os cards e Provador de Skins:
 -- 1. Miniaturas oficiais do Catálogo do Roblox (rbxthumb)
 -- 2. Mini-modelos 3D em ViewportFrame para Caixas e Poções
--- 3. Mannequin R15 de corpo inteiro com auto-enquadramento por BoundingBox + rotação 360° arrastando o mouse.
+-- 3. Mannequin R6 de corpo inteiro com auto-enquadramento por BoundingBox + rotação 360° arrastando o mouse.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -123,7 +123,7 @@ local function computeFitDistance(size: Vector3, fovDeg: number, vpSize: Vector2
 	return math.max(fitHeight, fitWidth) * 1.28 + (size.Z * 0.35)
 end
 
--- Preview 3D de corpo inteiro R15 com auto-enquadramento + arrastar para girar 360°
+-- Preview 3D de corpo inteiro R6 com auto-enquadramento + arrastar para girar 360°
 function ViewportPreview.CreateAvatarPreview(parent: Instance, skin: SkinPreviewData): ViewportFrame
 	local vp = Instance.new("ViewportFrame")
 	vp.Name = "AvatarPreview3D"

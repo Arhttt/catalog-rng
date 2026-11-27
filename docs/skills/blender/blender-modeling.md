@@ -1,6 +1,6 @@
 # Blender 3D Modeling & PBR Pipeline — Catalog RNG
 
-Leia esta skill antes de modelar, otimizar, texturizar ou exportar qualquer **Hero Asset** (Gears/Armas, Baús Gacha, Portais, Props modulares, Roupas R15 / Layered Clothing) do **Blender 4.x+** para o **Roblox Studio**.
+Leia esta skill antes de modelar, otimizar, texturizar ou exportar qualquer **Hero Asset** (Gears/Armas, Baús Gacha, Portais, Props modulares, Acessórios R6) do **Blender 4.x+** para o **Roblox Studio**.
 
 > **Regra Inegociável:** Todo modelo finalizado no Blender DEVE passar pelo **Staging/Preview Gate** em [`assets/previews/models/`](../../../assets/previews/models/) ([`blender-preview.md`](./blender-preview.md)) antes da exportação `.fbx` final.
 
@@ -17,7 +17,7 @@ Leia esta skill antes de modelar, otimizar, texturizar ou exportar qualquer **He
 
 | Parâmetro | Valor Obrigatório | Motivo |
 | --- | --- | --- |
-| **Unidade de modelagem no Blender** | `1 unidade = 1 stud` (ou metros com conversão no script) | Garante leitura imediata ao lado do manequim R15 (`5.0` unidades) |
+| **Unidade de modelagem no Blender** | `1 unidade = 1 stud` (ou metros com conversão no script) | Garante leitura imediata ao lado do manequim R6 (`5.0` unidades) |
 | **`global_scale` no FBX** | `0.01` (`FBX_SCALE_ALL`) | Evita meshes gigantes `100x` na importação do Studio |
 | **Eixos** | `Forward = -Z`, `Up = Y` | Alinha frente do personagem/arma com `CFrame.LookVector` |
 | **Transforms** | `Ctrl + A` → `Rotation & Scale` aplicados (`Scale = 1,1,1`) | Impede distorção em `Motor6D`, cages e colliders |
@@ -61,7 +61,7 @@ Bake de Cycles (High-Poly → Low-Poly ou procedural → imagem) com **Bake Wran
 
 ---
 
-## 5. Contrato de Armas, Baús Rigados e R15 / Layered Clothing
+## 5. Contrato de Armas, Baús Rigados e Rig R6
 
 - **Armas / Gears (`WeaponEquipper.luau` + `RaycastHitbox`):**
   - Toda Gear modelada no Blender deve ter um `Part`/`MeshPart` raiz **`Handle`** alinhado com a mão (`RightGripAttachment`) e `Attachment`s filhos nomeados:
@@ -70,8 +70,8 @@ Bake de Cycles (High-Poly → Low-Poly ou procedural → imagem) com **Bake Wran
     - `DmgPoint_1`, `DmgPoint_2`, ... `DmgPoint_N` distribuídos ao longo da cabeça/lâmina para detecção precisa via `ReplicatedStorage.Packages.RaycastHitbox`.
 - **Baús Gacha (`assets/blend/crates/`):**
   - Exportar com `Armature` simples (`Root`, `LidBone`, `LatchBone`) ou `PrimaryPart` + tampa separada pivotada na dobradiça para permitir `AnimationTrack` na cutscene de roll.
-- **R15 & Layered Clothing:**
-  - Use os templates oficiais de Cage Mesh do Roblox (`InnerCage`, `OuterCage`) + **Voxel Heat Diffuse Skinning** para eliminar clipping em casacos, capas e armaduras.
+- **Compatibilidade R6 (Obrigatório):**
+  - O projeto usa **rig 100% R6**. Nunca produza roupas/acessórios baseados em Layered Clothing (`WrapLayer`, `InnerCage`/`OuterCage` R15-only); valide proporção e folga contra o manequim **R6** em `blender_preview.py`.
 
 ---
 

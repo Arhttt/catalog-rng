@@ -41,7 +41,7 @@
 
 > **Priorização:** Primeiro o que traz maior salto de qualidade visual percebida (VFX 4-camadas + flipbooks) seguido de hardening crítico de servidor real (R6 / LoadAsset / Luck) e paridade mobile.
 
-### Etapa R1 *(Recomendada como 1ª Melhoria)* — Piloto 4-Camadas `4×4` + QA `edge_hits` + LOD Mobile em `SwordsVFX`
+### Etapa R1 ✅ Concluída — Piloto 4-Camadas `4×4` + QA `edge_hits` + LOD Mobile em `SwordsVFX`
 - **Objetivo:** Implantar a fundação completa do workflow do vídeo (4 camadas brancas `4×4` + `edge_hits_qa.py` + Preview Gate + runtime com LOD mobile) em um piloto controlado de espadas.
 - **Dentro do escopo (arquivos tocados):**
   - Novos assets gerados + validados em `assets/flipbooks/` e `assets/previews/vfx/anime_slash_4layer/`.
@@ -53,7 +53,7 @@
 - **Dificuldade / Risco:** Média / Baixo risco (aditivo e isolado em função nova).
 - **Critérios de validação:** `edge_hits_qa.py` `exit 0` (`edge hits: none`), Preview Gate aprovado pelo usuário, `rojo build` `exit 0`, `stylua --check`, `0` erros no Console Output e `0` órfãos em `CatalogRNG_ActiveVFX`.
 
-### Etapa R2 — Expansão de Flipbooks `4×4` (Impacto, Fumaça/Fogo Seguro, Auras & Cutscenes `Mythic+`)
+### Etapa R2 ✅ Concluída — Expansão de Flipbooks `4×4` (Impacto, Fumaça/Fogo Seguro, Auras & Cutscenes `Mythic+`)
 - **Objetivo:** Substituir anéis/faíscas estáticos e unificar `VFXHelper.PlayHitSpark` no pool para eliminar alocação por hit, aplicando a Regra do Vermelho (`Glow`/`Flame`/`Smoke` apenas) nas armas de fogo/carmesim e na revelação `Mythic+`.
 - **Dentro do escopo:** `assets/flipbooks/` (Impact Ring anti-N64, Fire/Smoke seguro), `VFXTextures.luau`, `VFXHelper.luau` (migrar `PlayHitSpark` para `EmitPooled` e alinhar uso de `CameraShaker`), `GearVFX/{HeavyAndShieldVFX, RangedAndStaffsVFX, DaggersAndCoilsVFX, PotionsVFX}.luau`, `UI/RollAnimator.luau`.
 - **Fora do escopo:** Mapa (`Services/World/*`, `WorldSetup`, `WorldAnimator`), regras de dano/hitboxes, sons Gacha (`RollTick`, `RollSuccess`, `LegendaryChime`).
@@ -61,7 +61,7 @@
 - **Dificuldade / Risco:** Média / Risco médio (requer regressão visual em todas as 29 Gears).
 - **Critérios de validação:** Preview Gate para cada novo sheet + script de teste automático rodando M1/`[E]`/`[R]` nas 29 Gears com `screen_capture` e `0` leaks em `CatalogRNG_ActiveVFX`.
 
-### Etapa R3 — Hardening de Produção em Servidor Real (Catálogo R6 & Cache de `GearVisualService`)
+### Etapa R3 ✅ Concluída — Hardening de Produção em Servidor Real (Catálogo R6 & Cache de `GearVisualService`)
 - **Objetivo:** Eliminar os dois maiores riscos silenciosos de servidor real: cache permanente de modelo fallback em `GearVisualService.luau` e validação/log dos 136 itens de `CatalogItems.luau` em R6 (incluindo os 18 UGC `AssetId > 10B`).
 - **Dentro do escopo:** `GearVisualService.luau` (não gravar fallback temporário em `templateCache` quando `InsertService:LoadAsset` falhar), `CustomizerService.luau` (logging e tratamento seguro quando `ApplyDescription` falhar) e script de auditoria no Studio para validar todos os 136 AssetIds em rig **R6**.
 - **Fora do escopo:** Mapa, preços/pesos de economia, `ProfileService.luau`, UI.
@@ -69,14 +69,14 @@
 - **Dificuldade / Risco:** Baixa-Média / Risco baixo.
 - **Critérios de validação:** Simulação de falha de `LoadAsset` garantindo recuperação na tentativa seguinte + relatório `136/136` itens validados em R6 (ou substituição dos inválidos após aprovação).
 
-### Etapa R4 — Correção de Matemática de Luck (`Special` + Teto) & Concorrência de Roll / Skill Tree
+### Etapa R4 ✅ Concluída — Correção de Matemática de Luck (`Special` + Teto) & Concorrência de Roll / Skill Tree
 - **Objetivo:** Corrigir o bug onde Poções/Luck são neutralizados na Caixa `Special` (`MinimumRarity = "Rare"`), estabelecer teto seguro de Luck, adicionar lock `inFlight[player]` no `RollService` e definir política dos `GamePassId` da `SkillTreeConfig`.
 - **Dentro do escopo:** `EconomyConfig.luau`, `ProfileDataService.luau`, `RollService.luau`, `SkillTreeConfig.luau`.
 - **Fora do escopo:** Mapa, sistema de combate, VFX, áudio.
 - **Dificuldade / Risco:** Média / Risco médio (mexe com probabilidades centrais do jogo — requer simulação estatística).
 - **Critérios de validação:** Simulação Monte Carlo confirmando aumento progressivo da chance de `Mythic+` na Caixa `Special` conforme Luck sobe + teste de concorrência em spam de MultiRoll/AutoRoll.
 
-### Etapa R5 — Paridade Mobile/Touch em Combate e Navegação de UI
+### Etapa R5 ✅ Concluída — Paridade Mobile/Touch em Combate e Navegação de UI
 - **Objetivo:** Tornar o jogo 100% jogável em celulares/tablets (`TouchEnabled`) mantendo a experiência desktop intacta.
 - **Dentro do escopo:** `BattleHUD.luau` (botões touch para `M1`, `M2`, `Block [F]`, `Dash [Q]`, trava de câmera), `LocomotionController.luau`, `SidebarShell.luau` / `RollAnimator.luau`.
 - **Fora do escopo:** Mapa, rebalanceamento de dano/stamina, alteração visual da versão desktop além do necessário para detecção `TouchEnabled`.
@@ -84,7 +84,7 @@
 - **Dificuldade / Risco:** Média / Risco médio (usabilidade de UI em telas pequenas).
 - **Critérios de validação:** Teste no Device Emulator do Roblox Studio (Phone / Tablet) validando área útil, zero sobreposição com thumbstick e execução de combo + skill + bloqueio/dash sem teclado.
 
-### Etapa R6 — Padronização Documental & Higiene R6 / Modularização
+### Etapa R6 ✅ Concluída — Padronização Documental & Higiene R6 / Modularização
 - **Objetivo:** Alinhar `MASTER_DESIGN_DOCUMENT.md`, `ROBLOX_AI_RULES.md`, `assets/README.md`, `blender_preview.py` e comentários de `WeaponsData`/`CatalogItems` com a realidade **R6** e contagens reais (`136` cosméticos, `29` gears), além de fatiar `LocomotionController.luau` se necessário.
 - **Dentro do escopo:** Docs citados + `assets/scripts/blender_preview.py` (escala R6).
 - **Fora do escopo:** Mapa (`Services/World/*`, `WorldSetup`, `WorldAnimator`), regras de economia/combate.
@@ -98,18 +98,16 @@
 
 ---
 
-## 4. Proposta de Atualização para o `AI_INDEX.md` (Não Aplicada Ainda)
+## 4. Atualização Aplicada ao `AI_INDEX.md` (Concluída na Etapa R6)
 
-Quando você autorizar atualizar o índice do projeto, sugiro adicionar as linhas abaixo nas seções correspondentes do `AI_INDEX.md`:
+O arquivo [`AI_INDEX.md`](../../AI_INDEX.md) foi atualizado na **Etapa R6** com a documentação em `docs/workflow/`:
 
 ```markdown
 ### Documentação de Workflow & Auditoria (`docs/workflow/`)
-- `docs/workflow/VIDEO_WORKFLOW_ANALYSIS.md` — Engenharia reversa do workflow procedural (PhotoCraft MCP + 4 camadas brancas + flipbook 4x4 + QA) aplicado ao Catalog RNG
+- `docs/workflow/VIDEO_WORKFLOW_ANALYSIS.md` — Engenharia reversa do workflow procedural (PhotoCraft MCP + 4 camadas brancas + flipbook 4×4 + QA) aplicado ao Catalog RNG
 - `docs/workflow/PROJECT_AUDIT.md` — Auditoria técnica e de riscos do projeto (Config, Bootstrap, VFX, R6, Servidor Real, Mobile; mapa apenas registrado como intocável)
-- `docs/workflow/CATALOG_RNG_ROADMAP.md` — Roadmap priorizado em etapas independentes (sem alterações no mapa)
-- `docs/workflow/references/photocraft-mcp-and-layer-spec.md` — Especificação de camadas brancas, flipbook 4x4 e regra edge_hits/vermelho
+- `docs/workflow/CATALOG_RNG_ROADMAP.md` — Roadmap R1–R6 concluído em etapas independentes (sem alterações no mapa)
+- `docs/workflow/CATALOG_R6_AUDIT_REPORT.md` — Relatório completo da auditoria dos 136 itens de `CatalogItems.luau` em rig R6 (incluindo os 18 UGC `> 10B`)
+- `docs/workflow/references/photocraft-mcp-and-layer-spec.md` — Especificação de camadas brancas, flipbook 4×4 e regra `edge_hits >= 4px` / vermelho
 - `docs/workflow/prompts/video-prompts-and-adaptations.md` — Prompts literais do estudo e templates adaptados para o Catalog RNG
-
-### Nova Skill de Revisão & QA
-- `.agents/skills/catalog-rng-quality-review/SKILL.md` — Portões de Direção de Arte, edge_hits >= 4px, R6, LOD Mobile, Regra do Vermelho e Proveniência IA
 ```

@@ -54,7 +54,7 @@ Este documento estabelece as regras e padrões de arquitetura para qualquer Inte
    - Use **`ReplicatedStorage.Packages.CameraShaker`** (ruído de Perlin) para tremores e **`ReplicatedStorage.Packages.Spring`** para *weapon sway*, FOV punch e UX responsiva.
 
 3. **VFX Moderno em Camadas (`docs/skills/blender/blender-vfx.md`):**
-   - Combine **Meshes 3D de VFX do Blender** (`<= 1.500 tris`, `DoubleSided = true`) + **Flipbooks** (`1024×1024`, `Grid4x4`/`Grid8x8` no `ParticleEmitter`) + **Beams/Trails** anti-torção (`VFXTextures.luau` + contraste escuro) + luz dinâmica (`PointLight`) + `BloomEffect` calibrado.
+   - Combine **Meshes 3D de VFX do Blender** (`<= 1.500 tris`, `DoubleSided = true`) + **Flipbooks `4×4` em 4 camadas brancas desacopladas** (`Glow`, `Rim`, `Body`, `Hot Core` em `1024×1024`, QA `edge_hits >= 4px`, com LOD mobile em `VFXPrimitives.luau`) + **Beams/Trails** anti-torção (`VFXTextures.luau`) + luz dinâmica (`PointLight`) + `BloomEffect` calibrado. Respeite a **Regra do Vermelho** (sem nuvens/gotas opacas de sangue em golpes vermelhos).
 
 4. **Áudio & SFX Moderno (`docs/skills/audio/audio-sfx.md`):**
    - Produza SFX externamente (**REAPER + Vital + Audacity** em `.ogg`, `48kHz`/`96kHz`, Mono para 3D / Stereo para 2D/UI), com variação de pitch, *layering* (whoosh + impacto + sub-bass), `SoundGroup`s e *ducking* em `SoundManager.luau`. Evite reutilizar áudios padrão de 2007–2011.
@@ -64,13 +64,13 @@ Este documento estabelece as regras e padrões de arquitetura para qualquer Inte
 ## 3. Segurança e Arquitetura Cliente-Servidor (Anti-Exploit)
 
 * **RNG Rolls:** O cliente solicita o giro (`RollRemote:InvokeServer()`). O Servidor calcula probabilidades, aplica poções/multiplicadores de sorte e grava via `ProfileService`. O cliente só recebe o resultado para animar a tela.
-* **Combate:** O cliente só avisa intenção de ação (M1, Parry, Dash). O Servidor verifica estamina, parry frames, ativa a hitbox (`RaycastHitboxV4`) e calcula o dano.
+* **Combate:** O cliente só avisa intenção de ação (M1, M2, Parry, Dash, Skill1/2). O Servidor (`CombatService.luau`) verifica estamina, cooldowns, parry frames, executa a detecção espacial server-side (`GetPartBoundsInBox`) e calcula o dano.
 
 ---
 
 ## 4. Pacotes Instalados no Projeto
 
-* **`ReplicatedStorage.Packages.RaycastHitbox`**: Detecção de acertos físicos com múltiplos raios (`DmgPoints`) na lâmina da arma.
+* **`ReplicatedStorage.Packages.RaycastHitbox`**: Utilitário opcional de hitbox por raios (`DmgPoints`) — o combate ativo em `CombatService.luau` usa `GetPartBoundsInBox` server-side.
 * **`ReplicatedStorage.Packages.CameraShaker`**: Tremores de câmera para impacto visceral e cutscenes.
 * **`ReplicatedStorage.Packages.Spring`**: Simulação física de molas para UI e câmera elástica.
 * **`ReplicatedStorage.Packages.Trove`**: Limpeza de ciclo de vida e memória.

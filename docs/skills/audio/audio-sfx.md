@@ -31,7 +31,7 @@ Salve os projetos brutos em [`assets/sfx/raw/`](../../../assets/sfx/raw/) e os a
 | **Formato** | **Ogg Vorbis (`.ogg`)** | Zero *silence padding* no início (diferente de `.mp3`), garantindo resposta imediata no frame do impacto |
 | **Sample Rate** | **`48.000 Hz`** (`96.000 Hz` se o som for tocado em `PlaybackSpeed < 0.7` no Luau) | Evita perda de agudos e artefatos metálicos ao baixar pitch em golpes pesados |
 | **Canais** | **Mono** para SFX 3D (`PlaySound3D`); **Stereo** apenas para UI, Música e Cutscenes | O motor de espacialização 3D do Roblox exige Mono para panear corretamente |
-| **Normalização** | Pico máximo **`-1.0 dBTP`**, sem clipping, *fade-out* limpo de `10–30ms` no fim | Evita estalos/cliques e mantém volume consistente entre todas as 28 Gears |
+| **Normalização** | Pico máximo **`-1.0 dBTP`**, sem clipping, *fade-out* limpo de `10–30ms` no fim | Evita estalos/cliques e mantém volume consistente entre todas as 29 Gears |
 
 ---
 

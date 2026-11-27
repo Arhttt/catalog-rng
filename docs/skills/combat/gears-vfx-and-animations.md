@@ -6,7 +6,7 @@
 > - [`.agents/skills/catalog-rng-anime-vfx-skills/SKILL.md`](../../../.agents/skills/catalog-rng-anime-vfx-skills/SKILL.md)
 >
 > **Nota de Pipeline (Legacy/Procedural Layer → Blender-First):**
-> Este documento descreve o **sistema atual procedural + `Beam`/Partícula em Luau** (`CombatAnimPoses.luau`, `CombatWeaponVFX.luau`, `VFXTextures.luau`) mantido como *fallback* ativo para as 28 Gears clássicas.
+> Este documento descreve o **sistema atual procedural + `Beam`/Partícula em Luau** (`CombatAnimPoses.luau`, `CombatWeaponVFX.luau`, `VFXTextures.luau`) mantido como *fallback* ativo para as 29 Gears clássicas.
 > Para **novos Hero Assets, animações autorais, meshes 3D de VFX, Flipbooks e SFX modernos**, siga obrigatoriamente:
 > - [`blender-modeling.md`](../blender/blender-modeling.md) — modelagem PBR `SurfaceAppearance`, escala `0.01`, `Handle` + `DmgPoint`
 > - [`blender-animation.md`](../blender/blender-animation.md) — animações Graph Editor, `AnimationTrack`, Keyframe Markers e Hitstop
@@ -14,7 +14,7 @@
 > - [`blender-preview.md`](../blender/blender-preview.md) — **Staging/Preview obrigatório** antes da exportação `.fbx`
 > - [`audio-sfx.md`](../audio/audio-sfx.md) — SFX `.ogg` em camadas (`SoundGroup` + ducking)
 
-Read this when maintaining or upgrading the existing 28-Gear Luau VFX/procedural layer, or bridging fallback Gears to the new Blender-first pipeline.
+Read this when maintaining or upgrading the existing 29-Gear Luau VFX/procedural layer, or bridging fallback Gears to the new Blender-first pipeline.
 
 ## Core Principles
 

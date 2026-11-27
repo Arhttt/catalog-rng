@@ -293,8 +293,8 @@ Cliente                         Servidor
 Quando uma Gear do catálogo é obtida no RNG:
 1. O servidor lê o `AssetModelId` da tabela `WeaponsData.luau`.
 2. Clona o modelo, **remove todos os scripts originais** da gear.
-3. Solda o modelo na mão do personagem via `WeldConstraint` em `RightHand`.
-4. Anexa os `Attachment` de `DmgPoint` ao longo da lâmina para o `RaycastHitbox`.
+3. Acopla o modelo no braço direito do rig **R6** via `Motor6D` (`GearGripMotor` em `Right Arm`, calibrado em `GearGripProfiles.luau` + `GearVisualService.luau`).
+4. O combate atual usa detecção espacial server-side (`GetPartBoundsInBox` em `CombatService.luau`), mantendo `BladeBasePoint` / `BladeTipPoint` / `DmgPoint` para VFX e utilidades.
 5. O arquétipo (Sword, Greatsword, etc.) define **toda** a lógica de combate.
 
 ---

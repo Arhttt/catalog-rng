@@ -149,7 +149,7 @@ def refine_prompt_locally(message: str, history: list, context: dict) -> dict:
     if _contains_any(norm, ("escala", "tamanho", "maior", "menor", "grande", "pequeno", "stud", "altura", "largura", "comprimento", "cabo", "proporcao", "grosso", "fino")):
         detected.append("Escala & Proporção")
         tech_notes.append(
-            f"Validar proporção real ao lado do boneco R15 padrão (5.0 studs; bounds atuais: {bounds_txt}) e aplicar Ctrl+A -> Rotation & Scale (Scale = 1,1,1)."
+            f"Validar proporção real ao lado do boneco R6 padrão (5.0 studs; bounds atuais: {bounds_txt}) e aplicar Ctrl+A -> Rotation & Scale (Scale = 1,1,1)."
         )
 
     if _contains_any(norm, ("forma", "silhueta", "bevel", "chanfro", "detalhe", "rebaixo", "topo", "lamina", "ponta", "espinho", "corte", "topologia", "tri", "poli", "aresta", "face", "normal")):
@@ -290,7 +290,7 @@ def refine_prompt_locally(message: str, history: list, context: dict) -> dict:
             suggestions.append("Aprovar animação atual e colocar no Roblox Studio")
     else:
         if "Escala & Proporção" not in detected:
-            suggestions.append("Deixar a cabeça 20% maior em relação ao R15")
+            suggestions.append("Deixar a cabeça 20% maior em relação ao R6")
         if "Materiais & PBR" not in detected:
             suggestions.append("Mudar paleta para aço escuro com detalhes dourados e couro gasto")
         if "Emissivo & Anime Glow" not in detected:
