@@ -1,6 +1,6 @@
 --!strict
 -- CatalogItems.luau
--- 61 cosméticos reais e verificados do Catálogo oficial do Roblox (Creator = Roblox / AssetTypeId validado).
+-- 136 cosméticos reais e verificados do Catálogo oficial do Roblox (100% compatíveis com rig R6; auditados em docs/workflow/CATALOG_R6_AUDIT_REPORT.md).
 
 export type CosmeticCategory = "Hair" | "Hat" | "Face" | "Shirt" | "Pants" | "Accessory"
 
@@ -1166,8 +1166,14 @@ local rawItems: { CosmeticItem } = {
 	},
 }
 
+local assetIdLookup: { [number]: CosmeticItem } = {}
 for _, item in ipairs(rawItems) do
 	CatalogItems.Items[item.Id] = item
+	assetIdLookup[item.AssetId] = item
+end
+
+function CatalogItems.GetByAssetId(assetId: number): CosmeticItem?
+	return assetIdLookup[assetId]
 end
 
 function CatalogItems.GetCategoryLabel(category: CosmeticCategory): string

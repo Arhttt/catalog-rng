@@ -258,36 +258,46 @@ function ProfileDataService.HasGear(player: Player, gearId: string): boolean
 	return inv ~= nil and inv.Gears[gearId] ~= nil
 end
 
+local function isFiniteNumber(n: unknown): boolean
+	return type(n) == "number" and n == n and math.abs(n) ~= math.huge
+end
+
 function ProfileDataService.AddCoins(player: Player, amount: number)
+	if not isFiniteNumber(amount) or amount <= 0 then return end
 	local inv = ProfileDataService.GetInventory(player)
-	if inv and amount > 0 then
+	if inv then
 		inv.Coins += math.floor(amount)
 	end
 end
 
 function ProfileDataService.DeductCoins(player: Player, amount: number): boolean
+	if not isFiniteNumber(amount) or amount < 0 then return false end
 	local inv = ProfileDataService.GetInventory(player)
-	if not inv or amount < 0 or inv.Coins < amount then return false end
-	inv.Coins -= math.floor(amount)
+	local amt = math.floor(amount)
+	if not inv or inv.Coins < amt then return false end
+	inv.Coins -= amt
 	return true
 end
 
 function ProfileDataService.AddDiamonds(player: Player, amount: number)
+	if not isFiniteNumber(amount) or amount <= 0 then return end
 	local inv = ProfileDataService.GetInventory(player)
-	if inv and amount > 0 then inv.Diamonds = (inv.Diamonds or 0) + math.floor(amount) end
+	if inv then inv.Diamonds = (inv.Diamonds or 0) + math.floor(amount) end
 end
 
 function ProfileDataService.DeductDiamonds(player: Player, amount: number): boolean
+	if not isFiniteNumber(amount) or amount < 0 then return false end
 	local inv = ProfileDataService.GetInventory(player)
 	local amt = math.floor(amount)
-	if not inv or amt < 0 or (inv.Diamonds or 0) < amt then return false end
+	if not inv or (inv.Diamonds or 0) < amt then return false end
 	inv.Diamonds -= amt
 	return true
 end
 
 function ProfileDataService.AddFragment(player: Player, itemId: string, amount: number): number
+	if not isFiniteNumber(amount) or amount <= 0 then return 0 end
 	local inv = ProfileDataService.GetInventory(player)
-	if not inv or amount <= 0 then return 0 end
+	if not inv then return 0 end
 	if type(inv.Fragments) ~= "table" then inv.Fragments = {} end
 	local nextCount = (inv.Fragments[itemId] or 0) + math.floor(amount)
 	inv.Fragments[itemId] = nextCount
@@ -321,10 +331,14 @@ end
 function ProfileDataService.GetEffectiveLuck(player: Player): number
 	local inv = ProfileDataService.GetInventory(player)
 	if not inv then return 1 end
-	local mult = math.max(1, inv.LuckMultiplier) + SkillTreeConfig.GetLuckBonus(inv.SkillTree)
+	local baseLuck = if isFiniteNumber(inv.LuckMultiplier) then math.max(1, inv.LuckMultiplier) else 1
+	local mult = baseLuck + SkillTreeConfig.GetLuckBonus(inv.SkillTree)
 	if inv.ActivePotion then
 		if os.time() < inv.ActivePotion.ExpiresAt then
-			mult *= inv.ActivePotion.Multiplier
+			local potMult = if isFiniteNumber(inv.ActivePotion.Multiplier)
+				then math.max(1, inv.ActivePotion.Multiplier)
+				else 1
+			mult *= potMult
 		else
 			inv.ActivePotion = nil
 		end

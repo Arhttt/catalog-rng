@@ -20,9 +20,13 @@ type CachedTemplate = {
 	BaseLocal: Vector3,
 	MuzzleLocal: Vector3,
 	OffhandModel: Model?,
+	IsFallback: boolean,
 }
 
 local templateCache: { [string]: CachedTemplate } = {}
+local inFlightLoads: { [string]: boolean } = {}
+local lastLoadFailAt: { [string]: number } = {}
+local LOAD_RETRY_COOLDOWN = 8
 local attachTokens: { [Model]: number } = setmetatable({}, { __mode = "k" }) :: any
 
 -- Alinhamento padrão do RightGrip em R6: palma apontando -Z frente / +Y cima
@@ -154,6 +158,8 @@ local function computeHandleAttachments(
 		end
 	end
 
+	if minX == math.huge then return Vector3.new(0, 0, -2.5), Vector3.new(0, 0, -0.5), Vector3.new(0, 0, -2.5) end
+
 	local midX = (minX + maxX) * 0.5
 	local midY = (minY + maxY) * 0.5
 	local midZ = (minZ + maxZ) * 0.5
@@ -198,76 +204,100 @@ local function buildTemplate(weapon: WeaponsData.WeaponEntry): CachedTemplate
 	local cached = templateCache[weapon.Id]
 	if cached then return cached end
 
+	if inFlightLoads[weapon.Id] then
+		local deadline = os.clock() + 4
+		while inFlightLoads[weapon.Id] and os.clock() < deadline do
+			task.wait(0.05)
+		end
+		cached = templateCache[weapon.Id]
+		if cached then return cached end
+	end
+
 	local profile = GearGripProfiles.Get(weapon.Id)
 	local rawModel: Model? = nil
 	local gripC1 = CFrame.identity
 
-	local ok, container = pcall(function()
-		return InsertService:LoadAsset(weapon.AssetModelId)
-	end)
-	if ok and container then
-		local tool = container:FindFirstChildOfClass("Tool")
-		if tool then
-			gripC1 = tool.Grip
-			local handle = tool:FindFirstChild("Handle")
-			if handle and handle:IsA("BasePart") then
-				-- Remove scripts, remotes, sounds, FakeHandles e constraints legadas antes de copiar
-				for _, desc in ipairs(tool:GetDescendants()) do
-					if
-						desc:IsA("BaseScript")
-						or desc:IsA("ModuleScript")
-						or desc:IsA("RemoteEvent")
-						or desc:IsA("RemoteFunction")
-						or desc:IsA("ClickDetector")
-						or desc:IsA("ProximityPrompt")
-						or desc:IsA("Sound")
-						or desc:IsA("JointInstance")
-						or desc:IsA("Constraint")
-						or desc:IsA("BodyMover")
-						or desc:IsA("GuiBase2d")
-						or desc:IsA("ForceField")
-						or (desc:IsA("BasePart") and isIgnoredPart(desc.Name, profile.IgnoreParts))
-					then
-						desc:Destroy()
+	local lastFail = lastLoadFailAt[weapon.Id]
+	local shouldAttemptLoad = not lastFail or (os.clock() - lastFail) >= LOAD_RETRY_COOLDOWN
+	if shouldAttemptLoad then
+		inFlightLoads[weapon.Id] = true
+		local ok, container = pcall(function()
+			return InsertService:LoadAsset(weapon.AssetModelId)
+		end)
+		if ok and container then
+			local tool = container:FindFirstChildOfClass("Tool")
+			if tool then
+				gripC1 = tool.Grip
+				local handle = tool:FindFirstChild("Handle")
+				if handle and handle:IsA("BasePart") then
+					-- Remove scripts, remotes, sounds, FakeHandles e constraints legadas antes de copiar
+					for _, desc in ipairs(tool:GetDescendants()) do
+						if
+							desc:IsA("BaseScript")
+							or desc:IsA("ModuleScript")
+							or desc:IsA("RemoteEvent")
+							or desc:IsA("RemoteFunction")
+							or desc:IsA("ClickDetector")
+							or desc:IsA("ProximityPrompt")
+							or desc:IsA("Sound")
+							or desc:IsA("JointInstance")
+							or desc:IsA("Constraint")
+							or desc:IsA("BodyMover")
+							or desc:IsA("GuiBase2d")
+							or desc:IsA("ForceField")
+							or (desc:IsA("BasePart") and isIgnoredPart(desc.Name, profile.IgnoreParts))
+						then
+							desc:Destroy()
+						end
 					end
-				end
 
-				local model = Instance.new("Model")
-				model.Name = "GearModel_" .. weapon.Id
-				local handleCF = handle.CFrame
+					local model = Instance.new("Model")
+					model.Name = "GearModel_" .. weapon.Id
+					local handleCF = handle.CFrame
 
-				local parts: { BasePart } = {}
-				for _, desc in ipairs(tool:GetDescendants()) do
-					if desc:IsA("BasePart") then table.insert(parts, desc) end
-				end
-
-				for _, p in ipairs(parts) do
-					sanitizePart(p)
-					p.Parent = model
-				end
-
-				model.PrimaryPart = handle
-				for _, p in ipairs(parts) do
-					if p ~= handle then
-						local weld = Instance.new("WeldConstraint")
-						weld.Part0 = handle
-						weld.Part1 = p
-						weld.Parent = handle
-						p.CFrame = handleCF * handleCF:ToObjectSpace(p.CFrame)
+					local parts: { BasePart } = {}
+					for _, desc in ipairs(tool:GetDescendants()) do
+						if desc:IsA("BasePart") then table.insert(parts, desc) end
 					end
+
+					for _, p in ipairs(parts) do
+						sanitizePart(p)
+						p.Parent = model
+					end
+
+					model.PrimaryPart = handle
+					for _, p in ipairs(parts) do
+						if p ~= handle then
+							local weld = Instance.new("WeldConstraint")
+							weld.Part0 = handle
+							weld.Part1 = p
+							weld.Parent = handle
+							p.CFrame = handleCF * handleCF:ToObjectSpace(p.CFrame)
+						end
+					end
+					rawModel = model
+				else
+					warn("[GearVisualService] Handle ausente em LoadAsset para", weapon.Id, weapon.AssetModelId)
 				end
-				rawModel = model
+			else
+				warn("[GearVisualService] Tool ausente em LoadAsset para", weapon.Id, weapon.AssetModelId)
 			end
+			container:Destroy()
+		else
+			warn("[GearVisualService] InsertService:LoadAsset falhou para", weapon.Id, weapon.AssetModelId, container)
 		end
-		container:Destroy()
+		inFlightLoads[weapon.Id] = nil
 	end
 
 	local usedFallback = false
 	if not rawModel then
 		usedFallback = true
+		if shouldAttemptLoad then lastLoadFailAt[weapon.Id] = os.clock() end
 		local fbModel, fbGrip = buildFallbackModel(weapon)
 		rawModel = fbModel
 		gripC1 = fbGrip
+	else
+		lastLoadFailAt[weapon.Id] = nil
 	end
 
 	local finalModel = rawModel :: Model
@@ -346,9 +376,39 @@ local function buildTemplate(weapon: WeaponsData.WeaponEntry): CachedTemplate
 		BaseLocal = baseLocal,
 		MuzzleLocal = muzzleLocal,
 		OffhandModel = offhandModel,
+		IsFallback = usedFallback,
 	}
 	if not usedFallback then templateCache[weapon.Id] = entry end
 	return entry
+end
+
+local function disposeFallbackTemplate(template: CachedTemplate)
+	if not template.IsFallback then return end
+	template.Model:Destroy()
+	if template.OffhandModel then template.OffhandModel:Destroy() end
+end
+
+function GearVisualService.ClearTemplateCache(gearId: string?)
+	if gearId then
+		local cached = templateCache[gearId]
+		if cached then
+			cached.Model:Destroy()
+			if cached.OffhandModel then cached.OffhandModel:Destroy() end
+			templateCache[gearId] = nil
+		end
+		lastLoadFailAt[gearId] = nil
+		return
+	end
+	for id, cached in pairs(templateCache) do
+		cached.Model:Destroy()
+		if cached.OffhandModel then cached.OffhandModel:Destroy() end
+		templateCache[id] = nil
+	end
+	table.clear(lastLoadFailAt)
+end
+
+function GearVisualService.IsTemplateCached(gearId: string): boolean
+	return templateCache[gearId] ~= nil
 end
 
 local function destroyAllGearVisuals(character: Model)
@@ -429,14 +489,20 @@ function GearVisualService.AttachGear(character: Model?, gearId: string?, visibl
 	local template = buildTemplate(weapon)
 
 	-- Garante que chamadas concorrentes (ex.: cliques rápidos durante InsertService:LoadAsset) nunca montem 2 armas
-	if not character.Parent or attachTokens[character] ~= myToken then return end
+	if not character.Parent or attachTokens[character] ~= myToken then
+		disposeFallbackTemplate(template)
+		return
+	end
 	destroyAllGearVisuals(character)
 
 	local rightArm = character:FindFirstChild("Right Arm") or character:FindFirstChild("RightHand")
-	if not rightArm or not rightArm:IsA("BasePart") then return end
+	if not rightArm or not rightArm:IsA("BasePart") then
+		disposeFallbackTemplate(template)
+		return
+	end
 
 	local profile = GearGripProfiles.Get(weapon.Id)
-	local rightC0 = if rightArm.Name == "Right Arm" then R6_RIGHT_GRIP_C0 else R6_RIGHT_GRIP_C0
+	local rightC0 = R6_RIGHT_GRIP_C0
 
 	mountModelOnArm(
 		character,
@@ -485,6 +551,7 @@ function GearVisualService.AttachGear(character: Model?, gearId: string?, visibl
 	character:SetAttribute("EquippedGearId", weapon.Id)
 	character:SetAttribute("EquippedGearArchetype", weapon.Archetype)
 	character:SetAttribute("EquippedGearAnimFamily", profile.AnimFamily)
+	disposeFallbackTemplate(template)
 end
 
 function GearVisualService.FindBoomboxSound(character: Model?): Sound?

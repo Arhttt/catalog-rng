@@ -212,6 +212,22 @@ for _, branch in ipairs(SkillTreeConfig.Branches) do
 	SkillTreeConfig.ById[branch.Id] = branch
 end
 
+local warnedInvalidPass: { [string]: boolean } = {}
+
+function SkillTreeConfig.RequiresGamePass(branchId: SkillBranchId): (boolean, number)
+	local branch = SkillTreeConfig.ById[branchId]
+	if not branch or branch.GamePassOnly ~= true then return false, 0 end
+	local passId = branch.GamePassId
+	if type(passId) ~= "number" or passId <= 0 or passId ~= passId then
+		if not warnedInvalidPass[branchId] then
+			warnedInvalidPass[branchId] = true
+			warn("[SkillTreeConfig] GamePassOnly=true com GamePassId invalido para branch:", branchId)
+		end
+		return false, 0
+	end
+	return true, math.floor(passId)
+end
+
 function SkillTreeConfig.GetLevel(skills: any?, branchId: SkillBranchId): number
 	local branch = SkillTreeConfig.ById[branchId]
 	if not branch or type(skills) ~= "table" then return 0 end

@@ -57,16 +57,20 @@ export type RollOutcomePayload = {
 local rng = Random.new()
 local lastRollClock: { [Player]: number } = {}
 local inFlightRoll: { [Player]: boolean } = {}
+local inFlightAction: { [Player]: boolean } = {}
 local diamondRng = Random.new()
+
+local MAX_POTION_STACK_SECONDS = 86400
 
 local RollService = {}
 
 local function determinePityRarity(pityCount: number): string?
+	if pityCount <= 0 then return nil end
 	if pityCount >= EconomyConfig.PityThresholds.Godly then
 		return "Godly"
-	elseif pityCount >= EconomyConfig.PityThresholds.Mythic then
+	elseif pityCount % EconomyConfig.PityThresholds.Mythic == 0 then
 		return "Mythic"
-	elseif pityCount >= EconomyConfig.PityThresholds.Legendary then
+	elseif pityCount % EconomyConfig.PityThresholds.Legendary == 0 then
 		return "Legendary"
 	end
 	return nil
@@ -152,7 +156,9 @@ local function executeRollInternal(player: Player, machineIdRaw: unknown): RollO
 
 		inv.TotalRolls[machine.Id] = (inv.TotalRolls[machine.Id] or 0) + 1
 		local rank = EconomyConfig.RarityOrder[winner.Rarity] or 1
-		if rank >= EconomyConfig.RarityOrder.Legendary then inv.PityCounters[machine.Id] = 0 end
+		if rank >= EconomyConfig.RarityOrder.Godly or nextPity >= EconomyConfig.PityThresholds.Godly then
+			inv.PityCounters[machine.Id] = 0
+		end
 
 		local isNew = false
 		local isFragment = false
@@ -307,12 +313,13 @@ local function handleUsePotion(player: Player, potionIdRaw: unknown): { Success:
 
 	local now = os.time()
 	if inv.ActivePotion and inv.ActivePotion.Id == potion.Id and inv.ActivePotion.ExpiresAt > now then
-		inv.ActivePotion.ExpiresAt += potion.DurationSeconds
+		inv.ActivePotion.ExpiresAt =
+			math.min(now + MAX_POTION_STACK_SECONDS, inv.ActivePotion.ExpiresAt + potion.DurationSeconds)
 	else
 		inv.ActivePotion = {
 			Id = potion.Id,
 			Multiplier = potion.Multiplier,
-			ExpiresAt = now + potion.DurationSeconds,
+			ExpiresAt = math.min(now + MAX_POTION_STACK_SECONDS, now + potion.DurationSeconds),
 		}
 	end
 	ProfileDataService.NotifyClient(player)
@@ -328,16 +335,12 @@ local function handleUpgradeSkill(
 	end
 	local branchId = branchIdRaw :: SkillTreeConfig.SkillBranchId
 	local branch = SkillTreeConfig.ById[branchId]
-	if branch.GamePassOnly then
-		local passId = branch.GamePassId or 0
-		local ownsPass = false
-		if passId > 0 then
-			local ok, has = pcall(function()
-				return MarketplaceService:UserOwnsGamePassAsync(player.UserId, passId)
-			end)
-			ownsPass = ok and has == true
-		end
-		if not ownsPass then
+	local needsPass, passId = SkillTreeConfig.RequiresGamePass(branchId)
+	if needsPass then
+		local ok, has = pcall(function()
+			return MarketplaceService:UserOwnsGamePassAsync(player.UserId, passId)
+		end)
+		if not (ok and has == true) then
 			local passLabel = branch.GamePassName or branch.DisplayName
 			return { Success = false, Error = "Exclusivo da Gamepass (" .. passLabel .. ")!" }
 		end
@@ -495,18 +498,43 @@ local function executeRoll(player: Player, machineIdRaw: unknown): RollOutcomePa
 	return result
 end
 
+local function withActionLock<T>(player: Player, actionName: string, fn: (Player, unknown) -> T): (Player, unknown) -> any
+	return function(p: Player, arg: unknown): any
+		if inFlightAction[p] then return { Success = false, Error = "Ação já em andamento." } end
+		inFlightAction[p] = true
+		local ok, result = pcall(fn, p, arg)
+		inFlightAction[p] = nil
+		if not ok then
+			warn("[RollService] Erro em " .. actionName .. " para", p.Name, result)
+			return { Success = false, Error = "Erro interno na operação." }
+		end
+		return result
+	end
+end
+
 function RollService.Init()
 	local remotes = RemotesRegistry.Get()
 	remotes.Roll.RollRequest.OnServerInvoke = executeRoll
-	remotes.Roll.BuyPotion.OnServerInvoke = handleBuyPotion
-	remotes.Roll.UsePotion.OnServerInvoke = handleUsePotion
-	remotes.Roll.UpgradeSkill.OnServerInvoke = handleUpgradeSkill
-	remotes.Roll.CraftImpossible.OnServerInvoke = handleCraftImpossible
-	remotes.Roll.BuyDiamondItem.OnServerInvoke = handleBuyDiamondItem
+	remotes.Roll.BuyPotion.OnServerInvoke = function(player: Player, arg: unknown)
+		return withActionLock(player, "BuyPotion", handleBuyPotion)(player, arg)
+	end
+	remotes.Roll.UsePotion.OnServerInvoke = function(player: Player, arg: unknown)
+		return withActionLock(player, "UsePotion", handleUsePotion)(player, arg)
+	end
+	remotes.Roll.UpgradeSkill.OnServerInvoke = function(player: Player, arg: unknown)
+		return withActionLock(player, "UpgradeSkill", handleUpgradeSkill)(player, arg)
+	end
+	remotes.Roll.CraftImpossible.OnServerInvoke = function(player: Player, arg: unknown)
+		return withActionLock(player, "CraftImpossible", handleCraftImpossible)(player, arg)
+	end
+	remotes.Roll.BuyDiamondItem.OnServerInvoke = function(player: Player, arg: unknown)
+		return withActionLock(player, "BuyDiamondItem", handleBuyDiamondItem)(player, arg)
+	end
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		lastRollClock[player] = nil
 		inFlightRoll[player] = nil
+		inFlightAction[player] = nil
 	end)
 end
 

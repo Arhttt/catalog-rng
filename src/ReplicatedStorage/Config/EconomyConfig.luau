@@ -185,9 +185,14 @@ end
 
 -- Aplica multiplicador de sorte aumentando o peso de itens raros.
 -- Em pools normais (Common/Uncommon presentes), multiplica Rare+ pelo multiplicador.
--- Em pools com MinimumRarity >= Rare (ex: Caixa Special ou Pity), escalona progressivamente acima do menor rank do pool para que a sorte nunca se anule.
+-- Em pools com MinimumRarity >= Rare (ex: Caixa Special ou Pity), escalona geometricamente acima do menor rank do pool para que a sorte nunca se anule.
 function EconomyConfig.ApplyLuckToOutcomes(outcomes: { WeightedOutcome }, luckMultiplier: number): { WeightedOutcome }
-	local mult = math.clamp(luckMultiplier, 1, EconomyConfig.MAX_EFFECTIVE_LUCK)
+	local safeLuck = if type(luckMultiplier) == "number"
+			and luckMultiplier == luckMultiplier
+			and math.abs(luckMultiplier) ~= math.huge
+		then luckMultiplier
+		else 1
+	local mult = math.clamp(safeLuck, 1, EconomyConfig.MAX_EFFECTIVE_LUCK)
 	local adjusted: { WeightedOutcome } = table.create(#outcomes)
 
 	local minRank = math.huge
@@ -197,13 +202,14 @@ function EconomyConfig.ApplyLuckToOutcomes(outcomes: { WeightedOutcome }, luckMu
 	end
 
 	local highTierPool = minRank >= 3
+	local maxDelta = math.max(1, 8 - minRank)
 	for i, item in ipairs(outcomes) do
 		local rank = EconomyConfig.RarityOrder[item.Rarity] or 1
 		local weight = item.Weight
 		if highTierPool then
 			if rank > minRank then
-				local step = math.clamp((rank - minRank) / 4, 0.25, 1)
-				weight = item.Weight * (1 + (mult - 1) * step)
+				local step = math.clamp((rank - minRank) / maxDelta, 0.2, 1)
+				weight = item.Weight * math.pow(mult, step)
 			end
 		elseif rank >= 3 then
 			weight = item.Weight * mult
@@ -226,7 +232,8 @@ function EconomyConfig.PickWeighted(outcomes: { WeightedOutcome }, u: number): W
 	end
 	if totalWeight <= 0 then return nil end
 
-	local target = math.clamp(u, 0, 1) * totalWeight
+	local safeU = if type(u) == "number" and u == u then u else 0
+	local target = math.clamp(safeU, 0, 1) * totalWeight
 	local cumulative = 0
 	for _, item in ipairs(outcomes) do
 		cumulative += math.max(0, item.Weight)

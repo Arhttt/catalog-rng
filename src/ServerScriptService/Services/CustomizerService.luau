@@ -22,6 +22,7 @@ local CustomizerService = {}
 local gearSelectedListeners: { (player: Player, gearId: string) -> () } = {}
 local appearanceAppliedListeners: { (player: Player) -> () } = {}
 local lastActionClock: { [Player]: number } = {}
+local applyTokens: { [Player]: number } = {}
 local COSMETIC_RATE_LIMIT = 0.25
 
 local function allowAction(player: Player): boolean
@@ -117,12 +118,20 @@ local function joinIds(ids: { number }): string
 	return table.concat(parts, ",")
 end
 
-local function filterOwnedIds(player: Player, list: unknown, cap: number): { number }
+local function filterOwnedIds(
+	player: Player,
+	list: unknown,
+	cap: number,
+	expectedCategory: CatalogItems.CosmeticCategory
+): { number }
 	local out: { number } = {}
 	if type(list) ~= "table" then return out end
 	for _, id in ipairs(list :: { any }) do
 		if #out >= cap then break end
-		if type(id) == "number" and ProfileDataService.HasCosmeticAsset(player, id) then table.insert(out, id) end
+		if type(id) == "number" and ProfileDataService.HasCosmeticAsset(player, id) then
+			local item = CatalogItems.GetByAssetId(id)
+			if item and item.Category == expectedCategory then table.insert(out, id) end
+		end
 	end
 	return out
 end
@@ -132,21 +141,27 @@ local function validateSkin(player: Player, raw: any): (SavedSkinData?, string?)
 	local name = if type(raw.Name) == "string" then string.sub(raw.Name, 1, 24) else "Minha Skin"
 	if #name == 0 then name = "Minha Skin" end
 
-	local function checkSlot(id: unknown, label: string): (number?, string?)
+	local function checkSlot(
+		id: unknown,
+		label: string,
+		expectedCategory: CatalogItems.CosmeticCategory
+	): (number?, string?)
 		if id == nil then return nil, nil end
 		if type(id) ~= "number" or id <= 0 or not ProfileDataService.HasCosmeticAsset(player, id) then
 			return nil, "Você não possui " .. label .. "."
 		end
+		local item = CatalogItems.GetByAssetId(id)
+		if not item or item.Category ~= expectedCategory then return nil, "Item incompatível com " .. label .. "." end
 		return id, nil
 	end
 
-	local hairId, err1 = checkSlot(raw.HairId, "este cabelo")
+	local hairId, err1 = checkSlot(raw.HairId, "este cabelo", "Hair")
 	if err1 then return nil, err1 end
-	local faceId, errFace = checkSlot(raw.FaceId, "este rosto")
+	local faceId, errFace = checkSlot(raw.FaceId, "este rosto", "Face")
 	if errFace then return nil, errFace end
-	local shirtId, err2 = checkSlot(raw.ShirtId, "esta camisa")
+	local shirtId, err2 = checkSlot(raw.ShirtId, "esta camisa", "Shirt")
 	if err2 then return nil, err2 end
-	local pantsId, err3 = checkSlot(raw.PantsId, "esta calça")
+	local pantsId, err3 = checkSlot(raw.PantsId, "esta calça", "Pants")
 	if err3 then return nil, err3 end
 
 	local skinToneId: string? = nil
@@ -157,12 +172,12 @@ local function validateSkin(player: Player, raw: any): (SavedSkinData?, string?)
 	return {
 		Name = name,
 		HairId = hairId,
-		HatIds = filterOwnedIds(player, raw.HatIds, 3),
+		HatIds = filterOwnedIds(player, raw.HatIds, 3, "Hat"),
 		FaceId = faceId,
 		SkinToneId = skinToneId,
 		ShirtId = shirtId,
 		PantsId = pantsId,
-		AccessoryIds = filterOwnedIds(player, raw.AccessoryIds, 3),
+		AccessoryIds = filterOwnedIds(player, raw.AccessoryIds, 3, "Accessory"),
 	},
 		nil
 end
@@ -200,11 +215,34 @@ function CustomizerService.ApplyAppearance(player: Player, skinData: SavedSkinDa
 	local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil
 	if not humanoid or humanoid.Health <= 0 then return end
 
+	local myToken = (applyTokens[player] or 0) + 1
+	applyTokens[player] = myToken
+
 	local desc = buildDescriptionFromSkin(skinData)
 	local ok, err = pcall(function()
 		humanoid:ApplyDescription(desc)
 	end)
-	if not ok then warn("[CustomizerService] ApplyDescription falhou para", player.Name, err) end
+	if not ok then
+		warn("[CustomizerService] ApplyDescription falhou para", player.Name, err)
+		if skinData ~= nil and player.Character == character and humanoid.Parent and applyTokens[player] == myToken then
+			local safeDesc = buildDescriptionFromSkin({
+				Name = skinData.Name,
+				HatIds = {},
+				AccessoryIds = {},
+				SkinToneId = skinData.SkinToneId,
+			})
+			local okSafe, errSafe = pcall(function()
+				humanoid:ApplyDescription(safeDesc)
+			end)
+			if not okSafe then
+				warn("[CustomizerService] Fallback ApplyDescription falhou para", player.Name, errSafe)
+			end
+		end
+	end
+
+	-- Verifica validade pós-yield antes de atualizar tag/listeners (evita corrida em respawn/troca rápida)
+	if player.Character ~= character or not humanoid.Parent or applyTokens[player] ~= myToken then return end
+
 	updateOverheadSkinRating(player, skinData)
 	for _, cb in ipairs(appearanceAppliedListeners) do
 		task.spawn(cb, player)
@@ -224,10 +262,25 @@ end
 local function spawnWithInGameSkin(player: Player)
 	if player.Parent == nil then return end
 	local desc = buildCurrentDescription(player)
-	local ok = pcall(function()
+	local ok, err = pcall(function()
 		player:LoadCharacterWithHumanoidDescription(desc)
 	end)
-	if not ok and player:IsDescendantOf(game) then player:LoadCharacter() end
+	if not ok then
+		warn("[CustomizerService] LoadCharacterWithHumanoidDescription falhou para", player.Name, err)
+		if player:IsDescendantOf(game) then
+			local okBlank, errBlank = pcall(function()
+				player:LoadCharacterWithHumanoidDescription(createBlankDescription())
+			end)
+			if not okBlank and player:IsDescendantOf(game) then
+				warn(
+					"[CustomizerService] LoadCharacterWithHumanoidDescription(blank) falhou para",
+					player.Name,
+					errBlank
+				)
+				player:LoadCharacter()
+			end
+		end
+	end
 end
 
 local function onCharacterAdded(player: Player, character: Model)
@@ -323,6 +376,7 @@ function CustomizerService.Init()
 	Players.PlayerAdded:Connect(bindPlayer)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		lastActionClock[player] = nil
+		applyTokens[player] = nil
 	end)
 	for _, player in ipairs(Players:GetPlayers()) do
 		bindPlayer(player)
