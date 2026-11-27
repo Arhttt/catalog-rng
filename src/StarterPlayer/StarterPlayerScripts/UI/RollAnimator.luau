@@ -8,10 +8,11 @@
 --   as informações de raridade, coins e Pity aparecem limpas lá embaixo na tela.
 
 local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = ReplicatedStorage:WaitForChild("Config")
 local Rarities = require(Config:WaitForChild("Rarities"))
@@ -19,6 +20,7 @@ local EconomyConfig = require(Config:WaitForChild("EconomyConfig"))
 local Utility = ReplicatedStorage:WaitForChild("Utility")
 local SoundManager = require(Utility:WaitForChild("SoundManager"))
 local VFXHelper = require(Utility:WaitForChild("VFXHelper"))
+local VFXPrimitives = require(Utility:WaitForChild("VFXPrimitives"))
 
 local UITheme = require(script.Parent.UITheme)
 local StripBuilder = require(script.Parent.RollStripBuilder)
@@ -119,10 +121,27 @@ function RollAnimator.Play(
 	end
 
 	-- ── MINI CARD ARRASTÁVEL (Modo Minimizado com posição salva entre giros) ──
+	local isTouchOnly = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+	local vpSize = screenGui.AbsoluteSize
+	local stageScaleFactor = if vpSize.Y < 540
+		then math.clamp(vpSize.Y / 560, 0.66, 0.92)
+		elseif vpSize.X < 680 then math.clamp(vpSize.X / 720, 0.72, 0.94)
+		else 1.0
+	local isCompactHeight = vpSize.Y < 540
+
+	local miniCompactScale = if UserInputService.TouchEnabled
+			or vpSize.Y < 540
+			or vpSize.X < 720
+		then (if vpSize.Y < 450 then 0.64 else 0.72)
+		else 1.0
+	local defaultMiniPos = if miniCompactScale < 1
+		then UDim2.new(0.5, 0, 0, math.floor(114 * miniCompactScale) + 34)
+		else UDim2.new(0.5, 0, 1, -176)
+
 	local miniPanel = Instance.new("Frame")
 	miniPanel.Name = "MiniRollPanel"
 	miniPanel.Size = UDim2.fromOffset(304, 114)
-	miniPanel.Position = savedMiniPos or UDim2.new(0.5, 0, 1, -176)
+	miniPanel.Position = savedMiniPos or defaultMiniPos
 	miniPanel.AnchorPoint = Vector2.new(0.5, 1)
 	miniPanel.Active = true
 	miniPanel.BackgroundColor3 = Color3.fromRGB(14, 16, 22)
@@ -132,6 +151,11 @@ function RollAnimator.Play(
 	miniPanel.ZIndex = 95
 	UITheme.Corner(miniPanel, 12)
 	local miniStroke = UITheme.Stroke(miniPanel, Color3.fromRGB(66, 76, 98), 1.6)
+	if miniCompactScale < 1 then
+		local miniScale = Instance.new("UIScale")
+		miniScale.Scale = miniCompactScale
+		miniScale.Parent = miniPanel
+	end
 	miniPanel.Parent = screenGui
 
 	-- Permite arrastar o mini painel com mouse ou toque, mantendo dentro da tela
@@ -310,7 +334,12 @@ function RollAnimator.Play(
 	local minimizeBtn = Instance.new("TextButton")
 	minimizeBtn.Name = "MinimizeRollBtn"
 	minimizeBtn.Size = UDim2.fromOffset(156, 32)
-	minimizeBtn.Position = UDim2.new(0.5, 0, 1, if autoOptions then -130 else -92)
+	minimizeBtn.Position = UDim2.new(
+		0.5,
+		0,
+		1,
+		if isCompactHeight then (if autoOptions then -114 else -82) else (if autoOptions then -130 else -92)
+	)
 	minimizeBtn.AnchorPoint = Vector2.new(0.5, 1)
 	minimizeBtn.BackgroundColor3 = Color3.fromRGB(28, 33, 46)
 	minimizeBtn.Font = Enum.Font.GothamBold
@@ -369,13 +398,19 @@ function RollAnimator.Play(
 	-- Área central horizontal alta o suficiente para nunca cortar o blur no topo nem embaixo
 	local stagePadY = 90
 	local stage = Instance.new("Frame")
-	stage.Size = UDim2.new(1, 0, 0, StripBuilder.CARD_HEIGHT + stagePadY * 2)
+	stage.Size = UDim2.new(1 / stageScaleFactor, 0, 0, StripBuilder.CARD_HEIGHT + stagePadY * 2)
 	stage.Position = UDim2.fromScale(0.5, 0.49)
 	stage.AnchorPoint = Vector2.new(0.5, 0.5)
 	stage.BackgroundTransparency = 1
 	stage.ClipsDescendants = true
 	stage.ZIndex = 92
 	stage.Parent = overlay
+
+	if stageScaleFactor < 1 then
+		local stScale = Instance.new("UIScale")
+		stScale.Scale = stageScaleFactor
+		stScale.Parent = stage
+	end
 
 	local strip = Instance.new("Frame")
 	strip.Size = UDim2.fromOffset(StripBuilder.TOTAL_SLOTS * StripBuilder.CARD_STEP, StripBuilder.CARD_HEIGHT)
@@ -445,12 +480,19 @@ function RollAnimator.Play(
 		local mFrame = Instance.new("Frame")
 		mFrame.Name = "MultiRollSummary"
 		mFrame.Size = UDim2.fromOffset(totalW, 64)
-		mFrame.Position = UDim2.new(0.5, 0, 0.49, 128)
+		mFrame.Position = UDim2.new(0.5, 0, 0.49, math.floor(128 * stageScaleFactor))
 		mFrame.AnchorPoint = Vector2.new(0.5, 0)
 		mFrame.BackgroundTransparency = 1
 		mFrame.Visible = false
 		mFrame.ZIndex = 97
 		mFrame.Parent = overlay
+
+		local maxMultiW = math.max(320, vpSize.X) - 24
+		if totalW > maxMultiW then
+			local mScale = Instance.new("UIScale")
+			mScale.Scale = maxMultiW / totalW
+			mScale.Parent = mFrame
+		end
 
 		local mLayout = Instance.new("UIListLayout")
 		mLayout.FillDirection = Enum.FillDirection.Horizontal
@@ -508,7 +550,12 @@ function RollAnimator.Play(
 	local bottomInfo = Instance.new("TextLabel")
 	bottomInfo.Name = "PityFooterInfo"
 	bottomInfo.Size = UDim2.new(0.92, 0, 0, 28)
-	bottomInfo.Position = UDim2.new(0.5, 0, 1, if autoOptions then -196 else -158)
+	bottomInfo.Position = UDim2.new(
+		0.5,
+		0,
+		1,
+		if isCompactHeight then (if autoOptions then -164 else -134) else (if autoOptions then -196 else -158)
+	)
 	bottomInfo.AnchorPoint = Vector2.new(0.5, 1)
 	bottomInfo.BackgroundTransparency = 1
 	bottomInfo.Font = Enum.Font.GothamMedium
@@ -525,7 +572,12 @@ function RollAnimator.Play(
 
 	local hintLbl = Instance.new("TextLabel")
 	hintLbl.Size = UDim2.new(0.9, 0, 0, 20)
-	hintLbl.Position = UDim2.new(0.5, 0, 1, if autoOptions then -170 else -132)
+	hintLbl.Position = UDim2.new(
+		0.5,
+		0,
+		1,
+		if isCompactHeight then (if autoOptions then -142 else -112) else (if autoOptions then -170 else -132)
+	)
 	hintLbl.AnchorPoint = Vector2.new(0.5, 1)
 	hintLbl.BackgroundTransparency = 1
 	hintLbl.Font = Enum.Font.Gotham
@@ -539,7 +591,7 @@ function RollAnimator.Play(
 		local stopBtn = Instance.new("TextButton")
 		stopBtn.Name = "StopAutoRollBtn"
 		stopBtn.Size = UDim2.fromOffset(156, 36)
-		stopBtn.Position = UDim2.new(0.5, 0, 1, -86)
+		stopBtn.Position = UDim2.new(0.5, 0, 1, if isCompactHeight then -76 else -86)
 		stopBtn.AnchorPoint = Vector2.new(0.5, 1)
 		stopBtn.BackgroundColor3 = UITheme.Colors.DangerRed
 		stopBtn.Font = Enum.Font.FredokaOne
@@ -560,7 +612,9 @@ function RollAnimator.Play(
 			autoOptions.OnStopAuto()
 			stopBtn.Visible = false
 			if miniStopBtn then miniStopBtn.Visible = false end
-			hintLbl.Text = "Auto Roll desativado • Clique para continuar"
+			hintLbl.Text = if isTouchOnly
+				then "Auto Roll desativado • Toque para continuar"
+				else "Auto Roll desativado • Clique para continuar"
 			miniTitle.Text = "GIRO • " .. shortCrateName
 		end)
 		stopBtn.Parent = overlay
@@ -571,7 +625,9 @@ function RollAnimator.Play(
 				autoOptions.OnStopAuto()
 				stopBtn.Visible = false
 				miniStopBtn.Visible = false
-				hintLbl.Text = "Auto Roll desativado • Clique para continuar"
+				hintLbl.Text = if isTouchOnly
+					then "Auto Roll desativado • Toque para continuar"
+					else "Auto Roll desativado • Clique para continuar"
 				miniTitle.Text = "GIRO • " .. shortCrateName
 				if revealed and isMinimized then
 					task.delay(0.6, function()
@@ -582,7 +638,7 @@ function RollAnimator.Play(
 		end
 	end
 
-	local vpWidth = math.max(360, screenGui.AbsoluteSize.X)
+	local vpWidth = math.max(360, screenGui.AbsoluteSize.X) / stageScaleFactor
 	local exactCenterX = (vpWidth * 0.5)
 		- ((StripBuilder.WINNER_INDEX - 1) * StripBuilder.CARD_STEP + StripBuilder.CARD_WIDTH * 0.5)
 	local jitter = math.random(-math.floor(StripBuilder.CARD_WIDTH * 0.16), math.floor(StripBuilder.CARD_WIDTH * 0.16))
@@ -613,7 +669,7 @@ function RollAnimator.Play(
 		revealed = true
 
 		-- Centraliza perfeitamente o item vencedor usando o tamanho real da tela (mesmo se minimizado)
-		local liveCenterX = (math.max(360, screenGui.AbsoluteSize.X) * 0.5)
+		local liveCenterX = ((math.max(360, screenGui.AbsoluteSize.X) / stageScaleFactor) * 0.5)
 			- ((StripBuilder.WINNER_INDEX - 1) * StripBuilder.CARD_STEP + StripBuilder.CARD_WIDTH * 0.5)
 		TweenService:Create(strip, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
 			Position = UDim2.fromOffset(math.floor(liveCenterX), stagePadY),
@@ -644,7 +700,14 @@ function RollAnimator.Play(
 		if multiStrip then multiStrip.Visible = true end
 
 		if isHighTier then
-			VFXHelper.Shake("Explosion")
+			VFXHelper.PunchFOV(-5.5, 0.35)
+			local lp = Players.LocalPlayer
+			local char = if lp then lp.Character else nil
+			local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+			if hrp and hrp:IsA("BasePart") then
+				VFXPrimitives.SpawnShockRing(hrp.Position - Vector3.new(0, 2.0, 0), winColor, 18, 0.65, Vector3.yAxis)
+				VFXPrimitives.SpawnFlameBurst(hrp.Position, winColor, Color3.new(1, 1, 1), 10, 2.2, 14, 0.72)
+			end
 			local flash = Instance.new("Frame")
 			flash.Size = UDim2.fromScale(1, 1)
 			flash.BackgroundColor3 = winColor
@@ -711,7 +774,9 @@ function RollAnimator.Play(
 				if not finished and not autoStopped then closeOverlay() end
 			end)
 		else
-			hintLbl.Text = "Clique em qualquer lugar ou pressione [Space] para continuar"
+			hintLbl.Text = if isTouchOnly
+				then "Toque em qualquer lugar para continuar"
+				else "Clique em qualquer lugar ou pressione [Space] para continuar"
 			-- Se estiver minimizado em giro manual, fecha sozinho após exibir o resultado
 			if isMinimized then
 				task.delay(2.0, function()

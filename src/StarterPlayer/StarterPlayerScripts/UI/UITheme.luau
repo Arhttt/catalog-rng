@@ -244,6 +244,7 @@ function UITheme.CreateShowcaseCard(props: ShowcaseCardProps): (TextButton, Fram
 	subLbl.Text = props.Subtitle
 	subLbl.TextColor3 = props.SubtitleColor or UITheme.Colors.WarmGold
 	subLbl.TextSize = 13
+	subLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	subLbl.ZIndex = 6
 	subLbl.Parent = card
 
@@ -256,6 +257,7 @@ function UITheme.CreateShowcaseCard(props: ShowcaseCardProps): (TextButton, Fram
 	lowerTitle.Text = props.LowerTitle
 	lowerTitle.TextColor3 = UITheme.Colors.TextPrimary
 	lowerTitle.TextSize = 16
+	lowerTitle.TextTruncate = Enum.TextTruncate.AtEnd
 	lowerTitle.ZIndex = 6
 	lowerTitle.Parent = card
 
@@ -268,37 +270,42 @@ function UITheme.CreateShowcaseCard(props: ShowcaseCardProps): (TextButton, Fram
 	desc.TextColor3 = UITheme.Colors.TextSecondary
 	desc.TextSize = 12
 	desc.TextWrapped = true
+	desc.TextTruncate = Enum.TextTruncate.AtEnd
 	desc.TextYAlignment = Enum.TextYAlignment.Top
 	desc.ZIndex = 6
 	desc.Parent = card
 
 	-- Rodapé interno do card ("Modifiers:" ou link sublinhado "Ver Chances")
+	local cap: TextLabel? = nil
 	if props.BottomCaption then
-		local cap = Instance.new("TextLabel")
-		cap.Size = UDim2.new(1, -20, 0, 18)
-		cap.Position = UDim2.new(0, 10, 1, -48)
-		cap.BackgroundTransparency = 1
-		cap.Font = Enum.Font.GothamMedium
-		cap.Text = props.BottomCaption
-		cap.TextColor3 = UITheme.Colors.TextMuted
-		cap.TextSize = 12
-		cap.ZIndex = 6
-		cap.Parent = card
+		local c = Instance.new("TextLabel")
+		c.Size = UDim2.new(1, -20, 0, 18)
+		c.Position = UDim2.new(0, 10, 1, -48)
+		c.BackgroundTransparency = 1
+		c.Font = Enum.Font.GothamMedium
+		c.Text = props.BottomCaption
+		c.TextColor3 = UITheme.Colors.TextMuted
+		c.TextSize = 12
+		c.TextTruncate = Enum.TextTruncate.AtEnd
+		c.ZIndex = 6
+		c.Parent = card
+		cap = c
 	end
 
+	local linkBtn: TextButton? = nil
 	if props.LinkText and props.OnLinkClick then
-		local linkBtn = Instance.new("TextButton")
-		linkBtn.Size = UDim2.fromOffset(140, 24)
-		linkBtn.Position = UDim2.new(0.5, 0, 1, -28)
-		linkBtn.AnchorPoint = Vector2.new(0.5, 0)
-		linkBtn.BackgroundTransparency = 1
-		linkBtn.Font = Enum.Font.GothamMedium
-		linkBtn.Text = props.LinkText
-		linkBtn.TextColor3 = UITheme.Colors.TextPrimary
-		linkBtn.TextSize = 13
-		linkBtn.ZIndex = 8
-		linkBtn.MouseButton1Click:Connect(props.OnLinkClick)
-		linkBtn.Parent = card
+		local lb = Instance.new("TextButton")
+		lb.Size = UDim2.fromOffset(140, 24)
+		lb.Position = UDim2.new(0.5, 0, 1, -28)
+		lb.AnchorPoint = Vector2.new(0.5, 0)
+		lb.BackgroundTransparency = 1
+		lb.Font = Enum.Font.GothamMedium
+		lb.Text = props.LinkText
+		lb.TextColor3 = UITheme.Colors.TextPrimary
+		lb.TextSize = 13
+		lb.ZIndex = 8
+		lb.MouseButton1Click:Connect(props.OnLinkClick)
+		lb.Parent = card
 
 		local underline = Instance.new("Frame")
 		underline.Size = UDim2.new(0.75, 0, 0, 1)
@@ -307,8 +314,97 @@ function UITheme.CreateShowcaseCard(props: ShowcaseCardProps): (TextButton, Fram
 		underline.BackgroundColor3 = UITheme.Colors.TextSecondary
 		underline.BorderSizePixel = 0
 		underline.ZIndex = 8
-		underline.Parent = linkBtn
+		underline.Parent = lb
+		linkBtn = lb
 	end
+
+	local function applyCardTypography()
+		local sz = card.AbsoluteSize
+		local w, h = sz.X, sz.Y
+		if w <= 1 or h <= 1 then return end
+
+		if h >= 330 and w >= 240 then
+			artArea.Position = UDim2.fromScale(0, 0.14)
+			artArea.Size = UDim2.fromScale(1, 0.54)
+			topTitle.Position = UDim2.fromOffset(10, 14)
+			topTitle.Size = UDim2.new(1, -20, 0, 28)
+			topTitle.TextSize = 21
+			subLbl.Position = UDim2.fromOffset(10, 44)
+			subLbl.Size = UDim2.new(1, -20, 0, 18)
+			subLbl.TextSize = 13
+			lowerTitle.Position = UDim2.new(0, 12, 0.62, 0)
+			lowerTitle.Size = UDim2.new(1, -24, 0, 24)
+			lowerTitle.TextSize = 16
+			desc.Visible = true
+			desc.Position = UDim2.new(0, 14, 0.68, 4)
+			desc.Size = UDim2.new(1, -28, 0, 58)
+			desc.TextSize = 12
+			if cap then
+				cap.Visible = true
+				cap.Position = UDim2.new(0, 10, 1, -48)
+				cap.Size = UDim2.new(1, -20, 0, 18)
+				cap.TextSize = 12
+			end
+			if linkBtn then
+				linkBtn.Position = UDim2.new(0.5, 0, 1, -28)
+				linkBtn.Size = UDim2.fromOffset(140, 24)
+				linkBtn.TextSize = 13
+			end
+			return
+		end
+
+		-- Layout compacto responsivo (celular landscape/portrait): zero sobreposição de textos
+		local hasLink = linkBtn ~= nil
+		local hasCap = cap ~= nil
+		local topH = if h < 230 then 40 else 48
+		topTitle.Position = UDim2.fromOffset(8, 6)
+		topTitle.Size = UDim2.new(1, -16, 0, if h < 230 then 20 else 24)
+		topTitle.TextSize = if w < 195 then 13 elseif w < 235 then 15 else 17
+
+		subLbl.Position = UDim2.fromOffset(8, if h < 230 then 25 else 30)
+		subLbl.Size = UDim2.new(1, -16, 0, 15)
+		subLbl.TextSize = if w < 195 then 10 else 11
+
+		local footerUsed = 6
+		if linkBtn then
+			linkBtn.Size = UDim2.fromOffset(math.min(130, math.max(96, w - 16)), 20)
+			linkBtn.Position = UDim2.new(0.5, 0, 1, -24)
+			linkBtn.TextSize = 11
+			footerUsed += 22
+		end
+		if cap then
+			cap.Visible = true
+			cap.Size = UDim2.new(1, -14, 0, 14)
+			cap.Position = UDim2.new(0, 7, 1, -(footerUsed + 14))
+			cap.TextSize = 10
+			footerUsed += 16
+		end
+
+		local showDesc = h >= 260 and #props.Description > 0
+		if showDesc then
+			local descH = if h >= 295 then 34 else 24
+			desc.Visible = true
+			desc.Size = UDim2.new(1, -16, 0, descH)
+			desc.Position = UDim2.new(0, 8, 1, -(footerUsed + descH + 2))
+			desc.TextSize = 10
+			footerUsed += descH + 4
+		else
+			desc.Visible = false
+		end
+
+		local lowerH = 18
+		lowerTitle.Size = UDim2.new(1, -14, 0, lowerH)
+		lowerTitle.Position = UDim2.new(0, 7, 1, -(footerUsed + lowerH + 2))
+		lowerTitle.TextSize = if w < 195 then 11 elseif w < 235 then 12 else 13
+		footerUsed += lowerH + 6
+
+		artArea.Position = UDim2.fromOffset(0, topH)
+		artArea.Size = UDim2.new(1, 0, 1, -(topH + footerUsed))
+		if not hasLink and not hasCap then lowerTitle.Position = UDim2.new(0, 7, 1, -(lowerH + 8)) end
+	end
+
+	card:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyCardTypography)
+	task.defer(applyCardTypography)
 
 	if props.OnSelect then
 		card.MouseButton1Click:Connect(props.OnSelect)

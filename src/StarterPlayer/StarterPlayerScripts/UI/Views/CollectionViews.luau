@@ -107,8 +107,9 @@ function CollectionViews.RenderIndex(container: Frame, ctx: ViewHelpers.ViewCont
 	local pct = if counts.Todos > 0 then math.floor((ownedTotal / counts.Todos) * 100) else 0
 	ctx.SetHeaderTitle(string.format("Index do Catálogo  •  %d/%d (%d%%)", ownedTotal, counts.Todos, pct))
 
+	local compactIdx = ctx.IsCompactLayout()
 	local filterBar = Instance.new("ScrollingFrame")
-	filterBar.Size = UDim2.new(1, 0, 0, 34)
+	filterBar.Size = UDim2.new(1, 0, 0, if compactIdx then 28 else 34)
 	filterBar.BackgroundTransparency = 1
 	filterBar.BorderSizePixel = 0
 	filterBar.ScrollBarThickness = 0
@@ -170,8 +171,9 @@ function CollectionViews.RenderIndex(container: Frame, ctx: ViewHelpers.ViewCont
 		btn.Parent = filterBar
 	end
 
+	local scrollTop = if compactIdx then 34 else 44
 	local scroll =
-		ViewHelpers.CreateCardGrid(container, UDim2.new(1, 0, 1, -44), UDim2.fromOffset(0, 44), ctx.IsCompactLayout())
+		ViewHelpers.CreateCardGrid(container, UDim2.new(1, 0, 1, -scrollTop), UDim2.fromOffset(0, scrollTop), compactIdx)
 	local shown = 0
 
 	for _, e in ipairs(allEntries) do
@@ -271,10 +273,14 @@ function CollectionViews.RenderPotions(container: Frame, ctx: ViewHelpers.ViewCo
 		local isActive = (activeId == entry.Id)
 		local ownedCount = ownedPotions[entry.Id] or 0
 		local caption = if isActive
-			then "POÇÃO ATIVA ✓  •  Na mochila: x" .. tostring(ownedCount)
-			elseif ownedCount > 0 then "Na mochila: x" .. tostring(ownedCount) .. "  •  [E] COMPRAR"
-			elseif isSel then "SELECIONADA  •  [E] COMPRAR"
-			else "Clique para selecionar"
+			then "POÇÃO ATIVA ✓  •  Mochila: x" .. tostring(ownedCount)
+			elseif ownedCount > 0 then (if compact
+				then ("Na mochila: x" .. tostring(ownedCount))
+				else ("Na mochila: x" .. tostring(ownedCount) .. "  •  [E] COMPRAR"))
+			elseif isSel then (if compact
+				then "SELECIONADA  •  Toque p/ comprar"
+				else "SELECIONADA  •  [E] COMPRAR")
+			else (if compact then "Toque para selecionar" else "Clique para selecionar")
 
 		local card, art = UITheme.CreateShowcaseCard({
 			Parent = row,
@@ -297,7 +303,7 @@ function CollectionViews.RenderPotions(container: Frame, ctx: ViewHelpers.ViewCo
 				end
 			end,
 		})
-		card.Size = if compact then UDim2.new(0, 240, 1, -8) else UDim2.fromScale(0, 1)
+		card.Size = if row:IsA("ScrollingFrame") then UDim2.new(0, 210, 1, -6) else UDim2.fromScale(0, 1)
 		PotionModels3D.Create(art, entry.Id, true)
 	end
 

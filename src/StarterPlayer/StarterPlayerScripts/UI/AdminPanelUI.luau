@@ -42,6 +42,19 @@ function AdminPanelUI.Create(playerGui: PlayerGui, runCommand: RunCommandFn)
 	UITheme.HoverScale(openBtn, openStroke, UITheme.Colors.Gold, Color3.fromRGB(255, 255, 255))
 	openBtn.Parent = gui
 
+	-- Fundo escurecido clicável fora da janela para fechar facilmente no celular/desktop
+	local backdrop = Instance.new("TextButton")
+	backdrop.Name = "AdminBackdrop"
+	backdrop.Size = UDim2.fromScale(1, 1)
+	backdrop.BackgroundColor3 = Color3.new(0, 0, 0)
+	backdrop.BackgroundTransparency = 0.45
+	backdrop.Text = ""
+	backdrop.AutoButtonColor = false
+	backdrop.BorderSizePixel = 0
+	backdrop.Visible = false
+	backdrop.ZIndex = 1
+	backdrop.Parent = gui
+
 	-- Janela Modal ADM
 	local win = Instance.new("Frame")
 	win.Name = "AdminWindow"
@@ -53,6 +66,7 @@ function AdminPanelUI.Create(playerGui: PlayerGui, runCommand: RunCommandFn)
 	win.BorderSizePixel = 0
 	win.Visible = false
 	win.ClipsDescendants = true
+	win.ZIndex = 2
 	UITheme.Corner(win, 14)
 	UITheme.Stroke(win, UITheme.Colors.Gold, 1.6)
 	win.Parent = gui
@@ -60,6 +74,8 @@ function AdminPanelUI.Create(playerGui: PlayerGui, runCommand: RunCommandFn)
 	local winScale = Instance.new("UIScale")
 	winScale.Scale = 1
 	winScale.Parent = win
+
+	local isTouchOnly = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 
 	-- Cabeçalho
 	local header = Instance.new("Frame")
@@ -73,7 +89,7 @@ function AdminPanelUI.Create(playerGui: PlayerGui, runCommand: RunCommandFn)
 	title.Position = UDim2.fromOffset(18, 0)
 	title.BackgroundTransparency = 1
 	title.Font = Enum.Font.GothamBold
-	title.Text = "PAINEL DE ADMINISTRAÇÃO  •  [F2]"
+	title.Text = if isTouchOnly then "PAINEL DE ADMINISTRAÇÃO" else "PAINEL DE ADMINISTRAÇÃO  •  [F2]"
 	title.TextColor3 = UITheme.Colors.Gold
 	title.TextSize = 17
 	title.TextXAlignment = Enum.TextXAlignment.Left
@@ -311,17 +327,58 @@ function AdminPanelUI.Create(playerGui: PlayerGui, runCommand: RunCommandFn)
 		{ Label = "Anúncio Global", Color = orange, Cmd = "Announce" },
 	})
 
+	local function computeResponsiveLayout(): number
+		local vp = gui.AbsoluteSize
+		local vpX = math.max(320, vp.X)
+		local vpY = math.max(320, vp.Y)
+		local isCompact = UserInputService.TouchEnabled or vpX < 840 or vpY < 560
+
+		if not isCompact then
+			openBtn.Size = UDim2.fromOffset(74, 34)
+			openBtn.Position = UDim2.new(1, -16, 1, -16)
+			openBtn.AnchorPoint = Vector2.new(1, 1)
+			openBtn.TextSize = 16
+			closeBtn.Size = UDim2.fromOffset(32, 32)
+			win.Position = UDim2.fromScale(0.5, 0.5)
+			return 1
+		end
+
+		openBtn.Size = UDim2.fromOffset(54, 24)
+		openBtn.Position = UDim2.new(0.5, 0, 0, 6)
+		openBtn.AnchorPoint = Vector2.new(0.5, 0)
+		openBtn.TextSize = 12
+		closeBtn.Size = UDim2.fromOffset(38, 38)
+		local scaleW = (vpX - 36) / 760
+		local scaleH = (vpY - 78) / 490
+		local targetScale = math.clamp(math.min(scaleW, scaleH), 0.42, 0.84)
+		win.Position = UDim2.new(0.5, 0, 0.5, 18)
+		return targetScale
+	end
+
+	local function applyResponsiveScale()
+		winScale.Scale = computeResponsiveLayout()
+	end
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyResponsiveScale)
+	applyResponsiveScale()
+
 	local function setOpen(open: boolean)
+		backdrop.Visible = open
 		win.Visible = open
 		if open then
 			refreshPlayers()
-			winScale.Scale = 0.95
-			TweenService
-				:Create(winScale, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 })
-				:Play()
+			local targetScale = computeResponsiveLayout()
+			winScale.Scale = targetScale * 0.94
+			TweenService:Create(
+				winScale,
+				TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ Scale = targetScale }
+			):Play()
 		end
 	end
 
+	backdrop.MouseButton1Click:Connect(function()
+		setOpen(false)
+	end)
 	openBtn.MouseButton1Click:Connect(function()
 		setOpen(not win.Visible)
 	end)

@@ -8,6 +8,7 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 local Config = ReplicatedStorage:WaitForChild("Config")
 local EconomyConfig = require(Config:WaitForChild("EconomyConfig"))
 local SkillTreeConfig = require(Config:WaitForChild("SkillTreeConfig"))
@@ -58,17 +59,19 @@ local function attachCartoonHover(btn: GuiButton)
 	sc.Scale = 1
 	sc.Parent = btn
 
-	btn.MouseEnter:Connect(function()
-		TweenService:Create(sc, TWEEN_BOUNCE, { Scale = 1.12 }):Play()
-	end)
-	btn.MouseLeave:Connect(function()
-		TweenService:Create(sc, TWEEN_BOUNCE, { Scale = 1.0 }):Play()
-	end)
+	if not UserInputService.TouchEnabled then
+		btn.MouseEnter:Connect(function()
+			TweenService:Create(sc, TWEEN_BOUNCE, { Scale = 1.12 }):Play()
+		end)
+		btn.MouseLeave:Connect(function()
+			TweenService:Create(sc, TWEEN_BOUNCE, { Scale = 1.0 }):Play()
+		end)
+	end
 	btn.MouseButton1Down:Connect(function()
 		TweenService:Create(sc, TWEEN_BOUNCE, { Scale = 0.93 }):Play()
 	end)
 	btn.MouseButton1Up:Connect(function()
-		TweenService:Create(sc, TWEEN_BOUNCE, { Scale = 1.08 }):Play()
+		TweenService:Create(sc, TWEEN_BOUNCE, { Scale = if UserInputService.TouchEnabled then 1.0 else 1.08 }):Play()
 	end)
 end
 
@@ -169,6 +172,10 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	moneyPanel.BorderSizePixel = 0
 	moneyPanel.Parent = hudRoot
 
+	local moneyScale = Instance.new("UIScale")
+	moneyScale.Scale = 1
+	moneyScale.Parent = moneyPanel
+
 	local coinHolder = Instance.new("Frame")
 	coinHolder.Size = UDim2.fromOffset(48, 48)
 	coinHolder.Position = UDim2.fromScale(0, 0.5)
@@ -198,6 +205,10 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	diamondPanel.BorderSizePixel = 0
 	diamondPanel.Parent = hudRoot
 
+	local diaScale = Instance.new("UIScale")
+	diaScale.Scale = 1
+	diaScale.Parent = diamondPanel
+
 	local diaHolder = Instance.new("Frame")
 	diaHolder.Size = UDim2.fromOffset(32, 32)
 	diaHolder.Position = UDim2.new(0, 8, 0.5, 0)
@@ -226,6 +237,10 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	rightActions.AnchorPoint = Vector2.new(1, 0.5)
 	rightActions.BackgroundTransparency = 1
 	rightActions.Parent = hudRoot
+
+	local rightScale = Instance.new("UIScale")
+	rightScale.Scale = 1
+	rightScale.Parent = rightActions
 
 	local rGrid = Instance.new("UIGridLayout")
 	rGrid.CellSize = UDim2.fromOffset(72, 72)
@@ -321,6 +336,10 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	buffsRow.BackgroundTransparency = 1
 	buffsRow.Parent = hudRoot
 
+	local buffsScale = Instance.new("UIScale")
+	buffsScale.Scale = 1
+	buffsScale.Parent = buffsRow
+
 	local bLayout = Instance.new("UIListLayout")
 	bLayout.FillDirection = Enum.FillDirection.Horizontal
 	bLayout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -345,6 +364,10 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	centerDock.AnchorPoint = Vector2.new(0.5, 1)
 	centerDock.BackgroundTransparency = 1
 	centerDock.Parent = hudRoot
+
+	local centerScale = Instance.new("UIScale")
+	centerScale.Scale = 1
+	centerScale.Parent = centerDock
 
 	-- Botão AUTO centralizado acima do botão GIRAR (caixas são escolhidas pelo menu!)
 	local quickMachine: EconomyConfig.MachineId = "Cosmetics"
@@ -514,6 +537,75 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	local function syncVisibility()
 		hudRoot.Visible = (not inBattleZone) and hudAllowed
 	end
+
+	local function updateResponsiveLayout()
+		local vp = screenGui.AbsoluteSize
+		local vpX = math.max(320, vp.X)
+		local vpY = math.max(320, vp.Y)
+		local isTouch = UserInputService.TouchEnabled
+
+		if not isTouch and vpX >= 900 and vpY >= 560 then
+			moneyScale.Scale = 1
+			moneyPanel.Position = UDim2.fromOffset(212, 10)
+			diaScale.Scale = 1
+			diamondPanel.Position = UDim2.fromOffset(212, 58)
+			rightScale.Scale = 1
+			rightActions.Position = UDim2.new(1, -14, 0.54, 0)
+			buffsScale.Scale = 1
+			buffsRow.Position = UDim2.new(0, 14, 1, -12)
+			buffsRow.AnchorPoint = Vector2.new(0, 1)
+			centerScale.Scale = 1
+			centerDock.Position = UDim2.new(0.5, 0, 1, -14)
+			toast.Size = UDim2.new(0.72, 0, 0, 36)
+			toast.Position = UDim2.new(0.5, 0, 0, 18)
+			toast.TextSize = 18
+			return
+		end
+
+		toast.Size = UDim2.new(0.52, 0, 0, 26)
+		toast.Position = UDim2.new(0.5, 0, 0, 32)
+		toast.TextSize = 13
+		toast.TextTruncate = Enum.TextTruncate.AtEnd
+
+		centerScale.Scale = math.min(math.clamp((vpX - 24) / 420, 0.64, 0.92), if vpY < 480 then 0.76 else 0.92)
+		centerDock.Position = UDim2.new(0.5, 0, 1, -8)
+
+		rightScale.Scale = math.clamp((vpY - 140) / 260, 0.62, 0.88)
+		rightActions.Position = UDim2.new(1, -10, if vpY < 500 then 0.39 else 0.46, 0)
+
+		if vpX < 680 then
+			moneyScale.Scale = 0.80
+			moneyPanel.Position = UDim2.fromOffset(12, 54)
+			diaScale.Scale = 0.80
+			diamondPanel.Position = UDim2.fromOffset(12, 92)
+			if isTouch then
+				buffsScale.Scale = 0.85
+				buffsRow.Position = UDim2.fromOffset(12, 126)
+				buffsRow.AnchorPoint = Vector2.new(0, 0)
+			else
+				buffsScale.Scale = 0.85
+				buffsRow.Position = UDim2.new(0, 14, 1, -12)
+				buffsRow.AnchorPoint = Vector2.new(0, 1)
+			end
+		else
+			moneyScale.Scale = 0.86
+			moneyPanel.Position = UDim2.fromOffset(180, 8)
+			diaScale.Scale = 0.86
+			diamondPanel.Position = UDim2.fromOffset(180, 50)
+			if isTouch then
+				buffsScale.Scale = 0.86
+				buffsRow.Position = UDim2.fromOffset(180, 88)
+				buffsRow.AnchorPoint = Vector2.new(0, 0)
+			else
+				buffsScale.Scale = 0.92
+				buffsRow.Position = UDim2.new(0, 14, 1, -12)
+				buffsRow.AnchorPoint = Vector2.new(0, 1)
+			end
+		end
+	end
+
+	screenGui:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateResponsiveLayout)
+	updateResponsiveLayout()
 
 	return {
 		UpdateFromInventory = function(inv: any)

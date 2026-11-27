@@ -48,7 +48,7 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	local compact = ctx.IsCompactLayout()
 	local impColor = if Rarities.Impossible then Rarities.Impossible.Color else Color3.fromRGB(255, 32, 128)
 
-	ctx.SetHeaderTitle("Forja Impossível  •  ◆ " .. tostring(diamonds) .. " Diamantes")
+	ctx.SetHeaderTitle(if compact then "Forja Impossível" else ("Forja Impossível  •  ◆ " .. tostring(diamonds) .. " Diamantes"))
 	ctx.SetFooterActions({
 		{
 			Key = "E",
@@ -83,16 +83,21 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	-- ── 1. BANNER EXPLICATIVO ────────────────────────────────────────────────
 	local banner = Instance.new("Frame")
 	banner.LayoutOrder = 1
-	banner.Size = UDim2.new(1, 0, 0, if compact then 62 else 48)
+	banner.Size = UDim2.fromScale(1, 0)
+	banner.AutomaticSize = Enum.AutomaticSize.Y
 	banner.BackgroundColor3 = Color3.fromRGB(28, 16, 26)
 	banner.BorderSizePixel = 0
 	UITheme.Corner(banner, 11)
 	UITheme.Stroke(banner, impColor, 1.4, 0.25)
+	local bPad = Instance.new("UIPadding")
+	bPad.PaddingTop, bPad.PaddingBottom = UDim.new(0, 8), UDim.new(0, 8)
+	bPad.PaddingLeft, bPad.PaddingRight = UDim.new(0, 12), UDim.new(0, 12)
+	bPad.Parent = banner
 	banner.Parent = scroll
 
 	local bText = Instance.new("TextLabel")
-	bText.Size = UDim2.new(1, -24, 1, -8)
-	bText.Position = UDim2.fromOffset(12, 4)
+	bText.Size = UDim2.fromScale(1, 0)
+	bText.AutomaticSize = Enum.AutomaticSize.Y
 	bText.BackgroundTransparency = 1
 	bText.Font = Enum.Font.GothamMedium
 	bText.Text = string.format(
@@ -152,8 +157,8 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	gridWrap.Parent = scroll
 
 	local grid = Instance.new("UIGridLayout")
-	grid.CellSize = if compact then UDim2.fromOffset(162, 198) else UDim2.fromOffset(204, 210)
-	grid.CellPadding = UDim2.fromOffset(12, 12)
+	grid.CellSize = if compact then UDim2.fromOffset(150, 182) else UDim2.fromOffset(204, 210)
+	grid.CellPadding = UDim2.fromOffset(if compact then 10 else 12, if compact then 10 else 12)
 	grid.SortOrder = Enum.SortOrder.LayoutOrder
 	grid.Parent = gridWrap
 
@@ -292,7 +297,8 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	shopTitle.Font = Enum.Font.GothamBold
 	shopTitle.Text = "LOJA DE DIAMANTES  •  ◆ " .. tostring(diamonds) .. " disponíveis"
 	shopTitle.TextColor3 = Color3.fromRGB(115, 232, 255)
-	shopTitle.TextSize = 14
+	shopTitle.TextSize = if compact then 12 else 14
+	shopTitle.TextTruncate = Enum.TextTruncate.AtEnd
 	shopTitle.TextXAlignment = Enum.TextXAlignment.Left
 	shopTitle.Parent = scroll
 
@@ -339,25 +345,26 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 
 		local oTitle = Instance.new("TextLabel")
 		oTitle.Size = UDim2.new(1, -100, 0, 20)
-		oTitle.Position = UDim2.fromOffset(90, 12)
+		oTitle.Position = UDim2.fromOffset(90, 10)
 		oTitle.BackgroundTransparency = 1
 		oTitle.Font = Enum.Font.GothamBold
 		oTitle.Text = offer.DisplayName
 		oTitle.TextColor3 = UITheme.Colors.TextPrimary
-		oTitle.TextSize = 14
+		oTitle.TextSize = if compact then 13 else 14
 		oTitle.TextTruncate = Enum.TextTruncate.AtEnd
 		oTitle.TextXAlignment = Enum.TextXAlignment.Left
 		oTitle.Parent = offerCard
 
 		local oDesc = Instance.new("TextLabel")
-		oDesc.Size = UDim2.new(1, -100, 0, 44)
-		oDesc.Position = UDim2.fromOffset(90, 34)
+		oDesc.Size = UDim2.new(1, -100, 0, 42)
+		oDesc.Position = UDim2.fromOffset(90, 32)
 		oDesc.BackgroundTransparency = 1
 		oDesc.Font = Enum.Font.Gotham
 		oDesc.Text = offer.Description
 		oDesc.TextColor3 = UITheme.Colors.TextSecondary
-		oDesc.TextSize = 11
+		oDesc.TextSize = if compact then 10 else 11
 		oDesc.TextWrapped = true
+		oDesc.TextTruncate = Enum.TextTruncate.AtEnd
 		oDesc.TextYAlignment = Enum.TextYAlignment.Top
 		oDesc.TextXAlignment = Enum.TextXAlignment.Left
 		oDesc.Parent = offerCard

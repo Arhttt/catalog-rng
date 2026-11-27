@@ -133,6 +133,9 @@ function RollView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		local selected = (ctx.SelectedMachine == entry.Id)
 
 		local costText = if m.Cost <= 0 then "GRÁTIS" else (tostring(m.Cost) .. " Coins")
+		local captionText = if compact
+			then (if selected then "CAIXA ATUAL" else "Toque para escolher")
+			else (if selected then "CAIXA ATUAL  •  Clique para confirmar" else "Clique para escolher")
 		local card, art = UITheme.CreateShowcaseCard({
 			Parent = row,
 			Name = "Machine_" .. entry.Id,
@@ -142,7 +145,7 @@ function RollView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 			SubtitleColor = if m.Cost <= 0 then UITheme.Colors.EquippedGreen else UITheme.Colors.WarmGold,
 			LowerTitle = entry.Lower,
 			Description = entry.Desc,
-			BottomCaption = if selected then "CAIXA ATUAL  •  Clique para confirmar" else "Clique para escolher",
+			BottomCaption = captionText,
 			LinkText = "Ver Chances (%)",
 			OnLinkClick = function()
 				ctx.OddsMachine = entry.Id
@@ -160,7 +163,7 @@ function RollView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 				end
 			end,
 		})
-		card.Size = if compact then UDim2.new(0, 240, 1, -8) else UDim2.fromScale(0, 1)
+		card.Size = if row:IsA("ScrollingFrame") then UDim2.new(0, 210, 1, -6) else UDim2.fromScale(0, 1)
 		CrateModels3D.Create(art, entry.Id)
 	end
 

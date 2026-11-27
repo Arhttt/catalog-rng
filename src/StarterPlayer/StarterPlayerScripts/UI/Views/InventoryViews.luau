@@ -367,8 +367,9 @@ function InventoryViews.RenderItems(container: Frame, ctx: ViewHelpers.ViewConte
 		local pInfo = EconomyConfig.Potions[inv.ActivePotion.Id]
 		local pName = if pInfo then pInfo.DisplayName else ("Poção ×" .. tostring(inv.ActivePotion.Multiplier))
 
+		local compactItems = ctx.IsCompactLayout()
 		local activeBar = Instance.new("Frame")
-		activeBar.Size = UDim2.new(1, 0, 0, 38)
+		activeBar.Size = UDim2.new(1, 0, 0, if compactItems then 32 else 38)
 		activeBar.BackgroundColor3 = Color3.fromRGB(24, 38, 32)
 		activeBar.BorderSizePixel = 0
 		UITheme.Corner(activeBar, 10)
@@ -376,17 +377,20 @@ function InventoryViews.RenderItems(container: Frame, ctx: ViewHelpers.ViewConte
 		activeBar.Parent = container
 
 		local lbl = Instance.new("TextLabel")
-		lbl.Size = UDim2.new(1, -24, 1, 0)
-		lbl.Position = UDim2.fromOffset(12, 0)
+		lbl.Size = UDim2.new(1, -20, 1, 0)
+		lbl.Position = UDim2.fromOffset(10, 0)
 		lbl.BackgroundTransparency = 1
 		lbl.Font = Enum.Font.GothamBold
-		lbl.Text = "POÇÃO ATIVA: " .. pName .. "  •  Tempo restante: " .. remStr .. " (salva ao sair)"
+		lbl.Text = if compactItems
+			then ("POÇÃO ATIVA: " .. pName .. " • " .. remStr)
+			else ("POÇÃO ATIVA: " .. pName .. "  •  Tempo restante: " .. remStr .. " (salva ao sair)")
 		lbl.TextColor3 = UITheme.Colors.EquippedGreen
-		lbl.TextSize = 13
+		lbl.TextSize = if compactItems then 11 else 13
+		lbl.TextTruncate = Enum.TextTruncate.AtEnd
 		lbl.TextXAlignment = Enum.TextXAlignment.Left
 		lbl.Parent = activeBar
 
-		topOffset = 46
+		topOffset = if compactItems then 38 else 46
 	end
 
 	local scroll = ViewHelpers.CreateCardGrid(
@@ -412,7 +416,9 @@ function InventoryViews.RenderItems(container: Frame, ctx: ViewHelpers.ViewConte
 			Parent = scroll,
 			Name = "Item_" .. potionId,
 			Title = p.DisplayName,
-			Subtitle = tostring(mins) .. " min  •  Clique para Usar",
+			Subtitle = tostring(mins) .. " min  •  " .. (if ctx.IsCompactLayout()
+				then "Toque p/ Usar"
+				else "Clique para Usar"),
 			SubtitleColor = col,
 			GlowColor = col,
 			PotionId = potionId,

@@ -165,7 +165,7 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	local skills = inv.SkillTree or {}
 	local compact = ctx.IsCompactLayout()
 
-	ctx.SetHeaderTitle("Árvore de Habilidades  •  ◆ " .. tostring(diamonds) .. " Diamantes")
+	ctx.SetHeaderTitle(if compact then "Árvore de Habilidades" else ("Árvore de Habilidades  •  ◆ " .. tostring(diamonds) .. " Diamantes"))
 	ctx.SetFooterActions({
 		{
 			Key = "E",
@@ -204,13 +204,20 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		halo.Parent = stage
 	end
 
-	-- Legenda compacta dos 3 ramos no topo-esquerdo
+	-- Legenda compacta dos 3 ramos (no celular fica na coluna direita, fora da colmeia!)
+	local sidePanelW = 192
 	local legend = Instance.new("Frame")
 	legend.Name = "BranchLegend"
-	legend.Size = UDim2.fromOffset(252, 74)
-	legend.Position = UDim2.fromOffset(14, 12)
+	if compact then
+		legend.Size = UDim2.fromOffset(sidePanelW, 56)
+		legend.Position = UDim2.new(1, -8, 0, 8)
+		legend.AnchorPoint = Vector2.new(1, 0)
+	else
+		legend.Size = UDim2.fromOffset(252, 74)
+		legend.Position = UDim2.fromOffset(14, 12)
+	end
 	legend.BackgroundColor3 = Color3.fromRGB(14, 16, 23)
-	legend.BackgroundTransparency = 0.25
+	legend.BackgroundTransparency = 0.22
 	legend.BorderSizePixel = 0
 	legend.ZIndex = 15
 	UITheme.Corner(legend, 9)
@@ -231,24 +238,31 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	}
 	for i, item in ipairs(legendLines) do
 		local l = Instance.new("TextLabel")
-		l.Size = UDim2.new(1, -16, 0, 20)
-		l.Position = UDim2.fromOffset(10, 7 + (i - 1) * 20)
+		l.Size = UDim2.new(1, -14, 0, if compact then 15 else 20)
+		l.Position = UDim2.fromOffset(8, (if compact then 5 else 7) + (i - 1) * (if compact then 15 else 20))
 		l.BackgroundTransparency = 1
 		l.Font = Enum.Font.GothamBold
 		l.Text = item.Text
 		l.TextColor3 = item.Color
-		l.TextSize = 11
+		l.TextSize = if compact then 10 else 11
+		l.TextTruncate = Enum.TextTruncate.AtEnd
 		l.TextXAlignment = Enum.TextXAlignment.Left
 		l.ZIndex = 16
 		l.Parent = legend
 	end
 
-	-- Cartão de detalhes interativo no canto inferior direito (atualiza ao passar o mouse em qualquer hexágono)
+	-- Cartão de detalhes interativo (no celular fica na coluna direita logo abaixo da legenda, sem cobrir hexágonos)
 	local infoCard = Instance.new("Frame")
 	infoCard.Name = "HexDetailCard"
-	infoCard.Size = UDim2.fromOffset(if compact then 230 else 284, 96)
-	infoCard.Position = UDim2.new(1, -14, 1, -12)
-	infoCard.AnchorPoint = Vector2.new(1, 1)
+	if compact then
+		infoCard.Size = UDim2.new(0, sidePanelW, 1, -78)
+		infoCard.Position = UDim2.new(1, -8, 0, 70)
+		infoCard.AnchorPoint = Vector2.new(1, 0)
+	else
+		infoCard.Size = UDim2.fromOffset(284, 96)
+		infoCard.Position = UDim2.new(1, -14, 1, -12)
+		infoCard.AnchorPoint = Vector2.new(1, 1)
+	end
 	infoCard.BackgroundColor3 = Color3.fromRGB(14, 17, 25)
 	infoCard.BackgroundTransparency = 0.12
 	infoCard.BorderSizePixel = 0
@@ -258,40 +272,43 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	infoCard.Parent = stage
 
 	local infoTitle = Instance.new("TextLabel")
-	infoTitle.Size = UDim2.new(1, -18, 0, 20)
-	infoTitle.Position = UDim2.fromOffset(10, 8)
+	infoTitle.Size = UDim2.new(1, -16, 0, if compact then 18 else 20)
+	infoTitle.Position = UDim2.fromOffset(8, if compact then 7 else 8)
 	infoTitle.BackgroundTransparency = 1
 	infoTitle.Font = Enum.Font.FredokaOne
 	infoTitle.Text = "ÁRVORE HEXAGONAL"
 	infoTitle.TextColor3 = Color3.fromRGB(115, 232, 255)
-	infoTitle.TextSize = 14
+	infoTitle.TextSize = if compact then 12 else 14
 	infoTitle.TextXAlignment = Enum.TextXAlignment.Left
 	infoTitle.TextTruncate = Enum.TextTruncate.AtEnd
 	infoTitle.ZIndex = 16
 	infoTitle.Parent = infoCard
 
 	local infoDesc = Instance.new("TextLabel")
-	infoDesc.Size = UDim2.new(1, -18, 0, 36)
-	infoDesc.Position = UDim2.fromOffset(10, 30)
+	infoDesc.Size = if compact then UDim2.new(1, -16, 1, -50) else UDim2.new(1, -18, 0, 36)
+	infoDesc.Position = UDim2.fromOffset(8, if compact then 26 else 30)
 	infoDesc.BackgroundTransparency = 1
 	infoDesc.Font = Enum.Font.Gotham
-	infoDesc.Text = "Clique em um hexágono disponível para evoluir com Diamantes (ganhos em repetidos Épico+)."
+	infoDesc.Text = if compact
+		then "Toque em um hexágono para ver detalhes ou evoluir com Diamantes."
+		else "Clique em um hexágono disponível para evoluir com Diamantes (ganhos em repetidos Épico+)."
 	infoDesc.TextColor3 = UITheme.Colors.TextSecondary
-	infoDesc.TextSize = 11
+	infoDesc.TextSize = if compact then 10 else 11
 	infoDesc.TextWrapped = true
+	infoDesc.TextTruncate = Enum.TextTruncate.AtEnd
 	infoDesc.TextYAlignment = Enum.TextYAlignment.Top
 	infoDesc.TextXAlignment = Enum.TextXAlignment.Left
 	infoDesc.ZIndex = 16
 	infoDesc.Parent = infoCard
 
 	local infoFooter = Instance.new("TextLabel")
-	infoFooter.Size = UDim2.new(1, -18, 0, 18)
-	infoFooter.Position = UDim2.new(0, 10, 1, -24)
+	infoFooter.Size = UDim2.new(1, -16, 0, 16)
+	infoFooter.Position = UDim2.new(0, 8, 1, if compact then -20 else -24)
 	infoFooter.BackgroundTransparency = 1
 	infoFooter.Font = Enum.Font.GothamBold
 	infoFooter.Text = "Seus Diamantes: ◆ " .. tostring(diamonds)
 	infoFooter.TextColor3 = Color3.fromRGB(240, 246, 255)
-	infoFooter.TextSize = 11
+	infoFooter.TextSize = if compact then 10 else 11
 	infoFooter.TextTruncate = Enum.TextTruncate.AtEnd
 	infoFooter.TextXAlignment = Enum.TextXAlignment.Left
 	infoFooter.ZIndex = 16
@@ -313,7 +330,7 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	local hexBoard = Instance.new("Frame")
 	hexBoard.Name = "HexBoard"
 	hexBoard.Size = UDim2.fromOffset(780, 410)
-	hexBoard.Position = UDim2.fromScale(0.5, 0.45)
+	hexBoard.Position = if compact then UDim2.new(0.5, -(sidePanelW * 0.5 + 4), 0.5, 0) else UDim2.fromScale(0.5, 0.45)
 	hexBoard.AnchorPoint = Vector2.new(0.5, 0.5)
 	hexBoard.BackgroundTransparency = 1
 	hexBoard.ZIndex = 4
@@ -326,9 +343,11 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	local function updateBoardScale()
 		local sz = stage.AbsoluteSize
 		if sz.X <= 0 or sz.Y <= 0 then return end
-		local sx = (sz.X - 24) / 760
-		local sy = (sz.Y - 24) / 400
-		boardScale.Scale = math.clamp(math.min(sx, sy), 0.52, 1.08)
+		local availW = if compact then math.max(220, sz.X - sidePanelW - 24) else (sz.X - 24)
+		local availH = sz.Y - 16
+		local sx = availW / 760
+		local sy = availH / 400
+		boardScale.Scale = math.clamp(math.min(sx, sy), 0.36, 1.08)
 	end
 	stage:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateBoardScale)
 	task.defer(updateBoardScale)
@@ -442,7 +461,10 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 			btn.ZIndex = 5
 			TweenService:Create(sc, TWEEN_HOVER, { Scale = 1.0 }):Play()
 		end)
-		if props.Clickable and props.OnClick then btn.MouseButton1Click:Connect(props.OnClick) end
+		btn.MouseButton1Click:Connect(function()
+			props.OnHover()
+			if props.Clickable and props.OnClick then props.OnClick() end
+		end)
 	end
 
 	-- ── 1. HEXÁGONO CENTRAL (NÚCLEO RNG) ─────────────────────────────────────

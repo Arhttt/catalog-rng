@@ -76,6 +76,7 @@ function CardFactory.CreateItemCard(props: ItemCardProps): TextButton
 		eq.Text = (props.EquippedText or "Equipada") .. " ✓"
 		eq.TextColor3 = UITheme.Colors.EquippedGreen
 		eq.TextSize = 11
+		eq.TextTruncate = Enum.TextTruncate.AtEnd
 		eq.TextXAlignment = Enum.TextXAlignment.Right
 		eq.ZIndex = 5
 		eq.Parent = card

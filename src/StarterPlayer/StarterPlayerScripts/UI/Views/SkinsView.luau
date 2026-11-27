@@ -1,8 +1,8 @@
 --!strict
 -- SkinsView.luau
 -- Provador de Skins em 2 telas no estilo exato da referência "Select Save File":
--- 1) Tela de Saves: Cards verticais com Mannequin 3D R15 vivo + card "Criar Nova Skin" ([X] Deletar / [E] Equipar)
--- 2) Tela Editor: Prévia 3D R15 + seleção dos cosméticos obtidos ([X] Sem Skin / [E] Salvar & Usar).
+-- 1) Tela de Saves: Cards verticais com Mannequin 3D R6 vivo + card "Criar Nova Skin" ([X] Deletar / [E] Equipar)
+-- 2) Tela Editor: Prévia 3D R6 + seleção dos cosméticos obtidos ([X] Sem Skin / [E] Salvar & Usar).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -61,7 +61,7 @@ end
 local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv: any)
 	local remotes = RemotesRegistry.Get()
 	local compact = ctx.IsCompactLayout()
-	ctx.SetHeaderTitle("Editor de Skin — Personalizar Avatar")
+	ctx.SetHeaderTitle(if compact then "Editor de Skin" else "Editor de Skin — Personalizar Avatar")
 
 	local function saveNow()
 		local res = remotes.Cosmetic.SaveSkin:InvokeServer(ctx.DraftSkin)
@@ -161,8 +161,128 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 		)
 	end
 
-	local previewW = if compact then 0 else 284
-	if not compact then
+	local containerW = container.AbsoluteSize.X
+	local showCompactSidePreview = compact and (containerW == 0 or containerW >= 480)
+	local previewW = if not compact then 284 elseif showCompactSidePreview then 186 else 0
+
+	if showCompactSidePreview then
+		local pCard = Instance.new("Frame")
+		pCard.Size = UDim2.new(0, previewW - 8, 1, -4)
+		pCard.Position = UDim2.fromOffset(0, 2)
+		pCard.BackgroundColor3 = UITheme.Colors.CardBg
+		pCard.BorderSizePixel = 0
+		UITheme.Corner(pCard, 10)
+		UITheme.Stroke(pCard, Color3.fromRGB(52, 60, 78), 1.3)
+		pCard.Parent = container
+
+		-- Badge compacto do Overall no topo da prévia 3D
+		local initRating = SkinRating.Evaluate(ctx.DraftSkin)
+		local overallBox = Instance.new("Frame")
+		overallBox.Name = "CompactSideOverall"
+		overallBox.Size = UDim2.new(1, -12, 0, 28)
+		overallBox.Position = UDim2.fromOffset(6, 6)
+		overallBox.BackgroundColor3 = Color3.fromRGB(20, 24, 34)
+		overallBox.BorderSizePixel = 0
+		overallBox.ZIndex = 6
+		UITheme.Corner(overallBox, 7)
+		local oSt = UITheme.Stroke(overallBox, initRating.Color, 1.3)
+		overallStroke = oSt
+		overallBox.Parent = pCard
+
+		local gLbl = Instance.new("TextLabel")
+		gLbl.Size = UDim2.fromOffset(34, 28)
+		gLbl.Position = UDim2.fromOffset(4, 0)
+		gLbl.BackgroundTransparency = 1
+		gLbl.Font = Enum.Font.FredokaOne
+		gLbl.Text = initRating.Grade
+		gLbl.TextColor3 = initRating.Color
+		gLbl.TextSize = 17
+		gLbl.ZIndex = 7
+		gLbl.Parent = overallBox
+		overallGradeLbl = gLbl
+
+		local sLbl = Instance.new("TextLabel")
+		sLbl.Size = UDim2.new(1, -42, 1, 0)
+		sLbl.Position = UDim2.fromOffset(38, 0)
+		sLbl.BackgroundTransparency = 1
+		sLbl.Font = Enum.Font.GothamBold
+		sLbl.Text = string.format("%d pts (%d)", initRating.Score, initRating.ItemCount)
+		sLbl.TextColor3 = UITheme.Colors.TextPrimary
+		sLbl.TextSize = 10
+		sLbl.TextXAlignment = Enum.TextXAlignment.Left
+		sLbl.TextTruncate = Enum.TextTruncate.AtEnd
+		sLbl.ZIndex = 7
+		sLbl.Parent = overallBox
+		overallScoreLbl = sLbl
+
+		-- Prévia 3D viva do Avatar R6 no centro (arraste com o dedo para girar 360°)
+		local wrap = Instance.new("Frame")
+		wrap.Size = UDim2.new(1, 0, 1, -72)
+		wrap.Position = UDim2.fromOffset(0, 36)
+		wrap.BackgroundTransparency = 1
+		wrap.Parent = pCard
+		vpWrap = wrap
+		ViewportPreview.CreateAvatarPreview(wrap, ctx.DraftSkin)
+
+		-- Seletor horizontal compacto de Tom de Pele no rodapé da prévia
+		local toneScroll = Instance.new("ScrollingFrame")
+		toneScroll.Name = "CompactToneStrip"
+		toneScroll.Size = UDim2.new(1, -12, 0, 28)
+		toneScroll.Position = UDim2.new(0, 6, 1, -32)
+		toneScroll.BackgroundTransparency = 1
+		toneScroll.BorderSizePixel = 0
+		toneScroll.ScrollBarThickness = 0
+		toneScroll.AutomaticCanvasSize = Enum.AutomaticSize.X
+		toneScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+		toneScroll.ZIndex = 6
+		toneScroll.Parent = pCard
+
+		local tLayout = Instance.new("UIListLayout")
+		tLayout.FillDirection = Enum.FillDirection.Horizontal
+		tLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+		tLayout.SortOrder = Enum.SortOrder.LayoutOrder
+		tLayout.Padding = UDim.new(0, 5)
+		tLayout.Parent = toneScroll
+
+		local tPad = Instance.new("UIPadding")
+		tPad.PaddingLeft, tPad.PaddingRight = UDim.new(0, 2), UDim.new(0, 2)
+		tPad.Parent = toneScroll
+
+		local toneStrokes: { [string]: UIStroke } = {}
+		local currentTone = ctx.DraftSkin.SkinToneId or "ClassicNeutral"
+		for tIdx, tone in ipairs(CatalogItems.SkinTones) do
+			local sw = Instance.new("TextButton")
+			sw.Name = "Tone_" .. tone.Id
+			sw.LayoutOrder = tIdx
+			sw.Size = UDim2.fromOffset(22, 22)
+			sw.BackgroundColor3 = tone.Color
+			sw.Text = ""
+			sw.AutoButtonColor = false
+			sw.BorderSizePixel = 0
+			sw.ZIndex = 7
+			UITheme.Corner(sw, 6)
+			local isCur = (currentTone == tone.Id)
+			local st = UITheme.Stroke(
+				sw,
+				if isCur then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(36, 40, 52),
+				if isCur then 2.0 else 1.1
+			)
+			toneStrokes[tone.Id] = st
+			sw.MouseButton1Click:Connect(function()
+				ctx.DraftSkin.SkinToneId = tone.Id
+				for id, s in pairs(toneStrokes) do
+					local sel = (id == tone.Id)
+					s.Color = if sel then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(36, 40, 52)
+					s.Thickness = if sel then 2.0 else 1.1
+				end
+				if vpWrap and vpWrap.Parent then
+					ViewHelpers.ClearContainer(vpWrap)
+					ViewportPreview.CreateAvatarPreview(vpWrap, ctx.DraftSkin)
+				end
+			end)
+			sw.Parent = toneScroll
+		end
+	elseif not compact then
 		local pCard = Instance.new("Frame")
 		pCard.Size = UDim2.new(0, previewW - 14, 1, -10)
 		pCard.Position = UDim2.fromOffset(2, 4)
@@ -347,33 +467,36 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 	end
 
 	local right = Instance.new("Frame")
-	right.Size = UDim2.new(1, -previewW, 1, -6)
-	right.Position = UDim2.fromOffset(previewW, 4)
+	right.Size = UDim2.new(1, -previewW, 1, -4)
+	right.Position = UDim2.fromOffset(previewW, 2)
 	right.BackgroundTransparency = 1
 	right.Parent = container
 
 	-- Barra superior: Nome da Skin + Botões Aleatório & Limpar
+	local topRowH = if compact then 30 else 36
 	local topRow = Instance.new("Frame")
-	topRow.Size = UDim2.new(1, 0, 0, 36)
+	topRow.Size = UDim2.new(1, 0, 0, topRowH)
 	topRow.BackgroundTransparency = 1
 	topRow.Parent = right
 
-	local actionW = if compact then 194 else 188
+	local randW = if compact then 66 else 96
+	local clearW = if compact then 62 else 84
+	local actionW = randW + clearW + 6
 	local nameBox = Instance.new("TextBox")
-	nameBox.Size = UDim2.new(1, -(actionW + 8), 1, 0)
+	nameBox.Size = UDim2.new(1, -(actionW + 6), 1, 0)
 	nameBox.BackgroundColor3 = Color3.fromRGB(20, 23, 32)
 	nameBox.Font = Enum.Font.GothamBold
 	nameBox.PlaceholderText = "Nome da Skin..."
 	nameBox.PlaceholderColor3 = UITheme.Colors.TextMuted
 	nameBox.Text = ctx.DraftSkin.Name
 	nameBox.TextColor3 = UITheme.Colors.TextPrimary
-	nameBox.TextSize = 14
+	nameBox.TextSize = if compact then 12 else 14
 	nameBox.TextXAlignment = Enum.TextXAlignment.Left
 	nameBox.ClearTextOnFocus = false
 	nameBox.BorderSizePixel = 0
-	UITheme.Corner(nameBox, 9)
+	UITheme.Corner(nameBox, 8)
 	local nameStroke = UITheme.Stroke(nameBox, Color3.fromRGB(52, 60, 78), 1.2)
-	UITheme.Padding(nameBox, 10)
+	UITheme.Padding(nameBox, if compact then 6 else 10)
 	nameBox.Focused:Connect(function()
 		nameStroke.Color = Color3.fromRGB(88, 174, 255)
 	end)
@@ -386,33 +509,33 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 	nameBox.Parent = topRow
 
 	local randBtn = Instance.new("TextButton")
-	randBtn.Size = UDim2.fromOffset(96, 36)
-	randBtn.Position = UDim2.new(1, -92, 0, 0)
+	randBtn.Size = UDim2.fromOffset(randW, topRowH)
+	randBtn.Position = UDim2.new(1, -(clearW + 6), 0, 0)
 	randBtn.AnchorPoint = Vector2.new(1, 0)
 	randBtn.BackgroundColor3 = Color3.fromRGB(56, 72, 118)
 	randBtn.Font = Enum.Font.GothamBold
-	randBtn.Text = "Aleatório"
+	randBtn.Text = if compact then "Aleat." else "Aleatório"
 	randBtn.TextColor3 = UITheme.Colors.TextPrimary
-	randBtn.TextSize = 12
+	randBtn.TextSize = if compact then 11 else 12
 	randBtn.AutoButtonColor = false
 	randBtn.BorderSizePixel = 0
-	UITheme.Corner(randBtn, 9)
+	UITheme.Corner(randBtn, 8)
 	randBtn.MouseButton1Click:Connect(randomizeDraft)
 	randBtn.Parent = topRow
 
 	local clearDraftBtn = Instance.new("TextButton")
-	clearDraftBtn.Size = UDim2.fromOffset(84, 36)
+	clearDraftBtn.Size = UDim2.fromOffset(clearW, topRowH)
 	clearDraftBtn.Position = UDim2.fromScale(1, 0)
 	clearDraftBtn.AnchorPoint = Vector2.new(1, 0)
 	clearDraftBtn.BackgroundColor3 = Color3.fromRGB(36, 40, 54)
 	clearDraftBtn.Font = Enum.Font.GothamBold
-	clearDraftBtn.Text = if compact then "Salvar" else "Limpar"
-	clearDraftBtn.TextColor3 = if compact then UITheme.Colors.EquippedGreen else UITheme.Colors.TextSecondary
-	clearDraftBtn.TextSize = 12
+	clearDraftBtn.Text = "Limpar"
+	clearDraftBtn.TextColor3 = UITheme.Colors.TextSecondary
+	clearDraftBtn.TextSize = if compact then 11 else 12
 	clearDraftBtn.AutoButtonColor = false
 	clearDraftBtn.BorderSizePixel = 0
-	UITheme.Corner(clearDraftBtn, 9)
-	clearDraftBtn.MouseButton1Click:Connect(if compact then saveNow else clearDraft)
+	UITheme.Corner(clearDraftBtn, 8)
+	clearDraftBtn.MouseButton1Click:Connect(clearDraft)
 	clearDraftBtn.Parent = topRow
 
 	-- Contagem por categoria e itens atualmente usados
@@ -443,13 +566,13 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 	end)
 
 	local compactOverallH = 0
-	if compact then
-		compactOverallH = 34
+	if compact and not showCompactSidePreview then
+		compactOverallH = 30
 		local initRating = SkinRating.Evaluate(ctx.DraftSkin)
 		local cBar = Instance.new("Frame")
 		cBar.Name = "CompactOverallBar"
-		cBar.Size = UDim2.new(1, 0, 0, 28)
-		cBar.Position = UDim2.fromOffset(0, 42)
+		cBar.Size = UDim2.new(1, 0, 0, 26)
+		cBar.Position = UDim2.fromOffset(0, topRowH + 4)
 		cBar.BackgroundColor3 = Color3.fromRGB(20, 24, 34)
 		cBar.BorderSizePixel = 0
 		UITheme.Corner(cBar, 8)
@@ -458,19 +581,19 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 		cBar.Parent = right
 
 		local gLbl = Instance.new("TextLabel")
-		gLbl.Size = UDim2.fromOffset(42, 28)
+		gLbl.Size = UDim2.fromOffset(40, 26)
 		gLbl.Position = UDim2.fromOffset(6, 0)
 		gLbl.BackgroundTransparency = 1
 		gLbl.Font = Enum.Font.FredokaOne
 		gLbl.Text = initRating.Grade
 		gLbl.TextColor3 = initRating.Color
-		gLbl.TextSize = 17
+		gLbl.TextSize = 16
 		gLbl.Parent = cBar
 		overallGradeLbl = gLbl
 
 		local sLbl = Instance.new("TextLabel")
-		sLbl.Size = UDim2.new(1, -56, 1, 0)
-		sLbl.Position = UDim2.fromOffset(50, 0)
+		sLbl.Size = UDim2.new(1, -52, 1, 0)
+		sLbl.Position = UDim2.fromOffset(46, 0)
 		sLbl.BackgroundTransparency = 1
 		sLbl.Font = Enum.Font.GothamBold
 		sLbl.Text = string.format("OVERALL • %d pts (%d itens)", initRating.Score, initRating.ItemCount)
@@ -483,9 +606,11 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 	end
 
 	-- Barra de filtros em pílula (Todos, Usando, Cabelos, Chapéus, Camisas, Calças, Acessórios)
+	local filterH = if compact then 28 else 34
+	local filterY = topRowH + (if compact then 4 else 8) + compactOverallH
 	local filterBar = Instance.new("ScrollingFrame")
-	filterBar.Size = UDim2.new(1, 0, 0, 34)
-	filterBar.Position = UDim2.fromOffset(0, 44 + compactOverallH)
+	filterBar.Size = UDim2.new(1, 0, 0, filterH)
+	filterBar.Position = UDim2.fromOffset(0, filterY)
 	filterBar.BackgroundTransparency = 1
 	filterBar.BorderSizePixel = 0
 	filterBar.ScrollBarThickness = 0
@@ -520,23 +645,24 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 		local cnt = catCounts[cat.Key] or 0
 		local btn = Instance.new("TextButton")
 		btn.LayoutOrder = idx
-		btn.Size = UDim2.fromOffset(0, 28)
+		btn.Size = UDim2.fromOffset(0, if compact then 24 else 28)
 		btn.AutomaticSize = Enum.AutomaticSize.X
 		btn.BackgroundColor3 = if active then Color3.fromRGB(36, 48, 70) else Color3.fromRGB(20, 23, 31)
 		btn.Font = if active then Enum.Font.GothamBold else Enum.Font.GothamMedium
 		btn.Text = cat.Label .. " (" .. tostring(cnt) .. ")"
 		btn.TextColor3 = if active then Color3.fromRGB(165, 218, 255) else UITheme.Colors.TextSecondary
-		btn.TextSize = 12
+		btn.TextSize = if compact then 11 else 12
 		btn.AutoButtonColor = false
 		btn.BorderSizePixel = 0
-		UITheme.Corner(btn, 14)
+		UITheme.Corner(btn, 12)
 		UITheme.Stroke(
 			btn,
 			if active then Color3.fromRGB(88, 174, 255) else Color3.fromRGB(42, 48, 62),
 			if active then 1.4 else 1
 		)
 		local pad = Instance.new("UIPadding")
-		pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 10), UDim.new(0, 10)
+		pad.PaddingLeft, pad.PaddingRight =
+			UDim.new(0, if compact then 8 else 10), UDim.new(0, if compact then 8 else 10)
 		pad.Parent = btn
 		btn.MouseButton1Click:Connect(function()
 			editorFilter = cat.Key
@@ -547,9 +673,16 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 		if cat.Key == "Usando" then usingFilterBtn = btn end
 	end
 
-	local scrollTop = 86 + compactOverallH
+	local scrollTop = filterY + filterH + (if compact then 4 else 8)
 	local scroll =
 		ViewHelpers.CreateCardGrid(right, UDim2.new(1, 0, 1, -scrollTop), UDim2.fromOffset(0, scrollTop), compact)
+	if showCompactSidePreview then
+		local edGrid = scroll:FindFirstChildOfClass("UIGridLayout")
+		if edGrid then
+			edGrid.CellSize = UDim2.fromOffset(104, 118)
+			edGrid.CellPadding = UDim2.fromOffset(7, 7)
+		end
+	end
 	local query = ctx.GetSearchQuery()
 
 	local function updatePreviewAndCounts()
@@ -573,7 +706,9 @@ local function renderEditor(container: Frame, ctx: ViewHelpers.ViewContext, inv:
 			overallGradeLbl.TextColor3 = rating.Color
 		end
 		if overallScoreLbl and overallScoreLbl.Parent then
-			overallScoreLbl.Text = string.format("OVERALL • %d pts (%d itens)", rating.Score, rating.ItemCount)
+			overallScoreLbl.Text = if showCompactSidePreview
+				then string.format("%d pts (%d)", rating.Score, rating.ItemCount)
+				else string.format("OVERALL • %d pts (%d itens)", rating.Score, rating.ItemCount)
 		end
 		if overallFill and overallFill.Parent then
 			overallFill.Size = UDim2.fromScale(rating.Progress, 1)
@@ -763,9 +898,13 @@ function SkinsView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 			Selected = true,
 			OnSelect = openNewSkinEditor,
 		})
-		createCard.Size = UDim2.fromOffset(250, 340)
+		createCard.Size = UDim2.new(0, 250, 0.94, 0)
 		createCard.Position = UDim2.fromScale(0.5, 0.5)
 		createCard.AnchorPoint = Vector2.new(0.5, 0.5)
+		local createSizeC = Instance.new("UISizeConstraint")
+		createSizeC.MaxSize = Vector2.new(260, 340)
+		createSizeC.MinSize = Vector2.new(200, 170)
+		createSizeC.Parent = createCard
 		ViewportPreview.CreateAvatarPreview(
 			createArt,
 			{ HairId = nil, HatIds = {}, ShirtId = nil, PantsId = nil, AccessoryIds = {} }
@@ -785,18 +924,20 @@ function SkinsView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	topActions.Parent = container
 
 	local countLbl = Instance.new("TextLabel")
-	countLbl.Size = UDim2.fromScale(0.5, 1)
+	countLbl.Size = UDim2.new(1, if compact then -190 else -224, 1, 0)
 	countLbl.BackgroundTransparency = 1
 	countLbl.Font = Enum.Font.GothamMedium
 	countLbl.Text = "Skins Salvas (" .. tostring(#savedNames) .. " / 5)"
 	countLbl.TextColor3 = UITheme.Colors.TextSecondary
-	countLbl.TextSize = 13
+	countLbl.TextSize = if compact then 12 else 13
+	countLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	countLbl.TextXAlignment = Enum.TextXAlignment.Left
 	countLbl.Parent = topActions
 
 	local rightBtns = Instance.new("Frame")
-	rightBtns.Size = UDim2.fromScale(0.5, 1)
-	rightBtns.Position = UDim2.fromScale(0.5, 0)
+	rightBtns.Size = UDim2.new(0, if compact then 186 else 220, 1, 0)
+	rightBtns.Position = UDim2.fromScale(1, 0)
+	rightBtns.AnchorPoint = Vector2.new(1, 0)
 	rightBtns.BackgroundTransparency = 1
 	rightBtns.Parent = topActions
 
@@ -804,16 +945,16 @@ function SkinsView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	rLayout.FillDirection = Enum.FillDirection.Horizontal
 	rLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
 	rLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-	rLayout.Padding = UDim.new(0, 8)
+	rLayout.Padding = UDim.new(0, 6)
 	rLayout.Parent = rightBtns
 
 	local clearBtn = Instance.new("TextButton")
-	clearBtn.Size = UDim2.fromOffset(92, 28)
+	clearBtn.Size = UDim2.fromOffset(if compact then 76 else 92, 28)
 	clearBtn.BackgroundColor3 = UITheme.Colors.CardBg
 	clearBtn.Font = Enum.Font.GothamMedium
 	clearBtn.Text = "Sem Skin"
 	clearBtn.TextColor3 = UITheme.Colors.TextSecondary
-	clearBtn.TextSize = 12
+	clearBtn.TextSize = if compact then 11 else 12
 	clearBtn.AutoButtonColor = false
 	clearBtn.BorderSizePixel = 0
 	UITheme.Corner(clearBtn, 8)
@@ -827,12 +968,12 @@ function SkinsView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 
 	if #savedNames < 5 then
 		local newBtn = Instance.new("TextButton")
-		newBtn.Size = UDim2.fromOffset(118, 28)
+		newBtn.Size = UDim2.fromOffset(if compact then 100 else 118, 28)
 		newBtn.BackgroundColor3 = Color3.fromRGB(88, 174, 255)
 		newBtn.Font = Enum.Font.GothamBold
 		newBtn.Text = "+ Nova Skin"
 		newBtn.TextColor3 = UITheme.Colors.TextDark
-		newBtn.TextSize = 12
+		newBtn.TextSize = if compact then 11 else 12
 		newBtn.AutoButtonColor = false
 		newBtn.BorderSizePixel = 0
 		UITheme.Corner(newBtn, 8)
@@ -938,7 +1079,8 @@ function SkinsView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 			then ("Equipada ✓ • " .. tostring(rating.Score) .. " pts")
 			else ("Salva • " .. tostring(rating.Score) .. " pts")
 		statusLbl.TextColor3 = if isEq then UITheme.Colors.EquippedGreen else UITheme.Colors.TextMuted
-		statusLbl.TextSize = 11
+		statusLbl.TextSize = if compact then 10 else 11
+		statusLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		statusLbl.ZIndex = 4
 		statusLbl.Parent = card
 

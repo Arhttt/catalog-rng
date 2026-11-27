@@ -56,7 +56,9 @@ end
 
 -- Cria a faixa de 3 Cards Verticais lado a lado (igual à referência "Select Save File")
 function ViewHelpers.CreateShowcaseRow(parent: Instance, compact: boolean): Frame | ScrollingFrame
-	if compact then
+	local parentW = if parent:IsA("GuiObject") then parent.AbsoluteSize.X else 0
+	local useHorizontalScroll = compact and (parentW > 0 and parentW < 560)
+	if useHorizontalScroll then
 		local scroll = Instance.new("ScrollingFrame")
 		scroll.Size = UDim2.fromScale(1, 1)
 		scroll.BackgroundTransparency = 1
@@ -69,7 +71,7 @@ function ViewHelpers.CreateShowcaseRow(parent: Instance, compact: boolean): Fram
 		local ll = Instance.new("UIListLayout")
 		ll.FillDirection = Enum.FillDirection.Horizontal
 		ll.SortOrder = Enum.SortOrder.LayoutOrder
-		ll.Padding = UDim.new(0, 14)
+		ll.Padding = UDim.new(0, 12)
 		ll.Parent = scroll
 		return scroll
 	end
@@ -81,17 +83,17 @@ function ViewHelpers.CreateShowcaseRow(parent: Instance, compact: boolean): Fram
 	row.Parent = parent
 
 	local pad = Instance.new("UIPadding")
-	pad.PaddingTop = UDim.new(0, 6)
-	pad.PaddingBottom = UDim.new(0, 12)
-	pad.PaddingLeft = UDim.new(0, 6)
-	pad.PaddingRight = UDim.new(0, 6)
+	pad.PaddingTop = UDim.new(0, if compact then 2 else 6)
+	pad.PaddingBottom = UDim.new(0, if compact then 4 else 12)
+	pad.PaddingLeft = UDim.new(0, if compact then 2 else 6)
+	pad.PaddingRight = UDim.new(0, if compact then 2 else 6)
 	pad.Parent = row
 
 	local ll = Instance.new("UIListLayout")
 	ll.FillDirection = Enum.FillDirection.Horizontal
 	ll.HorizontalFlex = Enum.UIFlexAlignment.Fill
 	ll.SortOrder = Enum.SortOrder.LayoutOrder
-	ll.Padding = UDim.new(0, 18)
+	ll.Padding = UDim.new(0, if compact then 10 else 18)
 	ll.Parent = row
 	return row
 end
@@ -118,8 +120,8 @@ function ViewHelpers.CreateCardGrid(parent: Instance, size: UDim2, pos: UDim2?, 
 	pad.Parent = scroll
 
 	local grid = Instance.new("UIGridLayout")
-	grid.CellSize = if compact then UDim2.fromOffset(128, 148) else UDim2.fromOffset(156, 174)
-	grid.CellPadding = UDim2.fromOffset(12, 12)
+	grid.CellSize = if compact then UDim2.fromOffset(118, 134) else UDim2.fromOffset(156, 174)
+	grid.CellPadding = UDim2.fromOffset(if compact then 8 else 12, if compact then 8 else 12)
 	grid.SortOrder = Enum.SortOrder.LayoutOrder
 	grid.Parent = scroll
 	return scroll
@@ -132,36 +134,42 @@ function ViewHelpers.CreateEmptyState(parent: Instance, text: string, ctaLabel: 
 
 	local card = Instance.new("Frame")
 	card.Name = "EmptyStateCard"
-	card.Size = UDim2.fromOffset(390, if ctaLabel then 178 else 128)
+	card.Size = UDim2.new(0.92, 0, 0, if ctaLabel then 166 else 120)
 	card.Position = UDim2.fromScale(0.5, 0.48)
 	card.AnchorPoint = Vector2.new(0.5, 0.5)
 	card.BackgroundColor3 = Color3.fromRGB(20, 23, 32)
 	card.BorderSizePixel = 0
 	UITheme.Corner(card, 14)
 	UITheme.Stroke(card, Color3.fromRGB(48, 56, 74), 1.3)
+	local emptyConstraint = Instance.new("UISizeConstraint")
+	emptyConstraint.MaxSize = Vector2.new(390, 180)
+	emptyConstraint.MinSize = Vector2.new(250, 110)
+	emptyConstraint.Parent = card
 	card.Parent = parent
 
 	local title = Instance.new("TextLabel")
-	title.Size = UDim2.new(1, -32, 0, 28)
-	title.Position = UDim2.fromOffset(16, 22)
+	title.Size = UDim2.new(1, -28, 0, 26)
+	title.Position = UDim2.fromOffset(14, 18)
 	title.BackgroundTransparency = 1
 	title.Font = Enum.Font.GothamBold
 	title.Text = titleText
 	title.TextColor3 = UITheme.Colors.TextPrimary
-	title.TextSize = 17
+	title.TextSize = 16
 	title.TextWrapped = true
+	title.TextTruncate = Enum.TextTruncate.AtEnd
 	title.Parent = card
 
 	if #subText > 0 then
 		local sub = Instance.new("TextLabel")
-		sub.Size = UDim2.new(1, -40, 0, 44)
-		sub.Position = UDim2.fromOffset(20, 56)
+		sub.Size = UDim2.new(1, -32, 0, 44)
+		sub.Position = UDim2.fromOffset(16, 48)
 		sub.BackgroundTransparency = 1
 		sub.Font = Enum.Font.Gotham
 		sub.Text = subText
 		sub.TextColor3 = UITheme.Colors.TextSecondary
-		sub.TextSize = 13
+		sub.TextSize = 12
 		sub.TextWrapped = true
+		sub.TextTruncate = Enum.TextTruncate.AtEnd
 		sub.Parent = card
 	end
 

@@ -1811,6 +1811,11 @@ local function performLocalDash()
 	local speed = 72
 	local duration = 0.24
 
+	local hasKeyInput = UserInputService:IsKeyDown(Enum.KeyCode.W)
+		or UserInputService:IsKeyDown(Enum.KeyCode.A)
+		or UserInputService:IsKeyDown(Enum.KeyCode.D)
+		or UserInputService:IsKeyDown(Enum.KeyCode.S)
+
 	if UserInputService:IsKeyDown(Enum.KeyCode.A) then
 		dashDir = "Left"
 		worldDir = -flatRight
@@ -1826,6 +1831,33 @@ local function performLocalDash()
 		worldDir = -flatLook
 		speed = 64
 		duration = 0.20
+	elseif not hasKeyInput then
+		-- Mobile / joystick: usa Humanoid.MoveDirection quando não há tecla WASD pressionada
+		local hum = char:FindFirstChildOfClass("Humanoid")
+		if hum and hum.MoveDirection.Magnitude > 0.15 then
+			local moveFlat = Vector3.new(hum.MoveDirection.X, 0, hum.MoveDirection.Z)
+			if moveFlat.Magnitude > 0.15 then
+				local moveUnit = moveFlat.Unit
+				local fwd = moveUnit:Dot(flatLook)
+				local side = moveUnit:Dot(flatRight)
+				if math.abs(side) > math.abs(fwd) then
+					if side < 0 then
+						dashDir = "Left"
+						worldDir = -flatRight
+					else
+						dashDir = "Right"
+						worldDir = flatRight
+					end
+					speed = 68
+					duration = 0.20
+				elseif fwd < -0.25 then
+					dashDir = "Back"
+					worldDir = -flatLook
+					speed = 64
+					duration = 0.20
+				end
+			end
+		end
 	end
 
 	if isRagdolled then
@@ -1908,10 +1940,32 @@ function LocomotionController.SetBlocking(active: boolean)
 	setTestBlock(active)
 end
 
-function LocomotionController.ToggleShiftLock()
-	if not started then return end
+function LocomotionController.ToggleShiftLock(): boolean
+	if not started then return false end
 	isCtrlLocked = not isCtrlLocked
 	applyCtrlLockState()
+	return isCtrlLocked
+end
+
+function LocomotionController.IsShiftLocked(): boolean
+	return isCtrlLocked
+end
+
+function LocomotionController.ToggleSprint(): boolean
+	if not started then return false end
+	isSprinting = not isSprinting
+	updateLocalMoveSpeed()
+	return isSprinting
+end
+
+function LocomotionController.SetSprinting(active: boolean)
+	if not started then return end
+	isSprinting = active
+	updateLocalMoveSpeed()
+end
+
+function LocomotionController.IsSprinting(): boolean
+	return isSprinting
 end
 
 function LocomotionController.Init()
@@ -1980,11 +2034,13 @@ function LocomotionController.Init()
 			isSprinting = false
 			updateLocalMoveSpeed()
 		end
+		if isHoldingBlock then setTestBlock(false) end
 	end)
 
 	localPlayer.CharacterAdded:Connect(function(char: Model)
 		isWalkingSlow = false
 		isSprinting = false
+		isHoldingBlock = false
 		task.defer(function()
 			registerCharacter(char)
 			updateLocalMoveSpeed()

@@ -65,6 +65,7 @@ function UIController.Init()
 	local function refreshContent()
 		if miniHud and viewCtx then miniHud.SetQuickMachine(viewCtx.SelectedMachine) end
 		shell.SetActiveTab(currentTab)
+		shell.SetNavBarHidden(currentTab == "Skins" and viewCtx.EditingSkin)
 		local body = shell.ContentBody
 		if currentTab == "Roll" then
 			RollView.Render(body, viewCtx)
@@ -154,7 +155,7 @@ function UIController.Init()
 
 		local card = Instance.new("Frame")
 		card.Name = "Card"
-		card.Size = UDim2.fromOffset(420, 210)
+		card.Size = UDim2.new(0.92, 0, 0, 210)
 		card.Position = UDim2.fromScale(0.5, 0.5)
 		card.AnchorPoint = Vector2.new(0.5, 0.5)
 		card.BackgroundColor3 = Color3.fromRGB(20, 24, 36)
@@ -162,6 +163,10 @@ function UIController.Init()
 		card.ZIndex = 91
 		UITheme.Corner(card, 14)
 		UITheme.Stroke(card, if isNext then UITheme.Colors.Gold else UITheme.Colors.WarmGold, 2.0)
+		local cardSizeConstraint = Instance.new("UISizeConstraint")
+		cardSizeConstraint.MaxSize = Vector2.new(420, 230)
+		cardSizeConstraint.MinSize = Vector2.new(280, 190)
+		cardSizeConstraint.Parent = card
 		card.Parent = overlay
 
 		local titleLbl = Instance.new("TextLabel")
@@ -366,7 +371,16 @@ function UIController.Init()
 			LocomotionController.SetBlocking(holding)
 		end,
 		OnToggleLock = function()
-			LocomotionController.ToggleShiftLock()
+			return LocomotionController.ToggleShiftLock()
+		end,
+		OnToggleSprint = function()
+			return LocomotionController.ToggleSprint()
+		end,
+		IsSprinting = function()
+			return LocomotionController.IsSprinting()
+		end,
+		IsShiftLocked = function()
+			return LocomotionController.IsShiftLocked()
 		end,
 	})
 

@@ -24,7 +24,10 @@ export type BattleHUDCallbacks = {
 	OnHeavy: (() -> ())?,
 	OnDash: (() -> ())?,
 	OnBlockChanged: ((holding: boolean) -> ())?,
-	OnToggleLock: (() -> ())?,
+	OnToggleLock: (() -> boolean?)?,
+	OnToggleSprint: (() -> boolean?)?,
+	IsSprinting: (() -> boolean)?,
+	IsShiftLocked: (() -> boolean)?,
 }
 
 export type BattleHUDHandle = {
@@ -47,6 +50,21 @@ type CooldownSlotUI = {
 	NameLabel: TextLabel,
 	KeyBadge: TextLabel,
 }
+
+local function bindInstantCombatButton(btn: GuiButton, cb: () -> ())
+	local lastFiredAt = 0
+	btn.InputBegan:Connect(function(input: InputObject)
+		if
+			input.UserInputType == Enum.UserInputType.Touch
+			or input.UserInputType == Enum.UserInputType.MouseButton1
+		then
+			local now = os.clock()
+			if now - lastFiredAt < 0.08 then return end
+			lastFiredAt = now
+			cb()
+		end
+	end)
+end
 
 local function makeSlot(
 	parent: Instance,
@@ -140,8 +158,9 @@ local function makeSlot(
 		hitBtn.Size = UDim2.fromScale(1, 1)
 		hitBtn.BackgroundTransparency = 1
 		hitBtn.Text = ""
+		hitBtn.AutoButtonColor = false
 		hitBtn.ZIndex = 7
-		hitBtn.MouseButton1Click:Connect(onClick)
+		bindInstantCombatButton(hitBtn, onClick)
 		hitBtn.Parent = card
 	end
 
@@ -158,6 +177,8 @@ end
 
 function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): BattleHUDHandle
 	local localPlayer = Players.LocalPlayer
+	local isTouchDevice = UserInputService.TouchEnabled
+	local isTouchOnly = isTouchDevice and not UserInputService.KeyboardEnabled
 
 	local root = Instance.new("Frame")
 	root.Name = "BattleHUDRoot"
@@ -307,8 +328,8 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 	gearCard.Parent = hotbar
 
 	local gearThumb = Instance.new("ImageLabel")
-	gearThumb.Size = UDim2.fromOffset(44, 44)
-	gearThumb.Position = UDim2.fromOffset(6, 9)
+	gearThumb.Size = UDim2.fromOffset(40, 40)
+	gearThumb.Position = UDim2.fromOffset(6, 11)
 	gearThumb.BackgroundColor3 = Color3.fromRGB(24, 27, 38)
 	gearThumb.ScaleType = Enum.ScaleType.Fit
 	gearThumb.BorderSizePixel = 0
@@ -316,25 +337,27 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 	gearThumb.Parent = gearCard
 
 	local gearNameLbl = Instance.new("TextLabel")
-	gearNameLbl.Size = UDim2.new(1, -56, 0, 32)
-	gearNameLbl.Position = UDim2.fromOffset(54, 6)
+	gearNameLbl.Size = UDim2.new(1, -54, 0, 30)
+	gearNameLbl.Position = UDim2.fromOffset(50, 7)
 	gearNameLbl.BackgroundTransparency = 1
 	gearNameLbl.Font = Enum.Font.GothamBlack
 	gearNameLbl.Text = "Sem Gear"
 	gearNameLbl.TextColor3 = UITheme.Colors.TextPrimary
-	gearNameLbl.TextSize = 11
+	gearNameLbl.TextSize = 10
 	gearNameLbl.TextWrapped = true
+	gearNameLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	gearNameLbl.TextXAlignment = Enum.TextXAlignment.Left
 	gearNameLbl.Parent = gearCard
 
 	local gearTagLbl = Instance.new("TextLabel")
-	gearTagLbl.Size = UDim2.new(1, -56, 0, 16)
-	gearTagLbl.Position = UDim2.fromOffset(54, 40)
+	gearTagLbl.Size = UDim2.new(1, -54, 0, 16)
+	gearTagLbl.Position = UDim2.fromOffset(50, 40)
 	gearTagLbl.BackgroundTransparency = 1
 	gearTagLbl.Font = Enum.Font.GothamBold
 	gearTagLbl.Text = "M1 • M2"
 	gearTagLbl.TextColor3 = UITheme.Colors.WarmGold
-	gearTagLbl.TextSize = 10
+	gearTagLbl.TextSize = 9
+	gearTagLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	gearTagLbl.TextXAlignment = Enum.TextXAlignment.Left
 	gearTagLbl.Parent = gearCard
 
@@ -366,17 +389,30 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 	)
 	local blockSlot =
 		makeSlot(hotbar, "BlockSlot", "F", "Bloqueio", "Segurar", Color3.fromRGB(130, 195, 255), 80, 4, nil)
+	local blockTouchActive = false
+	local blockInputObj: InputObject? = nil
+	local function releaseTouchBlock()
+		if not blockTouchActive then return end
+		blockTouchActive = false
+		blockInputObj = nil
+		if cbs.OnBlockChanged then cbs.OnBlockChanged(false) end
+	end
+
+	local globalBlockEndConn: RBXScriptConnection? = nil
 	if cbs.OnBlockChanged then
 		local blockHit = Instance.new("TextButton")
 		blockHit.Size = UDim2.fromScale(1, 1)
 		blockHit.BackgroundTransparency = 1
 		blockHit.Text = ""
+		blockHit.AutoButtonColor = false
 		blockHit.ZIndex = 7
 		blockHit.InputBegan:Connect(function(input: InputObject)
 			if
 				input.UserInputType == Enum.UserInputType.Touch
 				or input.UserInputType == Enum.UserInputType.MouseButton1
 			then
+				blockTouchActive = true
+				blockInputObj = input
 				cbs.OnBlockChanged(true)
 			end
 		end)
@@ -385,24 +421,87 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 				input.UserInputType == Enum.UserInputType.Touch
 				or input.UserInputType == Enum.UserInputType.MouseButton1
 			then
-				cbs.OnBlockChanged(false)
+				releaseTouchBlock()
 			end
 		end)
 		blockHit.Parent = blockSlot.Frame
+
+		globalBlockEndConn = UserInputService.InputEnded:Connect(function(input: InputObject)
+			if not blockTouchActive then return end
+			if input == blockInputObj or input.UserInputType == Enum.UserInputType.MouseButton1 then
+				releaseTouchBlock()
+			end
+		end)
 	end
 
-	local dashSlot = makeSlot(hotbar, "DashSlot", "Q", "Dash", "WASD", Color3.fromRGB(145, 240, 180), 80, 5, cbs.OnDash)
+	local dashSlot = makeSlot(
+		hotbar,
+		"DashSlot",
+		"Q",
+		"Dash",
+		if isTouchOnly then "Mover" else "WASD",
+		Color3.fromRGB(145, 240, 180),
+		80,
+		5,
+		cbs.OnDash
+	)
 
-	-- ── 4. CONTROLES TOUCH DEDICADOS PARA MOBILE (M1, M2, Lock) ──────────────────
-	if UserInputService.TouchEnabled then
-		local mobileCluster = Instance.new("Frame")
-		mobileCluster.Name = "MobileCombatCluster"
-		mobileCluster.Size = UDim2.fromOffset(156, 156)
-		mobileCluster.Position = UDim2.new(1, -18, 1, -152)
-		mobileCluster.AnchorPoint = Vector2.new(1, 1)
-		mobileCluster.BackgroundTransparency = 1
-		mobileCluster.ZIndex = 16
-		mobileCluster.Parent = root
+	if isTouchOnly then
+		for _, slot in ipairs({ skill1Slot, skill2Slot, blockSlot, dashSlot }) do
+			slot.KeyBadge.Visible = false
+			slot.SubLabel.Position = UDim2.fromOffset(8, 6)
+			slot.SubLabel.Size = UDim2.new(1, -16, 0, 16)
+		end
+	end
+
+	-- ── 4. CONTROLES TOUCH DEDICADOS PARA MOBILE (M1, M2, Lock, Run) ───────────
+	local mobileCluster: Frame? = nil
+	local mobileClusterScale: UIScale? = nil
+	local lockBtn: TextButton? = nil
+	local lockStroke: UIStroke? = nil
+	local sprintBtn: TextButton? = nil
+	local sprintStroke: UIStroke? = nil
+	local lockColor = Color3.fromRGB(145, 210, 255)
+	local sprintColor = Color3.fromRGB(115, 240, 165)
+
+	local function applyToggleStyle(
+		btn: TextButton?,
+		stroke: UIStroke?,
+		accent: Color3,
+		activeBg: Color3,
+		active: boolean
+	)
+		if not btn or not stroke then return end
+		if active then
+			btn.BackgroundColor3 = activeBg
+			btn.BackgroundTransparency = 0.04
+			btn.TextColor3 = Color3.new(1, 1, 1)
+			stroke.Thickness = 2.6
+			stroke.Transparency = 0
+		else
+			btn.BackgroundColor3 = Color3.fromRGB(16, 18, 26)
+			btn.BackgroundTransparency = 0.14
+			btn.TextColor3 = accent
+			stroke.Thickness = 1.8
+			stroke.Transparency = 0.18
+		end
+	end
+
+	if isTouchDevice then
+		local cluster = Instance.new("Frame")
+		cluster.Name = "MobileCombatCluster"
+		cluster.Size = UDim2.fromOffset(166, 166)
+		cluster.Position = UDim2.new(1, -16, 1, -156)
+		cluster.AnchorPoint = Vector2.new(1, 1)
+		cluster.BackgroundTransparency = 1
+		cluster.ZIndex = 16
+		cluster.Parent = root
+		mobileCluster = cluster
+
+		local mScale = Instance.new("UIScale")
+		mScale.Scale = 1
+		mScale.Parent = cluster
+		mobileClusterScale = mScale
 
 		local function makeTouchBtn(
 			name: string,
@@ -410,15 +509,17 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 			size: number,
 			pos: UDim2,
 			accent: Color3,
-			cb: (() -> ())?
-		)
-			if not cb then return end
+			cb: (() -> ())?,
+			instant: boolean
+		): (TextButton?, UIStroke?)
+			if not cb then return nil, nil end
 			local btn = Instance.new("TextButton")
 			btn.Name = name
 			btn.Size = UDim2.fromOffset(size, size)
 			btn.Position = pos
 			btn.BackgroundColor3 = Color3.fromRGB(16, 18, 26)
 			btn.BackgroundTransparency = 0.14
+			btn.AutoButtonColor = false
 			btn.Font = Enum.Font.GothamBlack
 			btn.Text = label
 			btn.TextColor3 = accent
@@ -426,45 +527,134 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 			btn.BorderSizePixel = 0
 			btn.ZIndex = 16
 			UITheme.Corner(btn, math.floor(size / 2))
-			UITheme.Stroke(btn, accent, 1.8, 0.18)
-			btn.MouseButton1Click:Connect(cb)
-			btn.Parent = mobileCluster
+			local st = UITheme.Stroke(btn, accent, 1.8, 0.18)
+			if instant then
+				bindInstantCombatButton(btn, cb)
+			else
+				btn.MouseButton1Click:Connect(cb)
+			end
+			btn.Parent = cluster
+			return btn, st
 		end
 
-		makeTouchBtn("MobileAttackBtn", "M1", 74, UDim2.fromOffset(80, 78), Color3.fromRGB(255, 118, 124), cbs.OnAttack)
-		makeTouchBtn("MobileHeavyBtn", "M2", 56, UDim2.fromOffset(14, 92), Color3.fromRGB(255, 188, 92), cbs.OnHeavy)
 		makeTouchBtn(
-			"MobileLockBtn",
-			"LOCK",
+			"MobileAttackBtn",
+			"M1",
+			72,
+			UDim2.fromOffset(88, 88),
+			Color3.fromRGB(255, 118, 124),
+			cbs.OnAttack,
+			true
+		)
+		makeTouchBtn(
+			"MobileHeavyBtn",
+			"M2",
+			56,
+			UDim2.fromOffset(20, 100),
+			Color3.fromRGB(255, 188, 92),
+			cbs.OnHeavy,
+			true
+		)
+
+		lockBtn, lockStroke = makeTouchBtn("MobileLockBtn", "LOCK", 50, UDim2.fromOffset(102, 24), lockColor, function()
+			if cbs.OnToggleLock then
+				local nextState = cbs.OnToggleLock()
+				if type(nextState) == "boolean" then
+					applyToggleStyle(lockBtn, lockStroke, lockColor, Color3.fromRGB(28, 72, 108), nextState)
+				end
+			end
+		end, false)
+
+		sprintBtn, sprintStroke = makeTouchBtn(
+			"MobileSprintBtn",
+			"RUN",
 			50,
-			UDim2.fromOffset(96, 18),
-			Color3.fromRGB(145, 210, 255),
-			cbs.OnToggleLock
+			UDim2.fromOffset(38, 36),
+			sprintColor,
+			function()
+				if cbs.OnToggleSprint then
+					local nextState = cbs.OnToggleSprint()
+					if type(nextState) == "boolean" then
+						applyToggleStyle(sprintBtn, sprintStroke, sprintColor, Color3.fromRGB(24, 82, 54), nextState)
+					end
+				end
+			end,
+			false
 		)
 	end
 
 	local inBattleZone = false
 	local isMenuOpen = false
+	local lastGearVisible = false
+	local lastLockVisual: boolean? = nil
+	local lastSprintVisual: boolean? = nil
 	local cachedInv: any = nil
 	local lastHp = -1
 	local trackedHum: Humanoid? = nil
 	local hpConn: RBXScriptConnection? = nil
 
 	local function updateDockPlacement(gearVisible: boolean)
+		lastGearVisible = gearVisible
 		local shouldShow = (inBattleZone or gearVisible) and not isMenuOpen
 		root.Visible = shouldShow
 		exitBtn.Visible = inBattleZone and not isMenuOpen
-		if inBattleZone then
-			dock.Position = UDim2.new(0.5, 0, 1, -16)
-			dock.AnchorPoint = Vector2.new(0.5, 1)
-			dockScale.Scale = 1.0
+		if not shouldShow then releaseTouchBlock() end
+
+		local vp = screenGui.AbsoluteSize
+		local vpX = math.max(320, vp.X)
+		local vpY = math.max(320, vp.Y)
+
+		if mobileCluster and mobileClusterScale then
+			if vpY < 500 then
+				mobileCluster.Position = UDim2.new(1, -12, 1, -124)
+				mobileClusterScale.Scale = if vpY < 420 then 0.82 else 0.90
+			else
+				mobileCluster.Position = UDim2.new(1, -16, 1, -156)
+				mobileClusterScale.Scale = 1.0
+			end
+		end
+
+		if not isTouchDevice and vpX >= 900 then
+			if inBattleZone then
+				dock.Position = UDim2.new(0.5, 0, 1, -16)
+				dock.AnchorPoint = Vector2.new(0.5, 1)
+				dockScale.Scale = 1.0
+			else
+				-- No Lobby fica compacto no canto inferior direito para nunca sobrepor o dock de Roll
+				dock.Position = UDim2.new(1, -16, 1, -16)
+				dock.AnchorPoint = Vector2.new(1, 1)
+				dockScale.Scale = 0.84
+			end
 		else
-			-- No Lobby fica compacto no canto inferior direito para nunca sobrepor o dock de Roll
-			dock.Position = UDim2.new(1, -16, 1, -16)
-			dock.AnchorPoint = Vector2.new(1, 1)
-			dockScale.Scale = 0.84
+			if inBattleZone then
+				if isTouchDevice and vpX < 620 then
+					dock.Position = UDim2.new(0.5, 0, 0, 58)
+					dock.AnchorPoint = Vector2.new(0.5, 0)
+					dockScale.Scale = math.clamp((vpX - 20) / 528, 0.60, 0.82)
+				else
+					local reservedSides = if isTouchDevice then 312 else 32
+					local availW = math.max(280, vpX - reservedSides)
+					dockScale.Scale = math.clamp(availW / 528, 0.56, 0.90)
+					dock.Position = UDim2.new(0.5, if isTouchDevice then -10 else 0, 1, -10)
+					dock.AnchorPoint = Vector2.new(0.5, 1)
+				end
+			else
+				if isTouchDevice then
+					dock.Position = UDim2.new(0.5, 0, 0, if vpX < 680 then 96 else 10)
+					dock.AnchorPoint = Vector2.new(0.5, 0)
+					dockScale.Scale = math.clamp((vpX - 220) / 528, 0.52, 0.72)
+				else
+					dock.Position = UDim2.new(1, -12, 1, -12)
+					dock.AnchorPoint = Vector2.new(1, 1)
+					dockScale.Scale = math.clamp((vpX - 420) / 528, 0.58, 0.82)
+				end
+			end
 		end
 	end
+
+	local vpSizeConn = screenGui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		updateDockPlacement(lastGearVisible)
+	end)
 
 	local function refreshGearCards()
 		local char = localPlayer.Character
@@ -627,6 +817,21 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 		local isBlocking = char:GetAttribute("CombatBlocking") == true
 		blockSlot.Frame.BackgroundColor3 = if isBlocking then Color3.fromRGB(28, 52, 86) else Color3.fromRGB(16, 18, 26)
 		blockSlot.Stroke.Thickness = if isBlocking then 2.2 else 1.5
+
+		if lockBtn and cbs.IsShiftLocked then
+			local locked = cbs.IsShiftLocked()
+			if locked ~= lastLockVisual then
+				lastLockVisual = locked
+				applyToggleStyle(lockBtn, lockStroke, lockColor, Color3.fromRGB(28, 72, 108), locked)
+			end
+		end
+		if sprintBtn and cbs.IsSprinting then
+			local sprinting = cbs.IsSprinting()
+			if sprinting ~= lastSprintVisual then
+				lastSprintVisual = sprinting
+				applyToggleStyle(sprintBtn, sprintStroke, sprintColor, Color3.fromRGB(24, 82, 54), sprinting)
+			end
+		end
 	end)
 
 	local charAddedConn = localPlayer.CharacterAdded:Connect(function(ch)
@@ -662,6 +867,8 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 		end,
 		Destroy = function()
 			if hpConn then hpConn:Disconnect() end
+			if globalBlockEndConn then globalBlockEndConn:Disconnect() end
+			vpSizeConn:Disconnect()
 			renderConn:Disconnect()
 			charAddedConn:Disconnect()
 			if root.Parent then root:Destroy() end

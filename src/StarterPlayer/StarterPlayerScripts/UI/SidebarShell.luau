@@ -28,10 +28,12 @@ export type ShellHandle = {
 	SetCoinsText: (text: string) -> (),
 	SetDiamondsText: (text: string) -> (),
 	SetFooterActions: (actions: { FooterAction }, onBack: (() -> ())?) -> (),
+	SetNavBarHidden: (hidden: boolean) -> (),
 	SetVisible: (visible: boolean) -> (),
 }
 
 local COMPACT_BREAKPOINT_X = 720
+local COMPACT_BREAKPOINT_Y = 540
 local ACCENT_BLUE = Color3.fromRGB(88, 174, 255)
 
 local TAB_DEFS: { { Id: TabId, Label: string, Header: string } } = {
@@ -68,6 +70,17 @@ function SidebarShell.Create(
 	backdrop.Visible = false
 	backdrop.ZIndex = 10
 	backdrop.Parent = screenGui
+
+	local backdropHit = Instance.new("TextButton")
+	backdropHit.Name = "BackdropDismiss"
+	backdropHit.Size = UDim2.fromScale(1, 1)
+	backdropHit.BackgroundTransparency = 1
+	backdropHit.Text = ""
+	backdropHit.AutoButtonColor = false
+	backdropHit.BorderSizePixel = 0
+	backdropHit.ZIndex = 10
+	backdropHit.MouseButton1Click:Connect(onClose)
+	backdropHit.Parent = backdrop
 
 	-- Janela modal unificada (com respiro superior para nunca colidir com a topbar do Roblox)
 	local window = Instance.new("Frame")
@@ -145,6 +158,7 @@ function SidebarShell.Create(
 	diaLbl.Text = "◆ 0"
 	diaLbl.TextColor3 = Color3.fromRGB(108, 228, 255)
 	diaLbl.TextSize = 14
+	diaLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	diaLbl.ZIndex = 14
 	diaLbl.Parent = diaPill
 
@@ -169,6 +183,7 @@ function SidebarShell.Create(
 	coinsLbl.Text = "$50 Coins"
 	coinsLbl.TextColor3 = UITheme.Colors.Gold
 	coinsLbl.TextSize = 14
+	coinsLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	coinsLbl.ZIndex = 14
 	coinsLbl.Parent = coinsPill
 
@@ -370,8 +385,32 @@ function SidebarShell.Create(
 	kLayout.Padding = UDim.new(0, 16)
 	kLayout.Parent = keysRow
 
+	local isTouchOnly = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 	local activeBackCb: () -> () = onClose
 	local activeKeyCallbacks: { [string]: () -> () } = {}
+
+	local function createTouchFooterButton(labelText: string, onClick: () -> ()): TextButton
+		local btn = Instance.new("TextButton")
+		btn.Name = "TouchAct_" .. labelText
+		btn.Size = UDim2.fromOffset(0, 36)
+		btn.AutomaticSize = Enum.AutomaticSize.X
+		btn.BackgroundColor3 = Color3.fromRGB(30, 36, 52)
+		btn.Font = Enum.Font.GothamBold
+		btn.Text = labelText
+		btn.TextColor3 = UITheme.Colors.TextPrimary
+		btn.TextSize = 13
+		btn.AutoButtonColor = false
+		btn.BorderSizePixel = 0
+		UITheme.Corner(btn, 10)
+		UITheme.Stroke(btn, Color3.fromRGB(64, 76, 104), 1.2)
+		local pad = Instance.new("UIPadding")
+		pad.PaddingLeft = UDim.new(0, 14)
+		pad.PaddingRight = UDim.new(0, 14)
+		pad.Parent = btn
+		btn.MouseButton1Click:Connect(onClick)
+		btn.Parent = keysRow
+		return btn
+	end
 
 	local function setFooterActions(actions: { FooterAction }, onBack: (() -> ())?)
 		for _, ch in ipairs(keysRow:GetChildren()) do
@@ -380,17 +419,32 @@ function SidebarShell.Create(
 		table.clear(activeKeyCallbacks)
 		activeBackCb = onBack or onClose
 
-		local backBtn = UITheme.CreateKeycapAction(keysRow, "Q", "Voltar", function()
-			activeBackCb()
-		end)
-		backBtn.LayoutOrder = 1
-		backBtn.ZIndex = 17
+		if isTouchOnly then
+			local backBtn = createTouchFooterButton("Voltar", function()
+				activeBackCb()
+			end)
+			backBtn.LayoutOrder = 1
+			backBtn.ZIndex = 17
 
-		for i, act in ipairs(actions) do
-			activeKeyCallbacks[act.Key] = act.Callback
-			local b = UITheme.CreateKeycapAction(keysRow, act.Key, act.Label, act.Callback)
-			b.LayoutOrder = i + 1
-			b.ZIndex = 17
+			for i, act in ipairs(actions) do
+				activeKeyCallbacks[act.Key] = act.Callback
+				local b = createTouchFooterButton(act.Label, act.Callback)
+				b.LayoutOrder = i + 1
+				b.ZIndex = 17
+			end
+		else
+			local backBtn = UITheme.CreateKeycapAction(keysRow, "Q", "Voltar", function()
+				activeBackCb()
+			end)
+			backBtn.LayoutOrder = 1
+			backBtn.ZIndex = 17
+
+			for i, act in ipairs(actions) do
+				activeKeyCallbacks[act.Key] = act.Callback
+				local b = UITheme.CreateKeycapAction(keysRow, act.Key, act.Label, act.Callback)
+				b.LayoutOrder = i + 1
+				b.ZIndex = 17
+			end
 		end
 	end
 
@@ -414,25 +468,37 @@ function SidebarShell.Create(
 	end)
 
 	local isCompact = false
+	local isShortHeight = false
+	local forceHideNavBar = false
 	local currentActiveTab: TabId = "Cosmetics"
 
 	local function applyTabChrome()
-		local isStandalone = STANDALONE_HEADERS[currentActiveTab] ~= nil
-		local isIndex = (currentActiveTab == "Index")
+		local isStandalone = STANDALONE_HEADERS[currentActiveTab] ~= nil or forceHideNavBar
+		local isIndex = (currentActiveTab == "Index") and not forceHideNavBar
+		local headerH = if isShortHeight then 40 else 56
+		local footerH = if isShortHeight then 40 else 48
+		local padH = if isShortHeight then 10 else 18
+		local navH = if isShortHeight then 32 else 40
+		local navGap = if isShortHeight then 6 else 10
+		navBar.Position = UDim2.fromOffset(padH, headerH + navGap)
+		navBar.Size = UDim2.new(1, -(padH * 2), 0, navH)
+
 		if isStandalone then
-			if isIndex and not isCompact then
+			if isIndex then
 				navBar.Visible = true
 				tabsScroll.Visible = false
 				searchWrap.Visible = true
-				searchWrap.Size = UDim2.fromOffset(260, 34)
+				searchWrap.Size = if isCompact then UDim2.new(1, 0, 0, 30) else UDim2.fromOffset(260, 34)
 				searchWrap.Position = UDim2.fromScale(0, 0.5)
 				searchWrap.AnchorPoint = Vector2.new(0, 0.5)
-				contentBody.Position = UDim2.fromOffset(18, 116)
-				contentBody.Size = UDim2.new(1, -36, 1, -172)
+				local bodyY = headerH + navGap + navH + 6
+				contentBody.Position = UDim2.fromOffset(padH, bodyY)
+				contentBody.Size = UDim2.new(1, -(padH * 2), 1, -(bodyY + footerH + 4))
 			else
 				navBar.Visible = false
-				contentBody.Position = UDim2.fromOffset(18, 68)
-				contentBody.Size = UDim2.new(1, -36, 1, -124)
+				local bodyY = headerH + 6
+				contentBody.Position = UDim2.fromOffset(padH, bodyY)
+				contentBody.Size = UDim2.new(1, -(padH * 2), 1, -(bodyY + footerH + 4))
 			end
 		else
 			navBar.Visible = true
@@ -442,21 +508,79 @@ function SidebarShell.Create(
 			searchWrap.Position = UDim2.fromScale(1, 0.5)
 			searchWrap.AnchorPoint = Vector2.new(1, 0.5)
 			tabsScroll.Size = if isCompact then UDim2.fromScale(1, 1) else UDim2.new(1, -214, 1, 0)
-			contentBody.Position = UDim2.fromOffset(18, 116)
-			contentBody.Size = UDim2.new(1, -36, 1, -172)
+			local bodyY = headerH + navGap + navH + 6
+			contentBody.Position = UDim2.fromOffset(padH, bodyY)
+			contentBody.Size = UDim2.new(1, -(padH * 2), 1, -(bodyY + footerH + 4))
 		end
 	end
 
 	local function updateResponsive(notify: boolean)
-		local nextCompact = backdrop.AbsoluteSize.X < COMPACT_BREAKPOINT_X
+		local sz = backdrop.AbsoluteSize
+		local nextCompact = sz.X < COMPACT_BREAKPOINT_X or sz.Y < COMPACT_BREAKPOINT_Y
+		local nextShort = sz.Y < COMPACT_BREAKPOINT_Y
 		isCompact = nextCompact
-		hintLbl.Visible = not isCompact
-		titleLbl.TextSize = if isCompact then 16 else 20
+		isShortHeight = nextShort
+
+		if isShortHeight then
+			window.Size = UDim2.new(0.96, 0, 1, -48)
+			window.Position = UDim2.new(0.5, 0, 0.5, 20)
+			header.Size = UDim2.new(1, 0, 0, 40)
+			footerBar.Size = UDim2.new(1, 0, 0, 40)
+			footerBar.Position = UDim2.new(0, 0, 1, -40)
+		elseif isCompact then
+			window.Size = UDim2.new(0.96, 0, 1, -64)
+			window.Position = UDim2.new(0.5, 0, 0.5, 12)
+			header.Size = UDim2.new(1, 0, 0, 56)
+			footerBar.Size = UDim2.new(1, 0, 0, 48)
+			footerBar.Position = UDim2.new(0, 0, 1, -48)
+		else
+			window.Size = UDim2.new(0.88, 0, 1, -84)
+			window.Position = UDim2.new(0.5, 0, 0.5, 18)
+			header.Size = UDim2.new(1, 0, 0, 56)
+			footerBar.Size = UDim2.new(1, 0, 0, 48)
+			footerBar.Position = UDim2.new(0, 0, 1, -48)
+		end
+
+		if isCompact then
+			local narrowWidth = sz.X < COMPACT_BREAKPOINT_X
+			closeBtn.Size = UDim2.fromOffset(if isShortHeight then 34 else 40, if isShortHeight then 34 else 40)
+			closeBtn.Position = UDim2.new(1, -10, 0.5, 0)
+			coinsPill.Size = UDim2.fromOffset(if narrowWidth then 96 else 128, 28)
+			coinsPill.Position = UDim2.new(1, if isShortHeight then -50 else -56, 0.5, 0)
+			coinsLbl.TextSize = 12
+			diaPill.Size = UDim2.fromOffset(if narrowWidth then 68 else 84, 28)
+			diaPill.Position = UDim2.new(1, if narrowWidth then -158 else -186, 0.5, 0)
+			diaLbl.TextSize = 12
+			titleLbl.Position = UDim2.fromOffset(14, 0)
+			titleLbl.Size = UDim2.new(1, if narrowWidth then -238 else -286, 1, 0)
+			titleLbl.TextSize = if narrowWidth then 15 else 17
+		else
+			closeBtn.Size = UDim2.fromOffset(34, 34)
+			closeBtn.Position = UDim2.new(1, -14, 0.5, 0)
+			coinsPill.Size = UDim2.fromOffset(142, 32)
+			coinsPill.Position = UDim2.new(1, -60, 0.5, 0)
+			coinsLbl.TextSize = 14
+			diaPill.Size = UDim2.fromOffset(96, 32)
+			diaPill.Position = UDim2.new(1, -210, 0.5, 0)
+			diaLbl.TextSize = 14
+			titleLbl.Position = UDim2.fromOffset(22, 0)
+			titleLbl.Size = UDim2.new(1, -334, 1, 0)
+			titleLbl.TextSize = 20
+		end
+
+		local hideHint = isCompact or isTouchOnly
+		hintLbl.Visible = not hideHint
+		keysRow.Size = if hideHint then UDim2.new(1, -24, 1, 0) else UDim2.new(0.55, -24, 1, 0)
+		keysRow.Position = UDim2.new(1, if hideHint then -12 else -18, 0, 0)
+
 		applyTabChrome()
 		if notify then onBreakpointChanged() end
 	end
 	backdrop:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-		if (backdrop.AbsoluteSize.X < COMPACT_BREAKPOINT_X) ~= isCompact then updateResponsive(true) end
+		local sz = backdrop.AbsoluteSize
+		local nextCompact = sz.X < COMPACT_BREAKPOINT_X or sz.Y < COMPACT_BREAKPOINT_Y
+		local nextShort = sz.Y < COMPACT_BREAKPOINT_Y
+		if nextCompact ~= isCompact or nextShort ~= isShortHeight then updateResponsive(true) end
 	end)
 	updateResponsive(false)
 	setFooterActions({}, onClose)
@@ -496,6 +620,12 @@ function SidebarShell.Create(
 			diaLbl.Text = text
 		end,
 		SetFooterActions = setFooterActions,
+		SetNavBarHidden = function(hidden: boolean)
+			if forceHideNavBar ~= hidden then
+				forceHideNavBar = hidden
+				applyTabChrome()
+			end
+		end,
 		SetVisible = function(visible: boolean)
 			backdrop.Visible = visible
 			UITheme.SetMenuBlur(visible)
