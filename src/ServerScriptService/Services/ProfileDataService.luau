@@ -61,6 +61,7 @@ export type PlayerInventory = {
 	SavedSkins: { [string]: SavedSkinData },
 	EquippedSkin: string?,
 	EquippedGearId: string?,
+	RedeemedCodes: { [string]: boolean },
 	Kills: number,
 	Deaths: number,
 }
@@ -95,6 +96,7 @@ local PROFILE_TEMPLATE: PlayerInventory = {
 	SavedSkins = {},
 	EquippedSkin = nil,
 	EquippedGearId = nil,
+	RedeemedCodes = {},
 	Kills = 0,
 	Deaths = 0,
 }
@@ -203,6 +205,25 @@ function ProfileDataService.GetInventory(player: Player): PlayerInventory?
 	return if profile then profile.Data :: PlayerInventory else nil
 end
 
+local function deepCopyTable<T>(tbl: T): T
+	if type(tbl) ~= "table" then return tbl end
+	local copy: { [any]: any } = {}
+	for k, v in pairs(tbl :: any) do
+		copy[k] = deepCopyTable(v)
+	end
+	return (copy :: any) :: T
+end
+
+function ProfileDataService.ResetProfile(player: Player): boolean
+	local profile = profiles[player.UserId]
+	if not profile then return false end
+	local fresh = deepCopyTable(PROFILE_TEMPLATE)
+	ProfileSanitizer.Repair(fresh, os.time())
+	profile.Data = fresh
+	notifyClient(player)
+	return true
+end
+
 function ProfileDataService.NotifyClient(player: Player)
 	notifyClient(player)
 end
@@ -283,6 +304,16 @@ function ProfileDataService.AddDiamonds(player: Player, amount: number)
 	if not isFiniteNumber(amount) or amount <= 0 then return end
 	local inv = ProfileDataService.GetInventory(player)
 	if inv then inv.Diamonds = (inv.Diamonds or 0) + math.floor(amount) end
+end
+
+function ProfileDataService.AddPotion(player: Player, potionId: string, amount: number): boolean
+	if EconomyConfig.Potions[potionId] == nil then return false end
+	if not isFiniteNumber(amount) or amount < 1 then return false end
+	local inv = ProfileDataService.GetInventory(player)
+	if not inv then return false end
+	if type(inv.OwnedPotions) ~= "table" then inv.OwnedPotions = {} end
+	inv.OwnedPotions[potionId] = (inv.OwnedPotions[potionId] or 0) + math.floor(amount)
+	return true
 end
 
 function ProfileDataService.DeductDiamonds(player: Player, amount: number): boolean

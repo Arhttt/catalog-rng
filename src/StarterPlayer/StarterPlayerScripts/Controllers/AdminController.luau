@@ -61,13 +61,8 @@ function AdminController.Init()
 		end
 	end)
 
-	-- Apenas o dono/ADM autorizado recebe o painel
-	task.spawn(function()
-		local ok, isAdmin = pcall(function()
-			return remotes.Admin.CheckAdmin:InvokeServer()
-		end)
-		if not ok or isAdmin ~= true then return end
-
+	local function openPanelIfMissing()
+		if playerGui:FindFirstChild("CatalogRNG_AdminUI") then return end
 		AdminPanelUI.Create(playerGui, function(cmd: string, targetUserId: number?, value: any)
 			local callOk, res = pcall(function()
 				return remotes.Admin.ExecuteCommand:InvokeServer({
@@ -81,6 +76,24 @@ function AdminController.Init()
 			end
 			return res
 		end)
+	end
+
+	remotes.Admin.AdminStatusChanged.OnClientEvent:Connect(function(granted: unknown)
+		if granted == true then
+			openPanelIfMissing()
+		else
+			local existing = playerGui:FindFirstChild("CatalogRNG_AdminUI")
+			if existing then existing:Destroy() end
+		end
+	end)
+
+	-- Apenas o dono/ADM autorizado recebe o painel
+	task.spawn(function()
+		local ok, isAdmin = pcall(function()
+			return remotes.Admin.CheckAdmin:InvokeServer()
+		end)
+		if not ok or isAdmin ~= true then return end
+		openPanelIfMissing()
 	end)
 end
 

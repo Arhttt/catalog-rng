@@ -203,6 +203,27 @@ local function executeCommand(admin: Player, payload: unknown): { Success: boole
 		if not hum then return { Success = false, Message = "Humanoid não encontrado." } end
 		hum.Health = 0
 		return { Success = true, Message = target.Name .. " eliminado." }
+	elseif cmd == "DataReset" then
+		local ok = ProfileDataService.ResetProfile(target)
+		if not ok then return { Success = false, Message = "Perfil de " .. target.Name .. " não carregado." } end
+		return { Success = true, Message = "DataReset completo aplicado em " .. target.Name .. "!" }
+	elseif cmd == "ToggleAdmin" then
+		if target == admin then return { Success = false, Message = "Você não pode alterar seu próprio ADM." } end
+		if game.CreatorType == Enum.CreatorType.User and game.CreatorId > 0 and target.UserId == game.CreatorId then
+			return { Success = false, Message = "Não é possível remover o ADM do dono do jogo." }
+		end
+		local nowAdmin = not AdminService.IsAdmin(target)
+		if nowAdmin then
+			ADMIN_USER_IDS[target.UserId] = true
+		else
+			ADMIN_USER_IDS[target.UserId] = nil
+			if ADMIN_USERNAMES[target.Name] then ADMIN_USERNAMES[target.Name] = nil end
+		end
+		RemotesRegistry.Get().Admin.AdminStatusChanged:FireClient(target, nowAdmin)
+		return {
+			Success = true,
+			Message = target.Name .. (if nowAdmin then " agora é ADM!" else " perdeu o ADM."),
+		}
 	end
 
 	return { Success = false, Message = "Comando desconhecido: " .. cmd }

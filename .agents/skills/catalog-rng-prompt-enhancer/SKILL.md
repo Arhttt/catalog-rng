@@ -1,7 +1,7 @@
 ---
 name: catalog-rng-prompt-enhancer
 description: >-
-  Use this skill whenever the user asks to improve, rewrite, structure, or clarify a prompt or task idea for Catalog RNG, or when the user sends an informal/vague request and wants it converted into a logical, detailed, AI-ready Task Brief aligned with all Catalog RNG project standards (R6, code-only UI, World/ frozen, --!strict, Zero Trust, and verification gates).
+  Use this skill whenever the user asks to improve, rewrite, structure, or clarify a prompt or task idea for Catalog RNG, or when the user sends an informal/vague request and wants it converted into a logical, detailed, AI-ready Task Brief aligned with all Catalog RNG project standards (R6, code-only UI + Framewisp FW_*, controlled map evolution, --!strict, Zero Trust, and verification gates).
 ---
 
 # Catalog RNG — Prompt Enhancer & Task Brief Builder
@@ -15,8 +15,8 @@ Esta skill transforma qualquer pedido informal, vago ou curto do usuário em um 
 ## Padrões Obrigatórios do Projeto (Injetar Sempre que Relevante)
 Ao reescrever o prompt, garanta que as restrições abaixo estejam explícitas conforme o escopo da tarefa:
 1. **Rig 100% R6:** `Torso`, `Right Arm`, `Left Arm`, `Right Leg`, `Left Leg`. Nunca usar R15 (`RightHand`, `UpperTorso`) ou Layered Clothing (`WrapLayer`).
-2. **UI 100% em Código Luau:** toda UI vive em `src/StarterPlayer/StarterPlayerScripts/UI/` (não existe `StarterGui/`). Sempre considerar responsividade/Mobile Touch (`BattleHUD`, `TouchEnabled`) quando houver UI ou input de combate.
-3. **Mapa Congelado (PROIBIDO TOCAR):** `src/ServerScriptService/Services/World/*`, `WorldSetup.luau` e `WorldAnimator.luau` são estritamente fora de escopo (salvo ordem explícita do usuário).
+2. **UI em Código Luau + Framewisp (`FW_*`):** toda lógica de UI vive em `src/StarterPlayer/StarterPlayerScripts/UI/`, vinculada aos botões `FW_*` no `StarterGui` via `MiniHUDBuilder.luau`. Sempre considerar responsividade/Mobile Touch (`BattleHUD`, `TouchEnabled`) quando houver UI ou input de combate.
+3. **Mapa em Evolução Controlada:** ao criar ou expandir o mapa existente (`Workspace.RollZone` / `BattleZone_Arena`), use `catalog-rng-map-building` (ou `catalog-rng-stud-maps` para estilo Studs), preserve geometria existente sem destruir sem ordem explícita e mantenha tags (`BattleZone`, `BattleZoneSpawn`, `RollZoneSpawn`, `BattlePortalVortex`) e `PromptAction`s intactos. Em tarefas que **não** são de mapa, mantenha `Services/World/*`, `WorldSetup.luau` e `WorldAnimator.luau` fora de escopo.
 4. **Arquitetura & Segurança:**
    - `--!strict` em todo script Luau novo ou editado.
    - **Zero Trust** no servidor: validar tipos, saldos, cooldowns e posse no servidor (`Services/`), nunca confiar no cliente.
@@ -39,6 +39,9 @@ Indique no Task Brief qual skill especializada deve ser lida antes da execução
 - **Animações R6 / Keyframe Markers / Hitstop / Game Feel:** `catalog-rng-animation-upgrade`
 - **Áudio / SFX / Normalização `.ogg` / Ducking:** `catalog-rng-sfx-upgrade`
 - **Revisão de Qualidade / Preview Gate / Moderação:** `catalog-rng-quality-review`
+- **Criação / Continuação de Mapa (Studio + Blender 5.3):** `catalog-rng-map-building`
+- **Mapas em Estilo Studs (Grid 1-stud, `MaterialVariant`, `SurfaceAppearance`):** `catalog-rng-stud-maps`
+- **Modelagem Avançada Blender → Roblox (UV/Texel, Smart Materials, Bake Cycles, GN):** `blender-pro-craft-roblox`
 
 ## Formato de Saída Obrigatório
 
@@ -54,8 +57,8 @@ Sempre responda entregando o prompt melhorado dentro de um bloco estruturado no 
 - **Arquivos/Módulos no Escopo:**
   - `<caminho/do/arquivo.luau>` — <o que deve ser feito nele>
 - **Fora de Escopo (PROIBIDO TOCAR):**
-  - `src/ServerScriptService/Services/World/*`, `WorldSetup.luau`, `WorldAnimator.luau`
-  - <outros arquivos que não devem ser alterados>
+  - `src/ServerScriptService/Services/World/*`, `WorldSetup.luau`, `WorldAnimator.luau` *(manter fora de escopo quando a tarefa não for de mapa procedural)*
+  - <outros arquivos ou geometrias existentes do mapa que não devem ser alterados>
 - **Requisitos Técnicos e Regras:**
   - Rig 100% R6 / UI 100% em código / `--!strict` / Zero Trust (aplicar os pertinentes)
   - <detalhes lógicos, edge cases, contratos de Remote/Dados e comportamento esperado>

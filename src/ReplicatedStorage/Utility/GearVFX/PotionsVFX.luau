@@ -221,7 +221,7 @@ PotionsVFX.epicsauce = {
 			end)
 		end
 		P.SpawnShockRing(mouthPos + fwd * 1.5, accent, 6.5, 0.28)
-		P.TriggerAnimeImpactFrame(accent, false, true)
+		P.TriggerAnimeImpactFrame(accent, false, true, char)
 	end,
 }
 

@@ -1,0 +1,71 @@
+{
+  "name": "clip_sword_m1_r6",
+  "mode": "anim",
+  "glb": "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_sword_m1_r6\\preview.glb",
+  "qa": {
+    "mesh_count": 8,
+    "total_triangles": 744,
+    "recommended_budget": 6000,
+    "hard_cap": 10000,
+    "budget_ok": true,
+    "hard_cap_ok": true,
+    "non_manifold_edges": 0,
+    "missing_uv_meshes": [],
+    "unapplied_scale_meshes": [],
+    "pbr_textures_detected": [],
+    "bounds_size_blender_units": [
+      5.119,
+      6.452,
+      5.234
+    ],
+    "bounds_center": [
+      0.053,
+      -2.316,
+      2.545
+    ],
+    "bounds_min": [
+      -2.506,
+      -5.542,
+      -0.071
+    ],
+    "bounds_max": [
+      2.613,
+      0.91,
+      5.162
+    ]
+  },
+  "views": [
+    [
+      "Frame 1",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_sword_m1_r6\\frame_000_f1.png"
+    ],
+    [
+      "Frame 8",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_sword_m1_r6\\frame_001_f8.png"
+    ],
+    [
+      "Frame 16",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_sword_m1_r6\\frame_002_f16.png"
+    ],
+    [
+      "Frame 23",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_sword_m1_r6\\frame_003_f23.png"
+    ],
+    [
+      "Frame 30",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_sword_m1_r6\\frame_004_f30.png"
+    ],
+    [
+      "Frame 37",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_sword_m1_r6\\frame_005_f37.png"
+    ],
+    [
+      "Frame 45",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_sword_m1_r6\\frame_006_f45.png"
+    ],
+    [
+      "Frame 52",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_sword_m1_r6\\frame_007_f52.png"
+    ]
+  ]
+}

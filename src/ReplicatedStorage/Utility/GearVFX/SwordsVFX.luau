@@ -68,8 +68,8 @@ local function playFlipbookSlash(
 		elseif step == 2 then 28
 		elseif step == 3 then 78
 		else 6
-	local cf = root.CFrame * CFrame.new(0, 0.30, -2.1) * CFrame.Angles(0, 0, math.rad(rollDeg))
-	local rotDeg = if step == 2 then 118 elseif step == 4 then 88 else 96
+	local cf = root.CFrame * CFrame.new(0, 0.30, -2.9) * CFrame.Angles(0, 0, math.rad(rollDeg))
+	local rotDeg = if step == 2 then 166 elseif step == 4 then 140 else 148
 	P.SpawnFourLayerFlipbook({
 		OriginCF = cf,
 		Textures = SLASH_4LAYER,
@@ -407,7 +407,7 @@ SwordsVFX.illumina = {
 			P.SpawnShockRing(dest, Color3.new(1, 1, 1), 11, 0.32)
 		end)
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, _secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, accent, _secondary)
 		-- Julgamento da Luz: círculo angelical no alto + 6 espadas espectrais caem em anel -> pilar divino + ImpactFrame
 		local rad = math.clamp(rangeVal, 11, 18)
 		local center = root.Position
@@ -415,7 +415,7 @@ SwordsVFX.illumina = {
 		P.SpawnFloatingBlades(center, 6, accent, Color3.new(1, 1, 1), "Rain", rad * 0.52, 0.72)
 		task.delay(0.28, function()
 			P.SpawnEnergyPillar(center, accent, Color3.new(1, 1, 1), math.min(rad * 0.22, 4.0), 58, 0.62, 3)
-			P.TriggerAnimeImpactFrame(Color3.fromRGB(255, 242, 185), false, true)
+			P.TriggerAnimeImpactFrame(Color3.fromRGB(255, 242, 185), false, true, char)
 		end)
 	end,
 }
@@ -454,7 +454,7 @@ SwordsVFX.azure_periastron = {
 			P.SpawnShockRing(dest, secondary, 12, 0.34)
 		end)
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Tempestade Azul: domínio GalaxyVortex + 8 espadas astrais orbitando + armilar + descarga + ImpactFrame duplo
 		local rad = math.clamp(rangeVal, 11, 19)
 		local center = root.Position
@@ -464,7 +464,7 @@ SwordsVFX.azure_periastron = {
 		task.delay(0.18, function()
 			if not root.Parent then return end
 			P.SpawnLightningWeb(center + Vector3.new(0, 22, 0), center, accent, secondary, 4, 0.55, 6)
-			P.TriggerAnimeImpactFrame(accent, true, true)
+			P.TriggerAnimeImpactFrame(accent, true, true, char)
 		end)
 	end,
 }

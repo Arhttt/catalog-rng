@@ -95,6 +95,15 @@ function ProfileSanitizer.Repair(data: any, nowServerTime: number): { string }
 	if type(data.TotalRolls) ~= "table" then data.TotalRolls = {} end
 	if type(data.PityCounters) ~= "table" then data.PityCounters = {} end
 	if type(data.SavedSkins) ~= "table" then data.SavedSkins = {} end
+	if type(data.RedeemedCodes) ~= "table" then
+		data.RedeemedCodes = {}
+	else
+		for codeKey, redeemed in pairs(data.RedeemedCodes) do
+			if type(codeKey) ~= "string" or #codeKey < 1 or #codeKey > 32 or redeemed ~= true then
+				data.RedeemedCodes[codeKey] = nil
+			end
+		end
+	end
 	if type(data.OwnedPotions) ~= "table" then
 		data.OwnedPotions = {}
 	else

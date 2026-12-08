@@ -1,7 +1,7 @@
 # AI DEVELOPMENT WORKFLOW — CATALOG RNG
 
 > **Propósito:** Definir o fluxo operacional oficial para todo desenvolvimento assistido por IA no projeto **Catalog RNG** daqui em diante.  
-> **Origem:** Criado a partir dos achados da auditoria [`CATALOG_RNG_DEVELOPMENT_AUDIT.md`](file:///c:/Users/Administrator/Documents/Catalog%20RNG/CATALOG_RNG_DEVELOPMENT_AUDIT.md).  
+> **Origem:** Criado a partir dos achados da auditoria [`CATALOG_RNG_DEVELOPMENT_AUDIT.md`](CATALOG_RNG_DEVELOPMENT_AUDIT.md).  
 > **Princípio Central:** Menos improviso, menos contexto desperdiçado, validação automática antes de considerar pronto e zero regressão em sistemas que já funcionam.
 
 ---

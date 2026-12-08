@@ -9,17 +9,17 @@ description: >-
   ObjectCache pooling, Lightning-Beams, and RNG rarity auras/reveals
   (Mythic/Godly/Impossible). Do NOT use for character rigging or keyframe
   animation (use catalog-rng-animation-upgrade), SFX/audio (use
-  catalog-rng-sfx-upgrade), or editing world/map modules (out of scope).
+  catalog-rng-sfx-upgrade). For map/world building, use catalog-rng-map-building
+  or catalog-rng-stud-maps.
 ---
 
 # Catalog RNG — VFX, Flipbooks & Pooling Upgrade Pipeline
 
-> **Complementaridade (não duplique):** Siga sempre a arquitetura de 5 camadas,
-> orçamento de triângulos e regras de `ImpactFrame` descritas em
-> [`docs/skills/blender/blender-vfx.md`](../../docs/skills/blender/blender-vfx.md),
+> **Complementaridade (não duplique):** Siga sempre a arquitetura de VFX Meshes e Flipbooks `4×4` descrita em
+> [`blender-vfx-stylized`](../blender-vfx-stylized/SKILL.md),
 > as texturas anti-torção de [`VFXTextures.luau`](../../../src/ReplicatedStorage/Utility/VFXTextures.luau) e
 > [`docs/skills/combat/gears-vfx-and-animations.md`](../../docs/skills/combat/gears-vfx-and-animations.md),
-> e o Preview Gate em [`docs/skills/blender/blender-preview.md`](../../docs/skills/blender/blender-preview.md).
+> e o Asset QA / Preview Gate em [`blender-asset-qa`](../blender-asset-qa/SKILL.md).
 
 ---
 
@@ -86,9 +86,9 @@ Quando precisar de máscaras e flipbooks anime altamente legíveis **sem depende
      --input assets/flipbooks/slash_body_4x4.png --grid 4 --margin 4
    ```
    Deve imprimir **`edge hits: none` (`exit 0`)**. Isso impede caixas quadradas visíveis no jogo e vazamento entre quadros vizinhos.
-5. **Regra Anti-Moderação Roblox (Cor Vermelha) & Consistência com o Mapa Fixo:**
+5. **Regra Anti-Moderação Roblox (Cor Vermelha) & Consistência com o Mapa:**
    - **Vermelho é permitido apenas como:** `Glow`, `Flame` ou `Smoke`. **Nunca** desenhe gotículas ou respingos vermelhos (risco de moderação `403` por parecer sangue).
-   - O mapa atual (`Services/World/*`, `WorldSetup`, `WorldAnimator`) é **fixo e intocável** (tons claros, verde-azulado, madeira): mantenha contraste suficiente via camada `Rim`/contorno escuro em habilidades de combate e alinhe cores de destaque à tabela [`Rarities.luau`](../../../src/ReplicatedStorage/Config/Rarities.luau).
+   - O mapa atual está **em evolução controlada** (gerenciado via `catalog-rng-map-building` / `catalog-rng-stud-maps`, com base de tons claros, verde-azulado e madeira): mantenha contraste suficiente via camada `Rim`/contorno escuro em habilidades de combate e alinhe cores de destaque à tabela [`Rarities.luau`](../../../src/ReplicatedStorage/Config/Rarities.luau).
    - Todo asset gerado por IA/código deve registrar ferramenta, prompt e licença comercial em `asset_provenance_qa.json` (ver [`catalog-rng-quality-review`](../catalog-rng-quality-review/SKILL.md)) e passar pelo Preview Gate em **rig R6** antes de entrar no Studio.
 
 ---
@@ -216,7 +216,7 @@ end
 - [ ] **Orçamento Rígido:** Mesh VFX `<= 1.500` triângulos, Flipbook `<= 1024×1024 px` (`Grid4x4` ou `Grid8x8`), máximo de `<= 40` partículas emitidas por burst de skill para não derrubar mobile.
 - [ ] **Alpha-Bleed Obrigatório:** Nunca exporte texturas com fundo preto/branco sem dilatar a cor nas bordas transparentes (senão aparece contorno escuro feio em volta da fumaça/corte).
 - [ ] **Margem `edge_hits >= 4px` Validada:** Rodar `edge_hits_qa.py` na folha `1024×1024` e em todas as células `4×4` (`edge hits: none`).
-- [ ] **Regra Anti-Sangue no Vermelho & Proveniência:** Nenhum respingo/gotícula em assets vermelhos; origem/licença registrada em `asset_provenance_qa.json`; compatibilidade verificada em **rig R6** sem propor alterações no mapa.
+- [ ] **Regra Anti-Sangue no Vermelho & Proveniência:** Nenhum respingo/gotícula em assets vermelhos; origem/licença registrada em `asset_provenance_qa.json`; compatibilidade verificada em **rig R6** sem quebrar contratos do mapa.
 - [ ] **Propriedades de Segurança em Peças Efêmeras:** `Anchored = true`, `CanCollide = false`, `CanQuery = false`, `CanTouch = false`, `CastShadow = false`.
 - [ ] **Zero Vazamento:** Toda corrotina, `RenderStepped`, `Beam` ou `ColorCorrectionEffect` deve estar registrada em `Trove` ou `Debris:AddItem`.
 - [ ] **Pós-Processamento Sob Controle:** Mantenha `BloomEffect.Threshold >= 1.05` (não estoure o brilho da UI/Lobby).

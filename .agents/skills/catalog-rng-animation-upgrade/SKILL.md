@@ -13,12 +13,12 @@ description: >-
 # Catalog RNG — Animation & Game Feel Upgrade Pipeline
 
 > **Complementaridade (não duplique):** Consulte primeiro os padrões internos em
-> [`docs/skills/blender/blender-animation.md`](../../docs/skills/blender/blender-animation.md)
-> (4 fases de animação, prioridades e contrato de Markers),
+> [`blender-animation-r6`](../blender-animation-r6/SKILL.md)
+> (Blender 5.3 channelbags, `QUATERNION`, curvas Bezier, `loop_check` e `bake_action`),
 > [`docs/skills/combat/gears-vfx-and-animations.md`](../../docs/skills/combat/gears-vfx-and-animations.md)
 > (matriz das 29 Gears e regras Motor6D R6) e
-> [`docs/skills/blender/blender-preview.md`](../../docs/skills/blender/blender-preview.md)
-> (Staging / Preview Gate obrigatório).
+> [`blender-asset-qa`](../blender-asset-qa/SKILL.md)
+> (Asset QA & Preview Gate obrigatório via MCP `look`).
 
 ---
 
@@ -29,45 +29,29 @@ description: >-
 | [`Cautioned/Blender-Animations-Plugin`](https://github.com/Cautioned/Blender-Animations-Plugin) (⭐ 123 · GPL-3.0) | Bridge Blender ↔ Roblox Studio para importar rigs R6/R15 reais e exportar keyframes | Windows · Blender + Studio Plugin |
 | [`Rokoko/rokoko-studio-live-blender`](https://github.com/Rokoko/rokoko-studio-live-blender) (⭐ 523 · LGPL-3.0) | Retargeting gratuito Mixamo / BVH / SMPL → rigs R6 e R15 com presets salvos | Windows · Blender Add-on |
 | [`shteeve3d/blender-wiggle-2`](https://github.com/shteeve3d/blender-wiggle-2) (⭐ 1,037 · GPL-3.0) | Física de mola (*secondary motion*) em capas, fitas, acessórios e baús Gacha com bake 1-clique | Windows · Blender Add-on |
-| [`zju3dv/GVHMR`](https://github.com/zju3dv/GVHMR) (⭐ 2,315) / [`freemocap/freemocap`](https://github.com/freemocap/freemocap) (⭐ 10,889) | Video-to-Mocap sem *foot-sliding* (`GVHMR` apenas referência/pesquisa; `freemocap` AGPL-3.0) | `GVHMR`: NVIDIA ≥ 8 GB VRAM · `freemocap`: CPU ok |
-| [`TeamSwordphin/ShapecastHitbox`](https://github.com/TeamSwordphin/ShapecastHitbox) (⭐ 22 · MIT) | Hitbox volumétrica moderna (sucessor do `RaycastHitbox` em `Packages/`) | Luau / Rojo / Wally |
-| [`fraktality/spr`](https://github.com/fraktality/spr) (⭐ 148 · MIT) & [`dphfox/Fusion`](https://github.com/dphfox/Fusion) (⭐ 825 · MIT) | Molas harmônicas para `RollStripBuilder`, revelação `Mythic+`, câmera FOV e sway | Luau / Rojo / Wally |
-| [`Sleitnick/RbxUtil`](https://github.com/Sleitnick/RbxUtil) (⭐ 480 · MIT) | `Trove` (já em `Packages/`) e `Shake` (sucessor moderno do `CameraShaker`) | Luau / Rojo / Wally |
+| [`zju3dv/GVHMR`](https://github.com/zju3dv/GVHMR) (⭐ 2,315) / [`freemocap/freemocap`](https://github.com/freemocap/freemocap) (⭐ 10,889) | Video-to-Mocap opcional offline (`GVHMR` apenas pesquisa; `freemocap` **AGPL-3.0**, exige 2–3 câmeras calibradas + Charuco + detector `MediaPipe` para gerar `.blend`; 1 câmera gera profundidade 0; não recomendado para espadas rápidas) | `GVHMR`: NVIDIA ≥ 8 GB VRAM · `freemocap`: CPU ok em `../CatalogRNG_Tools/` |
+| Unreal Engine Headless Export (`export_clip.py` opcional) + [`Fab.com`](https://www.fab.com) | Extração de clipes licenciados (`Fab Standard License` utilizável fora da Unreal) para JSON (`[px,py,pz,qx,qy,qz,qw]`) antes de `compile_r6_anim_clip.py` | Fica fora do repo (`../CatalogRNG_Tools/`); checar EULA por pack |
+| [`fraktality/spr`](https://github.com/fraktality/spr) (⭐ 148 · MIT) & [`dphfox/Fusion`](https://github.com/dphfox/Fusion) (⭐ 825 · MIT) | Molas harmônicas para `RollStripBuilder`, revelação `Mythic+`, câmera FOV e sway (`spr` já ativo em `Packages/`) | Luau / Rojo |
+| [`Sleitnick/RbxUtil`](https://github.com/Sleitnick/RbxUtil) (⭐ 480 · MIT) | `Trove` (já ativo em `Packages/`) para limpeza determinística de hitstop e conexões | Luau / Rojo |
 
 ---
 
-## 2. Instalação e Setup Rápido (Windows / Blender / Wally)
+## 2. Instalação e Setup Rápido (Windows / Blender / Rojo)
 
 ### A. Blender Add-ons
 1. Baixe os `.zip` de release no GitHub (`Blender-Animations-Plugin`, `rokoko-studio-live-blender`, `blender-wiggle-2`).
 2. No Blender: **Edit → Preferences → Add-ons → Install from Disk...** e ative os três na barra lateral (`N`).
 
-### B. Projeto Roblox (`wally.toml` + Rojo)
-Se ainda não houver `wally.toml` na raiz, adicione ou copie os módulos direto em `src/ReplicatedStorage/Packages/` (preservando `Promise`, `Trove`, `Spring`, `CameraShaker`, `RaycastHitbox` já existentes):
-```toml
-[package]
-name = "catalogrng/game"
-version = "0.1.0"
-registry = "https://github.com/UpliftGames/wally-index"
-realm = "shared"
-
-[dependencies]
-Trove = "sleitnick/trove@1.1.0"
-Promise = "evaera/promise@4.0.0"
-Shake = "sleitnick/shake@1.1.0"
-spr = "fraktality/spr@1.0.2"
-ShapecastHitbox = "teamswordphin/shapecasthitbox@0.2.5"
-```
+### B. Projeto Roblox (`Packages/` + Rojo)
+Os pacotes ativos autorizados pelo [`CLAUDE.md`](../../../CLAUDE.md) em `src/ReplicatedStorage/Packages/` são **`Trove`**, **`ObjectCache`**, **`spr`** e **`LightningBeams`** (não adicione uso de `Promise`, `RaycastHitbox`, `ShapecastHitbox` ou `Spring.luau`):
 ```powershell
-wally install
 rojo build -o CatalogRNG.rbxlx
 ```
 
-### C. Mocap / Referência (Opcional, via `uv`)
+### C. Mocap / Extração Externa (Opcional, fora do repo em `../CatalogRNG_Tools/`)
 ```powershell
-# FreeMoCap (CPU ou GPU, sem necessidade de 2 câmeras para testes simples)
-uv venv .venv-mocap && .\.venv-mocap\Scripts\Activate.ps1
-uv pip install freemocap
+# FreeMoCap (AGPL-3.0, uso exclusivamente externo; exige detector MediaPipe para gerar .blend)
+uv venv .venv-mocap; .\.venv-mocap\Scripts\Activate.ps1; uv pip install freemocap
 ```
 
 ---
@@ -87,10 +71,19 @@ uv pip install freemocap
    ```
    Verifique a folha PNG em `assets/previews/animations/<acao>/` (pés sem deslizar, zero clipping no torso, mesma frente `-Y` → `-Z` do Roblox) e aguarde aprovação visual do usuário.
 4. **Exportação e Markers no Studio:**
-   - Exporte `.fbx` via `assets/scripts/blender_export_roblox.py` ou registre `KeyframeSequence`s para teste local (`MixamoSwordM1Anims.luau` / `SwordPackRightAnims.luau`).
-   - Adicione os `KeyframeMarker`s oficiais (`Windup`, `HitStart`, `VFX`, `SFX`, `Hitstop`, `HitEnd`) definidos em `docs/skills/blender/blender-animation.md`.
+   - Exporte `.fbx` via `assets/scripts/blender_export_roblox.py` ou compile para `src/ReplicatedStorage/Utility/GearAnimClips/` (preferido para combate armado R6).
+   - Quando usar `AnimationTrack` (ex.: cutscenes, baús ou combate desarmado), adicione os `KeyframeMarker`s oficiais (`Windup`, `HitStart`, `VFX`, `SFX`, `Hitstop`, `HitEnd`) definidos em [`blender-animation-r6`](../blender-animation-r6/SKILL.md).
+
+### 3B. Pipeline Data-Driven R6 (FBX / Unreal JSON / Blender → Clearance QA → `GearAnimClips`)
+1. **Ingestão & Retargeting R6 (`assets/scripts/compile_r6_anim_clip.py`):**
+   - Aceita `.fbx` (Mixamo/Fab), `.json` (exportação headless Unreal: `[px,py,pz,qx,qy,qz,qw]`) ou presets multi-frame no Blender (`--build-all-melee`).
+   - Mapeia estritamente os 6 ossos R6 (`Torso`, `Head`, `RightArm`, `LeftArm`, `RightLeg`, `LeftLeg`) + pulsos virtuais `RightGearGrip`/`LeftGearGrip`, preservando continuidade de quaternions e clamp de `RootJoint`. **Proibido** gerar alvos R15 ou IK de cotovelo.
+2. **Passe Automatizado Anti-Clipping (`run_blade_clearance_qa`):**
+   - Testa o segmento da lâmina (`BladeBase -> BladeTip`) contra as caixas orientadas (OBBs) de `Torso` e `Head` R6 frame a frame, aplicando ajuste conservador em ombro/pulso e gravando `blade_clip_frames_before` / `blade_clip_frames_after` no `qa_report.json`.
+3. **Preview Gate & Compilação Compacta:**
+   - Gera `.blend` e folha PNG via `blender_preview.py --mode anim --frames 8`; somente após inspeção visual compila para `src/ReplicatedStorage/Utility/GearAnimClips/` em 10–16 amostras/golpe (`Cues` normalizados + `HitTimeFrac` compartilhado com `CombatService.luau`).
 5. **Integração Luau (`--!strict`):**
-   - Conecte Markers no cliente (`CombatAnimator`/`LocomotionController`) com `Trove` e hitboxes volumétricas no servidor (`ShapecastHitbox`).
+   - Clipes armados são amostrados por `GearAnimRegistry` + `LocomotionController` (mantendo `PlayingTrackCountWhileArmed == 0`); hitbox permanece 100% server-side (`GetPartBoundsInBox` em `CombatService.luau`).
 
 ---
 
@@ -192,4 +185,7 @@ end
 - [ ] **FK Puro em Combate Rápido:** Evite IK para golpes de 0.35–0.65s (IK pode girar ombros em `160°` em 1 frame). Limite giros de torso consecutivos a `<= 140°` entre keyframes para `CFrame:Lerp` não inverter o arco.
 - [ ] **Idle Armado não congela pernas:** Quando o player anda com uma Gear equipada (`CombatIdle` / `SwordIdle`), mantenha prioridades coerentes (`Idle < Movement < Action2..4`) ou anime só tronco/braços para o `Walk`/`Run` dominar as pernas.
 - [ ] **Zero Travamento de Hitstop:** Sempre embrulhe `track:AdjustSpeed(0)` e `task.delay` em `Trove` ligado a `Humanoid.Died` e `track.Stopped` para nunca deixar a animação congelada em `0`.
-- [ ] **Padrão Luau Estreito (`CLAUDE.md`):** `--!strict`, `task.*` apenas, `game:GetService(...)`, **zero** union de literais numéricos (`1 | 2` quebra typecheck — use `number`), servidor autoritativo no `ShapecastHitbox`.
+- [ ] **Licença & Proveniência Registradas:** Packs do Fab/Mixamo ou capturas FreeMoCap devem ter origem e licença (ex.: `Fab Standard License` utilizável fora da Unreal) gravadas em `qa_report.json`.
+- [ ] **Zero Clipping Severo Lâmina × Corpo (`blade_clip_frames_after == 0`):** Validar `run_blade_clearance_qa` antes do Preview Gate.
+- [ ] **Orçamento Mobile (`GearAnimClips`):** Clipe compilado `<= 4 KB` por golpe (`<= 120 KB` total), compartilhado por `AnimFamily` e zero alocação de tabelas no `Stepped`.
+- [ ] **Padrão Luau Estreito (`CLAUDE.md`):** `--!strict`, `task.*` apenas, `game:GetService(...)`, **zero** union de literais numéricos (`1 | 2` quebra typecheck — use `number`), servidor autoritativo em `CombatService.luau` (`GetPartBoundsInBox`).

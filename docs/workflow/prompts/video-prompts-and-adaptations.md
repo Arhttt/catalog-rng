@@ -61,8 +61,49 @@ Entregue preview para aprovação visual em assets/previews/vfx/ e inclua fallba
 ```text
 Com os 4 AssetIds aprovados no Preview Gate e registrados em src/ReplicatedStorage/Utility/VFXTextures.luau, atualize o helper em VFXPrimitives.luau (e o handler específico em GearVFX/) seguindo:
 - Luau --!strict, task.*, game:GetService(...), Instance.new(class) com .Parent por último.
-- Pooling via ObjectCache e limpeza garantida via Trove (Anchored=true, CanCollide=false, CanQuery=false, CanTouch=false, CastShadow=false).
-- Cores dinâmicas vindas de WeaponsData (AccentColor/SecondaryColor) ou Rarities.
-- LOD automático para mobile low-end (desativa camada Glow e reduz partículas em 50%).
-- NÃO tocar em Services/World/*, WorldSetup.luau ou WorldAnimator.luau.
+- `Anchored=true, CanCollide=false, CanQuery=false, CanTouch=false, CastShadow=false` (pooling `ObjectCache` + `Trove`).
+- Cores dinâmicas vindas de `WeaponsData` (`AccentColor`/`SecondaryColor`) ou `Rarities`.
+- LOD automático para mobile low-end (desativa camada `Glow` e reduz partículas em 50%).
+- NÃO tocar em `Services/World/*`, `WorldSetup.luau` ou `WorldAnimator.luau`.
+```
+
+---
+
+## 3. Prompts de Animação R6 Assistida por IA (`YorusDevs / X8L-mP92zcA`)
+
+### 3.1 Prompts Literais do Vídeo `[OBSERVADO]`
+
+| Timestamp | Etapa | Prompt Literal Exibido |
+| :---: | --- | --- |
+| `01:40–01:46` | Exportação Unreal Headless | `"open my unreal project with no window, and export every bone of this clip, frame by frame"` |
+| `02:19–02:24` | Retarget + Mãos na Espada | `"move this onto the roblox r15 body, and keep both hands on the sword"` |
+| `02:48–02:50` | Passe Anti-Clipping | `"check every frame, and keep the blade out of the body"` |
+| `02:54–02:56` | Dados no Jogo | `"turn these into game data, and play them on my character"` |
+| `03:57–03:59` | Setup FreeMoCap | `"install freemocap for me"` |
+| `04:25–04:28` | Processamento Mocap | `"use freemocap to turn these into an animation"` |
+| `05:09–05:12` | Retarget Mocap | `"take this capture and put it on a roblox r15 body"` |
+
+### 3.2 Templates Adaptados para o Catalog RNG (`100% R6`) `[PROPOSTA]`
+
+#### A. Exportação Opcional de Pack Unreal Licenciado (`../CatalogRNG_Tools/`)
+```text
+Verifique primeiro se o ativo no Fab.com usa Fab Standard License permitindo uso fora da Unreal Engine e registre a origem.
+Em ../CatalogRNG_Tools/, rode o script headless Unreal Python (export_clip.py) para exportar o clipe em JSON com pos/quat em world space por osso e frame, sem abrir janela gráfica.
+Nunca copie assets da Unreal ou packs brutos para dentro de src/ ou assets/blend/.
+```
+
+#### B. Retargeting R6 + Clearance QA + Preview Gate (`compile_r6_anim_clip.py`)
+```text
+Converta o clipe fonte (.json da Unreal ou .fbx Mixamo/Fab) para o rig R6 oficial do Catalog RNG usando assets/scripts/compile_r6_anim_clip.py:
+- Mapeie apenas os 6 ossos R6 (Torso, Head, RightArm, LeftArm, RightLeg, LeftLeg) + pulsos virtuais RightGearGrip/LeftGearGrip (PROIBIDO gerar dados R15 ou IK de cotovelo).
+- Execute run_blade_clearance_qa frame a frame contra Torso e Head R6, ajustando ombro/pulso até blade_clip_frames_after == 0.
+- Gere o .blend e rode blender_preview.py --mode anim --frames 8 para produzir preview.glb, folha PNG e qa_report.json (incluindo provenance).
+- Aguarde aprovação visual da folha PNG antes de compilar o módulo Luau final.
+```
+
+#### C. Compilação em `GearAnimClips` & Integração Luau `--!strict`
+```text
+Após aprovação no Preview Gate, compile o clipe em 10-16 frames compactos para src/ReplicatedStorage/Utility/GearAnimClips/ (<= 4 KB por golpe, compartilhado por AnimFamily).
+- Adicione Cues normalizados (WindupSFX, SwingSFX, VFX, TrailOn, TrailOff) e HitTimeFrac para sincronizar GearVFXDirector, GearSFXProfiles e o hitDelay server-side em CombatService.luau.
+- Preserve PlayingTrackCountWhileArmed == 0 em LocomotionController.luau e zero alterações em Services/World/*, WorldSetup.luau ou WorldAnimator.luau.
 ```

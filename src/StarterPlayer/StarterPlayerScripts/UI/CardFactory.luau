@@ -38,13 +38,13 @@ function CardFactory.CreateItemCard(props: ItemCardProps): TextButton
 	UITheme.Corner(card, 10)
 
 	local isEquipped = props.Equipped == true
-	local borderColor = if isEquipped then UITheme.Colors.BorderActive else UITheme.Colors.Border
-	local stroke = UITheme.Stroke(card, borderColor, if isEquipped then 2.0 else 1.2)
+	local borderColor = if isEquipped then UITheme.Colors.EquippedGreen else (props.GlowColor or UITheme.Colors.Border)
+	local stroke = UITheme.Stroke(card, borderColor, if isEquipped then 3.2 else 2.2)
 
-	-- Faixa fina no topo na cor da raridade
+	-- Faixa no topo na cor da raridade
 	if props.GlowColor or isEquipped then
 		local topBar = Instance.new("Frame")
-		topBar.Size = UDim2.new(1, 0, 0, 2)
+		topBar.Size = UDim2.new(1, 0, 0, 4)
 		topBar.BackgroundColor3 = if isEquipped then UITheme.Colors.EquippedGreen else props.GlowColor :: Color3
 		topBar.BorderSizePixel = 0
 		topBar.ZIndex = 5

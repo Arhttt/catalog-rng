@@ -4,16 +4,17 @@ description: >-
   Use this skill to perform art-direction, technical QA, R6 compatibility,
   mobile low-end budget, Roblox moderation (red/blood rule), AI provenance
   tracking, and Preview Gate approval before any new 2D texture, flipbook, 3D
-  gear mesh, animation, or UI asset enters Roblox Studio in Catalog RNG. Do NOT
-  use to critique, evaluate, or propose changes to the existing map/world
-  (Services/World/*, WorldSetup, WorldAnimator are strictly out of scope).
+  gear mesh, modular map/stud kit, landmark, animation, or UI asset enters
+  Roblox Studio in Catalog RNG. For map building workflows, pair with
+  catalog-rng-map-building or catalog-rng-stud-maps (preserve existing map
+  geometry unless explicitly asked to replace it).
 ---
 
 # Catalog RNG — Quality Review, Direção de Arte & Preview Gate
 
 > **Complementaridade & Regra de Escopo:**
-> - **O MAPA É INTOCÁVEL:** Nunca use esta skill para avaliar, criticar ou propor alterações em `Services/World/*`, `WorldSetup.luau` ou `WorldAnimator.luau`. Use a paleta existente do mapa apenas como **referência fixa de leitura** (tons claros, verde-azulado, madeira + cores de `Rarities.luau`).
-> - Pipeline de Preview Blender: [`docs/skills/blender/blender-preview.md`](../../../docs/skills/blender/blender-preview.md)
+> - **MAPA EM EVOLUÇÃO CONTROLADA:** Alterações e expansões do mapa são liberadas sob [`catalog-rng-map-building`](../catalog-rng-map-building/SKILL.md) e [`catalog-rng-stud-maps`](../catalog-rng-stud-maps/SKILL.md), **sem apagar ou sobrescrever geometria já existente sem aprovação explícita do dono do projeto** e preservando contratos (`BattleZone`, `BattleZoneSpawn`, `RollZoneSpawn`, `BattlePortalVortex` e `PromptAction`s). Use também a paleta atual (tons claros, verde-azulado, madeira + cores de `Rarities.luau`) ou o estilo Stud definido para a área como referência de leitura.
+> - Pipeline de Preview & QA Blender 5.3: [`blender-asset-qa`](../blender-asset-qa/SKILL.md) (`qa_check.py --profile roblox` + `look`) e [`blender-pro-craft-roblox`](../blender-pro-craft-roblox/SKILL.md) (`uv_metrics.py`)
 > - Geração/Upgrade VFX: [`catalog-rng-vfx-upgrade`](../catalog-rng-vfx-upgrade/SKILL.md) e [`catalog-rng-anime-vfx-skills`](../catalog-rng-anime-vfx-skills/SKILL.md)
 > - Gears & Rig R6: [`catalog-rng-gear-creation`](../catalog-rng-gear-creation/SKILL.md)
 
@@ -27,9 +28,10 @@ Modelos de IA frequentemente declaram `"looks great, it's done"` para formas sim
 - Antes de aprovar qualquer preview em `assets/previews/`.
 - Após gerar texturas ou flipbooks `4×4` via PhotoCraft MCP, Python, Effekseer ou Material Maker.
 - Antes de adicionar novos itens em `WeaponsData.luau`, `CatalogItems.luau` ou `VFXTextures.luau`.
+- Ao revisar novos kits modulares de mapa, mapas em Studs, landmarks, iluminação, `CollisionFidelity` e contratos de zona antes de importar/publicar no Studio.
 
 ### Quando NÃO usar
-- Nunca usar para auditar ou redesenhar terreno, lobby, arena, iluminação do mundo ou props do mapa atual.
+- Nunca usar para apagar ou substituir partes já aprovadas do mapa existente sem pedido explícito do usuário.
 - Não substitui `rojo build` nem testes de runtime no Studio (complementa-os antes do upload).
 
 ---
@@ -51,7 +53,7 @@ Reprove e exija nova iteração se aparecer qualquer um dos defeitos abaixo:
    ```
    Exigência: **`edge hits: none`** (`>= 4px` livres tanto na borda do sheet quanto nas bordas de cada célula `256×256`).
 3. **Alpha-Bleed:** Confirmar dilatação de cor nas bordas transparentes para evitar auréola preta em filtragem bilinear.
-4. **Orçamento de Triângulos (Blender):** Mesh VFX `<= 1.500` tris · Gear/Weapon `<= 4.000` tris · Prop/Crate `<= 6.000` tris (teto absoluto `10.000`).
+4. **Orçamento de Triângulos & UV (Blender):** Mesh VFX `<= 1.500` tris · Gear/Weapon `<= 4.000` tris · Prop/Crate `<= 6.000` tris · Kit modular de mapa `200 – 3.000` tris · Landmark `<= 12.000` tris (teto rígido Roblox `20.000`). Em kits modulares e mapas em Studs, validar esticamento/densidade com `uv_metrics.py` (`catalog-rng-map-building/scripts/`).
 
 ### Portão 3 — Compatibilidade Estrita com Rig R6
 - Verificar e **bloquear/sinalizar** qualquer asset de combate, animação ou cosmético que dependa exclusivamente de **R15**:
@@ -76,11 +78,12 @@ Reprove e exija nova iteração se aparecer qualquer um dos defeitos abaixo:
    - Todo asset gerado com apoio de IA ou ferramenta externa DEVE ter um arquivo `asset_provenance_qa.json` salvo dentro da pasta do preview (`assets/previews/<tipo>/<nome>/`).
    - Campos obrigatórios: `tool`, `model_or_generator`, `prompt_or_seed`, `license` (permitido apenas MIT, Apache-2.0, Unlicense, CC0 ou comercial equivalente; **proibido `CC-BY-NC` ou origem desconhecida**), `edge_hits_passed`, `r6_verified`, `red_rule_checked`, `mobile_lod_checked`, `approved_by_human`.
 
-### Portão 6 — Harmonia com o Mapa Fixo & Preview Gate Final
-- Checar contraste contra a referência fixa do mapa do Catalog RNG (**tons claros, verde-azulado, madeira** + cores de [`Rarities.luau`](../../../src/ReplicatedStorage/Config/Rarities.luau)):
+### Portão 6 — Harmonia Visual do Mapa, Contratos & Preview Gate Final
+- Checar contraste contra a iluminação do mapa (**tons claros, verde-azulado, madeira** ou paleta Stud da área + cores de [`Rarities.luau`](../../../src/ReplicatedStorage/Config/Rarities.luau)):
   - Efeitos brancos puros sem contorno somem sob luz diurna clara → exigir `Rim`/contorno escuro sutil quando necessário.
   - UI nova segue [`UITheme.luau`](../../../src/StarterPlayer/StarterPlayerScripts/UI/UITheme.luau) Dark Obsidian com acentos ligados a `Rarities`.
-- Conferir preview visual (`blender_preview.py` ou folha PNG em `assets/previews/`) e só então autorizar upload/export `.fbx`.
+- Em entregas de mapa, confirmar `CollisionFidelity` adequada (`Box`/`Hull`/proxy), `BloomEffect.Threshold >= 1.05`, folga R6 (`5 studs`) e preservação de tags `CollectionService` + `PromptAction`s (`catalog-rng-map-building`).
+- Conferir preview visual (`blender_preview.py`, `look` no Blender ou folha PNG em `assets/previews/`) e só então autorizar upload/export `.fbx`.
 
 ---
 
@@ -100,3 +103,4 @@ Reprove e exija nova iteração se aparecer qualquer um dos defeitos abaixo:
 | Subir arquivo gerado sem registrar origem/licença | Bloquear merge/upload se faltar `asset_provenance_qa.json` preenchido |
 | Usar R15 como rig de validação de escala ou animação | Validar sempre em rig **R6** (`5 studs`) em `assets/previews/` |
 | Testar VFX só em fundo preto e ficar invisível no Lobby claro | Testar leitura tanto em fundo escuro quanto sobre tons claros / verde-azulado |
+| Subir kit modular de mapa com textura esticada ou colisão pesada | Validar `uv_metrics.py` + `CollisionFidelity` (`Box`/`Hull`) antes do Studio |

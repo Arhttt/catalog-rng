@@ -1,8 +1,8 @@
 # Assets Pipeline — Catalog RNG
 
-Diretório fonte para todos os **assets autorais** produzidos no **Blender 4.x+** (modelagem, PBR, animação, meshes de VFX, flipbooks), áudio externo (**REAPER / Audacity / Vital**) e **pré-visualizações obrigatórias (`previews/`)** antes da importação no **Roblox Studio**.
+Diretório fonte para todos os **assets autorais** produzidos no **Blender 5.3** via MCP ao vivo (`mcp-for-blender`: modelagem, PBR/Toon, animação R6, meshes de VFX, flipbooks), áudio externo (`catalog-rng-sfx-upgrade`, `.ogg`) e **QA / pré-visualizações obrigatórias (`previews/`)** antes da importação no **Roblox Studio**.
 
-> **Regra de Ouro (Staging Gate):** Nenhum asset sai de `blend/` para `fbx/` ou Roblox Studio sem antes gerar e aprovar visualmente sua pré-visualização em `previews/` (`docs/skills/blender/blender-preview.md`).
+> **Regra de Ouro (Asset QA & Preview Gate):** Nenhum asset sai de `blend/` para `fbx/` ou Roblox Studio sem antes passar por [`blender-asset-qa`](../.agents/skills/blender-asset-qa/SKILL.md) (`qa_check.py --profile roblox` + inspeção `look`).
 
 ---
 

@@ -3,6 +3,7 @@
 -- Roteador O(1) por WeaponId + Slot (1 = [E], 2 = [R]) delegando aos 5 submódulos temáticos.
 -- Preserva todos os attachments reais (MuzzlePoint, StaffTip, BladeTip, ShieldFace) e zero vazamentos.
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = ReplicatedStorage:WaitForChild("Config")
@@ -11,6 +12,7 @@ local WeaponsData = require(Config:WaitForChild("WeaponsData"))
 local Utility = ReplicatedStorage:WaitForChild("Utility")
 local VFXHelper = require(Utility:WaitForChild("VFXHelper"))
 local VFXPrimitives = require(Utility:WaitForChild("VFXPrimitives"))
+local CombatVFXBridge = require(Utility:WaitForChild("CombatFeel"):WaitForChild("CombatVFXBridge"))
 
 local GearVFXFolder = Utility:WaitForChild("GearVFX")
 local SwordsVFX = require(GearVFXFolder:WaitForChild("SwordsVFX"))
@@ -74,8 +76,13 @@ function GearVFXDirector.GetWeaponOrigin(char: Model, preferredAtt: string, useO
 	return VFXPrimitives.GetWeaponOrigin(char, preferredAtt, useOffhand)
 end
 
-function GearVFXDirector.TriggerImpactFrame(rarityTint: Color3?, doubleInvert: boolean?, showSpeedlines: boolean?)
-	VFXPrimitives.TriggerAnimeImpactFrame(rarityTint, doubleInvert, showSpeedlines)
+function GearVFXDirector.TriggerImpactFrame(
+	rarityTint: Color3?,
+	doubleInvert: boolean?,
+	showSpeedlines: boolean?,
+	sourceChar: Model?
+)
+	VFXPrimitives.TriggerAnimeImpactFrame(rarityTint, doubleInvert, showSpeedlines, sourceChar)
 end
 
 function GearVFXDirector.AttachPassiveGearAura(char: Model?, weaponId: string?)
@@ -117,6 +124,7 @@ function GearVFXDirector.PlayAttackVFX(
 			Duration = 0.20,
 		})
 	end
+	CombatVFXBridge.PlayAttack(char, weaponId, kind, step, variant, rVal)
 end
 
 -- Roteador O(1) por WeaponId + Slot (1 = [E], 2 = [R])
@@ -169,6 +177,10 @@ function GearVFXDirector.PlaySkillVFX(
 	else
 		VFXPrimitives.SpawnShockRing(root.Position, accent, 10, 0.34)
 	end
+	local resolvedSkillKind = if type(slotOrKind) == "number"
+		then tostring(skillKindOrRange or "Nova")
+		else tostring(slotOrKind or "Nova")
+	CombatVFXBridge.PlaySkill(char, weaponId, slot, resolvedSkillKind, rVal, startPos, targetPos)
 end
 
 function GearVFXDirector.PlayHitVFX(
@@ -177,13 +189,17 @@ function GearVFXDirector.PlayHitVFX(
 	pos: Vector3,
 	isFinisher: boolean,
 	variant: string?,
-	attacker: Model?
+	attacker: Model?,
+	isCrit: boolean?,
+	critReason: string?
 )
 	local weapon = if weaponId then WeaponsData.GetById(weaponId) else nil
 	local accent = if weapon then weapon.AccentColor else Color3.fromRGB(255, 225, 130)
 	local secondary = if weapon then weapon.SecondaryColor else Color3.new(1, 1, 1)
+	local lpChar = Players.LocalPlayer.Character
+	local isLocalInvolved = lpChar ~= nil and (target == lpChar or attacker == lpChar)
 
-	VFXHelper.ImpactFlash(target, accent, if isFinisher then 0.24 else 0.14)
+	VFXHelper.ImpactFlash(target, accent, if isFinisher or isCrit then 0.24 else 0.14)
 	VFXHelper.PlayHitSpark(pos, accent)
 
 	local handler = if weaponId then HANDLERS[weaponId] else nil
@@ -194,18 +210,36 @@ function GearVFXDirector.PlayHitVFX(
 	if variant == "Downslam" then
 		VFXPrimitives.SpawnCraterDebris(pos, 3.6, 8, 4, accent, false)
 		VFXPrimitives.SpawnShockRing(pos, accent, 12, 0.36)
-		VFXPrimitives.TriggerAnimeImpactFrame(accent, true, false)
-	elseif variant == "Uppercut" or isFinisher then
+		if isLocalInvolved then VFXPrimitives.TriggerAnimeImpactFrame(accent, true, false) end
+	elseif variant == "Uppercut" or isFinisher or isCrit then
 		VFXPrimitives.SpawnShockRing(pos, accent, 10, 0.32)
-		if isFinisher then VFXPrimitives.TriggerAnimeImpactFrame(accent, false, false) end
+		if isLocalInvolved and (isFinisher or isCrit) then
+			VFXPrimitives.TriggerAnimeImpactFrame(accent, false, false)
+		end
 	end
+
+	CombatVFXBridge.PlayHit(target, weaponId, pos, isFinisher, isCrit == true, critReason, variant, attacker)
 end
 
-function GearVFXDirector.PlayGuardBreakVFX(target: Model?, pos: Vector3)
+function GearVFXDirector.PlayParryVFX(target: Model?, attacker: Model?, pos: Vector3, weaponId: string?)
+	local parryColor = Color3.fromRGB(90, 245, 255)
+	local lpChar = Players.LocalPlayer.Character
+	local isLocalInvolved = lpChar ~= nil and (target == lpChar or attacker == lpChar)
+	VFXHelper.ImpactFlash(target, parryColor, 0.22)
+	VFXHelper.PlayHitSpark(pos, parryColor)
+	VFXPrimitives.SpawnShockRing(pos, parryColor, 11, 0.30)
+	if isLocalInvolved then VFXPrimitives.TriggerAnimeImpactFrame(parryColor, false, false) end
+	CombatVFXBridge.PlayParry(target, attacker, pos, weaponId)
+end
+
+function GearVFXDirector.PlayGuardBreakVFX(target: Model?, pos: Vector3, weaponId: string?, attacker: Model?)
+	local lpChar = Players.LocalPlayer.Character
+	local isLocalInvolved = lpChar ~= nil and (target == lpChar or attacker == lpChar)
 	VFXHelper.ImpactFlash(target, Color3.fromRGB(255, 65, 80), 0.28)
 	VFXHelper.PlayHitSpark(pos, Color3.fromRGB(255, 65, 80))
 	VFXPrimitives.SpawnShockRing(pos, Color3.fromRGB(255, 65, 80), 12, 0.36)
-	VFXPrimitives.TriggerAnimeImpactFrame(Color3.fromRGB(255, 75, 90), true, false)
+	if isLocalInvolved then VFXPrimitives.TriggerAnimeImpactFrame(Color3.fromRGB(255, 75, 90), true, false) end
+	CombatVFXBridge.PlayGuardBreak(target, pos, weaponId, attacker)
 end
 
 return GearVFXDirector

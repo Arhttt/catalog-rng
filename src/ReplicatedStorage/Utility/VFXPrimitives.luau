@@ -1369,7 +1369,17 @@ function VFXPrimitives.SpawnBanSeal(pos: Vector3)
 end
 
 -- Impact Frame + Speedlines 2D sutis no cliente local para Ultimates [R] Epic+ (Trove-guarded <= 0.18s)
-function VFXPrimitives.TriggerAnimeImpactFrame(rarityTint: Color3?, doubleInvert: boolean?, showSpeedlines: boolean?)
+function VFXPrimitives.TriggerAnimeImpactFrame(
+	rarityTint: Color3?,
+	doubleInvert: boolean?,
+	showSpeedlines: boolean?,
+	sourceChar: Model?
+)
+	if sourceChar ~= nil then
+		local lp = Players.LocalPlayer
+		local lpChar = if lp then lp.Character else nil
+		if not (lpChar and sourceChar == lpChar) then return end
+	end
 	if activeImpactTrove then
 		activeImpactTrove:Destroy()
 		activeImpactTrove = nil

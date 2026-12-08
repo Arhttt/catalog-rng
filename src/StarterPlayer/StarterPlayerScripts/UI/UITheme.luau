@@ -6,7 +6,68 @@
 local Lighting = game:GetService("Lighting")
 local TweenService = game:GetService("TweenService")
 
+local JuicyUI = require(script.Parent.JuicyUI)
+
 local UITheme = {}
+
+UITheme.JuicyPalettes = {
+	Crimson = {
+		Top = Color3.fromRGB(255, 6, 22),
+		Mid = Color3.fromRGB(255, 94, 114),
+		Bot = Color3.fromRGB(255, 202, 208),
+		Lip = Color3.fromRGB(112, 0, 12),
+	},
+	Gold = {
+		Top = Color3.fromRGB(255, 166, 0),
+		Mid = Color3.fromRGB(255, 214, 64),
+		Bot = Color3.fromRGB(255, 246, 188),
+		Lip = Color3.fromRGB(138, 66, 0),
+	},
+	Azure = {
+		Top = Color3.fromRGB(12, 122, 255),
+		Mid = Color3.fromRGB(86, 188, 255),
+		Bot = Color3.fromRGB(204, 240, 255),
+		Lip = Color3.fromRGB(8, 48, 122),
+	},
+	Emerald = {
+		Top = Color3.fromRGB(12, 196, 72),
+		Mid = Color3.fromRGB(86, 234, 138),
+		Bot = Color3.fromRGB(208, 252, 224),
+		Lip = Color3.fromRGB(6, 86, 32),
+	},
+	Violet = {
+		Top = Color3.fromRGB(138, 44, 255),
+		Mid = Color3.fromRGB(188, 120, 255),
+		Bot = Color3.fromRGB(238, 214, 255),
+		Lip = Color3.fromRGB(58, 12, 118),
+	},
+	Pink = {
+		Top = Color3.fromRGB(242, 24, 138),
+		Mid = Color3.fromRGB(255, 112, 192),
+		Bot = Color3.fromRGB(255, 212, 238),
+		Lip = Color3.fromRGB(112, 8, 62),
+	},
+	Orange = {
+		Top = Color3.fromRGB(255, 86, 12),
+		Mid = Color3.fromRGB(255, 156, 72),
+		Bot = Color3.fromRGB(255, 226, 192),
+		Lip = Color3.fromRGB(126, 36, 4),
+	},
+	Obsidian = {
+		Top = Color3.fromRGB(36, 42, 60),
+		Mid = Color3.fromRGB(24, 28, 42),
+		Bot = Color3.fromRGB(48, 56, 78),
+		Lip = Color3.fromRGB(10, 12, 18),
+	},
+}
+
+function UITheme.AddTextOutline(lbl: TextLabel | TextButton, thickness: number?, color: Color3?)
+	local st = Instance.new("UIStroke")
+	st.Color = color or Color3.fromRGB(14, 16, 24)
+	st.Thickness = thickness or 2.4
+	st.LineJoinMode = Enum.LineJoinMode.Round
+	st.Parent = lbl
+end
 
 UITheme.Colors = {
 	Backdrop = Color3.fromRGB(9, 10, 13),
@@ -125,6 +186,7 @@ function UITheme.SetMenuBlur(enabled: boolean)
 end
 
 function UITheme.HoverScale(button: GuiObject, stroke: UIStroke?, idleColor: Color3, hoverColor: Color3)
+	JuicyUI.AttachSmooth(button, { HoverScale = 1.05, PressScale = 0.94 })
 	button.MouseEnter:Connect(function()
 		if stroke then TweenService:Create(stroke, TweenInfo.new(0.14), { Color = hoverColor }):Play() end
 	end)
@@ -194,7 +256,7 @@ function UITheme.CreateShowcaseCard(props: ShowcaseCardProps): (TextButton, Fram
 
 	local isSelected = props.Selected == true
 	local idleBorder = if isSelected then UITheme.Colors.BorderActive else UITheme.Colors.Border
-	local stroke = UITheme.Stroke(card, idleBorder, if isSelected then 2.0 else 1.4)
+	local stroke = UITheme.Stroke(card, idleBorder, if isSelected then 3.2 else 2.2)
 
 	-- Área visual central com vinheta suave (onde entra o Viewport 3D / Avatar / Caixa)
 	local artArea = Instance.new("Frame")

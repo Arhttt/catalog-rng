@@ -1,0 +1,29 @@
+{
+  "asset_name": "example_slash_4x4",
+  "category": "vfx",
+  "target_rig": "R6",
+  "provenance": {
+    "source_type": "procedural_code_or_mcp",
+    "tool": "PhotoCraft MCP (github.com/storytold/photocraft) / Python Pillow",
+    "model_or_generator": "manual_parametric_or_agent_code",
+    "license": "MIT / Apache-2.0 / Project-Owned",
+    "commercial_use_allowed": true,
+    "prompt_or_seed": "seed=23; 4 white layers (Rim, Body, Hot Core, Glow); 4x4 tapered"
+  },
+  "technical_qa": {
+    "resolution": "1024x1024",
+    "triangles": 0,
+    "edge_hits_passed": true,
+    "alpha_bleed_applied": true,
+    "r6_verified": true,
+    "red_rule_checked": true,
+    "mobile_lod_checked": true,
+    "mobile_max_layers": 2,
+    "mobile_max_particles_per_burst": 18
+  },
+  "preview_gate": {
+    "preview_path": "assets/previews/vfx/example_slash_4x4/",
+    "approved_by_human": false,
+    "notes": "Preencher true somente apos inspecao visual do preview"
+  }
+}

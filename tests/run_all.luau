@@ -151,5 +151,118 @@ for _, w in ipairs(weapons) do
 	assertTrue(string.find(combinedVfxSrc, "." .. w.Id, 1, true) ~= nil, "GearVFX handler ausente para " .. w.Id)
 end
 
+-- 6. Mescla Híbrida de Combate: R6AnimationLibrary (57 clips R6), CombatMechanicsUpgrade e Bridges
+local R6AnimationLibrary = require("../src/ReplicatedStorage/Utility/CombatAnim/R6AnimationLibrary")
+local allClipNames = R6AnimationLibrary.GetAllClipNames()
+assertTrue(#allClipNames == 57, "R6AnimationLibrary deve conter 57 clips R6 (atual: " .. tostring(#allClipNames) .. ")")
+local allowedR6Parts = R6AnimationLibrary.PoseMath.ALLOWED_R6_PARTS
+for _, clipName in ipairs(allClipNames) do
+	local clip = R6AnimationLibrary.GetClip(clipName)
+	assertTrue(clip ~= nil and #clip.Keyframes > 0, "Clip R6 inválido: " .. clipName)
+	if clip then
+		for _, kf in ipairs(clip.Keyframes) do
+			for partName in pairs(kf.Joints) do
+				assertTrue(
+					allowedR6Parts[partName] == true,
+					"Clip " .. clipName .. " usou junta fora do R6 permitido: " .. tostring(partName)
+				)
+			end
+		end
+	end
+end
+
+local CombatMechanicsUpgrade = loadConfigModule("src/ServerScriptService/Services/CombatMechanicsUpgrade.luau")
+local Vec3 = (roblox :: any).Vector3
+-- Parry: abre janela 0.15s, consome 1x e bloqueia spam por 1.5s
+local dummyDefender = {}
+assertTrue(CombatMechanicsUpgrade.OnBlockStart(dummyDefender, 10.0) == true, "OnBlockStart deve abrir janela de parry")
+assertTrue(CombatMechanicsUpgrade.TryConsumeParry(dummyDefender, 10.10) == true, "Parry dentro de 0.15s deve acertar")
+assertTrue(
+	CombatMechanicsUpgrade.TryConsumeParry(dummyDefender, 10.12) == false,
+	"Parry não deve disparar 2x na mesma janela"
+)
+assertTrue(
+	CombatMechanicsUpgrade.OnBlockStart(dummyDefender, 10.50) == false,
+	"Anti-spam de parry deve bloquear antes de 1.5s"
+)
+assertTrue(CombatMechanicsUpgrade.OnBlockStart(dummyDefender, 11.60) == true, "Parry deve reabrir após cooldown 1.5s")
+
+-- Crit: Backstab e Sweetspot
+local isBackCrit, backReason =
+	CombatMechanicsUpgrade.EvaluateCrit(Vec3.new(0, 0, 5), Vec3.new(0, 0, 0), Vec3.new(0, 0, -1), 8)
+assertTrue(isBackCrit == true and backReason == "Backstab", "Ataque pelas costas deve dar Backstab Crit")
+local isSweetCrit, sweetReason =
+	CombatMechanicsUpgrade.EvaluateCrit(Vec3.new(0, 0, -7.2), Vec3.new(0, 0, 0), Vec3.new(0, 0, -1), 8)
+assertTrue(isSweetCrit == true and sweetReason == "Sweetspot", "Ataque nos 30% externos deve dar Sweetspot Crit")
+local isNoCrit = CombatMechanicsUpgrade.EvaluateCrit(Vec3.new(0, 0, -2.5), Vec3.new(0, 0, 0), Vec3.new(0, 0, -1), 8)
+assertTrue(isNoCrit == false, "Ataque frontal curto não deve dar crítico")
+local isSkipSweet =
+	CombatMechanicsUpgrade.EvaluateCrit(Vec3.new(0, 0, -7.2), Vec3.new(0, 0, 0), Vec3.new(0, 0, -1), 8, true)
+assertTrue(isSkipSweet == false, "AoE radial / Ranged com skipSweetspot=true não deve dar Sweetspot Crit")
+
+-- Combo Scaling: 1.00 -> 0.85 -> 0.70 -> 0.50
+local targetDummy = {}
+local _, m1 = CombatMechanicsUpgrade.RegisterComboHit(targetDummy, 20.0)
+local _, m5 = 0, 0
+for i = 2, 5 do
+	_, m5 = CombatMechanicsUpgrade.RegisterComboHit(targetDummy, 20.0 + i * 0.2)
+end
+assertTrue(
+	math.abs(m1 - 1.0) < 1e-6 and math.abs(m5 - 0.85) < 1e-6,
+	"Combo scaling deve reduzir de 1.00 para 0.85 no 5º hit"
+)
+
+-- Integridade de texturas e SoundIds reais (sem REPLACE_ME)
+local voidSrc = fs.readFile("src/ReplicatedStorage/Utility/LihFolk/LihFolkVFX_Void.luau")
+local voidTexSection = string.match(voidSrc, "Void%.Textures%s*=%s*%b{}") or ""
+assertTrue(
+	string.find(voidTexSection, "REPLACE_ME", 1, true) == nil,
+	"LihFolkVFX_Void.Textures não pode conter REPLACE_ME"
+)
+
+local sfxBridgeSrc = fs.readFile("src/ReplicatedStorage/Utility/CombatFeel/CombatSFXBridge.luau")
+assertTrue(string.find(sfxBridgeSrc, "REPLACE_ME", 1, true) == nil, "CombatSFXBridge não pode conter REPLACE_ME")
+local sfxIdCount = 0
+for _ in string.gmatch(sfxBridgeSrc, "rbxassetid://%d+") do
+	sfxIdCount += 1
+end
+assertTrue(sfxIdCount >= 28, "CombatSFXBridge deve conter >= 28 SoundIds reais (atual: " .. tostring(sfxIdCount) .. ")")
+
+-- 7. Códigos Promocionais (CodesConfig)
+local CodesConfig = loadConfigModule("src/ReplicatedStorage/Config/CodesConfig.luau")
+assertTrue(CodesConfig.Normalize("  welcome  ") == "WELCOME", "Normalize deve limpar espaços e aplicar uppercase")
+assertTrue(CodesConfig.Normalize("studs-2026") == "STUDS-2026", "Normalize deve aceitar hífen e underline")
+assertTrue(CodesConfig.Normalize("") == nil and CodesConfig.Normalize("   ") == nil, "Normalize deve rejeitar vazio")
+assertTrue(CodesConfig.Normalize(string.rep("A", 33)) == nil, "Normalize deve rejeitar códigos > 32 chars")
+assertTrue(CodesConfig.Normalize("BAD!@#") == nil, "Normalize deve rejeitar símbolos inválidos")
+assertTrue(CodesConfig.Normalize(12345) == nil, "Normalize deve rejeitar não-strings")
+assertTrue(#CodesConfig.List >= 3, "CodesConfig.List deve conter ao menos 3 códigos iniciais")
+
+for _, entry in ipairs(CodesConfig.List) do
+	assertTrue(
+		type(entry.Code) == "string" and entry.Code == string.upper(entry.Code),
+		"Código deve estar em uppercase canônico: " .. tostring(entry.Code)
+	)
+	assertTrue(
+		type(entry.Description) == "string" and #entry.Description > 0,
+		"Código sem descrição: " .. entry.Code
+	)
+	local rewards = entry.Rewards
+	local hasPositiveReward = (type(rewards.Coins) == "number" and rewards.Coins > 0)
+		or (type(rewards.Diamonds) == "number" and rewards.Diamonds > 0)
+	if type(rewards.Potions) == "table" then
+		for potionId, amt in pairs(rewards.Potions) do
+			assertTrue(
+				EconomyConfig.Potions[potionId] ~= nil,
+				"Poção inválida no código " .. entry.Code .. ": " .. potionId
+			)
+			assertTrue(type(amt) == "number" and amt >= 1, "Quantidade inválida de poção no código " .. entry.Code)
+			hasPositiveReward = true
+		end
+	end
+	assertTrue(hasPositiveReward, "Código sem recompensa positiva: " .. entry.Code)
+	assertTrue(#CodesConfig.FormatRewardSummary(rewards) > 0, "Resumo vazio para código " .. entry.Code)
+end
+
 print(string.format("[Lune Tests] Passed: %d | Failed: %d", passed, failed))
 if failed > 0 then process.exit(1) end

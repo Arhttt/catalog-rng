@@ -97,9 +97,9 @@
 
 | Máquina | O que sai | Custo por Giro |
 |---|---|---|
-| **Cosméticos** | Cabelos, chapéus, roupas, acessórios | 1 Coin |
-| **Gears** | Armas de todos os arquétipos | 3 Coins |
-| **Especial** | Itens de evento, colaborações, temporadas | 10 Coins |
+| **Cosméticos** | Cabelos, chapéus, roupas, acessórios | 0 Coins (grátis) |
+| **Gears** | Armas de todos os arquétipos | 15 Coins |
+| **Especial** | Cosméticos + Gears (`Rare`+) | 45 Coins |
 
 ### 3.2 Tabela de Raridades
 
@@ -131,8 +131,8 @@ O contador de Pity é **por máquina** e salvo no `ProfileService`.
 |---|---|---|
 | Poção Pequena | ×2 | 5 min |
 | Poção Grande | ×5 | 5 min |
-| Poção Lendária | ×10 | 2 min |
-| Título de Colecionador | ×1.5 | Permanente |
+| Poção Lendária | ×10 | 3 min |
+| Poção Divina | ×25 | 3 min |
 
 > [!CAUTION]
 > Multiplicadores de sorte **só reduzem o denominador da probabilidade**; nunca garantem um item específico. Calcule no servidor: `chanceAjustada = chanceBase * multiplicador`.
@@ -301,26 +301,27 @@ Quando uma Gear do catálogo é obtida no RNG:
 
 ## 8. Economia do Jogo
 
-### 8.1 Fontes de Coins
+### 8.1 Fontes de Coins & Diamantes (Valores Rebalanceados)
 
-| Fonte | Quantidade |
-|---|---|
-| Giro (qualquer resultado) | +1 Coin |
-| Primeira vez (item novo no Index) | +5 Coins |
-| Item Duplicado | +2 Coins |
-| Kill na Arena | +3 Coins |
-| Missão Diária | +50–200 Coins |
+| Fonte | Coins | Diamantes |
+|---|---|---|
+| Comum / Incomum / Raro duplicado | `+1` / `+2` / `+5` | `0` |
+| Épico duplicado | `+15` | `0` |
+| Lendário duplicado | `+50` | `+2` |
+| Mítico / Divino / Impossível duplicado | `+250` / `+1.000` / `+5.000` | `+10` / `+40` / `+150` |
 
-### 8.2 Gastos de Coins
+### 8.2 Gastos de Coins & Diamantes
 
 | Gasto | Custo |
 |---|---|
-| Giro Cosméticos | 1 Coin |
-| Giro Gears | 3 Coins |
-| Giro Especial | 10 Coins |
-| Poção ×2 (5 min) | 50 Coins |
-| Poção ×5 (5 min) | 200 Coins |
-| Poção ×10 (2 min) | 500 Coins |
+| Giro Cosméticos | 0 Coins (grátis) |
+| Giro Gears | 15 Coins |
+| Giro Especial (`Rare`+) | 45 Coins |
+| Poção ×2 (5 min) | 75 Coins |
+| Poção ×5 (5 min) | 300 Coins |
+| Poção ×10 (3 min) | 1.000 Coins |
+| Poção Divina ×25 (3 min) | 30 Diamantes |
+| Baú de 400 Coins (Loja de Diamantes) | 15 Diamantes |
 
 ---
 
@@ -432,12 +433,13 @@ O `ZoneService` é o guardião que separa a experiência de girar do combate:
 | `:Remove()` | `:Destroy()` |
 | `FindPartOnRay()` | `workspace:Raycast()` |
 
-### 10.2 Economia de Tokens para IAs
+### 10.2 Orquestração & Economia de Tokens para IAs
 
-1. **Edições cirúrgicas:** Nunca reescreva um arquivo inteiro. Mostre apenas a função/bloco alterado.
-2. **Leia Config primeiro:** Para entender as APIs internas, leia `src/ReplicatedStorage/Config/*.luau`. Nunca leia os arquivos dentro de `Packages/`.
-3. **Scripts de 80–150 linhas:** Módulos focados, sem "God Scripts".
-4. **Tipagem explícita:** `--!strict` em todos os arquivos. Use `export type` para tipos compartilhados.
+1. **Orquestra obrigatória em tarefas difíceis (Nível 3–4):** Use o maestro + tiers (`flash_lite` scouts → `flash` builders → `pro` auditor), definidos em [`AGENTS.md`](../AGENTS.md) e [`.agents/skills/catalog-rng-orchestrator/SKILL.md`](../.agents/skills/catalog-rng-orchestrator/SKILL.md).
+2. **Leitura cirúrgica sem perder qualidade:** Nunca leia arquivos grandes inteiros nem pastas proibidas (`Packages/`, `ProfileService.luau`, `backups/`). Nunca pule `--!strict`, validação server-side, `Trove` ou testes `lune`.
+3. **Produção 3D / R6 / VFX via Blender 5.3 MCP (Padrão Oficial):**
+   - Toda nova Gear heroica, animação **100% R6** ou VFX Mesh/Flipbook `4×4` é construída no **Blender 5.3** via MCP ao vivo (`mcp-for-blender`) seguindo as 5 skills `.agents/skills/blender-core`, `blender-modeling-roblox`, `blender-animation-r6`, `blender-vfx-stylized` e o portão obrigatório `blender-asset-qa` (`qa_check --profile roblox` + `look`).
+   - **SFX permanece fora do Blender:** produza `.ogg` via `catalog-rng-sfx-upgrade` (`SoundManager.luau`).
 
 ### 10.3 Regras de Segurança (Anti-Exploit)
 

@@ -165,7 +165,11 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	local skills = inv.SkillTree or {}
 	local compact = ctx.IsCompactLayout()
 
-	ctx.SetHeaderTitle(if compact then "Árvore de Habilidades" else ("Árvore de Habilidades  •  ◆ " .. tostring(diamonds) .. " Diamantes"))
+	ctx.SetHeaderTitle(
+		if compact
+			then "Árvore de Habilidades"
+			else ("Árvore de Habilidades  •  ◆ " .. tostring(diamonds) .. " Diamantes")
+	)
 	ctx.SetFooterActions({
 		{
 			Key = "E",
@@ -209,11 +213,11 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	local legend = Instance.new("Frame")
 	legend.Name = "BranchLegend"
 	if compact then
-		legend.Size = UDim2.fromOffset(sidePanelW, 56)
+		legend.Size = UDim2.fromOffset(sidePanelW, 42)
 		legend.Position = UDim2.new(1, -8, 0, 8)
 		legend.AnchorPoint = Vector2.new(1, 0)
 	else
-		legend.Size = UDim2.fromOffset(252, 74)
+		legend.Size = UDim2.fromOffset(252, 54)
 		legend.Position = UDim2.fromOffset(14, 12)
 	end
 	legend.BackgroundColor3 = Color3.fromRGB(14, 16, 23)
@@ -233,8 +237,7 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 				SkillTreeConfig.GetLevel(skills, "Luck")
 			),
 		},
-		{ Color = UITheme.Colors.Gold, Text = "🔒 Fast Roll: Gamepass" },
-		{ Color = UITheme.Colors.Gold, Text = "🔒 2x Giros: Gamepass" },
+		{ Color = Color3.fromRGB(170, 178, 198), Text = "🔒 Mais de 1 Giro: Bloqueado" },
 	}
 	for i, item in ipairs(legendLines) do
 		local l = Instance.new("TextLabel")
@@ -468,12 +471,8 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	end
 
 	-- ── 1. HEXÁGONO CENTRAL (NÚCLEO RNG) ─────────────────────────────────────
-	local totalLevels = SkillTreeConfig.GetLevel(skills, "RollSpeed")
-		+ SkillTreeConfig.GetLevel(skills, "Luck")
-		+ SkillTreeConfig.GetLevel(skills, "MultiRoll")
-	local maxTotalLevels = SkillTreeConfig.GetMaxLevel("RollSpeed")
-		+ SkillTreeConfig.GetMaxLevel("Luck")
-		+ SkillTreeConfig.GetMaxLevel("MultiRoll")
+	local totalLevels = SkillTreeConfig.GetLevel(skills, "Luck")
+	local maxTotalLevels = SkillTreeConfig.GetMaxLevel("Luck")
 
 	createHexNode({
 		Name = "Hex_Hub",
@@ -491,19 +490,14 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		OnHover = function()
 			setDetail(
 				"NÚCLEO RNG (" .. tostring(totalLevels) .. "/" .. tostring(maxTotalLevels) .. ")",
-				string.format(
-					"Giro: %.2fs  •  Sorte Extra: +%.1fx  •  Multi-Giro: %dx por vez",
-					SkillTreeConfig.GetSpinDuration(skills),
-					SkillTreeConfig.GetLuckBonus(skills),
-					SkillTreeConfig.GetRollCount(skills)
-				),
-				"Evolua os hexágonos conectados com Diamantes!",
+				string.format("Sorte Extra: +%.1fx  •  1x Giro por rodada", SkillTreeConfig.GetLuckBonus(skills)),
+				"Evolua os hexágonos de Sorte com Diamantes!",
 				BRANCH_THEMES.Hub.Top
 			)
 		end,
 	})
 
-	-- ── 2. HEXÁGONOS DOS 3 RAMOS ─────────────────────────────────────────────
+	-- ── 2. HEXÁGONOS DOS RAMOS ───────────────────────────────────────────────
 	local function doUpgrade(branchId: SkillTreeConfig.SkillBranchId)
 		local res = RollController.UpgradeSkill(branchId)
 		if res.Success then
@@ -520,33 +514,40 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 		local curLv = SkillTreeConfig.GetLevel(skills, branch.Id)
 		local nextTier = SkillTreeConfig.GetNextTier(skills, branch.Id)
 		local coords = BRANCH_COORDS[branch.Id] or {}
-		local baseTheme = BRANCH_THEMES[branch.Id] or BRANCH_THEMES.RollSpeed
-		local isGamePassBranch = (branch.GamePassOnly == true)
+		local baseTheme = BRANCH_THEMES[branch.Id] or BRANCH_THEMES.Luck
+		local isBranchLocked = (branch.Locked == true)
+		local isGamePassBranch = (not isBranchLocked) and (branch.GamePassOnly == true)
 
 		for idx, tier in ipairs(branch.Tiers) do
 			local qr = coords[idx]
 			if not qr then continue end
 
-			local unlocked = (not isGamePassBranch) and (tier.Level <= curLv)
-			local isNext = (not isGamePassBranch) and (nextTier ~= nil and tier.Level == nextTier.Level)
+			local unlocked = (not isBranchLocked) and not isGamePassBranch and (tier.Level <= curLv)
+			local isNext = not isBranchLocked
+				and not isGamePassBranch
+				and (nextTier ~= nil and tier.Level == nextTier.Level)
 			local canAfford = isNext and (diamonds >= tier.Cost)
-			local isLocked = isGamePassBranch or ((not unlocked) and not isNext)
+			local isLocked = isBranchLocked or isGamePassBranch or ((not unlocked) and not isNext)
 
-			local hexTheme = if isGamePassBranch
-				then BRANCH_THEMES.GamePass
+			local hexTheme = if isBranchLocked
+				then BRANCH_THEMES.Locked
+				elseif isGamePassBranch then BRANCH_THEMES.GamePass
 				elseif isLocked then BRANCH_THEMES.Locked
 				else baseTheme
-			local topBadge = if isGamePassBranch
-				then "🔒 PASS"
+			local topBadge = if isBranchLocked
+				then "🔒 BLOQ."
+				elseif isGamePassBranch then "🔒 PASS"
 				elseif unlocked then ("✓ " .. tostring(tier.Level) .. "/" .. tostring(#branch.Tiers))
 				else (tostring(tier.Level) .. "/" .. tostring(#branch.Tiers))
-			local bottomText = if isGamePassBranch
-				then "GAMEPASS"
+			local bottomText = if isBranchLocked
+				then "Bloqueado"
+				elseif isGamePassBranch then "GAMEPASS"
 				elseif unlocked then tier.StatLabel
 				elseif isNext then ("◆ " .. tostring(tier.Cost))
 				else "Bloq."
-			local bottomCol = if isGamePassBranch
-				then UITheme.Colors.Gold
+			local bottomCol = if isBranchLocked
+				then Color3.fromRGB(155, 162, 180)
+				elseif isGamePassBranch then UITheme.Colors.Gold
 				elseif unlocked then Color3.fromRGB(160, 255, 185)
 				elseif canAfford then Color3.fromRGB(125, 240, 255)
 				elseif isNext then Color3.fromRGB(255, 130, 138)
@@ -559,16 +560,26 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 				Theme = hexTheme,
 				Dimmed = isLocked,
 				TopBadge = topBadge,
-				TopColor = if isGamePassBranch
-					then UITheme.Colors.Gold
+				TopColor = if isBranchLocked
+					then Color3.fromRGB(170, 178, 198)
+					elseif isGamePassBranch then UITheme.Colors.Gold
 					elseif unlocked then Color3.fromRGB(185, 255, 195)
 					else Color3.fromRGB(255, 255, 255),
 				Title = tier.Name,
 				BottomText = bottomText,
 				BottomColor = bottomCol,
 				IconBranch = branch.Id,
-				Clickable = isNext or isGamePassBranch,
+				Clickable = isNext or isGamePassBranch or isBranchLocked,
 				OnHover = function()
+					if isBranchLocked then
+						setDetail(
+							"🔒 " .. branch.DisplayName .. " (Bloqueado)",
+							tier.Name .. ": " .. tier.Description,
+							branch.LockedReason or "Esta habilidade está bloqueada no momento.",
+							Color3.fromRGB(170, 178, 198)
+						)
+						return
+					end
 					if isGamePassBranch then
 						local pName = branch.GamePassName or branch.DisplayName
 						setDetail(
@@ -592,6 +603,13 @@ function SkillTreeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 					)
 				end,
 				OnClick = function()
+					if isBranchLocked then
+						ctx.ShowToast(
+							"🔒 " .. (branch.LockedReason or "Mais de 1 giro está bloqueado no momento."),
+							UITheme.Colors.Gold
+						)
+						return
+					end
 					if isGamePassBranch then
 						local passId = branch.GamePassId or 0
 						if passId > 0 then

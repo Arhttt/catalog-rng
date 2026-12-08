@@ -5,6 +5,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local EconomyConfig = require(ReplicatedStorage:WaitForChild("Config"):WaitForChild("EconomyConfig"))
 local UITheme = require(script.Parent.Parent.UITheme)
+local JuicyUI = require(script.Parent.Parent.JuicyUI)
 local SidebarShell = require(script.Parent.Parent.SidebarShell)
 
 export type DraftSkinState = {
@@ -182,12 +183,26 @@ function ViewHelpers.CreateEmptyState(parent: Instance, text: string, ctaLabel: 
 		btn.Font = Enum.Font.GothamBold
 		btn.Text = ctaLabel
 		btn.TextColor3 = UITheme.Colors.TextDark
-		btn.TextSize = 14
+		btn.Text = ""
 		btn.AutoButtonColor = false
 		btn.BorderSizePixel = 0
-		UITheme.Corner(btn, 10)
-		local st = UITheme.Stroke(btn, Color3.fromRGB(165, 214, 255), 1.2)
-		UITheme.HoverScale(btn, st, Color3.fromRGB(165, 214, 255), Color3.fromRGB(255, 255, 255))
+		local ctaFace = JuicyUI.ApplyJuicyButtonLook(btn, UITheme.JuicyPalettes.Azure, {
+			CornerRadius = 10,
+			OuterStroke = 3.2,
+			InnerStroke = 2.6,
+			LipHeight = 5,
+		})
+		local ctaLbl = Instance.new("TextLabel")
+		ctaLbl.Size = UDim2.fromScale(1, 1)
+		ctaLbl.BackgroundTransparency = 1
+		ctaLbl.Font = Enum.Font.FredokaOne
+		ctaLbl.Text = ctaLabel
+		ctaLbl.TextColor3 = Color3.new(1, 1, 1)
+		ctaLbl.TextSize = 15
+		ctaLbl.ZIndex = 5
+		UITheme.AddTextOutline(ctaLbl, 2.2)
+		ctaLbl.Parent = ctaFace
+		JuicyUI.AttachSmooth(btn, { HoverScale = 1.06, PressScale = 0.92 })
 		btn.MouseButton1Click:Connect(onCta)
 		btn.Parent = card
 	end

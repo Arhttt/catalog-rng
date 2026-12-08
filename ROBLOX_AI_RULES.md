@@ -42,18 +42,18 @@ Este documento estabelece as regras e padrões de arquitetura para qualquer Inte
 
 ## 2. Efeitos Visuais (VFX), Game Feel, Modelagem Blender & Áudio
 
-1. **Blender-First & Staging Gate Obrigatório:**
-   - **Proibido criar Hero Assets, armas novas ou baús empilhando dezenas de `Part`s (`estilo 2018`).** Construções de produção devem ser modeladas no **Blender**, com PBR bakeado (`SurfaceAppearance`: `_Color`, `_Normal` OpenGL `+Y`, `_Roughness`, `_Metalness`) e exportadas via `assets/scripts/blender_export_roblox.py` (`global_scale = 0.01`, `-Z` forward, `+Y` up).
-   - **Preview Obrigatório (`docs/skills/blender/blender-preview.md`):** Antes de exportar `.fbx`, gere a pré-visualização em `assets/previews/` (`blender_preview.py`) ao lado do boneco **R6** + wireframe + Face Orientation e aguarde aprovação visual.
+1. **Blender 5.3 MCP + Asset QA Obrigatório ([`.agents/skills/blender-core/SKILL.md`](.agents/skills/blender-core/SKILL.md)):**
+   - **Proibido criar Hero Assets, armas novas ou baús empilhando dezenas de `Part`s (`estilo 2018`).** Construções de produção devem ser modeladas no **Blender 5.3** (via MCP ao vivo `mcp-for-blender` ou headless), seguindo [`blender-modeling-roblox`](.agents/skills/blender-modeling-roblox/SKILL.md), com texturas bakeadas (`SurfaceAppearance`: `_Color`, `_Normal` OpenGL `+Y`, `_Roughness`, `_Metalness`) e exportadas via `export_asset.py --preset roblox` (`assets/fbx/`).
+   - **Asset QA Obrigatório ([`blender-asset-qa`](.agents/skills/blender-asset-qa/SKILL.md)):** Antes de exportar `.fbx`, valide `qa_check.py --profile roblox` e inspecione visualmente via MCP `look` (`solid`/`material` + `wireframe`) ao lado do boneco **R6** até `"pass": true`.
    - Roupas e acessórios devem respeitar o rig **R6** oficial do projeto (sem Layered Clothing R15).
    - Armas heroicas (`gears`) devem conter `Handle`, `BladeBase`, `BladeTip`, `MuzzlePoint` (e `StaffTip`/`ShieldFace` quando aplicável). O combate atual usa detecção espacial server-side (`GetPartBoundsInBox`) em `CombatService.luau`.
 
-2. **Animações Autorais, Hitstop & Câmera:**
-   - Novos ataques, skills, baús e cutscenes devem usar **`AnimationTrack` exportada do Blender** (curvas Bézier no Graph Editor com *anticipation*, *overshoot* e *follow-through*) + **Keyframe Markers** (`Windup`, `HitStart`, `VFX`, `SFX`, `Hitstop`, `HitEnd`), mantendo `CombatAnimPoses.luau` apenas como fallback legado.
+2. **Animações Autorais R6 ([`blender-animation-r6`](.agents/skills/blender-animation-r6/SKILL.md)), Hitstop & Câmera:**
+   - Novos ataques, skills, baús e cutscenes devem ser animados no Blender 5.3 com rig **R6** (`roblox_animations` / `Cautioned`, curvas Bézier no Graph Editor com *anticipation*, *overshoot* e *follow-through*, canal `QUATERNION`, sem escalar ossos) + **Keyframe Markers** (`Windup`, `HitStart`, `VFX`, `SFX`, `Hitstop`, `HitEnd`), mantendo `CombatAnimPoses.luau` apenas como fallback legado.
    - **Hitstop & Impact Frames:** Sincronize pausas curtas (`track:AdjustSpeed(0)` de `40–85ms` limpos via `Trove`) e `ColorCorrectionEffect` de 2–3 frames em finishers, parries e rolls `Mythic+`.
-   - Use **`ReplicatedStorage.Packages.CameraShaker`** (ruído de Perlin) para tremores e **`ReplicatedStorage.Packages.Spring`** para *weapon sway*, FOV punch e UX responsiva.
+   - Use **`ReplicatedStorage.Packages.CameraShaker`** (ruído de Perlin) para tremores e **`ReplicatedStorage.Packages.spr`** para UX responsiva e FOV punch.
 
-3. **VFX Moderno em Camadas (`docs/skills/blender/blender-vfx.md`):**
+3. **VFX Moderno em Camadas ([`blender-vfx-stylized`](.agents/skills/blender-vfx-stylized/SKILL.md)):**
    - Combine **Meshes 3D de VFX do Blender** (`<= 1.500 tris`, `DoubleSided = true`) + **Flipbooks `4×4` em 4 camadas brancas desacopladas** (`Glow`, `Rim`, `Body`, `Hot Core` em `1024×1024`, QA `edge_hits >= 4px`, com LOD mobile em `VFXPrimitives.luau`) + **Beams/Trails** anti-torção (`VFXTextures.luau`) + luz dinâmica (`PointLight`) + `BloomEffect` calibrado. Respeite a **Regra do Vermelho** (sem nuvens/gotas opacas de sangue em golpes vermelhos).
 
 4. **Áudio & SFX Moderno (`docs/skills/audio/audio-sfx.md`):**
@@ -68,11 +68,13 @@ Este documento estabelece as regras e padrões de arquitetura para qualquer Inte
 
 ---
 
-## 4. Pacotes Instalados no Projeto
+## 4. Pacotes Instalados no Projeto (Alinhado ao ADR-004)
 
-* **`ReplicatedStorage.Packages.RaycastHitbox`**: Utilitário opcional de hitbox por raios (`DmgPoints`) — o combate ativo em `CombatService.luau` usa `GetPartBoundsInBox` server-side.
-* **`ReplicatedStorage.Packages.CameraShaker`**: Tremores de câmera para impacto visceral e cutscenes.
-* **`ReplicatedStorage.Packages.Spring`**: Simulação física de molas para UI e câmera elástica.
-* **`ReplicatedStorage.Packages.Trove`**: Limpeza de ciclo de vida e memória.
-* **`ReplicatedStorage.Packages.Promise`**: Operações assíncronas do Catálogo e DataStore.
-* **`ServerScriptService.Libs.ProfileService`**: Gerenciador de DataStore com *Session-Locking*.
+* **Ativos (uso recomendado):**
+  * **`ReplicatedStorage.Packages.Trove`**: Limpeza determinística de conexões, instâncias e tracks.
+  * **`ReplicatedStorage.Packages.ObjectCache`**: Pool O(1) para instâncias de VFX e áudio.
+  * **`ReplicatedStorage.Packages.spr`**: Animações suaves por mola para UI/UX.
+  * **`ReplicatedStorage.Packages.LightningBeams`**: Efeitos de raios e arcos elétricos.
+  * **`ReplicatedStorage.Packages.CameraShaker`**: Tremores de câmera para impacto visceral e cutscenes (junto de `VFXHelper.PunchFOV`).
+  * **`ServerScriptService.Libs.ProfileService`**: Gerenciador de DataStore com *Session-Locking*.
+* **Legados / Não introduzir novas dependências (ADR-004):** `Promise`, `RaycastHitbox`, `ShapecastHitbox` e `Spring.luau` (o combate ativo em `CombatService.luau` usa detecção espacial server-side via `GetPartBoundsInBox`).

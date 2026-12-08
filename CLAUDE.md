@@ -7,8 +7,8 @@
 ## 1. Verdades Fixas do Projeto
 
 1. **Rig Oficial = 100% R6:** Todo combate, empunhadura (`GearGripProfiles`), animação (`GearAnimRegistry`) e ragdoll usa **R6** (`Torso`, `Right Arm`, `Left Arm`, `Right Leg`, `Left Leg`). Nunca gere código para R15 (`RightHand`, `UpperTorso`, Layered Clothing).
-2. **UI = 100% Código:** Toda UI é construída em `src/StarterPlayer/StarterPlayerScripts/UI/`. Não existe `StarterGui/`.
-3. **Mapa Intocável:** `src/ServerScriptService/Services/World/*`, `WorldSetup.luau` e `WorldAnimator.luau` estão congelados. Nunca edite sem ordem explícita.
+2. **UI Programática + Framewisp:** Janelas e lógica vivem em `src/StarterPlayer/StarterPlayerScripts/UI/`; os botões principais do lobby (`FW_*`) ficam no `StarterGui` (`DisplayOrder = 1`) e são gerenciados pelo `MiniHUDBuilder.luau`.
+3. **Mapa em Evolução Controlada (ADR-002 revisto):** A continuação e expansão do mapa (`Workspace.RollZone` / `BattleZone_Arena`, kits Blender ou `Services/World/*`) está liberada via `catalog-rng-map-building` e `catalog-rng-stud-maps`. Nunca apague geometria já existente sem pedido explícito e preserve todas as tags (`BattleZone`, `BattleZoneSpawn`, `RollZoneSpawn`, `RollZone`, `FloatingSpawnPillar`), `BattlePortalVortex` e `PromptAction`s. Em tarefas que não são de mapa, mantenha `Services/World/*`, `WorldSetup.luau` e `WorldAnimator.luau` sem alterações.
 4. **Pacotes Ativos:** Use `Trove`, `ObjectCache`, `spr`, `LightningBeams`. Não adicione uso de `Promise`, `RaycastHitbox`, `ShapecastHitbox` ou `Spring.luau`.
 
 ---
@@ -36,4 +36,4 @@
 ## 4. Portão de Validação & Assets
 
 - **Terminal obrigatório:** `stylua --check src/` + `selene src/` + `rojo build -o CatalogRNG.rbxlx`.
-- **Assets 3D/VFX/SFX:** Siga as skills em `.agents/skills/catalog-rng-*` e o **Preview Gate** (`assets/previews/`) antes de importar para o Studio. Ferramentas pesadas (`.venv-sfx`, `tools/`) ficam em `../CatalogRNG_Tools/`.
+- **Assets 3D / Mapas / Studs / Animação R6 / VFX (Blender 5.3 MCP):** Use o servidor MCP ao vivo `blender` (`mcp-for-blender`) e siga obrigatoriamente `.agents/skills/blender-core`, `blender-modeling-roblox`, `blender-pro-craft-roblox`, `catalog-rng-map-building`, `catalog-rng-stud-maps`, `blender-animation-r6`, `blender-vfx-stylized` e o portão `blender-asset-qa` (`qa_check --profile roblox` + `look`) antes de exportar para `assets/fbx/` ou `assets/fbx/map/`. SFX continua externo (`.ogg` via `catalog-rng-sfx-upgrade`). Ferramentas pesadas ficam em `../CatalogRNG_Tools/`.

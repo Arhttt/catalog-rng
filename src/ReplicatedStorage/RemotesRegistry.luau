@@ -32,6 +32,7 @@ export type RemotesMap = {
 	Data: {
 		GetInventory: RemoteFunction,
 		InventoryUpdated: RemoteEvent,
+		RedeemCode: RemoteFunction,
 	},
 	Zone: {
 		ZoneChanged: RemoteEvent,
@@ -41,6 +42,7 @@ export type RemotesMap = {
 		CheckAdmin: RemoteFunction,
 		ExecuteCommand: RemoteFunction,
 		AdminBroadcast: RemoteEvent,
+		AdminStatusChanged: RemoteEvent,
 	},
 }
 
@@ -69,6 +71,7 @@ local SCHEMA: { [string]: { [string]: "RemoteEvent" | "RemoteFunction" } } = {
 	Data = {
 		GetInventory = "RemoteFunction",
 		InventoryUpdated = "RemoteEvent",
+		RedeemCode = "RemoteFunction",
 	},
 	Zone = {
 		ZoneChanged = "RemoteEvent",
@@ -78,6 +81,7 @@ local SCHEMA: { [string]: { [string]: "RemoteEvent" | "RemoteFunction" } } = {
 		CheckAdmin = "RemoteFunction",
 		ExecuteCommand = "RemoteFunction",
 		AdminBroadcast = "RemoteEvent",
+		AdminStatusChanged = "RemoteEvent",
 	},
 }
 

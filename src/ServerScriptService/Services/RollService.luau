@@ -335,6 +335,9 @@ local function handleUpgradeSkill(
 	end
 	local branchId = branchIdRaw :: SkillTreeConfig.SkillBranchId
 	local branch = SkillTreeConfig.ById[branchId]
+	if branch.Locked == true then
+		return { Success = false, Error = branch.LockedReason or "Esta habilidade está bloqueada no momento!" }
+	end
 	local needsPass, passId = SkillTreeConfig.RequiresGamePass(branchId)
 	if needsPass then
 		local ok, has = pcall(function()

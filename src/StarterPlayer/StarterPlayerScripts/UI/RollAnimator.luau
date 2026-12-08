@@ -23,12 +23,18 @@ local VFXHelper = require(Utility:WaitForChild("VFXHelper"))
 local VFXPrimitives = require(Utility:WaitForChild("VFXPrimitives"))
 
 local UITheme = require(script.Parent.UITheme)
+local HUDIcons = require(script.Parent.HUDIcons)
+local JuicyUI = require(script.Parent.JuicyUI)
 local StripBuilder = require(script.Parent.RollStripBuilder)
 
 local SPIN_DURATION = 3.25
 local isPlaying = false
 local isMinimized = false
+local isHiddenForMenu = false
 local savedMiniPos: UDim2? = nil
+local activeDismissIfRevealed: (() -> boolean)? = nil
+local activeSetMinimized: ((boolean) -> ())? = nil
+local activeSyncVisibility: (() -> ())? = nil
 
 local RollAnimator = {}
 
@@ -38,6 +44,23 @@ end
 
 function RollAnimator.IsMinimized(): boolean
 	return isMinimized
+end
+
+function RollAnimator.SetMinimized(minimized: boolean)
+	isMinimized = minimized
+	if activeSetMinimized then activeSetMinimized(minimized) end
+end
+
+-- Oculta totalmente o overlay e o mini-card enquanto outra tela (menu/editor) estiver aberta
+function RollAnimator.SetHiddenForMenu(hidden: boolean)
+	isHiddenForMenu = hidden
+	if activeSyncVisibility then activeSyncVisibility() end
+end
+
+-- Permite iniciar o próximo giro imediatamente quando o roll minimizado já revelou o item
+function RollAnimator.DismissIfRevealed(): boolean
+	if activeDismissIfRevealed then return activeDismissIfRevealed() end
+	return false
 end
 
 -- Cria vinheta lateral escura para os itens entrarem e saírem suavemente da escuridão
@@ -80,7 +103,8 @@ function RollAnimator.Play(
 	machineId: EconomyConfig.MachineId,
 	result: any,
 	onComplete: () -> (),
-	autoOptions: AutoRollOptions?
+	autoOptions: AutoRollOptions?,
+	onRollAgain: (() -> ())?
 )
 	if isPlaying then return end
 	isPlaying = true
@@ -99,7 +123,9 @@ function RollAnimator.Play(
 	camBlur.Name = "CatalogRNG_SpinBlur"
 	camBlur.Size = 0
 	camBlur.Parent = Lighting
-	if not isMinimized then TweenService:Create(camBlur, TweenInfo.new(0.28), { Size = 14 }):Play() end
+	if not isMinimized and not isHiddenForMenu then
+		TweenService:Create(camBlur, TweenInfo.new(0.28), { Size = 14 }):Play()
+	end
 
 	-- Fundo escuro cobrindo 100% da tela (incluindo topbar, sem borda nem modal!)
 	local overlay = Instance.new("TextButton")
@@ -111,17 +137,16 @@ function RollAnimator.Play(
 	overlay.BorderSizePixel = 0
 	overlay.Text = ""
 	overlay.AutoButtonColor = false
-	overlay.Visible = not isMinimized
+	overlay.Visible = (not isMinimized) and not isHiddenForMenu
 	overlay.ZIndex = 90
 	overlay.Parent = screenGui
-	if not isMinimized then
+	if not isMinimized and not isHiddenForMenu then
 		TweenService:Create(overlay, TweenInfo.new(0.25), { BackgroundTransparency = 0.02 }):Play()
 	else
 		overlay.BackgroundTransparency = 0.02
 	end
 
 	-- ── MINI CARD ARRASTÁVEL (Modo Minimizado com posição salva entre giros) ──
-	local isTouchOnly = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 	local vpSize = screenGui.AbsoluteSize
 	local stageScaleFactor = if vpSize.Y < 540
 		then math.clamp(vpSize.Y / 560, 0.66, 0.92)
@@ -147,7 +172,7 @@ function RollAnimator.Play(
 	miniPanel.BackgroundColor3 = Color3.fromRGB(14, 16, 22)
 	miniPanel.BackgroundTransparency = 0.06
 	miniPanel.BorderSizePixel = 0
-	miniPanel.Visible = isMinimized
+	miniPanel.Visible = isMinimized and not isHiddenForMenu
 	miniPanel.ZIndex = 95
 	UITheme.Corner(miniPanel, 12)
 	local miniStroke = UITheme.Stroke(miniPanel, Color3.fromRGB(66, 76, 98), 1.6)
@@ -330,17 +355,15 @@ function RollAnimator.Play(
 	miniSubLbl.ZIndex = 97
 	miniSubLbl.Parent = miniPanel
 
-	-- Botão "Minimizar" centralizado logo acima de "PARAR AUTO" (ou centralizado embaixo no giro manual)
+	-- Nota: overlay tem Size (1, 0, 1, 140) e Position (0, -70), logo a borda inferior real da tela é Y = 1, -70!
+	local bottomSafeY = if isCompactHeight then -82 else -92
+
+	-- Botão "Minimizar" à direita do Dado (retângulo inferior direito)
 	local minimizeBtn = Instance.new("TextButton")
 	minimizeBtn.Name = "MinimizeRollBtn"
-	minimizeBtn.Size = UDim2.fromOffset(156, 32)
-	minimizeBtn.Position = UDim2.new(
-		0.5,
-		0,
-		1,
-		if isCompactHeight then (if autoOptions then -114 else -82) else (if autoOptions then -130 else -92)
-	)
-	minimizeBtn.AnchorPoint = Vector2.new(0.5, 1)
+	minimizeBtn.Size = UDim2.fromOffset(156, 34)
+	minimizeBtn.Position = UDim2.new(0.5, 72, 1, bottomSafeY - 8)
+	minimizeBtn.AnchorPoint = Vector2.new(0, 1)
 	minimizeBtn.BackgroundColor3 = Color3.fromRGB(28, 33, 46)
 	minimizeBtn.Font = Enum.Font.GothamBold
 	minimizeBtn.Text = "Minimizar"
@@ -353,21 +376,94 @@ function RollAnimator.Play(
 	UITheme.Stroke(minimizeBtn, Color3.fromRGB(68, 78, 102), 1.4)
 	minimizeBtn.Parent = overlay
 
+	-- Botão "X" logo acima do canto direito de "Minimizar" — única forma de fechar a tela (além de Minimizar)
+	local closeBtn = Instance.new("TextButton")
+	closeBtn.Name = "CloseRollBtn"
+	closeBtn.Size = UDim2.fromOffset(30, 30)
+	closeBtn.Position = UDim2.new(0.5, 228, 1, bottomSafeY - 48)
+	closeBtn.AnchorPoint = Vector2.new(1, 1)
+	closeBtn.BackgroundColor3 = UITheme.Colors.DangerRed
+	closeBtn.Font = Enum.Font.FredokaOne
+	closeBtn.Text = "X"
+	closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	closeBtn.TextSize = 17
+	closeBtn.AutoButtonColor = false
+	closeBtn.BorderSizePixel = 0
+	closeBtn.Visible = false
+	closeBtn.ZIndex = 100
+	UITheme.Corner(closeBtn, 8)
+	UITheme.Stroke(closeBtn, Color3.fromRGB(255, 130, 140), 1.4)
+	UITheme.AddTextOutline(closeBtn, 2.0)
+	JuicyUI.AttachSmooth(closeBtn, { HoverScale = 1.08, PressScale = 0.92 })
+	closeBtn.Parent = overlay
+
+	-- Botão Dado central ("GIRAR") no rodapé — gira automaticamente no Auto Roll!
+	local rollDieBtn = Instance.new("TextButton")
+	rollDieBtn.Name = "RollAgainDieBtn"
+	rollDieBtn.Size = UDim2.fromOffset(104, 100)
+	rollDieBtn.Position = UDim2.new(0.5, 0, 1, bottomSafeY)
+	rollDieBtn.AnchorPoint = Vector2.new(0.5, 1)
+	rollDieBtn.BackgroundTransparency = 1
+	rollDieBtn.Text = ""
+	rollDieBtn.AutoButtonColor = false
+	rollDieBtn.BorderSizePixel = 0
+	rollDieBtn.ZIndex = 99
+	rollDieBtn.Visible = true
+	rollDieBtn.Parent = overlay
+
+	local dieHolder = Instance.new("Frame")
+	dieHolder.Name = "DieHolder"
+	dieHolder.Size = UDim2.fromScale(0.76, 0.72)
+	dieHolder.Position = UDim2.fromScale(0.5, 0.42)
+	dieHolder.AnchorPoint = Vector2.new(0.5, 0.5)
+	dieHolder.BackgroundTransparency = 1
+	dieHolder.ZIndex = 99
+	dieHolder.Parent = rollDieBtn
+	local dieImg = HUDIcons.Die(dieHolder, 72)
+	dieImg.ZIndex = 100
+
+	local dieLbl = Instance.new("ImageLabel")
+	dieLbl.Name = "GirarLabelImg"
+	dieLbl.Size = UDim2.fromOffset(84, 28)
+	dieLbl.Position = UDim2.new(0.5, 0, 1, -12)
+	dieLbl.AnchorPoint = Vector2.new(0.5, 0.5)
+	dieLbl.BackgroundTransparency = 1
+	dieLbl.Image = "rbxassetid://112120923291501"
+	dieLbl.ScaleType = Enum.ScaleType.Fit
+	dieLbl.Visible = (autoOptions == nil)
+	dieLbl.ZIndex = 100
+	dieLbl.Parent = rollDieBtn
+
+	JuicyUI.AttachSmooth(rollDieBtn, { HoverScale = 1.10, PressScale = 0.90 })
+	JuicyUI.AttachLean(rollDieBtn, dieHolder, 14)
+
 	local revealed, finished = false, false
 	local autoStopped = false
 	local closeOverlay: () -> () = function() end
 
+	local function syncVisibility()
+		if isHiddenForMenu then
+			overlay.Visible = false
+			miniPanel.Visible = false
+			TweenService:Create(camBlur, TweenInfo.new(0.15), { Size = 0 }):Play()
+		else
+			overlay.Visible = not isMinimized
+			miniPanel.Visible = isMinimized
+			TweenService:Create(camBlur, TweenInfo.new(0.18), { Size = if isMinimized then 0 else 14 }):Play()
+		end
+	end
+	activeSyncVisibility = syncVisibility
+
 	local function applyMinimized(minState: boolean)
 		isMinimized = minState
-		overlay.Visible = not minState
-		miniPanel.Visible = minState
-		TweenService:Create(camBlur, TweenInfo.new(0.18), { Size = if minState then 0 else 14 }):Play()
+		syncVisibility()
 		if minState and revealed and (not autoOptions or autoStopped) then
 			task.delay(1.5, function()
 				if not finished and isMinimized then closeOverlay() end
 			end)
 		end
 	end
+	activeSetMinimized = applyMinimized
 	minimizeBtn.MouseButton1Click:Connect(function()
 		applyMinimized(true)
 	end)
@@ -544,19 +640,14 @@ function RollAnimator.Play(
 		multiStrip = mFrame
 	end
 
-	-- Rodapé lá embaixo na tela: informações de Pity, raridade e coins (exatamente como na referência!)
+	-- Rodapé: informações de Pity/recompensa à esquerda do Dado, status + Minimizar à direita
 	local pityMax = EconomyConfig.PityThresholds.Legendary
 	local pityNow = tonumber(result.PityCount) or 0
 	local bottomInfo = Instance.new("TextLabel")
 	bottomInfo.Name = "PityFooterInfo"
-	bottomInfo.Size = UDim2.new(0.92, 0, 0, 28)
-	bottomInfo.Position = UDim2.new(
-		0.5,
-		0,
-		1,
-		if isCompactHeight then (if autoOptions then -164 else -134) else (if autoOptions then -196 else -158)
-	)
-	bottomInfo.AnchorPoint = Vector2.new(0.5, 1)
+	bottomInfo.Size = UDim2.fromOffset(if isCompactHeight then 210 else 310, 44)
+	bottomInfo.Position = UDim2.new(0.5, -72, 1, bottomSafeY - 38)
+	bottomInfo.AnchorPoint = Vector2.new(1, 0.5)
 	bottomInfo.BackgroundTransparency = 1
 	bottomInfo.Font = Enum.Font.GothamMedium
 	bottomInfo.Text = string.format(
@@ -565,56 +656,81 @@ function RollAnimator.Play(
 		math.max(0, pityNow - 1),
 		pityMax
 	)
-	bottomInfo.TextColor3 = Color3.fromRGB(168, 174, 190)
-	bottomInfo.TextSize = 15
+	bottomInfo.TextColor3 = Color3.fromRGB(190, 198, 214)
+	bottomInfo.TextSize = if isCompactHeight then 13 else 15
+	bottomInfo.TextXAlignment = Enum.TextXAlignment.Right
+	bottomInfo.TextWrapped = true
 	bottomInfo.ZIndex = 98
 	bottomInfo.Parent = overlay
 
 	local hintLbl = Instance.new("TextLabel")
-	hintLbl.Size = UDim2.new(0.9, 0, 0, 20)
-	hintLbl.Position = UDim2.new(
-		0.5,
-		0,
-		1,
-		if isCompactHeight then (if autoOptions then -142 else -112) else (if autoOptions then -170 else -132)
-	)
-	hintLbl.AnchorPoint = Vector2.new(0.5, 1)
+	hintLbl.Size = UDim2.fromOffset(120, 22)
+	hintLbl.Position = UDim2.new(0.5, 72, 1, bottomSafeY - 52)
+	hintLbl.AnchorPoint = Vector2.new(0, 1)
 	hintLbl.BackgroundTransparency = 1
 	hintLbl.Font = Enum.Font.Gotham
-	hintLbl.Text = if autoOptions then "Auto Roll ativo..." else ""
-	hintLbl.TextColor3 = Color3.fromRGB(118, 124, 140)
+	hintLbl.Text = if autoOptions then "Auto Roll ativo..." else "Girando..."
+	hintLbl.TextColor3 = Color3.fromRGB(138, 146, 166)
 	hintLbl.TextSize = 12
+	hintLbl.TextXAlignment = Enum.TextXAlignment.Left
+	hintLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	hintLbl.ZIndex = 98
 	hintLbl.Parent = overlay
+
+	local pg = screenGui.Parent
+	local fwRollGui = if pg then pg:FindFirstChild("FW_Roll") else nil
+	local lobbyDieBtn = if fwRollGui then fwRollGui:FindFirstChildWhichIsA("ImageButton", true) else nil
+
+	closeBtn.MouseButton1Click:Connect(function()
+		if not revealed then return end
+		if autoOptions and not autoStopped then
+			autoStopped = true
+			autoOptions.OnStopAuto()
+		end
+		closeOverlay()
+	end)
+
+	rollDieBtn.MouseButton1Click:Connect(function()
+		if not revealed then return end
+		if autoOptions and not autoStopped then return end
+		if onRollAgain then
+			closeOverlay()
+			task.defer(onRollAgain)
+		end
+	end)
 
 	if autoOptions then
 		local stopBtn = Instance.new("TextButton")
 		stopBtn.Name = "StopAutoRollBtn"
-		stopBtn.Size = UDim2.fromOffset(156, 36)
-		stopBtn.Position = UDim2.new(0.5, 0, 1, if isCompactHeight then -76 else -86)
+		stopBtn.Size = UDim2.fromOffset(146, 32)
+		stopBtn.Position = UDim2.new(0.5, 0, 1, bottomSafeY - 106)
 		stopBtn.AnchorPoint = Vector2.new(0.5, 1)
 		stopBtn.BackgroundColor3 = UITheme.Colors.DangerRed
 		stopBtn.Font = Enum.Font.FredokaOne
 		stopBtn.Text = "PARAR AUTO"
 		stopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-		stopBtn.TextSize = 16
+		stopBtn.TextSize = 15
 		stopBtn.AutoButtonColor = false
 		stopBtn.BorderSizePixel = 0
-		stopBtn.ZIndex = 99
+		stopBtn.ZIndex = 100
 		UITheme.Corner(stopBtn, 10)
 		local st = Instance.new("UIStroke")
 		st.Color = Color3.fromRGB(16, 18, 26)
 		st.Thickness = 2.6
 		st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 		st.Parent = stopBtn
+		JuicyUI.AttachSmooth(stopBtn, { HoverScale = 1.06, PressScale = 0.94 })
 		stopBtn.MouseButton1Click:Connect(function()
 			autoStopped = true
 			autoOptions.OnStopAuto()
 			stopBtn.Visible = false
+			dieLbl.Visible = true
 			if miniStopBtn then miniStopBtn.Visible = false end
-			hintLbl.Text = if isTouchOnly
-				then "Auto Roll desativado • Toque para continuar"
-				else "Auto Roll desativado • Clique para continuar"
+			if revealed then
+				dieImg.Rotation = 0
+				if lobbyDieBtn and lobbyDieBtn.Parent then lobbyDieBtn.Rotation = 0 end
+			end
+			hintLbl.Text = "Auto desativado"
 			miniTitle.Text = "GIRO • " .. shortCrateName
 		end)
 		stopBtn.Parent = overlay
@@ -624,10 +740,13 @@ function RollAnimator.Play(
 				autoStopped = true
 				autoOptions.OnStopAuto()
 				stopBtn.Visible = false
+				dieLbl.Visible = true
 				miniStopBtn.Visible = false
-				hintLbl.Text = if isTouchOnly
-					then "Auto Roll desativado • Toque para continuar"
-					else "Auto Roll desativado • Clique para continuar"
+				if revealed then
+					dieImg.Rotation = 0
+					if lobbyDieBtn and lobbyDieBtn.Parent then lobbyDieBtn.Rotation = 0 end
+				end
+				hintLbl.Text = "Auto desativado"
 				miniTitle.Text = "GIRO • " .. shortCrateName
 				if revealed and isMinimized then
 					task.delay(0.6, function()
@@ -647,14 +766,18 @@ function RollAnimator.Play(
 
 	local elapsed, lastSlot = 0, -1
 	local lastTickSoundTime = 0
+	local dieSpinTurns = math.max(2, math.round((2400 * spinDuration) / (4.4 * 360)))
+	local dieTotalSpinDeg = dieSpinTurns * 360
 	local renderConn: RBXScriptConnection? = nil
-	local inputConn: RBXScriptConnection? = nil
 
 	closeOverlay = function()
 		if finished then return end
 		finished = true
+		activeDismissIfRevealed = nil
+		activeSetMinimized = nil
+		activeSyncVisibility = nil
 		if renderConn then renderConn:Disconnect() end
-		if inputConn then inputConn:Disconnect() end
+		if lobbyDieBtn and lobbyDieBtn.Parent then lobbyDieBtn.Rotation = 0 end
 		dragChangedConn:Disconnect()
 		dragEndedConn:Disconnect()
 		camBlur:Destroy()
@@ -664,9 +787,20 @@ function RollAnimator.Play(
 		onComplete()
 	end
 
+	activeDismissIfRevealed = function(): boolean
+		if revealed and not finished and isMinimized then
+			closeOverlay()
+			return true
+		end
+		return false
+	end
+
 	local function triggerReveal()
 		if revealed then return end
 		revealed = true
+		closeBtn.Visible = true
+		dieImg.Rotation = 0
+		if lobbyDieBtn and lobbyDieBtn.Parent then lobbyDieBtn.Rotation = 0 end
 
 		-- Centraliza perfeitamente o item vencedor usando o tamanho real da tela (mesmo se minimizado)
 		local liveCenterX = ((math.max(360, screenGui.AbsoluteSize.X) / stageScaleFactor) * 0.5)
@@ -764,9 +898,7 @@ function RollAnimator.Play(
 			else UITheme.Colors.EquippedGreen
 
 		if autoOptions and not autoStopped then
-			hintLbl.Text = "Auto Roll ("
-				.. EconomyConfig.Machines[machineId].DisplayName
-				.. ") • Próximo giro em instantes..."
+			hintLbl.Text = "Próximo giro..."
 			local autoDelay = if isHighTier
 				then math.max(autoOptions.AutoCloseDelay, 2.2)
 				else autoOptions.AutoCloseDelay
@@ -774,9 +906,7 @@ function RollAnimator.Play(
 				if not finished and not autoStopped then closeOverlay() end
 			end)
 		else
-			hintLbl.Text = if isTouchOnly
-				then "Toque em qualquer lugar para continuar"
-				else "Clique em qualquer lugar ou pressione [Space] para continuar"
+			hintLbl.Text = "Pronto! X para sair"
 			-- Se estiver minimizado em giro manual, fecha sozinho após exibir o resultado
 			if isMinimized then
 				task.delay(2.0, function()
@@ -786,32 +916,16 @@ function RollAnimator.Play(
 		end
 	end
 
-	overlay.MouseButton1Click:Connect(function()
-		if revealed then closeOverlay() end
-	end)
-	inputConn = UserInputService.InputBegan:Connect(function(input: InputObject, gp: boolean)
-		if not revealed then return end
-		if input.KeyCode == Enum.KeyCode.Escape then
-			closeOverlay()
-			return
-		end
-		if gp then return end
-		if
-			input.KeyCode == Enum.KeyCode.Space
-			or input.KeyCode == Enum.KeyCode.Return
-			or input.KeyCode == Enum.KeyCode.Q
-			or input.KeyCode == Enum.KeyCode.Backspace
-		then
-			closeOverlay()
-		end
-	end)
-
 	renderConn = RunService.RenderStepped:Connect(function(dt: number)
 		if revealed then return end
 		elapsed += dt
 		local t = math.clamp(elapsed / spinDuration, 0, 1)
-		local curX = startX + (targetX - startX) * (1 - math.pow(1 - t, 4.4))
+		local ease = 1 - math.pow(1 - t, 4.4)
+		local curX = startX + (targetX - startX) * ease
 		strip.Position = UDim2.fromOffset(math.floor(curX), stagePadY)
+		local dieRot = (dieTotalSpinDeg * ease) % 360
+		dieImg.Rotation = dieRot
+		if lobbyDieBtn and lobbyDieBtn.Parent then lobbyDieBtn.Rotation = dieRot end
 
 		local slot = math.floor(((vpWidth * 0.5) - curX) / StripBuilder.CARD_STEP) + 1
 		if slot ~= lastSlot then
@@ -820,7 +934,7 @@ function RollAnimator.Play(
 			if nowClk - lastTickSoundTime >= 0.05 then
 				lastTickSoundTime = nowClk
 				local softPitch = 1.12 + t * 0.24
-				local volScale = if isMinimized then 0.5 else 1.0
+				local volScale = if isMinimized or isHiddenForMenu then 0.5 else 1.0
 				SoundManager.PlayUISound("RollTick", softPitch, volScale)
 			end
 			-- Espelha o item passando no mini spinner do canto superior direito

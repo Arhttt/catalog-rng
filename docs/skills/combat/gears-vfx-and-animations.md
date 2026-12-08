@@ -5,14 +5,15 @@
 > - [`.agents/skills/catalog-rng-gear-creation/SKILL.md`](../../../.agents/skills/catalog-rng-gear-creation/SKILL.md)
 > - [`.agents/skills/catalog-rng-anime-vfx-skills/SKILL.md`](../../../.agents/skills/catalog-rng-anime-vfx-skills/SKILL.md)
 >
-> **Nota de Pipeline (Legacy/Procedural Layer → Blender-First):**
-> Este documento descreve o **sistema atual procedural + `Beam`/Partícula em Luau** (`CombatAnimPoses.luau`, `CombatWeaponVFX.luau`, `VFXTextures.luau`) mantido como *fallback* ativo para as 29 Gears clássicas.
-> Para **novos Hero Assets, animações autorais, meshes 3D de VFX, Flipbooks e SFX modernos**, siga obrigatoriamente:
-> - [`blender-modeling.md`](../blender/blender-modeling.md) — modelagem PBR `SurfaceAppearance`, escala `0.01`, `Handle` + `DmgPoint`
-> - [`blender-animation.md`](../blender/blender-animation.md) — animações Graph Editor, `AnimationTrack`, Keyframe Markers e Hitstop
-> - [`blender-vfx.md`](../blender/blender-vfx.md) — VFX Meshes do Blender, Flipbooks `Grid4x4`/`Grid8x8` e Impact Frames
-> - [`blender-preview.md`](../blender/blender-preview.md) — **Staging/Preview obrigatório** antes da exportação `.fbx`
-> - [`audio-sfx.md`](../audio/audio-sfx.md) — SFX `.ogg` em camadas (`SoundGroup` + ducking)
+> **Nota de Pipeline (Runtime Modular → Blender 5.3 MCP):**
+> Este documento descreve o **sistema atual procedural + `Beam`/Partícula em Luau** mantido para as 29 Gears clássicas.
+> Para **novos Hero Assets, animações autorais R6, meshes 3D de VFX, Flipbooks e SFX modernos**, siga obrigatoriamente as skills oficiais em `.agents/skills/`:
+> - [`blender-core`](../../../.agents/skills/blender-core/SKILL.md) — fundação Blender 5.3 MCP ao vivo (`mcp-for-blender`), API `bpy` 5.x e coleções
+> - [`blender-modeling-roblox`](../../../.agents/skills/blender-modeling-roblox/SKILL.md) — modelagem Hard-Surface/Estilizada R6, pivot/grip e export `.fbx`/`.glb`
+> - [`blender-animation-r6`](../../../.agents/skills/blender-animation-r6/SKILL.md) — animações R6 (`roblox_animations`), channelbags 5.3, `loop_check` e `bake_action`
+> - [`blender-vfx-stylized`](../../../.agents/skills/blender-vfx-stylized/SKILL.md) — VFX Meshes e Flipbooks `1024×1024` `Grid4x4` em 4 camadas brancas
+> - [`blender-asset-qa`](../../../.agents/skills/blender-asset-qa/SKILL.md) — **Asset QA & Preview obrigatório** (`qa_check --profile roblox` + `look`)
+> - [`catalog-rng-sfx-upgrade`](../../../.agents/skills/catalog-rng-sfx-upgrade/SKILL.md) — SFX `.ogg` em camadas fora do Blender (`SoundGroup` + ducking)
 
 Read this when maintaining or upgrading the existing 29-Gear Luau VFX/procedural layer, or bridging fallback Gears to the new Blender-first pipeline.
 

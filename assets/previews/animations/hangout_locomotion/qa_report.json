@@ -1,0 +1,574 @@
+{
+  "pack_name": "Catalog RNG — R6 Hangout Locomotion Pack",
+  "rig": "100% R6 (HumanoidRootPart -> Torso -> {Head, RightArm, LeftArm, RightLeg, LeftLeg})",
+  "fps": 30,
+  "reference": "C:\\Users\\Administrator\\Downloads\\Arczis Movement System.rbxm",
+  "legacy_backup_untouched": "C:\\Users\\Administrator\\Documents\\workspace\\Jogos do Roblox\\Catalog RNG\\assets\\blend\\animations\\r6_locomotion.blend",
+  "blend_file": "C:\\Users\\Administrator\\Documents\\workspace\\Jogos do Roblox\\Catalog RNG\\assets\\blend\\animations\\r6_hangout_locomotion.blend",
+  "nla_tracks": [
+    "Walk_Hangout",
+    "Run_Hangout",
+    "Jump_Hangout",
+    "Fall_Hangout",
+    "Land_Hangout",
+    "Dash_Front",
+    "Dash_Back",
+    "Dash_Left",
+    "Dash_Right"
+  ],
+  "all_animations_pass": true,
+  "all_meshes_pass": true,
+  "fix_history": {
+    "R6_Meshes": [
+      "Normalized and packed UVs cleanly inside [0, 1] via Smart UV Project so all 6 reference R6 meshes pass qa_check (--profile roblox) with 0 errors and 0 UV overlap."
+    ],
+    "Walk_Hangout": [
+      "Added lateral shoulder offset (-0.095/+0.095 X) to compensate R6 upper arm block above shoulder pivot, eliminating Arm x Torso clipping (0.135 -> 0.0).",
+      "Added hip vertical clearance (-0.068*abs(s) Z) and adjusted stride/bob_z (0.080 + 0.025*(-c2)) to eliminate thigh-into-torso corner clipping (0.061 -> 0.0) and ground sinking (-0.079 -> -0.0451)."
+    ],
+    "Run_Hangout": [
+      "Adjusted torso pitch (17.0..18.5 deg) and head collar clearance (+0.055 Z) to eliminate Head_Core x Torso chin/collar clipping (0.046 -> 0.0).",
+      "Added thigh swing arc clearance (-0.17*abs(s) - 0.04*max(0,-c2) Z) to keep Leg_Core x Torso <= 0.017 studs (from 0.154)."
+    ],
+    "Jump_Fall_Land": [
+      "Passed all mathematical & biomechanical QA checks on initial build (0 clipping, 0 pops/hitches in Fall_Hangout, grounded anticipation and landing)."
+    ],
+    "Dash_Front": [
+      "Adjusted head counter-pitch (-2.0 + 1.0*imp) and torso pitch (24 deg) so relative Head pitch stayed 24.89 deg <= 30 deg (from 30.8 deg).",
+      "Increased lead leg hip clearance (-0.22*imp Z) and bob_z (+0.21*imp) to eliminate RightLeg_Core x Torso clipping (0.051 -> 0.0)."
+    ],
+    "Dash_Back": [
+      "Passed all checks on initial build (grounded athletic back-hop, zero backflip, 0 errors)."
+    ],
+    "Dash_Left_and_Right": [
+      "Reduced torso roll from 20 deg to 16 deg and adjusted lead leg hip clearance (-0.22*imp Z) to eliminate Leg_Core x Torso clipping (0.099 -> 0.0).",
+      "Increased bob_z lift (+0.40*imp) to compensate torso roll hip drop and keep min_foot_z = -0.0443 >= -0.06 (from -0.199)."
+    ]
+  },
+  "animations": {
+    "Walk_Hangout": {
+      "action": "Walk_Hangout",
+      "clip_kind": "Walk",
+      "frames": [
+        1,
+        33
+      ],
+      "is_loop": true,
+      "pass": true,
+      "error_count": 0,
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "max_non_adj_pen_studs": 0.0,
+        "max_torso_core_pen_studs": 0.0,
+        "max_back_acc_pen_studs": 0.0,
+        "max_torso_deg": {
+          "pitch": 6.8,
+          "roll": 2.2,
+          "yaw": 6.0
+        },
+        "max_head_rel_deg": {
+          "pitch": 11.88,
+          "roll": 2.57,
+          "yaw": 9.81
+        },
+        "max_socket_dist_studs": {
+          "Head": 0.0,
+          "RightArm": 0.1265,
+          "LeftArm": 0.1265,
+          "RightLeg": 0.068,
+          "LeftLeg": 0.068
+        },
+        "max_angular_step_deg": {
+          "HumanoidRootPart": 0.0,
+          "Torso": 1.21,
+          "Head": 0.91,
+          "RightArm": 4.31,
+          "LeftArm": 4.31,
+          "RightLeg": 5.71,
+          "LeftLeg": 5.71
+        },
+        "min_foot_z_studs": -0.0451,
+        "loop_check": {
+          "ok": true,
+          "object": "R6_Rig",
+          "action": "Walk_Hangout",
+          "frames": [
+            1,
+            33
+          ],
+          "loops": true,
+          "pops": [],
+          "hitches": []
+        }
+      },
+      "priority": "Movement",
+      "fps": 30,
+      "duration_sec": 1.067
+    },
+    "Run_Hangout": {
+      "action": "Run_Hangout",
+      "clip_kind": "Run",
+      "frames": [
+        1,
+        21
+      ],
+      "is_loop": true,
+      "pass": true,
+      "error_count": 0,
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "max_non_adj_pen_studs": 0.0,
+        "max_torso_core_pen_studs": 0.017,
+        "max_back_acc_pen_studs": 0.0,
+        "max_torso_deg": {
+          "pitch": 18.5,
+          "roll": 4.5,
+          "yaw": 12.5
+        },
+        "max_head_rel_deg": {
+          "pitch": 23.4,
+          "roll": 0.99,
+          "yaw": 20.13
+        },
+        "max_socket_dist_studs": {
+          "Head": 0.0585,
+          "RightArm": 0.1978,
+          "LeftArm": 0.1978,
+          "RightLeg": 0.21,
+          "LeftLeg": 0.21
+        },
+        "max_angular_step_deg": {
+          "HumanoidRootPart": 0.0,
+          "Torso": 3.75,
+          "Head": 2.71,
+          "RightArm": 15.73,
+          "LeftArm": 15.73,
+          "RightLeg": 14.01,
+          "LeftLeg": 14.01
+        },
+        "min_foot_z_studs": -0.0137,
+        "loop_check": {
+          "ok": true,
+          "object": "R6_Rig",
+          "action": "Run_Hangout",
+          "frames": [
+            1,
+            21
+          ],
+          "loops": true,
+          "pops": [],
+          "hitches": []
+        }
+      },
+      "priority": "Movement",
+      "fps": 30,
+      "duration_sec": 0.667
+    },
+    "Jump_Hangout": {
+      "action": "Jump_Hangout",
+      "clip_kind": "Jump",
+      "frames": [
+        1,
+        14
+      ],
+      "is_loop": false,
+      "pass": true,
+      "error_count": 0,
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "max_non_adj_pen_studs": 0.0,
+        "max_torso_core_pen_studs": 0.0,
+        "max_back_acc_pen_studs": 0.0,
+        "max_torso_deg": {
+          "pitch": 11.42,
+          "roll": 1.5,
+          "yaw": 2.94
+        },
+        "max_head_rel_deg": {
+          "pitch": 10.61,
+          "roll": 1.57,
+          "yaw": 4.8
+        },
+        "max_socket_dist_studs": {
+          "Head": 0.0461,
+          "RightArm": 0.1723,
+          "LeftArm": 0.1723,
+          "RightLeg": 0.0955,
+          "LeftLeg": 0.0559
+        },
+        "max_angular_step_deg": {
+          "HumanoidRootPart": 0.0,
+          "Torso": 8.42,
+          "Head": 2.8,
+          "RightArm": 13.09,
+          "LeftArm": 13.09,
+          "RightLeg": 9.35,
+          "LeftLeg": 5.61
+        },
+        "min_foot_z_studs": -0.0259,
+        "loop_check": null
+      },
+      "priority": "Action",
+      "fps": 30,
+      "duration_sec": 0.467
+    },
+    "Fall_Hangout": {
+      "action": "Fall_Hangout",
+      "clip_kind": "Fall",
+      "frames": [
+        1,
+        37
+      ],
+      "is_loop": true,
+      "pass": true,
+      "error_count": 0,
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "max_non_adj_pen_studs": 0.0,
+        "max_torso_core_pen_studs": 0.0,
+        "max_back_acc_pen_studs": 0.0,
+        "max_torso_deg": {
+          "pitch": 11.0,
+          "roll": 2.0,
+          "yaw": 2.5
+        },
+        "max_head_rel_deg": {
+          "pitch": 6.12,
+          "roll": 3.3,
+          "yaw": 4.71
+        },
+        "max_socket_dist_studs": {
+          "Head": 0.0474,
+          "RightArm": 0.1785,
+          "LeftArm": 0.1785,
+          "RightLeg": 0.0669,
+          "LeftLeg": 0.0497
+        },
+        "max_angular_step_deg": {
+          "HumanoidRootPart": 0.0,
+          "Torso": 0.56,
+          "Head": 0.46,
+          "RightArm": 0.87,
+          "LeftArm": 0.87,
+          "RightLeg": 0.78,
+          "LeftLeg": 0.78
+        },
+        "min_foot_z_studs": 0.0461,
+        "loop_check": {
+          "ok": true,
+          "object": "R6_Rig",
+          "action": "Fall_Hangout",
+          "frames": [
+            1,
+            37
+          ],
+          "loops": true,
+          "pops": [],
+          "hitches": []
+        }
+      },
+      "priority": "Action",
+      "fps": 30,
+      "duration_sec": 1.2
+    },
+    "Land_Hangout": {
+      "action": "Land_Hangout",
+      "clip_kind": "Land",
+      "frames": [
+        1,
+        13
+      ],
+      "is_loop": false,
+      "pass": true,
+      "error_count": 0,
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "max_non_adj_pen_studs": 0.0,
+        "max_torso_core_pen_studs": 0.0154,
+        "max_back_acc_pen_studs": 0.0,
+        "max_torso_deg": {
+          "pitch": 20.9,
+          "roll": 1.49,
+          "yaw": 2.5
+        },
+        "max_head_rel_deg": {
+          "pitch": 21.93,
+          "roll": 0.71,
+          "yaw": 4.53
+        },
+        "max_socket_dist_studs": {
+          "Head": 0.0667,
+          "RightArm": 0.1543,
+          "LeftArm": 0.1543,
+          "RightLeg": 0.0876,
+          "LeftLeg": 0.076
+        },
+        "max_angular_step_deg": {
+          "HumanoidRootPart": 0.0,
+          "Torso": 5.74,
+          "Head": 1.07,
+          "RightArm": 7.0,
+          "LeftArm": 6.92,
+          "RightLeg": 5.83,
+          "LeftLeg": 4.8
+        },
+        "min_foot_z_studs": -0.0574,
+        "loop_check": null
+      },
+      "priority": "Action",
+      "fps": 30,
+      "duration_sec": 0.433
+    },
+    "Dash_Front": {
+      "action": "Dash_Front",
+      "clip_kind": "Dash",
+      "frames": [
+        1,
+        14
+      ],
+      "is_loop": false,
+      "pass": true,
+      "error_count": 0,
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "max_non_adj_pen_studs": 0.0078,
+        "max_torso_core_pen_studs": 0.0,
+        "max_back_acc_pen_studs": 0.0,
+        "max_torso_deg": {
+          "pitch": 24.0,
+          "roll": 3.5,
+          "yaw": 10.0
+        },
+        "max_head_rel_deg": {
+          "pitch": 24.89,
+          "roll": 2.76,
+          "yaw": 18.23
+        },
+        "max_socket_dist_studs": {
+          "Head": 0.0585,
+          "RightArm": 0.1847,
+          "LeftArm": 0.1889,
+          "RightLeg": 0.2289,
+          "LeftLeg": 0.1158
+        },
+        "max_angular_step_deg": {
+          "HumanoidRootPart": 0.0,
+          "Torso": 9.87,
+          "Head": 3.5,
+          "RightArm": 15.37,
+          "LeftArm": 15.86,
+          "RightLeg": 14.5,
+          "LeftLeg": 12.79
+        },
+        "min_foot_z_studs": -0.0456,
+        "loop_check": null
+      },
+      "priority": "Action4",
+      "fps": 30,
+      "duration_sec": 0.467
+    },
+    "Dash_Back": {
+      "action": "Dash_Back",
+      "clip_kind": "Dash",
+      "frames": [
+        1,
+        14
+      ],
+      "is_loop": false,
+      "pass": true,
+      "error_count": 0,
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "max_non_adj_pen_studs": 0.0,
+        "max_torso_core_pen_studs": 0.0,
+        "max_back_acc_pen_studs": 0.0,
+        "max_torso_deg": {
+          "pitch": 14.0,
+          "roll": 3.0,
+          "yaw": 8.0
+        },
+        "max_head_rel_deg": {
+          "pitch": 20.3,
+          "roll": 1.32,
+          "yaw": 13.74
+        },
+        "max_socket_dist_studs": {
+          "Head": 0.0474,
+          "RightArm": 0.1667,
+          "LeftArm": 0.1628,
+          "RightLeg": 0.1049,
+          "LeftLeg": 0.1175
+        },
+        "max_angular_step_deg": {
+          "HumanoidRootPart": 0.0,
+          "Torso": 5.82,
+          "Head": 3.16,
+          "RightArm": 14.52,
+          "LeftArm": 12.13,
+          "RightLeg": 11.06,
+          "LeftLeg": 10.21
+        },
+        "min_foot_z_studs": -0.0435,
+        "loop_check": null
+      },
+      "priority": "Action4",
+      "fps": 30,
+      "duration_sec": 0.467
+    },
+    "Dash_Left": {
+      "action": "Dash_Left",
+      "clip_kind": "Dash",
+      "frames": [
+        1,
+        14
+      ],
+      "is_loop": false,
+      "pass": true,
+      "error_count": 0,
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "max_non_adj_pen_studs": 0.0,
+        "max_torso_core_pen_studs": 0.0,
+        "max_back_acc_pen_studs": 0.0,
+        "max_torso_deg": {
+          "pitch": 11.5,
+          "roll": 16.0,
+          "yaw": 7.5
+        },
+        "max_head_rel_deg": {
+          "pitch": 10.81,
+          "roll": 14.57,
+          "yaw": 17.54
+        },
+        "max_socket_dist_studs": {
+          "Head": 0.0522,
+          "RightArm": 0.1814,
+          "LeftArm": 0.1855,
+          "RightLeg": 0.1082,
+          "LeftLeg": 0.2349
+        },
+        "max_angular_step_deg": {
+          "HumanoidRootPart": 0.0,
+          "Torso": 8.49,
+          "Head": 3.25,
+          "RightArm": 8.18,
+          "LeftArm": 11.19,
+          "RightLeg": 8.46,
+          "LeftLeg": 8.71
+        },
+        "min_foot_z_studs": -0.0443,
+        "loop_check": null
+      },
+      "priority": "Action4",
+      "fps": 30,
+      "duration_sec": 0.467
+    },
+    "Dash_Right": {
+      "action": "Dash_Right",
+      "clip_kind": "Dash",
+      "frames": [
+        1,
+        14
+      ],
+      "is_loop": false,
+      "pass": true,
+      "error_count": 0,
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "max_non_adj_pen_studs": 0.0,
+        "max_torso_core_pen_studs": 0.0,
+        "max_back_acc_pen_studs": 0.0,
+        "max_torso_deg": {
+          "pitch": 11.5,
+          "roll": 16.0,
+          "yaw": 7.5
+        },
+        "max_head_rel_deg": {
+          "pitch": 10.81,
+          "roll": 14.57,
+          "yaw": 17.54
+        },
+        "max_socket_dist_studs": {
+          "Head": 0.0522,
+          "RightArm": 0.1855,
+          "LeftArm": 0.1814,
+          "RightLeg": 0.2349,
+          "LeftLeg": 0.1082
+        },
+        "max_angular_step_deg": {
+          "HumanoidRootPart": 0.0,
+          "Torso": 8.49,
+          "Head": 3.25,
+          "RightArm": 11.19,
+          "LeftArm": 8.18,
+          "RightLeg": 8.71,
+          "LeftLeg": 8.46
+        },
+        "min_foot_z_studs": -0.0443,
+        "loop_check": null
+      },
+      "priority": "Action4",
+      "fps": 30,
+      "duration_sec": 0.467
+    }
+  },
+  "meshes_roblox_qa": {
+    "R6_Torso": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=2.0169 (not resting on ground plane z=0)"
+      ],
+      "tris": 108
+    },
+    "R6_Head": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=4.0196 (not resting on ground plane z=0)"
+      ],
+      "tris": 108
+    },
+    "R6_RightArm": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=1.9956 (not resting on ground plane z=0)"
+      ],
+      "tris": 108
+    },
+    "R6_LeftArm": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=1.9956 (not resting on ground plane z=0)"
+      ],
+      "tris": 108
+    },
+    "R6_RightLeg": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0472 (not resting on ground plane z=0)"
+      ],
+      "tris": 108
+    },
+    "R6_LeftLeg": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0401 (not resting on ground plane z=0)"
+      ],
+      "tris": 108
+    }
+  }
+}

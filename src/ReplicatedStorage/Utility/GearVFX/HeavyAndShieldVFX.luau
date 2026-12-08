@@ -27,8 +27,8 @@ local function playHeavyFlipbookSlash(
 )
 	local isHeavy = kind == "M2" or step == 4
 	local rollDeg = if isHeavy then 88 elseif step == 1 then -34 elseif step == 2 then 34 else 72
-	local cf = root.CFrame * CFrame.new(0, 0.35, -2.3) * CFrame.Angles(0, 0, math.rad(rollDeg))
-	local rotDeg = if step == 2 then 118 elseif step == 4 then 88 else 96
+	local cf = root.CFrame * CFrame.new(0, 0.35, -3.3) * CFrame.Angles(0, 0, math.rad(rollDeg))
+	local rotDeg = if step == 2 then 166 elseif step == 4 then 140 else 148
 	P.SpawnFourLayerFlipbook({
 		OriginCF = cf,
 		Textures = P.SlashTextures,
@@ -94,7 +94,7 @@ HeavyAndShieldVFX.darkheart = {
 			P.ScheduleDestroy(inner, 0.7)
 		end)
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Vórtice Sombrio: ciclone abissal + GalaxyVortex + orbes orbitando + ImpactFrame
 		local rad = math.clamp(rangeVal, 11, 18)
 		P.SpawnGroundSigil(
@@ -123,7 +123,7 @@ HeavyAndShieldVFX.darkheart = {
 			end)
 		end
 		P.SpawnFloatingBlades(root.Position, 6, accent, Color3.fromRGB(25, 10, 42), "Orbit", rad * 0.45, 0.85)
-		P.TriggerAnimeImpactFrame(accent, true, true)
+		P.TriggerAnimeImpactFrame(accent, true, true, char)
 	end,
 }
 
@@ -162,7 +162,7 @@ HeavyAndShieldVFX.rainbow_periastron = {
 		P.SpawnLightningWeb(startPos, endPos, prismCols[1], prismCols[3], 4, 0.62, 7)
 		P.SpawnTextureBurst(endPos, VFXTextures.StarFlare, prismCols[2], 18, 2.0, 22, 0.42, nil, prismCols[1])
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, _accent, _secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, _accent, _secondary)
 		-- Supernova Periastron: implosão 0.15s -> explosão arco-íris + 8 pilares espectrais + ImpactFrame
 		local rad = math.clamp(rangeVal, 12, 22)
 		local center = root.Position
@@ -198,7 +198,7 @@ HeavyAndShieldVFX.rainbow_periastron = {
 				local pPos = center + Vector3.new(math.cos(ang) * (rad * 0.5), 0, math.sin(ang) * (rad * 0.5))
 				P.SpawnEnergyPillar(pPos, col, Color3.new(1, 1, 1), 1.65, 26, 0.55, 1)
 			end
-			P.TriggerAnimeImpactFrame(hues[6], true, true)
+			P.TriggerAnimeImpactFrame(hues[6], true, true, char)
 		end)
 	end,
 }
@@ -227,7 +227,7 @@ HeavyAndShieldVFX.ivory_periastron = {
 			)
 		end
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, _accent, secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, _accent, secondary)
 		-- Supernova de Marfim: esfera armilar de anéis dourados + pilar supernova vertical + chuva de StarFlare + ImpactFrame duplo
 		local rad = math.clamp(rangeVal, 12, 24)
 		local center = root.Position
@@ -255,7 +255,7 @@ HeavyAndShieldVFX.ivory_periastron = {
 				Vector3.new(0, -14, 0),
 				secondary
 			)
-			P.TriggerAnimeImpactFrame(Color3.fromRGB(255, 238, 175), true, true)
+			P.TriggerAnimeImpactFrame(Color3.fromRGB(255, 238, 175), true, true, char)
 		end)
 	end,
 }
@@ -349,7 +349,7 @@ HeavyAndShieldVFX.ban_hammer = {
 			Color3.new(1, 1, 1)
 		)
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- BANIMENTO!: aura fogo carmesim-ouro contínua -> cratera gigante, pilar, selo "BANNED!" + ImpactFrame
 		P.SpawnFlameBurst(root.Position, accent, secondary, 7, 2.8, 12, 0.48)
 		task.delay(0.34, function()
@@ -359,7 +359,7 @@ HeavyAndShieldVFX.ban_hammer = {
 			P.SpawnCraterDebris(gPos, rad * 0.52, 14, 8, accent, false)
 			P.SpawnEnergyPillar(gPos, accent, secondary, 3.8, 38, 0.65, 3)
 			P.SpawnBanSeal(gPos)
-			P.TriggerAnimeImpactFrame(accent, true, true)
+			P.TriggerAnimeImpactFrame(accent, true, true, char)
 		end)
 	end,
 }

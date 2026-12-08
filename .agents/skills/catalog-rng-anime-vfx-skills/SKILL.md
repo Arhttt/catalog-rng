@@ -8,7 +8,8 @@ description: >-
   VFXPrimitives.luau and GearVFX/*.luau in Catalog RNG. Do NOT use for external
   Blender/Effekseer/PhotoCraft baking (use catalog-rng-vfx-upgrade), R6
   grip/rigging/locomotion (use catalog-rng-gear-creation), SFX/audio pipelines
-  (use catalog-rng-sfx-upgrade), or altering map/world modules (out of scope).
+  (use catalog-rng-sfx-upgrade). For map/world building, use
+  catalog-rng-map-building or catalog-rng-stud-maps.
 ---
 
 # Catalog RNG — Padrão Anime Battlegrounds de VFX & Skills
@@ -16,7 +17,7 @@ description: >-
 > **Complementaridade (não duplique):**
 > - Cadastro de Gears, Grips R6, Animação e SFX: [`catalog-rng-gear-creation`](../catalog-rng-gear-creation/SKILL.md)
 > - Baking externo (Effekseer / Material Maker / ImageMagick): [`catalog-rng-vfx-upgrade`](../catalog-rng-vfx-upgrade/SKILL.md)
-> - Orçamento de triângulos & Meshes Blender: [`blender-vfx.md`](../../../docs/skills/blender/blender-vfx.md)
+> - Orçamento de triângulos & Meshes/Flipbooks Blender 5.3: [`blender-vfx-stylized`](../blender-vfx-stylized/SKILL.md)
 > - Catálogo de texturas: [`VFXTextures.luau`](../../../src/ReplicatedStorage/Utility/VFXTextures.luau)
 
 ---
@@ -71,7 +72,7 @@ export type GearVFXHandler = {
 1. **Física & Colisão Bloqueadas:** 100% das instâncias de VFX (`Part`, `WedgePart`, `MeshPart`, `Afterimage`, detritos, projéteis visuais) DEVEM ser criadas via `MakePart`/`MakeWedge` ou ter `Anchored = true`, `CanCollide = false`, `CanQuery = false`, `CanTouch = false`, `CastShadow = false` (evita bloquear câmera, raycasts de tiros e `ShapecastHitbox`).
 2. **Empilhamento 4-Camadas Brancas & Flipbooks `4×4`:**
    - Ao usar texturas brancas em 4 camadas (`Rim`, `Body`, `Hot Core`, `Glow` — template em [`templates/four_layer_flipbook_vfx.luau`](./templates/four_layer_flipbook_vfx.luau)), colorize cada camada dinamicamente a partir de `WeaponsData.AccentColor` / `SecondaryColor` ou `Rarities`.
-   - Mantenha contraste sobre o mapa existente (tons claros, verde-azulado, madeira — **intocável**) preservando `Rim` nítido ou `DarkUnder` em golpes principais.
+   - Mantenha contraste sobre o mapa (base de tons claros, verde-azulado e madeira; mapa gerenciado via `catalog-rng-map-building` / `catalog-rng-stud-maps`) preservando `Rim` nítido ou `DarkUnder` em golpes principais.
    - **Regra anti-moderação Roblox (Vermelho):** em armas vermelhas (`firebrand`, `crimson_staff`, `red_hyperlaser`, `Mythic`), use vermelho exclusivamente em glow, chama contínua ou fumaça; **proibido** emitir gotículas ou respingos vermelhos.
 3. **Orçamento Mobile Low-End & `StreamingEnabled` (LOD de VFX Obrigatório):**
    - Detecte qualidade reduzida no cliente (`UserInputService.TouchEnabled` ou `UserSettings():GetService("UserGameSettings").SavedQualityLevel.Value <= 3`) ou distância > `85 studs` da câmera:

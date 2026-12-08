@@ -14,6 +14,7 @@ local BiomesBuilder = require(script.Parent.BiomesBuilder)
 local CavesAndExtras = require(script.Parent.CavesAndExtras)
 local ArenaBuilder = require(script.Parent.ArenaBuilder)
 local GachaCrateModels = require(script.Parent.GachaCrateModels)
+local MapV2Lobby = require(script.Parent.MapV2Lobby)
 
 local LobbyBuilder = {}
 
@@ -27,6 +28,15 @@ end
 function LobbyBuilder.Build()
 	if #CollectionService:GetTagged("BattleZone") > 0 then
 		GachaCrateModels.EnsureTemplates()
+		return
+	end
+
+	-- Mapa oficial importado do Blender: o lobby procedural antigo não é mais gerado,
+	-- só as estruturas de gameplay são posicionadas sobre o MapV2 (+ Arena PvP isolada).
+	local mapV2 = workspace:FindFirstChild("MapV2")
+	if mapV2 then
+		MapV2Lobby.Build(mapV2)
+		ArenaBuilder.Build(workspace)
 		return
 	end
 

@@ -1,0 +1,71 @@
+{
+  "name": "clip_daggers_m1_r6",
+  "mode": "anim",
+  "glb": "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_daggers_m1_r6\\preview.glb",
+  "qa": {
+    "mesh_count": 9,
+    "total_triangles": 780,
+    "recommended_budget": 6000,
+    "hard_cap": 10000,
+    "budget_ok": true,
+    "hard_cap_ok": true,
+    "non_manifold_edges": 0,
+    "missing_uv_meshes": [],
+    "unapplied_scale_meshes": [],
+    "pbr_textures_detected": [],
+    "bounds_size_blender_units": [
+      7.027,
+      5.487,
+      5.237
+    ],
+    "bounds_center": [
+      0.817,
+      -1.865,
+      2.547
+    ],
+    "bounds_min": [
+      -2.696,
+      -4.609,
+      -0.071
+    ],
+    "bounds_max": [
+      4.331,
+      0.878,
+      5.166
+    ]
+  },
+  "views": [
+    [
+      "Frame 1",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_daggers_m1_r6\\frame_000_f1.png"
+    ],
+    [
+      "Frame 7",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_daggers_m1_r6\\frame_001_f7.png"
+    ],
+    [
+      "Frame 14",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_daggers_m1_r6\\frame_002_f14.png"
+    ],
+    [
+      "Frame 20",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_daggers_m1_r6\\frame_003_f20.png"
+    ],
+    [
+      "Frame 27",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_daggers_m1_r6\\frame_004_f27.png"
+    ],
+    [
+      "Frame 33",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_daggers_m1_r6\\frame_005_f33.png"
+    ],
+    [
+      "Frame 40",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_daggers_m1_r6\\frame_006_f40.png"
+    ],
+    [
+      "Frame 46",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_daggers_m1_r6\\frame_007_f46.png"
+    ]
+  ]
+}

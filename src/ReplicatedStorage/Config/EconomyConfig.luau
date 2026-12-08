@@ -69,10 +69,9 @@ function EconomyConfig.GetDuplicateReward(rarity: string): number
 end
 
 EconomyConfig.DuplicateDiamondsByRarity = {
-	Epic = 1,
-	Legendary = 4,
-	Mythic = 15,
-	Godly = 50,
+	Legendary = 2,
+	Mythic = 10,
+	Godly = 40,
 	Impossible = 150,
 } :: { [string]: number }
 
@@ -107,13 +106,13 @@ EconomyConfig.Machines = {
 	Gears = {
 		Id = "Gears",
 		DisplayName = "Caixa de Gears",
-		Cost = 3,
+		Cost = 15,
 		PoolType = "Gears",
 	},
 	Special = {
 		Id = "Special",
 		DisplayName = "Caixa Especial",
-		Cost = 10,
+		Cost = 45,
 		PoolType = "Both",
 		MinimumRarity = "Rare",
 	},
@@ -125,21 +124,21 @@ EconomyConfig.Potions = {
 		DisplayName = "Poção de Sorte Pequena (×2)",
 		Multiplier = 2,
 		DurationSeconds = 300,
-		Cost = 50,
+		Cost = 75,
 	},
 	LargeLuck = {
 		Id = "LargeLuck",
 		DisplayName = "Poção de Sorte Grande (×5)",
 		Multiplier = 5,
 		DurationSeconds = 300,
-		Cost = 200,
+		Cost = 300,
 	},
 	LegendaryLuck = {
 		Id = "LegendaryLuck",
 		DisplayName = "Poção de Sorte Lendária (×10)",
 		Multiplier = 10,
-		DurationSeconds = 600,
-		Cost = 500,
+		DurationSeconds = 180,
+		Cost = 1000,
 	},
 	DivineLuck = {
 		Id = "DivineLuck",
@@ -147,7 +146,7 @@ EconomyConfig.Potions = {
 		Multiplier = 25,
 		DurationSeconds = 180,
 		Cost = 0,
-		DiamondCost = 25,
+		DiamondCost = 30,
 	},
 } :: { [string]: PotionConfig }
 
@@ -157,7 +156,7 @@ EconomyConfig.DiamondShop = {
 		DisplayName = "Poção Divina (×25)",
 		Description = "Multiplica sua sorte por 25× durante 3 minutos (vai para a aba Itens).",
 		Kind = "Potion",
-		DiamondCost = 25,
+		DiamondCost = 30,
 		Value = "DivineLuck",
 	},
 	{
@@ -170,11 +169,11 @@ EconomyConfig.DiamondShop = {
 	},
 	{
 		Id = "CoinsPack",
-		DisplayName = "Baú de 750 Coins",
-		Description = "Converte Diamantes em +750 Coins instantaneamente para girar caixas.",
+		DisplayName = "Baú de 400 Coins",
+		Description = "Converte Diamantes em +400 Coins instantaneamente para girar caixas.",
 		Kind = "Coins",
 		DiamondCost = 15,
-		Value = 750,
+		Value = 400,
 	},
 } :: { DiamondShopItem }
 

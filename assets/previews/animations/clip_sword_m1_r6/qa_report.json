@@ -1,0 +1,87 @@
+{
+  "mesh_count": 8,
+  "total_triangles": 744,
+  "recommended_budget": 6000,
+  "hard_cap": 10000,
+  "budget_ok": true,
+  "hard_cap_ok": true,
+  "non_manifold_edges": 0,
+  "missing_uv_meshes": [],
+  "unapplied_scale_meshes": [],
+  "pbr_textures_detected": [],
+  "bounds_size_blender_units": [
+    5.119,
+    6.452,
+    5.234
+  ],
+  "bounds_center": [
+    0.053,
+    -2.316,
+    2.545
+  ],
+  "bounds_min": [
+    -2.506,
+    -5.542,
+    -0.071
+  ],
+  "bounds_max": [
+    2.613,
+    0.91,
+    5.162
+  ],
+  "blade_clip_frames_before": 0,
+  "blade_clip_frames_after": 0,
+  "max_penetration_before": 0.0,
+  "max_penetration_after": 0.0,
+  "provenance": {
+    "pipeline": "compile_r6_anim_clip.py (YorusDevs X8L-mP92zcA R6 Adaptation)",
+    "license": "Catalog RNG Authorial FK + Blender-First R6 Clearance QA",
+    "rig": "R6_100_Percent"
+  },
+  "clips": [
+    {
+      "clip_id": "Sword_M1_1",
+      "family": "Sword",
+      "frame_count": 12,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Sword_M1_2",
+      "family": "Sword",
+      "frame_count": 12,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Sword_M1_3",
+      "family": "Sword",
+      "frame_count": 12,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Sword_M1_4",
+      "family": "Sword",
+      "frame_count": 16,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    }
+  ]
+}

@@ -18,7 +18,7 @@ local DaggersAndCoilsVFX: { [string]: GearVFXHandler } = {}
 DaggersAndCoilsVFX.ice_dagger = {
 	PlayAttack = function(char, root, kind, step, _variant, _rangeVal, accent, secondary)
 		local roll = if step == 1 then -26 elseif step == 2 then 26 else 0
-		local cf = root.CFrame * CFrame.new(0, 0.25, -1.9) * CFrame.Angles(0, 0, math.rad(roll))
+		local cf = root.CFrame * CFrame.new(0, 0.25, -2.6) * CFrame.Angles(0, 0, math.rad(roll))
 		local darkRim = Color3.fromRGB(16, 40, 62)
 		P.SpawnFourLayerFlipbook({
 			OriginCF = cf,
@@ -28,18 +28,18 @@ DaggersAndCoilsVFX.ice_dagger = {
 			DarkRimColor = darkRim,
 			Size = 5.6,
 			Duration = 0.18,
-			RotationDeg = if step == 2 then 118 else 96,
+			RotationDeg = if step == 2 then 166 else 148,
 		})
 		if step >= 3 or kind == "M2" then
 			P.SpawnFourLayerFlipbook({
-				OriginCF = root.CFrame * CFrame.new(0, 0.25, -1.9) * CFrame.Angles(0, 0, math.rad(-32)),
+				OriginCF = root.CFrame * CFrame.new(0, 0.25, -2.6) * CFrame.Angles(0, 0, math.rad(-32)),
 				Textures = P.SlashTextures,
 				AccentColor = secondary,
 				SecondaryColor = accent,
 				DarkRimColor = darkRim,
 				Size = 6.0,
 				Duration = 0.19,
-				RotationDeg = 112,
+				RotationDeg = 160,
 			})
 		end
 		P.SpawnTextureBurst(P.GetWeaponOrigin(char, "BladeTip"), VFXTextures.ImpactSpike, secondary, 8, 1.0, 14, 0.26)
@@ -75,13 +75,13 @@ DaggersAndCoilsVFX.ice_dagger = {
 			end)
 		end
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Zero Absoluto: anel hexagonal gélido + lótus dupla de 12 espinhos de gelo 3D + névoa criogênica cel-shaded
 		local rad = math.clamp(rangeVal, 10, 16)
 		P.SpawnGroundSigil(root.Position, VFXTextures.RuneCircle, accent, secondary, rad * 0.9, 1.15, 75)
 		P.SpawnCrystalLotus(root.Position - Vector3.new(0, 2.2, 0), accent, secondary, 6, 1.15, true)
 		P.SpawnSmokePuff(root.Position, Color3.fromRGB(205, 248, 255), accent, 12, 3.2, 15, 0.68)
-		P.TriggerAnimeImpactFrame(accent, false, true)
+		P.TriggerAnimeImpactFrame(accent, false, true, char)
 	end,
 }
 
@@ -91,7 +91,7 @@ DaggersAndCoilsVFX.dual_darkhearts = {
 		local darkRim = Color3.fromRGB(38, 10, 28)
 		P.SpawnFourLayerFlipbook({
 			OriginCF = root.CFrame
-				* CFrame.new(0, 0.25, -2.0)
+				* CFrame.new(0, 0.25, -2.7)
 				* CFrame.Angles(0, 0, math.rad(if step == 1 then -28 else 28)),
 			Textures = P.SlashTextures,
 			AccentColor = accent,
@@ -99,18 +99,18 @@ DaggersAndCoilsVFX.dual_darkhearts = {
 			DarkRimColor = darkRim,
 			Size = 6.2,
 			Duration = 0.20,
-			RotationDeg = if step == 2 then 118 else 96,
+			RotationDeg = if step == 2 then 166 else 148,
 		})
 		if step == 2 or step >= 3 or kind == "M2" then
 			P.SpawnFourLayerFlipbook({
-				OriginCF = root.CFrame * CFrame.new(0, 0.25, -2.0) * CFrame.Angles(0, 0, math.rad(-28)),
+				OriginCF = root.CFrame * CFrame.new(0, 0.25, -2.7) * CFrame.Angles(0, 0, math.rad(-28)),
 				Textures = P.SlashTextures,
 				AccentColor = secondary,
 				SecondaryColor = accent,
 				DarkRimColor = darkRim,
 				Size = 6.4,
 				Duration = 0.20,
-				RotationDeg = 112,
+				RotationDeg = 160,
 			})
 		end
 	end,
@@ -152,7 +152,7 @@ DaggersAndCoilsVFX.dual_darkhearts = {
 			})
 		end)
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Eclipse Sombrio: disco de eclipse negro com coroa vermelha + ciclone de 6 cortes duplos cruzados
 		local rad = math.clamp(rangeVal, 10, 16)
 		local discPos = root.Position + Vector3.new(0, 7.5, 0)
@@ -199,7 +199,7 @@ DaggersAndCoilsVFX.dual_darkhearts = {
 				})
 			end)
 		end
-		P.TriggerAnimeImpactFrame(accent, true, true)
+		P.TriggerAnimeImpactFrame(accent, true, true, char)
 	end,
 	PlayHit = function(_target, pos, _isFinisher, _variant, attacker, accent, _secondary)
 		-- Lifesteal: partículas carmesim voando do alvo de volta para o atacante!
@@ -283,7 +283,7 @@ DaggersAndCoilsVFX.gravity_coil = {
 		P.SpawnCraterDebris(gPos, 3.8, 6, 5, accent, true)
 		P.SpawnShockRing(gPos + Vector3.new(0, 1.5, 0), accent, 10, 0.35, Vector3.yAxis)
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Queda Meteórica: ascensão em anéis orbitais -> mergulho comprimindo anéis + cratera antigravidade
 		local rad = math.clamp(rangeVal, 11, 18)
 		P.SpawnArmillaryRings(root.Position + Vector3.new(0, 2, 0), accent, secondary, 5.5, 0.42)
@@ -292,7 +292,7 @@ DaggersAndCoilsVFX.gravity_coil = {
 			local gPos = root.Position - Vector3.new(0, 2.2, 0)
 			P.SpawnShockRing(gPos + Vector3.new(0, 0.2, 0), accent, rad * 1.8, 0.48, Vector3.yAxis)
 			P.SpawnCraterDebris(gPos, rad * 0.48, 10, 6, secondary, true)
-			P.TriggerAnimeImpactFrame(accent, false, true)
+			P.TriggerAnimeImpactFrame(accent, false, true, char)
 		end)
 	end,
 }
@@ -325,7 +325,7 @@ DaggersAndCoilsVFX.golden_boombox = {
 			secondary
 		)
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Grave Dourado: 3 pulsos crescentes de equalizador circular no solo -> Bass Drop + domo dourado + chuva de estrelas
 		local rad = math.clamp(rangeVal, 10, 15)
 		local gPos = root.Position - Vector3.new(0, 2.2, 0)
@@ -369,7 +369,7 @@ DaggersAndCoilsVFX.golden_boombox = {
 				Vector3.new(0, -10, 0),
 				accent
 			)
-			P.TriggerAnimeImpactFrame(accent, false, true)
+			P.TriggerAnimeImpactFrame(accent, false, true, char)
 		end)
 	end,
 }

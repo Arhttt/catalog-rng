@@ -9,6 +9,7 @@
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local UITheme = require(script.Parent.UITheme)
+local JuicyUI = require(script.Parent.JuicyUI)
 
 export type TabId = "Roll" | "Skills" | "Forge" | "Gears" | "Cosmetics" | "Items" | "Skins" | "Index" | "Potions"
 
@@ -37,11 +38,9 @@ local COMPACT_BREAKPOINT_Y = 540
 local ACCENT_BLUE = Color3.fromRGB(88, 174, 255)
 
 local TAB_DEFS: { { Id: TabId, Label: string, Header: string } } = {
-	{ Id = "Gears", Label = "Gears", Header = "Inventário — Gears de Arena" },
-	{ Id = "Cosmetics", Label = "Cosméticos", Header = "Inventário — Cosméticos" },
-	{ Id = "Items", Label = "Itens", Header = "Inventário — Itens & Poções" },
-	{ Id = "Skins", Label = "Skins", Header = "Selecionar Skin Salva" },
-	{ Id = "Potions", Label = "Poções", Header = "Loja de Poções de Sorte" },
+	{ Id = "Gears", Label = "Gears", Header = "Mochila — Gears de Arena" },
+	{ Id = "Cosmetics", Label = "Cosméticos", Header = "Mochila — Cosméticos" },
+	{ Id = "Items", Label = "Itens", Header = "Mochila — Itens" },
 }
 
 local STANDALONE_HEADERS: { [TabId]: string } = {
@@ -49,6 +48,8 @@ local STANDALONE_HEADERS: { [TabId]: string } = {
 	Skills = "Árvore de Habilidades",
 	Forge = "Forja Impossível & Diamantes",
 	Index = "Index do Catálogo",
+	Skins = "Selecionar Skin Salva",
+	Potions = "Loja — Poções de Sorte",
 }
 
 local SidebarShell = {}
@@ -93,8 +94,8 @@ function SidebarShell.Create(
 	window.BorderSizePixel = 0
 	window.ClipsDescendants = true
 	window.ZIndex = 11
-	UITheme.Corner(window, 14)
-	UITheme.Stroke(window, Color3.fromRGB(58, 66, 86), 1.5)
+	UITheme.Corner(window, 16)
+	UITheme.Stroke(window, Color3.fromRGB(72, 82, 108), 3.0)
 	window.Parent = backdrop
 
 	local winScale = Instance.new("UIScale")
@@ -202,7 +203,8 @@ function SidebarShell.Create(
 	closeBtn.BorderSizePixel = 0
 	closeBtn.ZIndex = 14
 	UITheme.Corner(closeBtn, 9)
-	local closeStroke = UITheme.Stroke(closeBtn, Color3.fromRGB(54, 60, 78), 1.2)
+	local closeStroke = UITheme.Stroke(closeBtn, Color3.fromRGB(72, 82, 108), 2.2)
+	JuicyUI.AttachSmooth(closeBtn, { HoverScale = 1.08, PressScale = 0.90 })
 	closeBtn.MouseEnter:Connect(function()
 		TweenService:Create(
 			closeBtn,
@@ -469,6 +471,7 @@ function SidebarShell.Create(
 
 	local isCompact = false
 	local isShortHeight = false
+	local isNarrowWidth = false
 	local forceHideNavBar = false
 	local currentActiveTab: TabId = "Cosmetics"
 
@@ -520,6 +523,7 @@ function SidebarShell.Create(
 		local nextShort = sz.Y < COMPACT_BREAKPOINT_Y
 		isCompact = nextCompact
 		isShortHeight = nextShort
+		isNarrowWidth = sz.X < COMPACT_BREAKPOINT_X
 
 		if isShortHeight then
 			window.Size = UDim2.new(0.96, 0, 1, -48)
@@ -542,7 +546,7 @@ function SidebarShell.Create(
 		end
 
 		if isCompact then
-			local narrowWidth = sz.X < COMPACT_BREAKPOINT_X
+			local narrowWidth = isNarrowWidth
 			closeBtn.Size = UDim2.fromOffset(if isShortHeight then 34 else 40, if isShortHeight then 34 else 40)
 			closeBtn.Position = UDim2.new(1, -10, 0.5, 0)
 			coinsPill.Size = UDim2.fromOffset(if narrowWidth then 96 else 128, 28)
@@ -552,7 +556,7 @@ function SidebarShell.Create(
 			diaPill.Position = UDim2.new(1, if narrowWidth then -158 else -186, 0.5, 0)
 			diaLbl.TextSize = 12
 			titleLbl.Position = UDim2.fromOffset(14, 0)
-			titleLbl.Size = UDim2.new(1, if narrowWidth then -238 else -286, 1, 0)
+			titleLbl.Size = UDim2.new(1, if narrowWidth then -246 else -292, 1, 0)
 			titleLbl.TextSize = if narrowWidth then 15 else 17
 		else
 			closeBtn.Size = UDim2.fromOffset(34, 34)
@@ -580,7 +584,10 @@ function SidebarShell.Create(
 		local sz = backdrop.AbsoluteSize
 		local nextCompact = sz.X < COMPACT_BREAKPOINT_X or sz.Y < COMPACT_BREAKPOINT_Y
 		local nextShort = sz.Y < COMPACT_BREAKPOINT_Y
-		if nextCompact ~= isCompact or nextShort ~= isShortHeight then updateResponsive(true) end
+		local nextNarrow = sz.X < COMPACT_BREAKPOINT_X
+		if nextCompact ~= isCompact or nextShort ~= isShortHeight or nextNarrow ~= isNarrowWidth then
+			updateResponsive(true)
+		end
 	end)
 	updateResponsive(false)
 	setFooterActions({}, onClose)

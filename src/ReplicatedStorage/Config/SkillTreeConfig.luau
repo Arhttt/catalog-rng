@@ -25,6 +25,8 @@ export type SkillBranchDef = {
 	Subtitle: string,
 	Color: Color3,
 	BaseStatLabel: string,
+	Locked: boolean?,
+	LockedReason: string?,
 	GamePassOnly: boolean?,
 	GamePassName: string?,
 	GamePassId: number?,
@@ -45,73 +47,6 @@ local BASE_AUTO_CLOSE = 1.1
 local BASE_AUTO_GAP = 0.45
 
 SkillTreeConfig.Branches = {
-	{
-		Id = "RollSpeed",
-		DisplayName = "Velocidade de Giro",
-		Subtitle = "Acelera a roleta e reduz o tempo entre giros",
-		Color = Color3.fromRGB(70, 210, 255),
-		BaseStatLabel = "3.25s",
-		GamePassOnly = false, -- Defina GamePassOnly = true e GamePassId > 0 quando publicar a Gamepass
-		GamePassName = "Fast Roll",
-		GamePassId = 0,
-		Tiers = {
-			{
-				Level = 1,
-				Name = "Giros Ágeis",
-				Description = "Spin em 2.65s • Auto Roll mais ágil",
-				Cost = 3,
-				StatLabel = "2.65s",
-				SpinDuration = 2.65,
-				Cooldown = 0.32,
-				AutoCloseDelay = 0.90,
-				AutoGap = 0.35,
-			},
-			{
-				Level = 2,
-				Name = "Roleta Turbo",
-				Description = "Spin em 2.10s • Cooldown 0.25s",
-				Cost = 8,
-				StatLabel = "2.10s",
-				SpinDuration = 2.10,
-				Cooldown = 0.25,
-				AutoCloseDelay = 0.72,
-				AutoGap = 0.26,
-			},
-			{
-				Level = 3,
-				Name = "Pulso Supersônico",
-				Description = "Spin em 1.60s • Cooldown 0.19s",
-				Cost = 18,
-				StatLabel = "1.60s",
-				SpinDuration = 1.60,
-				Cooldown = 0.19,
-				AutoCloseDelay = 0.56,
-				AutoGap = 0.18,
-			},
-			{
-				Level = 4,
-				Name = "Dobra Temporal",
-				Description = "Spin em 1.15s • Cooldown 0.14s",
-				Cost = 36,
-				StatLabel = "1.15s",
-				SpinDuration = 1.15,
-				Cooldown = 0.14,
-				AutoCloseDelay = 0.42,
-				AutoGap = 0.12,
-			},
-			{
-				Level = 5,
-				Name = "Velocidade da Luz",
-				Description = "Spin ultra-rápido em 0.75s",
-				Cost = 75,
-				StatLabel = "0.75s",
-				SpinDuration = 0.75,
-				Cooldown = 0.10,
-				AutoCloseDelay = 0.30,
-				AutoGap = 0.08,
-			},
-		},
-	},
 	{
 		Id = "Luck",
 		DisplayName = "Sorte Permanente",
@@ -167,7 +102,9 @@ SkillTreeConfig.Branches = {
 		Subtitle = "Abre múltiplos itens ao mesmo tempo por rodada",
 		Color = Color3.fromRGB(255, 195, 60),
 		BaseStatLabel = "1x Giro",
-		GamePassOnly = false, -- Defina GamePassOnly = true e GamePassId > 0 quando publicar a Gamepass
+		Locked = true,
+		LockedReason = "Mais de 1 giro está bloqueado no momento.",
+		GamePassOnly = false,
 		GamePassName = "2x Giros",
 		GamePassId = 0,
 		Tiers = {
@@ -278,6 +215,8 @@ function SkillTreeConfig.GetLuckBonus(skills: any?): number
 end
 
 function SkillTreeConfig.GetRollCount(skills: any?): number
+	local branch = SkillTreeConfig.ById["MultiRoll"]
+	if not branch or branch.Locked == true then return 1 end
 	local tier = SkillTreeConfig.GetCurrentTier(skills, "MultiRoll")
 	return if tier and tier.RollCount then tier.RollCount else 1
 end

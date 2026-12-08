@@ -17,6 +17,30 @@
       "sheet": "/animations/ban_hammer_combo/ban_hammer_combo_anim_sheet.png"
     },
     {
+      "id": "anim/clip_daggers_m1_r6",
+      "name": "clip_daggers_m1_r6",
+      "mode": "anim",
+      "glb": "/animations/clip_daggers_m1_r6/preview.glb",
+      "qa": "/animations/clip_daggers_m1_r6/qa_report.json",
+      "sheet": "/animations/clip_daggers_m1_r6/clip_daggers_m1_r6_anim_sheet.png"
+    },
+    {
+      "id": "anim/clip_greatsword_m1_r6",
+      "name": "clip_greatsword_m1_r6",
+      "mode": "anim",
+      "glb": "/animations/clip_greatsword_m1_r6/preview.glb",
+      "qa": "/animations/clip_greatsword_m1_r6/qa_report.json",
+      "sheet": "/animations/clip_greatsword_m1_r6/clip_greatsword_m1_r6_anim_sheet.png"
+    },
+    {
+      "id": "anim/clip_sword_m1_r6",
+      "name": "clip_sword_m1_r6",
+      "mode": "anim",
+      "glb": "/animations/clip_sword_m1_r6/preview.glb",
+      "qa": "/animations/clip_sword_m1_r6/qa_report.json",
+      "sheet": "/animations/clip_sword_m1_r6/clip_sword_m1_r6_anim_sheet.png"
+    },
+    {
       "id": "anim/linked_sword_fk_r6",
       "name": "linked_sword_fk_r6",
       "mode": "anim",

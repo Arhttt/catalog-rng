@@ -1,0 +1,71 @@
+{
+  "name": "clip_greatsword_m1_r6",
+  "mode": "anim",
+  "glb": "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_greatsword_m1_r6\\preview.glb",
+  "qa": {
+    "mesh_count": 8,
+    "total_triangles": 744,
+    "recommended_budget": 6000,
+    "hard_cap": 10000,
+    "budget_ok": true,
+    "hard_cap_ok": true,
+    "non_manifold_edges": 0,
+    "missing_uv_meshes": [],
+    "unapplied_scale_meshes": [],
+    "pbr_textures_detected": [],
+    "bounds_size_blender_units": [
+      5.527,
+      5.375,
+      7.907
+    ],
+    "bounds_center": [
+      -0.028,
+      0.481,
+      3.882
+    ],
+    "bounds_min": [
+      -2.792,
+      -2.206,
+      -0.071
+    ],
+    "bounds_max": [
+      2.735,
+      3.168,
+      7.836
+    ]
+  },
+  "views": [
+    [
+      "Frame 1",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_greatsword_m1_r6\\frame_000_f1.png"
+    ],
+    [
+      "Frame 8",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_greatsword_m1_r6\\frame_001_f8.png"
+    ],
+    [
+      "Frame 15",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_greatsword_m1_r6\\frame_002_f15.png"
+    ],
+    [
+      "Frame 22",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_greatsword_m1_r6\\frame_003_f22.png"
+    ],
+    [
+      "Frame 28",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_greatsword_m1_r6\\frame_004_f28.png"
+    ],
+    [
+      "Frame 35",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_greatsword_m1_r6\\frame_005_f35.png"
+    ],
+    [
+      "Frame 42",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_greatsword_m1_r6\\frame_006_f42.png"
+    ],
+    [
+      "Frame 49",
+      "C:\\Users\\Administrator\\Documents\\Catalog RNG\\assets\\previews\\animations\\clip_greatsword_m1_r6\\frame_007_f49.png"
+    ]
+  ]
+}

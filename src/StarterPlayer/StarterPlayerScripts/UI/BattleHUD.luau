@@ -16,6 +16,7 @@ local Config = ReplicatedStorage:WaitForChild("Config")
 local Rarities = require(Config:WaitForChild("Rarities"))
 local WeaponsData = require(Config:WaitForChild("WeaponsData"))
 local UITheme = require(script.Parent.UITheme)
+local JuicyUI = require(script.Parent.JuicyUI)
 
 export type BattleHUDCallbacks = {
 	OnExitArena: () -> (),
@@ -86,7 +87,7 @@ local function makeSlot(
 	card.ClipsDescendants = true
 	card.LayoutOrder = layoutOrder
 	UITheme.Corner(card, 10)
-	local stroke = UITheme.Stroke(card, accent, 1.5, 0.25)
+	local stroke = UITheme.Stroke(card, accent, 2.4, 0.15)
 	card.Parent = parent
 
 	local curtain = Instance.new("Frame")
@@ -161,6 +162,7 @@ local function makeSlot(
 		hitBtn.AutoButtonColor = false
 		hitBtn.ZIndex = 7
 		bindInstantCombatButton(hitBtn, onClick)
+		JuicyUI.AttachSmooth(card, { HoverScale = 1.06, PressScale = 0.92 })
 		hitBtn.Parent = card
 	end
 
@@ -197,14 +199,27 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 	exitBtn.BackgroundColor3 = Color3.fromRGB(32, 18, 24)
 	exitBtn.BackgroundTransparency = 0.08
 	exitBtn.Font = Enum.Font.GothamBlack
-	exitBtn.Text = "↩ Sair da Arena"
-	exitBtn.TextColor3 = Color3.fromRGB(255, 130, 138)
-	exitBtn.TextSize = 13
+	exitBtn.Text = ""
 	exitBtn.BorderSizePixel = 0
 	exitBtn.Visible = false
 	exitBtn.ZIndex = 15
-	UITheme.Corner(exitBtn, 10)
-	UITheme.Stroke(exitBtn, UITheme.Colors.DangerRed, 1.5, 0.2)
+	local exitFace = JuicyUI.ApplyJuicyButtonLook(exitBtn, UITheme.JuicyPalettes.Crimson, {
+		CornerRadius = 10,
+		OuterStroke = 3.2,
+		InnerStroke = 2.6,
+		LipHeight = 4,
+	})
+	local exitLbl = Instance.new("TextLabel")
+	exitLbl.Size = UDim2.fromScale(1, 1)
+	exitLbl.BackgroundTransparency = 1
+	exitLbl.Font = Enum.Font.FredokaOne
+	exitLbl.Text = "↩ Sair da Arena"
+	exitLbl.TextColor3 = Color3.new(1, 1, 1)
+	exitLbl.TextSize = 14
+	exitLbl.ZIndex = 5
+	UITheme.AddTextOutline(exitLbl, 2.2)
+	exitLbl.Parent = exitFace
+	JuicyUI.AttachSmooth(exitBtn, { HoverScale = 1.07, PressScale = 0.92 })
 	exitBtn.MouseButton1Click:Connect(cbs.OnExitArena)
 	exitBtn.Parent = root
 
@@ -595,7 +610,7 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 
 	local function updateDockPlacement(gearVisible: boolean)
 		lastGearVisible = gearVisible
-		local shouldShow = (inBattleZone or gearVisible) and not isMenuOpen
+		local shouldShow = inBattleZone and not isMenuOpen
 		root.Visible = shouldShow
 		exitBtn.Visible = inBattleZone and not isMenuOpen
 		if not shouldShow then releaseTouchBlock() end

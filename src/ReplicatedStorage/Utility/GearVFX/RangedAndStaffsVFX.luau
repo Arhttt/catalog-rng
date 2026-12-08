@@ -199,7 +199,7 @@ RangedAndStaffsVFX.rocket_launcher = {
 			P.SpawnFlameBurst(hp, accent, Color3.fromRGB(255, 240, 165), 8, 3.2, 16, 0.58)
 			P.SpawnSmokePuff(hp, Color3.fromRGB(140, 125, 120), Color3.fromRGB(95, 85, 85), 14, 3.6, 18, 0.70)
 			P.SpawnCraterDebris(hp, 5.0, 10, 6, accent, false)
-			P.TriggerAnimeImpactFrame(accent, false, true)
+			P.TriggerAnimeImpactFrame(accent, false, true, char)
 		end)
 	end,
 }
@@ -242,12 +242,12 @@ RangedAndStaffsVFX.red_hyperlaser = {
 			Color3.new(1, 1, 1)
 		)
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, targetPos, accent, secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
 		-- Canhão Orbital: sigilo/mira tática pulsante no chão -> pilar orbital colossal do céu + 3 anéis + ImpactFrame duplo
 		local dest = resolveAimPos(root, root.Position, rangeVal, targetPos)
 		P.SpawnOrbitalBeam(dest, accent, secondary, 4.4, 0.20, 0.72)
 		task.delay(0.20, function()
-			P.TriggerAnimeImpactFrame(accent, true, true)
+			P.TriggerAnimeImpactFrame(accent, true, true, char)
 		end)
 	end,
 }
@@ -291,7 +291,7 @@ RangedAndStaffsVFX.subspace_tripmine = {
 			P.ScheduleDestroy(mine, 0.25)
 		end)
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, _targetPos, accent, secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, _targetPos, accent, secondary)
 		-- Implosão Subespacial: 0.15s sucção -> explosão de cubos neon magenta-rosa + anéis warp + ImpactFrame magenta
 		local rad = math.clamp(rangeVal, 12, 20)
 		local center = root.Position
@@ -315,7 +315,7 @@ RangedAndStaffsVFX.subspace_tripmine = {
 			P.SpawnShockRing(center, secondary, rad * 1.25, 0.36)
 			P.SpawnCraterDebris(center, rad * 0.42, 6, 9, accent, true)
 			P.SpawnTextureBurst(center, VFXTextures.StarFlare, secondary, 22, 2.2, 24, 0.46)
-			P.TriggerAnimeImpactFrame(accent, true, true)
+			P.TriggerAnimeImpactFrame(accent, true, true, char)
 		end)
 	end,
 }
@@ -402,7 +402,7 @@ RangedAndStaffsVFX.crimson_staff = {
 			end)
 		end
 	end,
-	PlaySkill2 = function(_char, root, rangeVal, _startPos, targetPos, accent, secondary)
+	PlaySkill2 = function(char, root, rangeVal, _startPos, targetPos, accent, secondary)
 		-- Meteoro Carmesim: portal rúnico de caos no céu -> meteoro 3D flamejante despenca -> cratera + pilares infernais + ImpactFrame
 		local dest = targetPos or (root.CFrame * CFrame.new(0, 0, -8.0)).Position
 		local gRay = P.RaycastGround(dest, 24)
@@ -434,7 +434,7 @@ RangedAndStaffsVFX.crimson_staff = {
 		P.SpawnFallingMeteor(portalPos, gPos, accent, secondary, 3.8, 0.36, function(hitPos)
 			P.SpawnCraterDebris(hitPos, rad * 0.52, 12, 7, accent, false)
 			P.SpawnEnergyPillar(hitPos, accent, secondary, 3.6, 36, 0.62, 3)
-			P.TriggerAnimeImpactFrame(accent, true, true)
+			P.TriggerAnimeImpactFrame(accent, true, true, char)
 		end)
 	end,
 }

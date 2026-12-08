@@ -1,0 +1,286 @@
+{
+  "provenance": {
+    "pipeline": "compile_r6_anim_clip.py (YorusDevs X8L-mP92zcA R6 Adaptation)",
+    "license": "Catalog RNG Authorial FK + Blender-First R6 Clearance QA",
+    "rig": "R6_100_Percent"
+  },
+  "clips": [
+    {
+      "clip_id": "Sword_M1_1",
+      "family": "Sword",
+      "frame_count": 12,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Sword_M1_2",
+      "family": "Sword",
+      "frame_count": 12,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Sword_M1_3",
+      "family": "Sword",
+      "frame_count": 12,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Sword_M1_4",
+      "family": "Sword",
+      "frame_count": 16,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Sword_M2",
+      "family": "Sword",
+      "frame_count": 13,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Katana_M1_1",
+      "family": "Katana",
+      "frame_count": 12,
+      "blade_length_studs": 4.4,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Katana_M1_2",
+      "family": "Katana",
+      "frame_count": 12,
+      "blade_length_studs": 4.4,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Katana_M1_3",
+      "family": "Katana",
+      "frame_count": 12,
+      "blade_length_studs": 4.4,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Katana_M1_4",
+      "family": "Katana",
+      "frame_count": 16,
+      "blade_length_studs": 4.4,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Katana_M2",
+      "family": "Katana",
+      "frame_count": 13,
+      "blade_length_studs": 4.4,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Heavy_M1_1",
+      "family": "Greatsword",
+      "frame_count": 12,
+      "blade_length_studs": 5.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Heavy_M1_2",
+      "family": "Greatsword",
+      "frame_count": 12,
+      "blade_length_studs": 5.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Heavy_M1_3",
+      "family": "Greatsword",
+      "frame_count": 12,
+      "blade_length_studs": 5.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Heavy_M1_4",
+      "family": "Greatsword",
+      "frame_count": 13,
+      "blade_length_studs": 5.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Heavy_M2",
+      "family": "Hammer",
+      "frame_count": 13,
+      "blade_length_studs": 4.8,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Daggers_M1_1",
+      "family": "Daggers",
+      "frame_count": 10,
+      "blade_length_studs": 3.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Daggers_M1_2",
+      "family": "Daggers",
+      "frame_count": 10,
+      "blade_length_studs": 3.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Daggers_M1_3",
+      "family": "Daggers",
+      "frame_count": 11,
+      "blade_length_studs": 3.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Daggers_M1_4",
+      "family": "Daggers",
+      "frame_count": 15,
+      "blade_length_studs": 3.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Daggers_M2",
+      "family": "Daggers",
+      "frame_count": 12,
+      "blade_length_studs": 3.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Shield_M1_1",
+      "family": "Shield",
+      "frame_count": 12,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Shield_M1_2",
+      "family": "Shield",
+      "frame_count": 12,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Shield_M1_3",
+      "family": "Shield",
+      "frame_count": 12,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Shield_M1_4",
+      "family": "Shield",
+      "frame_count": 16,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Shield_M2",
+      "family": "Shield",
+      "frame_count": 13,
+      "blade_length_studs": 4.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    }
+  ],
+  "total_clip_frames_before": 0,
+  "total_clip_frames_after": 0
+}

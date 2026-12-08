@@ -172,8 +172,12 @@ function CollectionViews.RenderIndex(container: Frame, ctx: ViewHelpers.ViewCont
 	end
 
 	local scrollTop = if compactIdx then 34 else 44
-	local scroll =
-		ViewHelpers.CreateCardGrid(container, UDim2.new(1, 0, 1, -scrollTop), UDim2.fromOffset(0, scrollTop), compactIdx)
+	local scroll = ViewHelpers.CreateCardGrid(
+		container,
+		UDim2.new(1, 0, 1, -scrollTop),
+		UDim2.fromOffset(0, scrollTop),
+		compactIdx
+	)
 	local shown = 0
 
 	for _, e in ipairs(allEntries) do
@@ -260,7 +264,7 @@ function CollectionViews.RenderPotions(container: Frame, ctx: ViewHelpers.ViewCo
 			Id = "LegendaryLuck",
 			Color = Color3.fromRGB(235, 184, 62),
 			Lower = "Bênção Celestial",
-			Desc = "Multiplicador extremo de 10× por 10 minutos para caçar Dominus Empyreus e Rainbow Periastron.",
+			Desc = "Multiplicador extremo de 10× por 3 minutos para caçar Dominus Empyreus e Rainbow Periastron.",
 		},
 	}
 

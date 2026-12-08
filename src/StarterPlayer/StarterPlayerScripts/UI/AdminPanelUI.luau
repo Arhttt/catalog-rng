@@ -299,6 +299,8 @@ function AdminPanelUI.Create(playerGui: PlayerGui, runCommand: RunCommandFn)
 		{ Label = "Kickar", Color = orange, Cmd = "Kick" },
 		{ Label = "Banir Permanente", Color = red, Cmd = "Ban" },
 		{ Label = "Desbanir (UserId)", Color = slate, Cmd = "Unban" },
+		{ Label = "Dar / Tirar ADM", Color = purple, Cmd = "ToggleAdmin" },
+		{ Label = "Data Reset", Color = red, Cmd = "DataReset" },
 		{ Label = "Congelar / Soltar", Color = blue, Cmd = "Freeze" },
 		{ Label = "Eliminar (Kill)", Color = red, Cmd = "Kill" },
 		{ Label = "Curar (100% HP)", Color = green, Cmd = "Heal" },

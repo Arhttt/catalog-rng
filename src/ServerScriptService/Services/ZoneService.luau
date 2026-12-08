@@ -152,8 +152,110 @@ function ZoneService.GetPlayerZone(player: Player): ZoneType
 	return playerZones[player] or "RollZone"
 end
 
+local function setupArenaTeleportAreas(remotes: any)
+	local touchCooldowns: { [Player]: number } = {}
+
+	local function bindTeleportPart(part: BasePart)
+		part.Touched:Connect(function(hit: BasePart)
+			local char = hit.Parent
+			if not char then return end
+			local player = Players:GetPlayerFromCharacter(char)
+			if not player then return end
+			if ZoneService.IsInBattleZone(player) then return end
+
+			local now = os.clock()
+			if touchCooldowns[player] and now - touchCooldowns[player] < 2.0 then return end
+			touchCooldowns[player] = now
+
+			local ok, err = ZoneService.TeleportToBattleZone(player)
+			if not ok and err then remotes.Zone.ZoneChanged:FireClient(player, "RollZone", err) end
+		end)
+	end
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		touchCooldowns[player] = nil
+	end)
+
+	-- 1. Conecta o portal monumental já existente no mapa (pisar/encostar teleporta direto)
+	local existingVortex = workspace:FindFirstChild("BattlePortalVortex", true)
+	if existingVortex and existingVortex:IsA("BasePart") then bindTeleportPart(existingVortex) end
+
+	-- 2. Cria uma área luminosa dedicada de teleporte para a Arena próxima ao Spawn do Lobby
+	if workspace:FindFirstChild("CatalogRNG_ArenaTeleportArea") then return end
+	local spawnCF = getSpawnCFrame(TAG_ROLL_SPAWN, CFrame.new(0, 6, 0))
+	local padBasePos = (spawnCF * CFrame.new(22, 0, -18)).Position
+	local ray = workspace:Raycast(padBasePos + Vector3.new(0, 30, 0), Vector3.new(0, -80, 0))
+	local groundY = if ray then ray.Position.Y else (spawnCF.Position.Y - 4)
+
+	local folder = Instance.new("Model")
+	folder.Name = "CatalogRNG_ArenaTeleportArea"
+
+	local pad = Instance.new("Part")
+	pad.Name = "ArenaTeleportPad"
+	pad.Shape = Enum.PartType.Cylinder
+	pad.Size = Vector3.new(0.6, 11, 11)
+	pad.CFrame = CFrame.new(padBasePos.X, groundY + 0.3, padBasePos.Z) * CFrame.Angles(0, 0, math.rad(90))
+	pad.Anchored = true
+	pad.CanCollide = false
+	pad.Material = Enum.Material.Neon
+	pad.Color = Color3.fromRGB(255, 42, 68)
+	pad.Transparency = 0.25
+	pad.Parent = folder
+
+	local inner = Instance.new("Part")
+	inner.Name = "ArenaTeleportCore"
+	inner.Shape = Enum.PartType.Cylinder
+	inner.Size = Vector3.new(0.65, 8.2, 8.2)
+	inner.CFrame = pad.CFrame
+	inner.Anchored = true
+	inner.CanCollide = false
+	inner.Material = Enum.Material.SmoothPlastic
+	inner.Color = Color3.fromRGB(28, 12, 20)
+	inner.Parent = folder
+
+	local bb = Instance.new("BillboardGui")
+	bb.Size = UDim2.fromOffset(220, 68)
+	bb.StudsOffset = Vector3.new(0, 5.2, 0)
+	bb.AlwaysOnTop = true
+	bb.MaxDistance = 90
+	bb.Parent = pad
+
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.fromScale(1, 0.58)
+	title.BackgroundTransparency = 1
+	title.Font = Enum.Font.FredokaOne
+	title.Text = "⚔️ ARENA PvP"
+	title.TextColor3 = Color3.fromRGB(255, 82, 102)
+	title.TextScaled = true
+	local st1 = Instance.new("UIStroke")
+	st1.Color = Color3.fromRGB(12, 6, 14)
+	st1.Thickness = 2.6
+	st1.Parent = title
+	title.Parent = bb
+
+	local sub = Instance.new("TextLabel")
+	sub.Size = UDim2.fromScale(1, 0.42)
+	sub.Position = UDim2.fromScale(0, 0.56)
+	sub.BackgroundTransparency = 1
+	sub.Font = Enum.Font.GothamBold
+	sub.Text = "Pise aqui para entrar!"
+	sub.TextColor3 = Color3.new(1, 1, 1)
+	sub.TextScaled = true
+	local st2 = Instance.new("UIStroke")
+	st2.Color = Color3.fromRGB(12, 6, 14)
+	st2.Thickness = 2.0
+	st2.Parent = sub
+	sub.Parent = bb
+
+	folder.Parent = workspace
+	bindTeleportPart(pad)
+end
+
 function ZoneService.Init()
 	local remotes = RemotesRegistry.Get()
+	task.defer(function()
+		setupArenaTeleportAreas(remotes)
+	end)
 
 	remotes.Zone.RequestPortal.OnServerEvent:Connect(function(player: Player, destination: unknown)
 		if type(destination) ~= "string" then return end

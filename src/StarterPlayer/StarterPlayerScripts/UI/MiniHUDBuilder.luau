@@ -7,19 +7,20 @@
 -- • Inferior-Centro (maior): Mochila | Botão Hero GIRAR (com seletor 1c/3c/10c reposicionado acima) | Skins
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Config = ReplicatedStorage:WaitForChild("Config")
 local EconomyConfig = require(Config:WaitForChild("EconomyConfig"))
 local SkillTreeConfig = require(Config:WaitForChild("SkillTreeConfig"))
 
 local UITheme = require(script.Parent.UITheme)
+local JuicyUI = require(script.Parent.JuicyUI)
 local HUDIcons = require(script.Parent.HUDIcons)
 
 export type HUDTabId = "Roll" | "Skills" | "Forge" | "Gears" | "Cosmetics" | "Items" | "Skins" | "Index" | "Potions"
 
 export type HUDCallbacks = {
 	OnOpenTab: (tabId: HUDTabId) -> (),
+	OnOpenCodes: (() -> ())?,
 	OnQuickRoll: (machineId: EconomyConfig.MachineId) -> (),
 	OnToggleAutoRoll: ((enabled: boolean, machineId: EconomyConfig.MachineId) -> ())?,
 	OnToggleArena: () -> (),
@@ -38,7 +39,6 @@ export type MiniHUDHandle = {
 local MiniHUDBuilder = {}
 
 local OUTLINE_DARK = Color3.fromRGB(16, 18, 26)
-local TWEEN_BOUNCE = TweenInfo.new(0.14, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 
 local function formatCompact(n: number): string
 	if n >= 1e6 then return string.format("%.2fM", n / 1e6) end
@@ -55,24 +55,7 @@ local function addTextOutline(lbl: TextLabel, thickness: number?)
 end
 
 local function attachCartoonHover(btn: GuiButton)
-	local sc = Instance.new("UIScale")
-	sc.Scale = 1
-	sc.Parent = btn
-
-	if not UserInputService.TouchEnabled then
-		btn.MouseEnter:Connect(function()
-			TweenService:Create(sc, TWEEN_BOUNCE, { Scale = 1.12 }):Play()
-		end)
-		btn.MouseLeave:Connect(function()
-			TweenService:Create(sc, TWEEN_BOUNCE, { Scale = 1.0 }):Play()
-		end)
-	end
-	btn.MouseButton1Down:Connect(function()
-		TweenService:Create(sc, TWEEN_BOUNCE, { Scale = 0.93 }):Play()
-	end)
-	btn.MouseButton1Up:Connect(function()
-		TweenService:Create(sc, TWEEN_BOUNCE, { Scale = if UserInputService.TouchEnabled then 1.0 else 1.08 }):Play()
-	end)
+	JuicyUI.AttachSmooth(btn, { HoverScale = 1.10, PressScale = 0.90 })
 end
 
 local function createIconButton(
@@ -83,7 +66,9 @@ local function createIconButton(
 	drawIcon: (Instance) -> (),
 	onClick: () -> (),
 	labelColor: Color3?,
-	textSize: number?
+	textSize: number?,
+	palette: JuicyUI.JuicyPalette?,
+	withSpin: boolean?
 ): (TextButton, TextLabel)
 	local btn = Instance.new("TextButton")
 	btn.Name = name
@@ -96,25 +81,49 @@ local function createIconButton(
 	btn.MouseButton1Click:Connect(onClick)
 	btn.Parent = parent
 
+	local contentHost: Instance = btn
+	if palette then
+		local bgCard = Instance.new("Frame")
+		bgCard.Name = "JuicyCard"
+		bgCard.Size = UDim2.fromScale(1, 1)
+		bgCard.ZIndex = 1
+		bgCard.Parent = btn
+		local innerFace = JuicyUI.ApplyJuicyButtonLook(bgCard, palette, {
+			CornerRadius = 12,
+			OuterStroke = 3.8,
+			InnerStroke = 3.4,
+			LipHeight = 6,
+		})
+		if withSpin ~= false then
+			local burst = JuicyUI.CreateSunburstBackdrop(innerFace, HUDIcons.Assets.Sunburst, Color3.new(1, 1, 1), 0.34)
+			JuicyUI.AttachSpin(burst, 20)
+		end
+		contentHost = innerFace
+	end
+
 	local iconHolder = Instance.new("Frame")
-	iconHolder.Size = UDim2.new(1, 0, 1, -22)
-	iconHolder.Position = UDim2.fromOffset(0, 0)
+	iconHolder.Name = "Icon_lean"
+	iconHolder.Size = UDim2.fromScale(0.76, 0.72)
+	iconHolder.Position = UDim2.fromScale(0.5, 0.43)
+	iconHolder.AnchorPoint = Vector2.new(0.5, 0.5)
 	iconHolder.BackgroundTransparency = 1
-	iconHolder.Parent = btn
+	iconHolder.ZIndex = 4
+	iconHolder.Parent = contentHost
 	drawIcon(iconHolder)
+	JuicyUI.AttachLean(btn, iconHolder, 14)
 
 	local lbl = Instance.new("TextLabel")
-	lbl.Size = UDim2.new(1, 14, 0, 22)
-	lbl.Position = UDim2.new(0.5, 0, 1, -20)
+	lbl.Size = UDim2.new(1, 12, 0, 20)
+	lbl.Position = UDim2.new(0.5, 0, 1, -18)
 	lbl.AnchorPoint = Vector2.new(0.5, 0)
 	lbl.BackgroundTransparency = 1
 	lbl.Font = Enum.Font.FredokaOne
 	lbl.Text = labelText
 	lbl.TextColor3 = labelColor or Color3.fromRGB(255, 255, 255)
-	lbl.TextSize = textSize or 16
+	lbl.TextSize = textSize or 15
 	lbl.ZIndex = 6
-	addTextOutline(lbl, 2.8)
-	lbl.Parent = btn
+	addTextOutline(lbl, 2.6)
+	lbl.Parent = contentHost
 
 	return btn, lbl
 end
@@ -162,7 +171,7 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	hudRoot.BackgroundTransparency = 1
 	hudRoot.Parent = screenGui
 
-	-- ── 1. TOPO-ESQUERDO (ao lado da topbar do Roblox): MOEDA + SALDO ───────
+	-- ── 1. TOPO-ESQUERDO (ao lado da topbar do Roblox): APENAS ÍCONES + NÚMEROS ─
 	local moneyPanel = Instance.new("Frame")
 	moneyPanel.Name = "CoinsHUD"
 	moneyPanel.Size = UDim2.fromOffset(180, 52)
@@ -177,10 +186,11 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	moneyScale.Parent = moneyPanel
 
 	local coinHolder = Instance.new("Frame")
-	coinHolder.Size = UDim2.fromOffset(48, 48)
-	coinHolder.Position = UDim2.fromScale(0, 0.5)
+	coinHolder.Size = UDim2.fromOffset(44, 44)
+	coinHolder.Position = UDim2.new(0, 2, 0.5, 0)
 	coinHolder.AnchorPoint = Vector2.new(0, 0.5)
 	coinHolder.BackgroundTransparency = 1
+	coinHolder.ZIndex = 4
 	coinHolder.Parent = moneyPanel
 	HUDIcons.Coin(coinHolder)
 
@@ -193,13 +203,14 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	coinsLbl.TextColor3 = Color3.fromRGB(255, 232, 92)
 	coinsLbl.TextSize = 30
 	coinsLbl.TextXAlignment = Enum.TextXAlignment.Left
+	coinsLbl.ZIndex = 5
 	addTextOutline(coinsLbl, 3.2)
 	coinsLbl.Parent = moneyPanel
 
-	-- Pílula de Diamantes logo abaixo das Coins (nunca colide com a barra central)
+	-- Diamantes logo abaixo das Coins (apenas ícone + número, sem caixa ao fundo)
 	local diamondPanel = Instance.new("Frame")
 	diamondPanel.Name = "DiamondsHUD"
-	diamondPanel.Size = UDim2.fromOffset(160, 38)
+	diamondPanel.Size = UDim2.fromOffset(160, 40)
 	diamondPanel.Position = UDim2.fromOffset(212, 58)
 	diamondPanel.BackgroundTransparency = 1
 	diamondPanel.BorderSizePixel = 0
@@ -210,122 +221,40 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	diaScale.Parent = diamondPanel
 
 	local diaHolder = Instance.new("Frame")
-	diaHolder.Size = UDim2.fromOffset(32, 32)
-	diaHolder.Position = UDim2.new(0, 8, 0.5, 0)
+	diaHolder.Size = UDim2.fromOffset(34, 34)
+	diaHolder.Position = UDim2.new(0, 6, 0.5, 0)
 	diaHolder.AnchorPoint = Vector2.new(0, 0.5)
 	diaHolder.BackgroundTransparency = 1
+	diaHolder.ZIndex = 4
 	diaHolder.Parent = diamondPanel
 	HUDIcons.Diamond(diaHolder)
 
 	local diamondsLbl = Instance.new("TextLabel")
-	diamondsLbl.Size = UDim2.new(1, -46, 1, 0)
-	diamondsLbl.Position = UDim2.fromOffset(44, 0)
+	diamondsLbl.Size = UDim2.new(1, -48, 1, 0)
+	diamondsLbl.Position = UDim2.fromOffset(46, 0)
 	diamondsLbl.BackgroundTransparency = 1
 	diamondsLbl.Font = Enum.Font.FredokaOne
 	diamondsLbl.Text = "0"
-	diamondsLbl.TextColor3 = Color3.fromRGB(108, 228, 255)
-	diamondsLbl.TextSize = 23
+	diamondsLbl.TextColor3 = Color3.fromRGB(226, 138, 255)
+	diamondsLbl.TextSize = 24
 	diamondsLbl.TextXAlignment = Enum.TextXAlignment.Left
+	diamondsLbl.ZIndex = 5
 	addTextOutline(diamondsLbl, 2.8)
 	diamondsLbl.Parent = diamondPanel
 
-	-- ── 2. LATERAL DIREITA (2×3): INDEX, GEARS, POÇÕES, ARENA, SKILLS, FORJA ──
+	-- ── 2. LATERAL DIREITA (substituída pelos botões Framewisp FW_* 2×2) ─────
 	local rightActions = Instance.new("Frame")
 	rightActions.Name = "RightActionsGrid"
-	rightActions.Size = UDim2.fromOffset(156, 238)
-	rightActions.Position = UDim2.new(1, -14, 0.54, 0)
+	rightActions.Size = UDim2.fromOffset(156, 156)
+	rightActions.Position = UDim2.new(1, -14, 0.5, 0)
 	rightActions.AnchorPoint = Vector2.new(1, 0.5)
 	rightActions.BackgroundTransparency = 1
+	rightActions.Visible = false
 	rightActions.Parent = hudRoot
 
 	local rightScale = Instance.new("UIScale")
 	rightScale.Scale = 1
 	rightScale.Parent = rightActions
-
-	local rGrid = Instance.new("UIGridLayout")
-	rGrid.CellSize = UDim2.fromOffset(72, 72)
-	rGrid.CellPadding = UDim2.fromOffset(10, 10)
-	rGrid.HorizontalAlignment = Enum.HorizontalAlignment.Right
-	rGrid.VerticalAlignment = Enum.VerticalAlignment.Center
-	rGrid.SortOrder = Enum.SortOrder.LayoutOrder
-	rGrid.Parent = rightActions
-
-	local idxBtn = createIconButton(
-		rightActions,
-		"IndexBtn",
-		UDim2.fromOffset(72, 72),
-		"INDEX",
-		HUDIcons.Book,
-		function()
-			cbs.OnOpenTab("Index")
-		end,
-		nil,
-		13
-	)
-	idxBtn.LayoutOrder = 1
-	local gearBtn = createIconButton(
-		rightActions,
-		"GearsBtn",
-		UDim2.fromOffset(72, 72),
-		"GEARS",
-		HUDIcons.Sword,
-		function()
-			cbs.OnOpenTab("Gears")
-		end,
-		nil,
-		13
-	)
-	gearBtn.LayoutOrder = 2
-	local shopBtn = createIconButton(
-		rightActions,
-		"ShopBtn",
-		UDim2.fromOffset(72, 72),
-		"POÇÕES",
-		HUDIcons.Potion,
-		function()
-			cbs.OnOpenTab("Potions")
-		end,
-		nil,
-		13
-	)
-	shopBtn.LayoutOrder = 3
-	local arenaBtn, arenaLbl = createIconButton(
-		rightActions,
-		"ArenaBtn",
-		UDim2.fromOffset(72, 72),
-		"ARENA",
-		HUDIcons.Portal,
-		cbs.OnToggleArena,
-		Color3.fromRGB(255, 118, 118),
-		13
-	)
-	arenaBtn.LayoutOrder = 4
-	local skillsBtn = createIconButton(
-		rightActions,
-		"SkillsBtn",
-		UDim2.fromOffset(72, 72),
-		"SKILLS",
-		HUDIcons.SkillTree,
-		function()
-			cbs.OnOpenTab("Skills")
-		end,
-		Color3.fromRGB(130, 255, 175),
-		13
-	)
-	skillsBtn.LayoutOrder = 5
-	local forgeBtn = createIconButton(
-		rightActions,
-		"ForgeBtn",
-		UDim2.fromOffset(72, 72),
-		"FORJA",
-		HUDIcons.Forge,
-		function()
-			cbs.OnOpenTab("Forge")
-		end,
-		Color3.fromRGB(255, 145, 210),
-		13
-	)
-	forgeBtn.LayoutOrder = 6
 
 	-- ── 3. INFERIOR-ESQUERDO (menor/compacto): BUFFS & STATS ────────────────
 	local buffsRow = Instance.new("Frame")
@@ -459,25 +388,11 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	dLayout.Padding = UDim.new(0, 20)
 	dLayout.Parent = dockRow
 
-	local bagBtn = createIconButton(
-		dockRow,
-		"BackpackBtn",
-		UDim2.fromOffset(92, 92),
-		"MOCHILA",
-		HUDIcons.Backpack,
-		function()
-			cbs.OnOpenTab("Cosmetics")
-		end,
-		nil,
-		16
-	)
-	bagBtn.LayoutOrder = 1
-
-	local rollBtn, rollLbl = createIconButton(dockRow, "RollHeroBtn", UDim2.fromOffset(118, 112), "GIRAR", function(p)
-		HUDIcons.Die(p, 64)
+	local rollBtn, rollLbl = createIconButton(dockRow, "RollHeroBtn", UDim2.fromOffset(122, 116), "GIRAR", function(p)
+		HUDIcons.Die(p, 82)
 	end, function()
 		cbs.OnQuickRoll(quickMachine)
-	end, Color3.fromRGB(255, 236, 108), 19)
+	end, Color3.fromRGB(255, 240, 120), 21, nil, false)
 	rollBtn.LayoutOrder = 2
 
 	-- Botãozinho cartoon de mudar de caixa no canto superior direito do dado GIRAR (sem caixa ao fundo!)
@@ -498,10 +413,85 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	end)
 	switchCrateBtn.Parent = rollBtn
 
-	local skinsBtn = createIconButton(dockRow, "SkinsBtn", UDim2.fromOffset(92, 92), "SKINS", HUDIcons.Skins, function()
-		cbs.OnOpenTab("Skins")
-	end, nil, 16)
-	skinsBtn.LayoutOrder = 3
+	-- Integração automática (inclusive via ChildAdded) com todos os botões Framewisp (StarterGui/FW_*)
+	local showToast: ((msg: string, color: Color3?) -> ())? = nil
+	local boundFramewispGuis: { ScreenGui } = {}
+	local boundSet: { [Instance]: boolean } = {}
+	local hasFwRoll = false
+	local fwCallbacks: { [string]: () -> () } = {
+		FW_Index = function()
+			cbs.OnOpenTab("Index")
+		end,
+		FW_Codes = function()
+			if cbs.OnOpenCodes then
+				cbs.OnOpenCodes()
+			elseif showToast then
+				showToast("Códigos indisponíveis no momento.", UITheme.Colors.Gold)
+			end
+		end,
+		FW_Potions = function()
+			cbs.OnOpenTab("Potions")
+		end,
+		FW_Skills = function()
+			cbs.OnOpenTab("Skills")
+		end,
+		FW_Cosmetics = function()
+			cbs.OnOpenTab("Cosmetics")
+		end,
+		FW_Skins = function()
+			cbs.OnOpenTab("Skins")
+		end,
+		FW_Roll = function()
+			cbs.OnQuickRoll(quickMachine)
+		end,
+		FW_Boxes = function()
+			cbs.OnOpenTab("Roll")
+		end,
+	}
+
+	local refreshLayout: (() -> ())? = nil
+	local function tryBindFramewisp(inst: Instance)
+		if boundSet[inst] then return end
+		if not inst:IsA("ScreenGui") then return end
+		local cb = fwCallbacks[inst.Name]
+		if not cb then return end
+		boundSet[inst] = true
+		inst.DisplayOrder = 1
+		table.insert(boundFramewispGuis, inst)
+		inst.Enabled = hudRoot.Visible
+
+		if inst.Name == "FW_Roll" then
+			hasFwRoll = true
+			rollBtn.Active = false
+			rollBtn.Selectable = false
+			for _, child in ipairs(rollBtn:GetChildren()) do
+				if child:IsA("GuiObject") and child ~= switchCrateBtn then child.Visible = false end
+			end
+		elseif inst.Name == "FW_Boxes" then
+			switchCrateBtn.Visible = false
+		end
+
+		local fwBtn = inst:FindFirstChildOfClass("TextButton") or inst:FindFirstChildWhichIsA("GuiButton", true)
+		if fwBtn then
+			fwBtn.MouseButton1Click:Connect(cb)
+			if refreshLayout then refreshLayout() end
+		else
+			inst.DescendantAdded:Connect(function(ch: Instance)
+				if ch:IsA("GuiButton") then
+					ch.MouseButton1Click:Connect(cb)
+					if refreshLayout then refreshLayout() end
+				end
+			end)
+		end
+	end
+
+	local pg = screenGui.Parent
+	if pg then
+		for _, ch in ipairs(pg:GetChildren()) do
+			tryBindFramewisp(ch)
+		end
+		pg.ChildAdded:Connect(tryBindFramewisp)
+	end
 
 	-- ── Toast / Anúncio Global no topo-centro ────────────────────────────────
 	local toast = Instance.new("TextLabel")
@@ -532,10 +522,116 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 	end)
 
 	local toastToken = 0
+	showToast = function(msg: string, color: Color3?)
+		toastToken += 1
+		local myToken = toastToken
+		toast.Text = msg
+		toast.TextColor3 = color or Color3.fromRGB(255, 255, 255)
+		toast.Visible = true
+		task.delay(3.2, function()
+			if toastToken == myToken then toast.Visible = false end
+		end)
+	end
 	local inBattleZone = false
 	local hudAllowed = true
 	local function syncVisibility()
-		hudRoot.Visible = (not inBattleZone) and hudAllowed
+		local show = (not inBattleZone) and hudAllowed
+		hudRoot.Visible = show
+		for _, fwGui in ipairs(boundFramewispGuis) do
+			if fwGui.Parent then fwGui.Enabled = show end
+		end
+	end
+
+	local function layoutFramewispButtons(s: number, vpX: number, vpY: number, isTouch: boolean): (number, number)
+		local fwScale = s
+		if isTouch and vpY < 500 then
+			fwScale = math.clamp((vpY - 135) / 285, 0.56, 0.72)
+		elseif isTouch and vpX < 520 then
+			fwScale = math.clamp((vpX - 24) / 480, 0.62, 0.78)
+		end
+
+		local rSize = math.round(78 * fwScale)
+		local rGap = math.round(10 * fwScale)
+		local rMargin = math.round((if isTouch then 12 else 16) * fwScale)
+		local rowStep = rSize + rGap
+		local colLeftX = -(rMargin + rSize + rGap)
+		local colRightX = -rMargin
+		local rightCenterY = if isTouch and vpY < 500 then 0.34 elseif isTouch then 0.42 else 0.5
+
+		local codesAnchor = Vector2.new(0, 0.5)
+		local codesPos = UDim2.new(0, rMargin, 0.5, 0)
+		if isTouch and vpY < 500 and vpX < 680 then
+			codesAnchor = Vector2.new(0, 0)
+			codesPos = UDim2.fromOffset(172, 8)
+		elseif isTouch and vpY < 500 then
+			codesAnchor = Vector2.new(0, 0)
+			codesPos = UDim2.fromOffset(14, 58)
+		elseif isTouch then
+			codesAnchor = Vector2.new(0, 0.5)
+			codesPos = UDim2.new(0, rMargin, 0.36, 0)
+		end
+
+		local rollBottomMargin = math.round((if isTouch or vpY < 560 then 10 else 14) * fwScale)
+		local rollHeight = math.round(128 * fwScale)
+
+		local specs: { [string]: { Anchor: Vector2, Pos: UDim2, Size: UDim2 } } = {
+			FW_Index = {
+				Anchor = Vector2.new(1, 0.5),
+				Pos = UDim2.new(1, colLeftX, rightCenterY, -rowStep),
+				Size = UDim2.fromOffset(rSize, rSize),
+			},
+			FW_Boxes = {
+				Anchor = Vector2.new(1, 0.5),
+				Pos = UDim2.new(1, colRightX, rightCenterY, -rowStep),
+				Size = UDim2.fromOffset(rSize, rSize),
+			},
+			FW_Potions = {
+				Anchor = Vector2.new(1, 0.5),
+				Pos = UDim2.new(1, colLeftX, rightCenterY, 0),
+				Size = UDim2.fromOffset(rSize, rSize),
+			},
+			FW_Skills = {
+				Anchor = Vector2.new(1, 0.5),
+				Pos = UDim2.new(1, colRightX, rightCenterY, 0),
+				Size = UDim2.fromOffset(rSize, rSize),
+			},
+			FW_Cosmetics = {
+				Anchor = Vector2.new(1, 0.5),
+				Pos = UDim2.new(1, colLeftX, rightCenterY, rowStep),
+				Size = UDim2.fromOffset(rSize, rSize),
+			},
+			FW_Skins = {
+				Anchor = Vector2.new(1, 0.5),
+				Pos = UDim2.new(1, colRightX, rightCenterY, rowStep),
+				Size = UDim2.fromOffset(rSize, rSize),
+			},
+			FW_Codes = {
+				Anchor = codesAnchor,
+				Pos = codesPos,
+				Size = UDim2.fromOffset(rSize, rSize),
+			},
+			FW_Roll = {
+				Anchor = Vector2.new(0.5, 1),
+				Pos = UDim2.new(0.5, 0, 1, -rollBottomMargin),
+				Size = UDim2.fromOffset(math.round(108 * fwScale), rollHeight),
+			},
+		}
+
+		for _, fwGui in ipairs(boundFramewispGuis) do
+			local spec = specs[fwGui.Name]
+			if spec and fwGui.Parent then
+				local rootObj = fwGui:FindFirstChildOfClass("TextButton")
+					or fwGui:FindFirstChildOfClass("Frame")
+					or fwGui:FindFirstChildOfClass("ImageButton")
+				if rootObj then
+					rootObj.AnchorPoint = spec.Anchor
+					rootObj.Position = spec.Pos
+					rootObj.Size = spec.Size
+				end
+			end
+		end
+
+		return rollBottomMargin, rollHeight
 	end
 
 	local function updateResponsiveLayout()
@@ -545,20 +641,26 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 		local isTouch = UserInputService.TouchEnabled
 
 		if not isTouch and vpX >= 900 and vpY >= 560 then
-			moneyScale.Scale = 1
-			moneyPanel.Position = UDim2.fromOffset(212, 10)
-			diaScale.Scale = 1
-			diamondPanel.Position = UDim2.fromOffset(212, 58)
-			rightScale.Scale = 1
-			rightActions.Position = UDim2.new(1, -14, 0.54, 0)
-			buffsScale.Scale = 1
-			buffsRow.Position = UDim2.new(0, 14, 1, -12)
+			local s = math.clamp(math.min(vpX / 1280, vpY / 720), 0.92, 1.50)
+			moneyScale.Scale = s
+			moneyPanel.Position = UDim2.fromOffset(212, math.round(10 * s))
+			diaScale.Scale = s
+			diamondPanel.Position = UDim2.fromOffset(212, math.round(58 * s))
+			rightScale.Scale = s
+			rightActions.Position = UDim2.new(1, -math.round(14 * s), 0.5, 0)
+			buffsScale.Scale = s
+			buffsRow.Position = UDim2.new(0, math.round(14 * s), 1, -math.round(12 * s))
 			buffsRow.AnchorPoint = Vector2.new(0, 1)
-			centerScale.Scale = 1
-			centerDock.Position = UDim2.new(0.5, 0, 1, -14)
-			toast.Size = UDim2.new(0.72, 0, 0, 36)
-			toast.Position = UDim2.new(0.5, 0, 0, 18)
-			toast.TextSize = 18
+			centerScale.Scale = s
+			local rollMargin, rollHeight = layoutFramewispButtons(s, vpX, vpY, false)
+			local baseBottom = math.round(14 * s)
+			local dockBottom = if hasFwRoll
+				then math.max(baseBottom, rollMargin + rollHeight + 6 - math.round(122 * s))
+				else baseBottom
+			centerDock.Position = UDim2.new(0.5, 0, 1, -dockBottom)
+			toast.Size = UDim2.new(0.72, 0, 0, math.round(36 * s))
+			toast.Position = UDim2.new(0.5, 0, 0, math.round(18 * s))
+			toast.TextSize = math.round(18 * s)
 			return
 		end
 
@@ -567,11 +669,15 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 		toast.TextSize = 13
 		toast.TextTruncate = Enum.TextTruncate.AtEnd
 
-		centerScale.Scale = math.min(math.clamp((vpX - 24) / 420, 0.64, 0.92), if vpY < 480 then 0.76 else 0.92)
-		centerDock.Position = UDim2.new(0.5, 0, 1, -8)
-
+		local compactScale = math.min(math.clamp((vpX - 24) / 420, 0.64, 0.92), if vpY < 480 then 0.76 else 0.92)
+		centerScale.Scale = compactScale
 		rightScale.Scale = math.clamp((vpY - 140) / 260, 0.62, 0.88)
 		rightActions.Position = UDim2.new(1, -10, if vpY < 500 then 0.39 else 0.46, 0)
+		local rollMargin, rollHeight = layoutFramewispButtons(compactScale, vpX, vpY, isTouch)
+		local compactBottom = if hasFwRoll
+			then math.max(8, rollMargin + rollHeight + 6 - math.round(122 * compactScale))
+			else 8
+		centerDock.Position = UDim2.new(0.5, 0, 1, -compactBottom)
 
 		if vpX < 680 then
 			moneyScale.Scale = 0.80
@@ -604,6 +710,7 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 		end
 	end
 
+	refreshLayout = updateResponsiveLayout
 	screenGui:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateResponsiveLayout)
 	updateResponsiveLayout()
 
@@ -646,7 +753,6 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 		SetZone = function(inBattle: boolean)
 			inBattleZone = inBattle
 			centerDock.Visible = not inBattle
-			arenaLbl.Text = if inBattle then "SAIR" else "ARENA"
 			syncVisibility()
 		end,
 		SetVisible = function(visible: boolean)
@@ -662,14 +768,7 @@ function MiniHUDBuilder.Create(screenGui: ScreenGui, cbs: HUDCallbacks): MiniHUD
 			return quickMachine
 		end,
 		ShowToast = function(msg: string, color: Color3?)
-			toastToken += 1
-			local myToken = toastToken
-			toast.Text = msg
-			toast.TextColor3 = color or Color3.fromRGB(255, 255, 255)
-			toast.Visible = true
-			task.delay(3.2, function()
-				if toastToken == myToken then toast.Visible = false end
-			end)
+			if showToast then showToast(msg, color) end
 		end,
 	}
 end

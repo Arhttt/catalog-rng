@@ -25,6 +25,7 @@ local BattleHUD = require(UIFolder:WaitForChild("BattleHUD"))
 local SidebarShell = require(UIFolder:WaitForChild("SidebarShell"))
 local RollAnimator = require(UIFolder:WaitForChild("RollAnimator"))
 local LoadingScreen = require(UIFolder:WaitForChild("LoadingScreen"))
+local CodesModal = require(UIFolder:WaitForChild("CodesModal"))
 
 local ViewHelpers = require(ViewsFolder:WaitForChild("ViewHelpers"))
 local RollView = require(ViewsFolder:WaitForChild("RollView"))
@@ -52,6 +53,7 @@ function UIController.Init()
 
 	local screenGui = Instance.new("ScreenGui")
 	screenGui.Name = "CatalogRNG_UI"
+	screenGui.DisplayOrder = 10
 	screenGui.ResetOnSpawn = false
 	screenGui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
@@ -60,6 +62,7 @@ function UIController.Init()
 	local shell: SidebarShell.ShellHandle
 	local miniHud: MiniHUDBuilder.MiniHUDHandle
 	local battleHud: BattleHUD.BattleHUDHandle
+	local codesModal: CodesModal.CodesModalHandle
 	local viewCtx: ViewHelpers.ViewContext
 
 	local function refreshContent()
@@ -255,10 +258,12 @@ function UIController.Init()
 		end)
 	end
 
+	local executeQuickRoll: (EconomyConfig.MachineId) -> ()
+
 	local function runAutoRollLoop(myToken: number)
 		task.spawn(function()
 			while autoRollEnabled and autoRollToken == myToken do
-				if isMenuOpen or ZoneController.IsInBattleZone() then
+				if ZoneController.IsInBattleZone() then
 					setAutoRoll(false)
 					return
 				end
@@ -307,14 +312,16 @@ function UIController.Init()
 				local spinDone = false
 				RollAnimator.Play(screenGui, machineId, res, function()
 					viewCtx.LastRollResult = res
-					if isMenuOpen then refreshContent() end
+					if isMenuOpen and not (currentTab == "Skins" and viewCtx.EditingSkin) then refreshContent() end
 					spinDone = true
 				end, {
 					AutoCloseDelay = autoCloseDelay,
 					OnStopAuto = function()
 						setAutoRoll(false)
 					end,
-				})
+				}, function()
+					executeQuickRoll(machineId)
+				end)
 
 				while not spinDone and autoRollToken == myToken do
 					task.wait(0.06)
@@ -326,7 +333,8 @@ function UIController.Init()
 	end
 
 	local function setMenuOpen(open: boolean, targetTab: TabId?)
-		if open and autoRollEnabled then setAutoRoll(false) end
+		RollAnimator.SetHiddenForMenu(open)
+		if open and codesModal then codesModal.Close() end
 		if targetTab then
 			currentTab = targetTab
 			viewCtx.OddsMachine = nil
@@ -352,6 +360,7 @@ function UIController.Init()
 	battleHud = BattleHUD.Create(screenGui, {
 		OnExitArena = toggleArenaPortal,
 		OnTriggerSkill = function(slot: number)
+			if not ZoneController.IsInBattleZone() then return end
 			local char = localPlayer.Character
 			if not char or char:GetAttribute("GearVisible") ~= true then return end
 			remotes.Combat.CombatAction:FireServer({
@@ -384,25 +393,42 @@ function UIController.Init()
 		end,
 	})
 
+	executeQuickRoll = function(machineId: EconomyConfig.MachineId)
+		if RollController.IsRolling() then return end
+		if RollAnimator.IsPlaying() and not RollAnimator.DismissIfRevealed() then return end
+		confirmPityIfNeeded(machineId, function()
+			if RollController.IsRolling() then return end
+			if RollAnimator.IsPlaying() and not RollAnimator.DismissIfRevealed() then return end
+			local res = RollController.RequestRoll(machineId)
+			if not res.Success then
+				miniHud.ShowToast(res.Error or "Coins insuficientes.", UITheme.Colors.DangerRed)
+				return
+			end
+			RollAnimator.Play(
+				screenGui,
+				machineId,
+				res,
+				function()
+					viewCtx.LastRollResult = res
+					if isMenuOpen then refreshContent() end
+				end,
+				nil,
+				function()
+					executeQuickRoll(machineId)
+				end
+			)
+		end)
+	end
+
 	miniHud = MiniHUDBuilder.Create(screenGui, {
 		OnOpenTab = function(tabId)
 			setMenuOpen(true, tabId)
 		end,
-		OnQuickRoll = function(machineId)
-			if RollController.IsRolling() or RollAnimator.IsPlaying() then return end
-			confirmPityIfNeeded(machineId, function()
-				if RollController.IsRolling() or RollAnimator.IsPlaying() then return end
-				local res = RollController.RequestRoll(machineId)
-				if not res.Success then
-					miniHud.ShowToast(res.Error or "Coins insuficientes.", UITheme.Colors.DangerRed)
-					return
-				end
-				RollAnimator.Play(screenGui, machineId, res, function()
-					viewCtx.LastRollResult = res
-					if isMenuOpen then refreshContent() end
-				end)
-			end)
+		OnOpenCodes = function()
+			setMenuOpen(false)
+			codesModal.Open()
 		end,
+		OnQuickRoll = executeQuickRoll,
 		OnToggleAutoRoll = function(enabled)
 			if enabled then
 				local total = 0
@@ -432,6 +458,19 @@ function UIController.Init()
 		end,
 		OnToggleArena = toggleArenaPortal,
 	})
+	codesModal = CodesModal.Create(screenGui, {
+		OnRedeem = function(code: string)
+			local ok, result = pcall(function()
+				return remotes.Data.RedeemCode:InvokeServer(code)
+			end)
+			if not ok or type(result) ~= "table" then
+				return { Success = false, Error = "Falha de conexão ao resgatar código." }
+			end
+			return result
+		end,
+		ShowToast = miniHud.ShowToast,
+	})
+
 	shell = SidebarShell.Create(screenGui, function(tabId: TabId)
 		currentTab = tabId
 		viewCtx.OddsMachine = nil
@@ -464,7 +503,20 @@ function UIController.Init()
 		end,
 		Refresh = refreshContent,
 		PlayRollAnimation = function(machineId, result, onFinish)
-			RollAnimator.Play(screenGui, machineId, result, onFinish)
+			RollAnimator.SetHiddenForMenu(false)
+			RollAnimator.Play(
+				screenGui,
+				machineId,
+				result,
+				function()
+					RollAnimator.SetHiddenForMenu(isMenuOpen)
+					onFinish()
+				end,
+				nil,
+				function()
+					executeQuickRoll(machineId)
+				end
+			)
 		end,
 		CosmeticFilter = "Todos",
 		GearFilter = "Todos",
@@ -487,6 +539,10 @@ function UIController.Init()
 	}
 
 	UserInputService.InputBegan:Connect(function(input: InputObject, gameProcessed: boolean)
+		if input.KeyCode == Enum.KeyCode.Escape and codesModal.IsOpen() then
+			codesModal.Close()
+			return
+		end
 		if gameProcessed or RollAnimator.IsPlaying() then return end
 		if ZoneController.IsInBattleZone() then return end
 		if input.KeyCode == Enum.KeyCode.M then
@@ -517,9 +573,12 @@ function UIController.Init()
 		local coinText = "$" .. tostring(inv.Coins or 0) .. " Coins" .. luckBadge
 		miniHud.UpdateFromInventory(inv)
 		battleHud.UpdateInventory(inv)
+		codesModal.UpdateFromInventory(inv)
 		shell.SetCoinsText(coinText)
 		shell.SetDiamondsText("◆ " .. tostring(inv.Diamonds or 0))
-		if isMenuOpen and not RollAnimator.IsPlaying() then refreshContent() end
+		if isMenuOpen and not RollAnimator.IsPlaying() and not (currentTab == "Skins" and viewCtx.EditingSkin) then
+			refreshContent()
+		end
 	end
 
 	remotes.Data.InventoryUpdated.OnClientEvent:Connect(applyInventoryUpdate)
@@ -551,6 +610,7 @@ function UIController.Init()
 		if inBattle then
 			setAutoRoll(false)
 			setMenuOpen(false)
+			codesModal.Close()
 		end
 		if notice then miniHud.ShowToast(notice, UITheme.Colors.DangerRed) end
 	end)

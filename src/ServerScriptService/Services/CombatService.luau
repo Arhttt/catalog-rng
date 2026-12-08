@@ -13,12 +13,15 @@ local RunService = game:GetService("RunService")
 
 local RemotesRegistry = require(ReplicatedStorage.RemotesRegistry)
 local WeaponsData = require(ReplicatedStorage.Config.WeaponsData)
+local GearGripProfiles = require(ReplicatedStorage.Config.GearGripProfiles)
+local GearAnimClips = require(ReplicatedStorage.Utility.GearAnimClips)
 local ZoneService = require(script.Parent.ZoneService)
 local CustomizerService = require(script.Parent.CustomizerService)
 local ProfileDataService = require(script.Parent.ProfileDataService)
 local GearVisualService = require(script.Parent.GearVisualService)
 local CombatRagdoll = require(script.Parent.CombatRagdoll)
 local CombatBotService = require(script.Parent.CombatBotService)
+local CombatMechanicsUpgrade = require(script.Parent.CombatMechanicsUpgrade)
 
 local CombatService = {}
 
@@ -78,6 +81,8 @@ local STAMINA_DASH_COST = 16
 
 local states: { [Player]: PlayerCombatState } = {}
 local dummies: { DummyEntry } = {}
+local lobbyGearCooldowns: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
+local boomboxCooldowns: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
 
 local function getState(player: Player): PlayerCombatState
 	local s = states[player]
@@ -204,7 +209,10 @@ local function disableNativeAnimate(model: Model)
 end
 
 local function spawnDummy(entry: DummyEntry)
-	if entry.Model and entry.Model.Parent then entry.Model:Destroy() end
+	if entry.Model then
+		CombatMechanicsUpgrade.ClearEntity(entry.Model)
+		if entry.Model.Parent then entry.Model:Destroy() end
+	end
 
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = Color3.fromRGB(224, 226, 234)
@@ -387,6 +395,23 @@ local function scanAndResolveHit(
 		local targetIsBlocking = (targetState ~= nil and targetState.IsBlocking)
 			or (isDummy and targetChar:GetAttribute("CombatBlocking") == true)
 		if targetIsBlocking and isBlockedFromFront(attackerRoot, targetRoot) then
+			if targetPlayer and CombatMechanicsUpgrade.TryConsumeParry(targetPlayer, now) then
+				local attackerState = getState(attacker)
+				attackerState.StunEnd =
+					math.max(attackerState.StunEnd, now + CombatMechanicsUpgrade.PARRY_STUN_DURATION)
+				attackerState.IsBlocking = false
+				attackerChar:SetAttribute("CombatBlocking", false)
+				attackerChar:SetAttribute("CombatStunned", true)
+				remotes.Combat.CombatSync:FireAllClients({
+					Type = "Parried",
+					Attacker = attackerChar,
+					Target = targetChar,
+					Position = part.Position,
+					WeaponId = attackerWeaponId,
+				})
+				continue
+			end
+
 			local staminaBroken = false
 			if targetState then
 				targetState.Stamina = math.max(0, targetState.Stamina - 12)
@@ -405,14 +430,15 @@ local function scanAndResolveHit(
 				end
 				targetChar:SetAttribute("CombatBlocking", false)
 				targetChar:SetAttribute("CombatStunned", true)
-				targetHum:TakeDamage(finalDamage * 0.75)
+				local gbDmg = math.max(1, math.floor(finalDamage * 0.75 + 0.5))
+				targetHum:TakeDamage(gbDmg)
 				applyVelocityImpulse(targetChar, unitDir * 24 + Vector3.new(0, 8, 0), 0.16)
 				remotes.Combat.CombatSync:FireAllClients({
 					Type = "GuardBreak",
 					Attacker = attackerChar,
 					Target = targetChar,
 					Position = part.Position,
-					Damage = math.floor(finalDamage * 0.75),
+					Damage = gbDmg,
 					WeaponId = attackerWeaponId,
 				})
 				hitAnyUnblocked = true
@@ -428,6 +454,18 @@ local function scanAndResolveHit(
 			end
 			continue
 		end
+
+		local skipSweetspot = (allowRadialWallBypass == true) or (boxSize.Z > 12)
+		local isCrit, critReason = CombatMechanicsUpgrade.EvaluateCrit(
+			attackerRoot.Position,
+			targetRoot.Position,
+			targetRoot.CFrame.LookVector,
+			boxSize.Z,
+			skipSweetspot
+		)
+		local _, comboMult = CombatMechanicsUpgrade.RegisterComboHit(targetChar, now)
+		local critMult = if isCrit then CombatMechanicsUpgrade.CRIT_MULTIPLIER else 1.0
+		finalDamage = math.max(1, math.floor(finalDamage * critMult * comboMult + 0.5))
 
 		hitAnyUnblocked = true
 		targetHum:TakeDamage(finalDamage)
@@ -464,6 +502,8 @@ local function scanAndResolveHit(
 				Target = targetChar,
 				Position = impactPos,
 				Damage = math.floor(finalDamage),
+				IsCrit = isCrit,
+				CritReason = critReason,
 				WeaponId = attackerWeaponId,
 			})
 		elseif finisherVariant == "Uppercut" then
@@ -475,6 +515,8 @@ local function scanAndResolveHit(
 				Target = targetChar,
 				Position = part.Position,
 				Damage = math.floor(finalDamage),
+				IsCrit = isCrit,
+				CritReason = critReason,
 				WeaponId = attackerWeaponId,
 			})
 		elseif isFinisher or guardBreak then
@@ -498,16 +540,48 @@ local function scanAndResolveHit(
 					Target = targetChar,
 					Position = wallCheck.Position,
 					Damage = math.floor(finalDamage + 6),
+					IsCrit = isCrit,
+					CritReason = critReason,
 					WeaponId = attackerWeaponId,
 				})
+				local wallAttackerState = getState(attacker)
 				task.delay(0.45, function()
-					if targetHum.Health > 0 then targetHum:TakeDamage(3) end
+					if
+						targetChar.Parent
+						and attackerChar.Parent
+						and attackerHum
+						and attackerHum.Health > 0
+						and os.clock() >= wallAttackerState.StunEnd
+						and not CombatRagdoll.IsRagdolled(attackerChar)
+						and targetHum.Health > 0
+					then
+						targetHum:TakeDamage(3)
+					end
 				end)
 				task.delay(0.95, function()
-					if targetHum.Health > 0 then targetHum:TakeDamage(3) end
+					if
+						targetChar.Parent
+						and attackerChar.Parent
+						and attackerHum
+						and attackerHum.Health > 0
+						and os.clock() >= wallAttackerState.StunEnd
+						and not CombatRagdoll.IsRagdolled(attackerChar)
+						and targetHum.Health > 0
+					then
+						targetHum:TakeDamage(3)
+					end
 				end)
 				task.delay(1.45, function()
-					if targetChar.Parent and targetRoot.Parent then
+					if
+						targetChar.Parent
+						and targetRoot.Parent
+						and targetHum.Health > 0
+						and attackerChar.Parent
+						and attackerHum
+						and attackerHum.Health > 0
+						and os.clock() >= wallAttackerState.StunEnd
+						and not CombatRagdoll.IsRagdolled(attackerChar)
+					then
 						applyVelocityImpulse(targetChar, -unitDir * 28 + Vector3.new(0, 12, 0), 0.24)
 						CombatRagdoll.Apply(targetChar, 1.25)
 					end
@@ -523,6 +597,8 @@ local function scanAndResolveHit(
 					Damage = math.floor(finalDamage),
 					StunDuration = stunDuration,
 					IsFinisher = true,
+					IsCrit = isCrit,
+					CritReason = critReason,
 					HitStep = comboStep or 4,
 					WeaponId = attackerWeaponId,
 				})
@@ -537,6 +613,8 @@ local function scanAndResolveHit(
 				Damage = math.floor(finalDamage),
 				StunDuration = stunDuration,
 				IsFinisher = false,
+				IsCrit = isCrit,
+				CritReason = critReason,
 				HitStep = comboStep or 1,
 				WeaponId = attackerWeaponId,
 			})
@@ -630,7 +708,18 @@ local function handleAttack(player: Player, kind: string, holdingSpace: boolean,
 
 	local baseStun = if weapon then weapon.StunDuration else M1_STUN
 	local stepCdForStun = M1_STEP_COOLDOWN / swingMult
-	local hitDelay = (if isM2 then 0.24 elseif isFinisher then 0.22 else 0.15) / swingMult
+	local fallbackHitDelay = (if isM2 then 0.24 elseif isFinisher then 0.22 else 0.15) / swingMult
+	local clipHitDelay = if weapon
+		then GearAnimClips.GetHitDelay(
+			GearGripProfiles.Get(weapon.Id).AnimFamily :: string,
+			weapon.Id,
+			if isM2 then "M2" else "M1",
+			step,
+			finisherVariant,
+			swingMult
+		)
+		else nil
+	local hitDelay = if clipHitDelay then math.clamp(clipHitDelay, 0.08, 0.45) else fallbackHitDelay
 	local minTrueComboStun = stepCdForStun + hitDelay + 0.14
 	local stun = if isM2
 		then math.max(M2_STUN, baseStun + 0.35)
@@ -775,6 +864,7 @@ local function handleSkill(player: Player, slot: number)
 		applyVelocityImpulse(char, fwd * 62, 0.22)
 		task.delay(0.14, function()
 			if not char.Parent or not root.Parent or hum.Health <= 0 then return end
+			if os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
 			local cf = root.CFrame * CFrame.new(0, 0.2, -5.0)
 			local hit = scanAndResolveHit(
 				player,
@@ -802,6 +892,7 @@ local function handleSkill(player: Player, slot: number)
 		local destPos = precomputedTargetPos or (root.Position + fwd * math.clamp(skill.Range, 12, 28))
 		task.delay(0.10, function()
 			if not char.Parent or not root.Parent or hum.Health <= 0 then return end
+			if os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
 			root.CFrame = CFrame.lookAt(destPos, destPos + fwd)
 			local cf = root.CFrame * CFrame.new(0, 0.2, -2.5)
 			local hit = scanAndResolveHit(
@@ -830,6 +921,7 @@ local function handleSkill(player: Player, slot: number)
 		applyVelocityImpulse(char, fwd * 22, 0.12)
 		task.delay(0.18, function()
 			if not char.Parent or not root.Parent or hum.Health <= 0 then return end
+			if os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
 			local cf = root.CFrame * CFrame.new(0, 0.5, -4.4)
 			scanAndResolveHit(
 				player,
@@ -859,6 +951,7 @@ local function handleSkill(player: Player, slot: number)
 			else nil
 		task.delay(hitTime, function()
 			if not char.Parent or not root.Parent or hum.Health <= 0 then return end
+			if os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
 			local rad = math.clamp(skill.Range, 9, 20)
 			scanAndResolveHit(
 				player,
@@ -885,6 +978,7 @@ local function handleSkill(player: Player, slot: number)
 		for tIdx = 1, ticks do
 			task.delay(0.16 * tIdx, function()
 				if not char.Parent or not root.Parent or hum.Health <= 0 then return end
+				if os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
 				local lastTick = (tIdx == ticks)
 				scanAndResolveHit(
 					player,
@@ -910,6 +1004,7 @@ local function handleSkill(player: Player, slot: number)
 		hum.Health = math.min(hum.MaxHealth, hum.Health + (skill.HealAmount or 12))
 		task.delay(0.16, function()
 			if not char.Parent or not root.Parent or hum.Health <= 0 then return end
+			if os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
 			local rad = math.clamp(skill.Range, 9, 16)
 			scanAndResolveHit(
 				player,
@@ -937,6 +1032,7 @@ local function handleSkill(player: Player, slot: number)
 		for tIdx = 1, ticks do
 			task.delay(0.18 * tIdx, function()
 				if not char.Parent or not root.Parent or hum.Health <= 0 then return end
+				if os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
 				local cf = root.CFrame * CFrame.new(0, 0.2, -beamLen * 0.5)
 				scanAndResolveHit(
 					player,
@@ -966,6 +1062,7 @@ local function handleSkill(player: Player, slot: number)
 		for tIdx = 1, count do
 			task.delay(0.09 * tIdx, function()
 				if not char.Parent or not root.Parent or hum.Health <= 0 then return end
+				if os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
 				local cf = root.CFrame * CFrame.new(0, 0.2, -reach * 0.5)
 				scanAndResolveHit(
 					player,
@@ -991,6 +1088,7 @@ local function handleSkill(player: Player, slot: number)
 		local targetPos = precomputedTargetPos or (root.Position + fwd * math.clamp(skill.Range, 16, 52))
 		task.delay(if kind == "Tripmine" then 0.36 else 0.16, function()
 			if not char.Parent or not root.Parent or hum.Health <= 0 then return end
+			if os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
 			scanAndResolveHit(
 				player,
 				char,
@@ -1013,6 +1111,7 @@ local function handleSkill(player: Player, slot: number)
 		applyVelocityImpulse(char, Vector3.new(0, 56, 0) + fwd * 36, 0.24)
 		task.delay(0.10, function()
 			if not char.Parent or not root.Parent or hum.Health <= 0 then return end
+			if os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
 			local rad = math.clamp(skill.SplashRadius or 12, 8, 18)
 			scanAndResolveHit(
 				player,
@@ -1084,6 +1183,10 @@ function CombatService.Init()
 	end)
 
 	remotes.Combat.ToggleLobbyGear.OnServerInvoke = function(player: Player)
+		local now = os.clock()
+		local lastToggle = lobbyGearCooldowns[player] or 0
+		if now - lastToggle < 0.35 then return { Success = false, Error = "Aguarde um instante." } end
+		lobbyGearCooldowns[player] = now
 		local inv = ProfileDataService.GetInventory(player)
 		if not inv then return { Success = false, Error = "Perfil ainda não carregado." } end
 		inv.ShowGearInLobby = not (inv.ShowGearInLobby ~= false)
@@ -1105,15 +1208,19 @@ function CombatService.Init()
 			char:SetAttribute("CombatStamina", MAX_STAMINA)
 			char:SetAttribute("CombatMaxStamina", MAX_STAMINA)
 			local hum = char:FindFirstChildOfClass("Humanoid")
-			if hum then hum.Died:Connect(function()
-				GearVisualService.ClearCharacterGear(char)
-			end) end
+			if hum then
+				hum.Died:Connect(function()
+					GearVisualService.ClearCharacterGear(char)
+					CombatMechanicsUpgrade.ClearEntity(char)
+				end)
+			end
 			task.delay(0.55, function()
 				if player.Character == char then syncPlayerGearVisual(player) end
 			end)
 		end)
 		player.CharacterRemoving:Connect(function(char: Model)
 			GearVisualService.ClearCharacterGear(char)
+			CombatMechanicsUpgrade.ClearEntity(char)
 		end)
 		if player.Character then
 			disableNativeAnimate(player.Character)
@@ -1145,8 +1252,11 @@ function CombatService.Init()
 		elseif action == "Skill2" then
 			handleSkill(player, 2)
 		elseif action == "Dash" and char then
-			local dashDir = (payload :: any).DashDir
-			local dashStyle = (payload :: any).DashStyle
+			local dashHum = char:FindFirstChildOfClass("Humanoid")
+			if not dashHum or dashHum.Health <= 0 then return end
+			local rawDir = (payload :: any).DashDir
+			local dashDir = if rawDir == "Left" or rawDir == "Right" or rawDir == "Back" then rawDir else "Front"
+			local dashStyle = if (payload :: any).DashStyle == "Battle" then "Battle" else "Pack4"
 			local serverNow = workspace:GetServerTimeNow()
 			-- Evasive TSBG: apertar Q enquanto ragdollado cancela o ragdoll imediatamente!
 			if CombatRagdoll.IsRagdolled(char) then
@@ -1160,7 +1270,7 @@ function CombatService.Init()
 					remotes.Combat.CombatSync:FireAllClients({
 						Type = "Dash",
 						Character = char,
-						DashDir = dashDir or "Back",
+						DashDir = if rawDir == "Left" or rawDir == "Right" or rawDir == "Front" then rawDir else "Back",
 						DashStyle = dashStyle,
 						IsEvasive = true,
 					})
@@ -1196,26 +1306,32 @@ function CombatService.Init()
 					DashStyle = dashStyle,
 				})
 				-- Front Dash Attack (Modo 2: Full BATTLECOMBATR6)
-				if not isBack and dashStyle == "Battle" then
+				if not isBack and dashStyle == "Battle" and now >= s.AttackSlowEnd then
 					local root = char:FindFirstChild("HumanoidRootPart")
-					local hum = char:FindFirstChildOfClass("Humanoid")
-					if root and root:IsA("BasePart") and hum then
+					if root and root:IsA("BasePart") then
 						task.delay(0.22, function()
-							if not char.Parent or not root.Parent or hum.Health <= 0 then return end
-							if os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
+							if not char.Parent or not root.Parent or dashHum.Health <= 0 then return end
+							if s.IsBlocking or os.clock() < s.StunEnd or CombatRagdoll.IsRagdolled(char) then return end
 							scanAndResolveHit(player, char, root, 6, 0.65, 14, 3, false, false, nil, 1)
 						end)
 					end
 				end
 			end
 		elseif action == "BlockStart" then
+			if s.IsBlocking or not char then return end
+			local blockHum = char:FindFirstChildOfClass("Humanoid")
+			if not blockHum or blockHum.Health <= 0 or CombatRagdoll.IsRagdolled(char) then return end
 			if now < s.StunEnd or now < s.AttackSlowEnd or s.Stamina < 6 then return end
 			s.IsBlocking = true
-			if char then char:SetAttribute("CombatBlocking", true) end
+			CombatMechanicsUpgrade.OnBlockStart(player, now)
+			char:SetAttribute("CombatBlocking", true)
 		elseif action == "BlockEnd" then
 			s.IsBlocking = false
 			if char then char:SetAttribute("CombatBlocking", false) end
 		elseif action == "BoomboxPlay" then
+			local lastBoombox = boomboxCooldowns[player] or 0
+			if now - lastBoombox < 0.25 then return end
+			boomboxCooldowns[player] = now
 			if not ProfileDataService.HasGear(player, "golden_boombox") then return end
 			local rawId = tostring((payload :: any).SongId or "")
 			local digits = string.match(rawId, "(%d+)")
@@ -1228,6 +1344,9 @@ function CombatService.Init()
 				snd:Play()
 			end
 		elseif action == "BoomboxStop" then
+			local lastBoombox = boomboxCooldowns[player] or 0
+			if now - lastBoombox < 0.25 then return end
+			boomboxCooldowns[player] = now
 			local snd = GearVisualService.FindBoomboxSound(player.Character)
 			if snd then snd:Stop() end
 		end
@@ -1235,6 +1354,7 @@ function CombatService.Init()
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		states[player] = nil
+		CombatMechanicsUpgrade.ClearEntity(player)
 	end)
 
 	local dummyAccum = 0

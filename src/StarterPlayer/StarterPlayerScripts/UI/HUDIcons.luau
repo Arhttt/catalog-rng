@@ -6,8 +6,8 @@
 local HUDIcons = {}
 
 HUDIcons.Assets = {
-	Coin = "rbxassetid://95500140566283",
-	Die = "rbxassetid://75048430080310",
+	Coin = "rbxassetid://79683053277184",
+	Die = "rbxassetid://80256855422708",
 	Backpack = "rbxassetid://140557089547752",
 	Skins = "rbxassetid://86040770752762",
 	Shop = "rbxassetid://84497761279478",
@@ -19,6 +19,10 @@ HUDIcons.Assets = {
 	Swap = "rbxassetid://100916799296655",
 	SkillTree = "rbxassetid://87555680044956",
 	Forge = "rbxassetid://105914056917476",
+	-- Sunburst radial oficial enviado ao Roblox + ícones 2D novos do usuário
+	Sunburst = "rbxassetid://122354674820472",
+	Diamond = "rbxassetid://140732427806835",
+	Speed = "",
 }
 
 local function makeIcon(parent: Instance, imageId: string, size: UDim2?): ImageLabel
@@ -35,49 +39,49 @@ local function makeIcon(parent: Instance, imageId: string, size: UDim2?): ImageL
 	return img
 end
 
-function HUDIcons.Coin(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.Coin, UDim2.fromScale(0.96, 0.96))
+function HUDIcons.Coin(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.Coin, UDim2.fromScale(0.96, 0.96))
 end
 
-function HUDIcons.Die(parent: Instance, sizePx: number)
+function HUDIcons.Die(parent: Instance, sizePx: number): ImageLabel
 	local px = math.max(28, math.floor(sizePx * 1.18))
-	makeIcon(parent, HUDIcons.Assets.Die, UDim2.fromOffset(px, px))
+	return makeIcon(parent, HUDIcons.Assets.Die, UDim2.fromOffset(px, px))
 end
 
-function HUDIcons.Backpack(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.Backpack)
+function HUDIcons.Backpack(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.Backpack)
 end
 
-function HUDIcons.Skins(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.Skins)
+function HUDIcons.Skins(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.Skins)
 end
 
-function HUDIcons.Shop(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.Shop)
+function HUDIcons.Shop(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.Shop)
 end
 
-function HUDIcons.Book(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.Book)
+function HUDIcons.Book(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.Book)
 end
 
-function HUDIcons.Sword(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.Sword)
+function HUDIcons.Sword(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.Sword)
 end
 
-function HUDIcons.Portal(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.Portal)
+function HUDIcons.Portal(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.Portal)
 end
 
-function HUDIcons.Clover(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.Clover)
+function HUDIcons.Clover(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.Clover)
 end
 
-function HUDIcons.Potion(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.Potion)
+function HUDIcons.Potion(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.Potion)
 end
 
-function HUDIcons.Swap(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.Swap, UDim2.fromScale(1, 1))
+function HUDIcons.Swap(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.Swap, UDim2.fromScale(1, 1))
 end
 
 local function makeBadgeIcon(
@@ -88,7 +92,7 @@ local function makeBadgeIcon(
 	textCol: Color3,
 	rot: number?,
 	textSize: number?
-)
+): Frame
 	local box = Instance.new("Frame")
 	box.Size = UDim2.fromScale(0.72, 0.72)
 	box.Position = UDim2.fromScale(0.5, 0.5)
@@ -126,10 +130,14 @@ local function makeBadgeIcon(
 	lbl.Parent = box
 
 	box.Parent = parent
+	return box
 end
 
-function HUDIcons.Diamond(parent: Instance)
-	makeBadgeIcon(
+function HUDIcons.Diamond(parent: Instance): GuiObject
+	if #HUDIcons.Assets.Diamond > 0 then
+		return makeIcon(parent, HUDIcons.Assets.Diamond, UDim2.fromScale(0.96, 0.96))
+	end
+	return makeBadgeIcon(
 		parent,
 		"◆",
 		Color3.fromRGB(48, 198, 255),
@@ -139,8 +147,9 @@ function HUDIcons.Diamond(parent: Instance)
 	)
 end
 
-function HUDIcons.Speed(parent: Instance)
-	makeBadgeIcon(
+function HUDIcons.Speed(parent: Instance): GuiObject
+	if #HUDIcons.Assets.Speed > 0 then return makeIcon(parent, HUDIcons.Assets.Speed, UDim2.fromScale(0.96, 0.96)) end
+	return makeBadgeIcon(
 		parent,
 		">>",
 		Color3.fromRGB(48, 158, 255),
@@ -151,12 +160,12 @@ function HUDIcons.Speed(parent: Instance)
 	)
 end
 
-function HUDIcons.SkillTree(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.SkillTree, UDim2.fromScale(0.96, 0.96))
+function HUDIcons.SkillTree(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.SkillTree, UDim2.fromScale(0.96, 0.96))
 end
 
-function HUDIcons.Forge(parent: Instance)
-	makeIcon(parent, HUDIcons.Assets.Forge, UDim2.fromScale(0.96, 0.96))
+function HUDIcons.Forge(parent: Instance): ImageLabel
+	return makeIcon(parent, HUDIcons.Assets.Forge, UDim2.fromScale(0.96, 0.96))
 end
 
 return HUDIcons

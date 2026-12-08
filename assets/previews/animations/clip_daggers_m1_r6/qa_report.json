@@ -1,0 +1,87 @@
+{
+  "mesh_count": 9,
+  "total_triangles": 780,
+  "recommended_budget": 6000,
+  "hard_cap": 10000,
+  "budget_ok": true,
+  "hard_cap_ok": true,
+  "non_manifold_edges": 0,
+  "missing_uv_meshes": [],
+  "unapplied_scale_meshes": [],
+  "pbr_textures_detected": [],
+  "bounds_size_blender_units": [
+    7.027,
+    5.487,
+    5.237
+  ],
+  "bounds_center": [
+    0.817,
+    -1.865,
+    2.547
+  ],
+  "bounds_min": [
+    -2.696,
+    -4.609,
+    -0.071
+  ],
+  "bounds_max": [
+    4.331,
+    0.878,
+    5.166
+  ],
+  "blade_clip_frames_before": 0,
+  "blade_clip_frames_after": 0,
+  "max_penetration_before": 0.0,
+  "max_penetration_after": 0.0,
+  "provenance": {
+    "pipeline": "compile_r6_anim_clip.py (YorusDevs X8L-mP92zcA R6 Adaptation)",
+    "license": "Catalog RNG Authorial FK + Blender-First R6 Clearance QA",
+    "rig": "R6_100_Percent"
+  },
+  "clips": [
+    {
+      "clip_id": "Daggers_M1_1",
+      "family": "Daggers",
+      "frame_count": 10,
+      "blade_length_studs": 3.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Daggers_M1_2",
+      "family": "Daggers",
+      "frame_count": 10,
+      "blade_length_studs": 3.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Daggers_M1_3",
+      "family": "Daggers",
+      "frame_count": 11,
+      "blade_length_studs": 3.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    },
+    {
+      "clip_id": "Daggers_M1_4",
+      "family": "Daggers",
+      "frame_count": 15,
+      "blade_length_studs": 3.2,
+      "blade_clip_frames_before": 0,
+      "blade_clip_frames_after": 0,
+      "max_penetration_before": 0.0,
+      "max_penetration_after": 0.0,
+      "adjusted_frame_indices": []
+    }
+  ]
+}

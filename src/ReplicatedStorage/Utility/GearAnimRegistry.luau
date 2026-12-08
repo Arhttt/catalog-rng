@@ -5,6 +5,8 @@
 -- Uppercut/Downslam), M2 (Guard Break), todas as Skills [E]/[R] e pulso virtual em
 -- RightGearGrip / LeftGearGrip. Usa conjugação exata (c0Rot:Inverse() * R * c0Rot).
 
+local GearAnimClips = require(script.Parent:WaitForChild("GearAnimClips"))
+
 local GearAnimRegistry = {}
 
 export type RigPose = {
@@ -393,6 +395,9 @@ function GearAnimRegistry.EvalAttack(
 	t: number,
 	basePose: RigPose
 ): RigPose
+	local clip = GearAnimClips.GetAttackClip(family, weaponId, kind, step, variant)
+	if clip then return GearAnimClips.Sample(clip, t, basePose) end
+
 	local phaseIdx, k =
 		swingEnvelope(t, if kind == "M2" or family == "Greatsword" or family == "Hammer" then 0.30 else 0.22)
 
@@ -1338,9 +1343,16 @@ function GearAnimRegistry.GetActionDuration(
 	kind: string,
 	family: string,
 	skillKind: string?,
-	swingSpeed: number
+	swingSpeed: number,
+	weaponId: string?,
+	step: number?,
+	variant: string?
 ): number
 	local spd = math.clamp(swingSpeed or 1.0, 0.72, 1.40)
+	if kind == "M1" or kind == "M2" then
+		local clipDur = GearAnimClips.GetActionDuration(family, weaponId, kind, step, variant, spd)
+		if clipDur then return clipDur end
+	end
 	if kind == "Skill" then
 		if skillKind == "Cyclone" then
 			return 0.72

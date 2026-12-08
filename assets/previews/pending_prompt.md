@@ -10,7 +10,7 @@
 ## Prompt Refinado Pronto para Execução
 
 ```text
-Atualize o modelo `ban_hammer_combo` no Blender seguindo a pipeline em `docs/skills/blender/` (`blender-modeling.md` e `blender-preview.md`).
+Atualize o modelo `ban_hammer_combo` no Blender 5.3 seguindo as skills `.agents/skills/blender-modeling-roblox/SKILL.md`, `blender-animation-r6/SKILL.md` e `blender-asset-qa/SKILL.md`.
 
 CONTEXTO ATUAL DO PREVIEW:
 - Fonte: `assets/blend/animations/ban_hammer_combo.blend` (visualizado em modo `material`)
@@ -23,7 +23,7 @@ separe as animações dos 1m
 
 DIRETRIZES TÉCNICAS PARA APLICAR:
   - Ajustar PBR (Albedo sRGB, Roughness/Metalness calibrados e Normal Map OpenGL +Y até 1024x1024 em assets/textures/pbr/ quando aplicável ao SurfaceAppearance).
-  - Seguir docs/skills/blender/blender-animation.md: poses-chave com Anticipation -> Smear/Strike -> Follow-Through no Graph Editor, preparadas para Hitstop e Camera Shake no cliente.
+  - Seguir `.agents/skills/blender-animation-r6/SKILL.md`: poses-chave com Anticipation -> Smear/Strike -> Follow-Through no Graph Editor, preparadas para Hitstop e Camera Shake no cliente.
 
 STAGING GATE OBRIGATÓRIO (NÃO PULE):
 1. Aplique as alterações diretamente em `assets/blend/animations/ban_hammer_combo.blend` (ou no gerador correspondente) mantendo transforms aplicados e normais 100% azuis.
