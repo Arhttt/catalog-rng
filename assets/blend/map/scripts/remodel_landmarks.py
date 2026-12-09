@@ -8,6 +8,7 @@ Frente de cada predio voltada para -Y. Predios OCOS: portas abertas, pe-direito
 """
 
 import importlib
+import json
 import os
 import random
 import sys
@@ -695,6 +696,30 @@ def expo_panel(p, x0, x1, y0, y1, z1):
     p.box("stone_d", x0 - 0.3, x1 + 0.3, y0 - 0.3, y1 + 0.3, 0.9, 1.5)
 
 
+def museum_collision(col, origin):
+    """Caixa invisivel na area das cordas: o jogador nao entra entre as costelas nem pula na plataforma."""
+    bm = bmesh.new()
+    kit._add_box(bm, -21 * S, 21 * S, 15 * S, 35 * S, 1.05 * S, 11.5 * S, 0)
+    ob = kit.finalize_bmesh_object(col, "SM_LM_Museum_TRex_Collision", bm, [mat("iron")], location=origin)
+    ob.display_type = "WIRE"
+    ob.hide_render = True
+    return ob
+
+
+def write_museum_lights(spots, pendants):
+    """Luzes para recriar no Studio. Posicoes em studs, eixos do Blender (Z para cima), relativas a origem."""
+    def st(v):
+        return [round(c * S, 3) for c in v]
+
+    lights = [{"name": f"Spot_Canvas_{slot:02d}", "type": "SpotLight", "pos": st(a), "target": st(b)}
+              for slot, a, b in spots]
+    lights += [{"name": f"Pendant_{i:02d}", "type": "PointLight", "pos": st((x, y, 19.4))}
+               for i, (x, y) in enumerate(pendants, start=1)]
+    path = os.path.join(_HERE, "..", "..", "..", "fbx", "map", "museum_lights.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"color": "#FFE9A8", "lights": lights}, f, indent=1)
+
+
 def build_museum(col, origin):
     sh, rf, tr = Part("SM_LM_Museum_Shell"), Part("SM_LM_Museum_Roof"), Part("SM_LM_Museum_Trim")
     it, pr = Part("SM_LM_Museum_Interior"), Part("SM_LM_Museum_Props")
@@ -796,6 +821,7 @@ def build_museum(col, origin):
     tr.fbox("gold", "-y", -7.0, -1.2, 1.2, -0.2, 0.4, 21.0, 23.2)
     # ---------- interior: T-Rex de ossos e parede de quadros (prints dos amigos)
     canvases = []
+    spots = []
     it.box("velvet", -3, 3, 1.6, 11.5, 0.95, 1.1)  # tapete da entrada
     for a in (-3.3, 3):
         it.box("gold", a, a + 0.3, 1.6, 11.5, 0.95, 1.12)
@@ -837,6 +863,9 @@ def build_museum(col, origin):
         ("+x", 27.5, 22, 6.5, 6.4, 3.6, True),    # painel direito
     ), start=1):
         canvases.append(gallery_frame(it, col, origin, slot, face, fp, cx, z0, cw, ch, spot=spot))
+        if spot:
+            lamp = _face_pt(face, fp, cx, 2.1, z0 + ch + 0.6)
+            spots.append((slot, lamp, _face_pt(face, fp, cx, 0.6, z0 + ch / 2)))
     for bx0 in (-16, 8):  # bancos virados para a galeria
         it.box("wood_m", bx0, bx0 + 8, 39.5, 41.3, 2.0, 2.6)
         for lx in (bx0 + 0.5, bx0 + 6.9):
@@ -847,8 +876,11 @@ def build_museum(col, origin):
     for px, py in ((-36, 25), (36, 25), (-8, 3.5), (8, 3.5)):
         museum_plant(it, px, py, tall=False)
     # luminarias pendentes
-    for px, py in ((-28, 4), (28, 4), (-30, 42), (30, 42), (-30, 25), (30, 25)):
+    pendants = ((-28, 4), (28, 4), (-30, 42), (30, 42), (-30, 25), (30, 25))
+    for px, py in pendants:
         pendant(it, px, py, 26.0, length=5.0)
+    canvases.append(museum_collision(col, origin))
+    write_museum_lights(spots, pendants)
     # ---------- fora: estatuas de coroa e cartola, mastros, postes, jardineiras
     for sx, kind in ((-26, 4), (26, 2)):
         pr.box("stone_l", sx - 3, sx + 3, -13, -7, 0, 3)

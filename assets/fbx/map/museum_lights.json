@@ -1,0 +1,129 @@
+{
+ "color": "#FFE9A8",
+ "lights": [
+  {
+   "name": "Spot_Canvas_01",
+   "type": "SpotLight",
+   "pos": [
+    -26.4,
+    51.04,
+    12.76
+   ],
+   "target": [
+    -26.4,
+    52.69,
+    9.625
+   ]
+  },
+  {
+   "name": "Spot_Canvas_03",
+   "type": "SpotLight",
+   "pos": [
+    11.0,
+    51.04,
+    13.365
+   ],
+   "target": [
+    11.0,
+    52.69,
+    10.478
+   ]
+  },
+  {
+   "name": "Spot_Canvas_06",
+   "type": "SpotLight",
+   "pos": [
+    0.0,
+    3.96,
+    24.09
+   ],
+   "target": [
+    0.0,
+    2.31,
+    20.955
+   ]
+  },
+  {
+   "name": "Spot_Canvas_08",
+   "type": "SpotLight",
+   "pos": [
+    -32.56,
+    27.5,
+    11.165
+   ],
+   "target": [
+    -30.91,
+    27.5,
+    8.278
+   ]
+  },
+  {
+   "name": "Spot_Canvas_09",
+   "type": "SpotLight",
+   "pos": [
+    32.56,
+    24.2,
+    11.77
+   ],
+   "target": [
+    30.91,
+    24.2,
+    9.13
+   ]
+  },
+  {
+   "name": "Pendant_01",
+   "type": "PointLight",
+   "pos": [
+    -30.8,
+    4.4,
+    21.34
+   ]
+  },
+  {
+   "name": "Pendant_02",
+   "type": "PointLight",
+   "pos": [
+    30.8,
+    4.4,
+    21.34
+   ]
+  },
+  {
+   "name": "Pendant_03",
+   "type": "PointLight",
+   "pos": [
+    -33.0,
+    46.2,
+    21.34
+   ]
+  },
+  {
+   "name": "Pendant_04",
+   "type": "PointLight",
+   "pos": [
+    33.0,
+    46.2,
+    21.34
+   ]
+  },
+  {
+   "name": "Pendant_05",
+   "type": "PointLight",
+   "pos": [
+    -33.0,
+    27.5,
+    21.34
+   ]
+  },
+  {
+   "name": "Pendant_06",
+   "type": "PointLight",
+   "pos": [
+    33.0,
+    27.5,
+    21.34
+   ]
+  }
+ ]
+}
