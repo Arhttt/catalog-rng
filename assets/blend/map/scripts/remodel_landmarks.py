@@ -8,6 +8,7 @@ Frente de cada predio voltada para -Y. Predios OCOS: portas abertas, pe-direito
 """
 
 import importlib
+import os
 import random
 import sys
 
@@ -19,7 +20,13 @@ if KIT not in sys.path:
     sys.path.insert(0, KIT)
 import stud_pro_kit as kit  # noqa: E402
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import museum_trex  # noqa: E402
+
 importlib.reload(kit)
+importlib.reload(museum_trex)
 
 S = 1.1
 T = 1.5  # espessura das paredes (studs)
@@ -46,8 +53,9 @@ PAL = {
     "awn_w": ("F0F2F5", 0.55), "coffee": ("5A3A22", 0.5), "tred": ("D9383A", 0.5),
     "r_common": ("B0B4BA", 0.5), "r_uncommon": ("5BD15B", 0.45), "r_rare": ("3C8DFF", 0.4),
     "r_epic": ("A64DFF", 0.4), "r_legend": ("FFC234", 0.3), "r_mythic": ("FF4D6A", 0.35),
+    "bone": ("E6D8B4", 0.62), "bone_d": ("B39A72", 0.68), "velvet": ("8C1F2E", 0.7),
 }
-NO_STUDS = {"glass", "gold", "lamp", "iron", "neon_p", "neon_b", "cyan", "r_legend"}
+NO_STUDS = {"glass", "gold", "lamp", "iron", "neon_p", "neon_b", "cyan", "r_legend", "bone", "bone_d"}
 _MATS: dict = {}
 _PLANES: dict = {}
 _BUCKET = 0.001  # studs (1.1 mm > eps 1 mm do qa_check)
@@ -591,39 +599,100 @@ def build_library(col, origin):
 
 
 # ============================================================================= MUSEU DAS RARIDADES
-RARITY = ("r_common", "r_uncommon", "r_rare", "r_epic", "r_legend", "r_mythic")
+def museum_plant(p, x, y, tall=False):
+    p.box("terra", x - 1.3, x + 1.3, y - 1.3, y + 1.3, 0.9, 3.0)
+    p.box("cwall_d", x - 1.5, x + 1.5, y - 1.5, y + 1.5, 2.8, 3.3)
+    p.box("coffee", x - 1.1, x + 1.1, y - 1.1, y + 1.1, 3.0, 3.4)
+    if tall:
+        p.box("wood", x - 0.25, x + 0.25, y - 0.25, y + 0.25, 3.3, 8.5)
+        bush(p, x + 0.5, y - 0.3, r=1.3, z=5.0, flowers=False)
+        bush(p, x, y, r=2.2, z=7.2, flowers=False)
+    else:
+        bush(p, x, y, r=1.6, z=3.2, flowers=False)
+        for dx, dy in ((-0.7, 0.4), (0.6, -0.5), (0.1, 0.8)):
+            p.box("leaf", x + dx - 0.2, x + dx + 0.2, y + dy - 0.2, y + dy + 0.2, 4.5, 6.6)
 
 
-def hat(p, kind, x, y, z):
-    if kind == 0:  # bone comum
-        p.box("r_common", x - 1.2, x + 1.2, y - 1.2, y + 1.2, z, z + 1.3)
-        p.box("r_common", x - 1.2, x + 1.2, y - 2.6, y - 1.0, z, z + 0.35)
-        p.box("white", x - 0.3, x + 0.3, y - 0.3, y + 0.3, z + 1.2, z + 1.5)
-    elif kind == 1:  # gorro
-        p.box("r_uncommon", x - 1.3, x + 1.3, y - 1.3, y + 1.3, z, z + 1.8)
-        p.box("white", x - 1.4, x + 1.4, y - 1.4, y + 1.4, z, z + 0.6)
-        p.box("white", x - 0.5, x + 0.5, y - 0.5, y + 0.5, z + 1.7, z + 2.6)
-    elif kind == 2:  # cartola
-        p.box("iron", x - 2.0, x + 2.0, y - 2.0, y + 2.0, z, z + 0.4)
-        p.box("iron", x - 1.2, x + 1.2, y - 1.2, y + 1.2, z + 0.3, z + 3.6)
-        p.box("r_rare", x - 1.3, x + 1.3, y - 1.3, y + 1.3, z + 0.6, z + 1.2)
-    elif kind == 3:  # chapeu de bruxa
-        p.box("r_epic", x - 2.0, x + 2.0, y - 2.0, y + 2.0, z, z + 0.35)
-        for i, hw in enumerate((1.3, 1.0, 0.7, 0.4)):
-            p.box("r_epic", x - hw, x + hw, y - hw, y + hw, z + 0.3 + i * 0.9, z + 1.3 + i * 0.9)
-        p.box("gold", x - 1.35, x + 1.35, y - 1.35, y + 1.35, z + 0.4, z + 0.8)
-    elif kind == 4:  # coroa
-        p.box("r_legend", x - 1.5, x + 1.5, y - 1.5, y + 1.5, z, z + 1.0)
-        for dx, dy in ((-1.2, -1.2), (1.2, -1.2), (-1.2, 1.2), (1.2, 1.2), (0, -1.2), (0, 1.2), (-1.2, 0), (1.2, 0)):
-            p.box("r_legend", x + dx - 0.3, x + dx + 0.3, y + dy - 0.3, y + dy + 0.3, z + 0.9, z + 2.0)
-        p.box("red", x - 0.4, x + 0.4, y - 1.65, y - 1.4, z + 0.3, z + 0.7)
-        p.box("blue", x - 1.65, x - 1.4, y - 0.4, y + 0.4, z + 0.3, z + 0.7)
-    else:  # espada mitica
-        p.box("iron", x - 0.6, x + 0.6, y - 0.6, y + 0.6, z, z + 0.6)
-        p.box("r_mythic", x - 0.25, x + 0.25, y - 0.25, y + 0.25, z + 0.5, z + 2.0)
-        p.box("gold", x - 1.4, x + 1.4, y - 0.35, y + 0.35, z + 1.9, z + 2.4)
-        p.box("white2", x - 0.4, x + 0.4, y - 0.15, y + 0.15, z + 2.3, z + 7.0)
-        p.box("white2", x - 0.2, x + 0.2, y - 0.1, y + 0.1, z + 6.9, z + 7.6)
+def stanchion(p, x, y):
+    p.box("gold", x - 0.3, x + 0.3, y - 0.3, y + 0.3, 0.9, 4.0)
+    p.box("gold", x - 0.5, x + 0.5, y - 0.5, y + 0.5, 4.0, 4.5)
+    p.box("gold", x - 0.6, x + 0.6, y - 0.6, y + 0.6, 0.9, 1.2)
+
+
+FACE_N = {"-y": (0, -1, 0), "+y": (0, 1, 0), "-x": (-1, 0, 0), "+x": (1, 0, 0)}
+
+
+def _face_pt(face, fp, u, n, z):
+    if face == "-y":
+        return (u, fp - n, z)
+    if face == "+y":
+        return (u, fp + n, z)
+    if face == "-x":
+        return (fp - n, u, z)
+    return (fp + n, u, z)
+
+
+def canvas_obj(col, origin, name, face, fp, u0, u1, n0, n1, z0, z1):
+    """Tela do quadro: caixa fina; a face voltada para a sala tem UV 0-1 (nao espelhado) para o print."""
+    bm = bmesh.new()
+    vs = {}
+    for a, u in enumerate((u0, u1)):
+        for b, n in enumerate((n0, n1)):
+            for c, z in enumerate((z0, z1)):
+                x, y, zz = _face_pt(face, fp, u, n, z)
+                vs[(a, b, c)] = bm.verts.new((x * S, y * S, zz * S))
+    for q in (((0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)), ((0, 1, 0), (0, 1, 1), (1, 1, 1), (1, 1, 0)),
+              ((0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 0)), ((1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)),
+              ((0, 0, 0), (0, 1, 0), (1, 1, 0), (1, 0, 0)), ((0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1))):
+        bm.faces.new([vs[k] for k in q])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    uv = bm.loops.layers.uv.new("UVMap")
+    fn = FACE_N[face]
+    flip = face in ("+y", "-x")  # direita do observador = -u
+    inv = {id(v): k for k, v in vs.items()}
+    for f in bm.faces:
+        front = f.normal.dot(fn) > 0.9
+        idx = [inv[id(lp.vert)] for lp in f.loops]
+        var = [q for q in range(3) if len({k[q] for k in idx}) > 1]  # 2 eixos que variam na face
+        for lp, k in zip(f.loops, idx):
+            if front:
+                lp[uv].uv = ((1 - k[0]) if flip else k[0], k[2])
+            else:  # laterais: mini-ilha valida no canto (escondida pela moldura)
+                lp[uv].uv = (0.02 * k[var[0]], 0.02 * k[var[1]])
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(kit.get_or_create_material("M_LM_Museum_Canvas", "F0F2F5", roughness=0.6, stud_ng=None))
+    ob = bpy.data.objects.new(name, me)
+    ob.location = origin
+    ob["PrintSlot"] = name[-2:]
+    col.objects.link(ob)
+    return ob
+
+
+def gallery_frame(p, col, origin, slot, face, fp, cx, z0, cw, ch, spot=True, bw=0.6):
+    u0, u1, z1 = cx - cw / 2, cx + cw / 2, z0 + ch
+    p.fbox("wood", face, fp, u0 - 0.2, u1 + 0.2, -0.05, 0.2, z0 - 0.2, z1 + 0.2)  # +ate 0.2 de _uniq
+    p.fbox("gold", face, fp, u0 - bw, u1 + bw, -0.05, 0.8, z1, z1 + bw)
+    p.fbox("gold", face, fp, u0 - bw, u1 + bw, -0.05, 0.8, z0 - bw, z0)
+    p.fbox("gold", face, fp, u0 - bw, u0, -0.05, 0.8, z0, z1)
+    p.fbox("gold", face, fp, u1, u1 + bw, -0.05, 0.8, z0, z1)
+    p.fbox("gold", face, fp, cx - 1.2, cx + 1.2, -0.05, 0.35, z0 - bw - 1.2, z0 - bw - 0.4)
+    p.fbox("frame", face, fp, cx - 1.0, cx + 1.0, 0.3, 0.4, z0 - bw - 1.1, z0 - bw - 0.5)
+    if spot:
+        zt = z1 + bw
+        p.fbox("iron", face, fp, cx - 0.15, cx + 0.15, -0.05, 2.0, zt + 0.6, zt + 0.9)
+        p.fbox("iron", face, fp, cx - 0.6, cx + 0.6, 1.6, 2.6, zt + 0.2, zt + 1.0)
+        p.fbox("lamp", face, fp, cx - 0.4, cx + 0.4, 1.8, 2.4, zt + 0.05, zt + 0.25)
+    return canvas_obj(col, origin, f"SM_LM_Museum_Canvas_{slot:02d}", face, fp, u0 - 0.1, u1 + 0.1,
+                      0.52, 0.62, z0 - 0.1, z1 + 0.1)
+
+
+def expo_panel(p, x0, x1, y0, y1, z1):
+    """Painel solto de exposicao (parede baixa escura com capa dourada)."""
+    p.box("slate2", x0, x1, y0, y1, 0.9, z1)
+    p.box("gold", x0 - 0.15, x1 + 0.15, y0 - 0.15, y1 + 0.15, z1, z1 + 0.4)
+    p.box("stone_d", x0 - 0.3, x1 + 0.3, y0 - 0.3, y1 + 0.3, 0.9, 1.5)
 
 
 def build_museum(col, origin):
@@ -725,59 +794,60 @@ def build_museum(col, origin):
     for i, hw in enumerate((10.5, 7.8, 5.1, 2.4)):
         tr.box("brick", -hw, hw, -7.0, 0.6, 19.6 + i * 1.3, 21.1 + i * 1.3)
     tr.fbox("gold", "-y", -7.0, -1.2, 1.2, -0.2, 0.4, 21.0, 23.2)
-    # ---------- interior: cristal gigante flutuando
-    it.box("r_legend", -12, 12, 13, 37, 0.9, 1.1)
-    it.box("white2", -11, 11, 14, 36, 0.95, 1.2)
-    it.box("stone_d", -7, 7, 18, 32, 0.9, 2)
-    it.box("stone_m", -5, 5, 20, 30, 1.8, 3)
-    it.box("gold", -3.6, 3.6, 21.4, 28.6, 2.8, 3.4)
-    it.box("stone_l", -3, 3, 22, 28, 3.2, 4)
-    it.box("cyan", -0.5, 0.5, 24.5, 25.5, 3.8, 9.2)
-    for z0, z1, hw, k in ((9, 10, 1.0, "r_epic"), (9.8, 11.5, 2.0, "r_epic"), (11.3, 15, 3.0, "purple"),
-                          (14.8, 17.5, 2.2, "r_epic"), (17.3, 19.5, 1.4, "cyan"), (19.3, 20.6, 0.6, "white")):
-        it.box(k, -hw, hw, 25 - hw, 25 + hw, z0, z1)
-    for a, b, c, d in ((-5, 5, 19.6, 20.0), (-5, 5, 30.0, 30.4), (-5, -4.6, 19.6, 30.4), (4.6, 5, 19.6, 30.4)):
-        it.box("gold", a, b, c, d, 13, 13.5)
-    for a, b, c, d in ((-4.8, 4.8, 24.85, 25.15), (-0.15, 0.15, 20.2, 29.8)):
-        it.box("gold", a, b, c, d, 13.1, 13.4)
-    for sx in (-9, 0, 9):
-        for sy in (16, 34):
-            it.box("gold", sx - 0.3, sx + 0.3, sy - 0.3, sy + 0.3, 0.9, 4.1)
-    for sx in (-9, 9):
-        for sy in (25,):
-            it.box("gold", sx - 0.3, sx + 0.3, sy - 0.3, sy + 0.3, 0.9, 4.1)
-    for a, b, c, d in ((-9, 9, 15.85, 16.15), (-9, 9, 33.85, 34.15), (-9.15, -8.85, 16, 34), (8.85, 9.15, 16, 34)):
-        it.box("red", a, b, c, d, 3.2, 3.6)
-    # pedestais de raridade com chapeus do catalogo
-    for i, (px, py) in enumerate(((-35, 10), (-35, 25), (-35, 40), (35, 40), (35, 25), (35, 10))):
-        rk = RARITY[i]
-        it.box("stone_l", px - 2, px + 2, py - 2, py + 2, 0.9, 4)
-        it.box(rk, px - 2.2, px + 2.2, py - 2.2, py + 2.2, 3.6, 4.2)
-        hat(it, i, px, py, 4.1)
-        it.box(rk, px - 3, px + 3, py - 3, py + 3, 0.9, 1.15)
-        face, fp = ("+x", -38.5) if px < 0 else ("-x", 38.5)
-        it.fbox("gold", face, fp, py - 2.4, py + 2.4, -0.2, 0.9, 24.0, 24.5)
-        it.fbox(rk, face, fp, py - 2, py + 2, 0.4, 0.7, 16.0, 24.1)
-        it.fbox("gold", face, fp, py - 2, py + 2, 0.35, 0.75, 16.0, 16.6)
-        it.fbox("white", face, fp, py - 0.6, py + 0.6, 0.6, 0.8, 19.5, 20.7)
-    # parede do fundo: estandartes de raridade
-    for i, bxc in enumerate((-25, -15, -5, 5, 15, 25)):
-        rk = RARITY[i]
-        it.fbox("gold", "-y", 50 - T, bxc - 2.4, bxc + 2.4, -0.2, 0.9, 20.0, 20.5)
-        it.fbox(rk, "-y", 50 - T, bxc - 2, bxc + 2, 0.4, 0.7, 6.0, 20.1)
-        it.fbox("gold", "-y", 50 - T, bxc - 2, bxc + 2, 0.35, 0.75, 6.0, 6.6)
-        it.fbox("white", "-y", 50 - T, bxc - 0.6, bxc + 0.6, 0.6, 0.8, 12, 13.2)
-    # bancos, balcao de souvenirs, pendentes
-    for bxc in (-15, 15):
-        for by0 in (17, 29):
-            it.box("wood_m", bxc - 1.2, bxc + 1.2, by0, by0 + 5, 2.0, 2.6)
-            for ly in (by0 + 0.4, by0 + 4.0):
-                it.box("iron", bxc - 1.0, bxc + 1.0, ly, ly + 0.6, 0.9, 2.1)
-    it.box("frame", 24, 36, 5, 8, 0.9, 4.4)
-    it.box("gold", 23.7, 36.3, 4.7, 8.3, 4.2, 4.7)
-    for k, sxp in enumerate((26, 29.5, 33)):
-        hat(it, k + 2, sxp, 6.5, 4.6) if k != 1 else it.box("r_rare", sxp - 0.8, sxp + 0.8, 6.0, 7.0, 4.6, 5.8)
-    for px, py in ((-28, 4), (28, 4), (-28, 46), (28, 46), (-30, 25), (30, 25)):
+    # ---------- interior: T-Rex de ossos e parede de quadros (prints dos amigos)
+    canvases = []
+    it.box("velvet", -3, 3, 1.6, 11.5, 0.95, 1.1)  # tapete da entrada
+    for a in (-3.3, 3):
+        it.box("gold", a, a + 0.3, 1.6, 11.5, 0.95, 1.12)
+    # plataforma de escavacao + T-Rex
+    it.box("gold", -19.2, 19.2, 16.8, 33.2, 0.9, 1.3)
+    it.box("stone_d", -19, 19, 17, 33, 0.9, 2.0)
+    it.box("brick_d", -18.2, 18.2, 17.8, 32.2, 2.0, 2.6)
+    for rx, ry, rs in ((-15, 30, 1.0), (13, 20, 0.8), (-9, 19.5, 0.6), (16, 30.5, 0.7)):
+        it.box("stone_m", rx - rs, rx + rs, ry - rs, ry + rs, 2.5, 2.6 + rs)
+    bm_t, keys_t, _ = museum_trex.build_trex(S, 0, 25, 2.6)
+    canvases.append(kit.finalize_bmesh_object(col, "SM_LM_Museum_TRex", bm_t, [mat(k) for k in keys_t], location=origin))
+    # cordas de veludo
+    for py in (15, 35):
+        for px in (-21, -10.5, 0, 10.5, 21):
+            stanchion(it, px, py)
+    for px in (-21, 21):
+        stanchion(it, px, 25)
+    for a, b, c, d in ((-21, 21, 14.88, 15.12), (-21, 21, 34.88, 35.12), (-21.12, -20.88, 15, 35), (20.88, 21.12, 15, 35)):
+        it.box("velvet", a, b, c, d, 3.0, 3.4)
+    # placa informativa do T-Rex
+    it.box("iron", -0.25, 0.25, 12.3, 12.7, 0.9, 3.6)
+    it.box("gold", -2.2, 2.2, 12.05, 12.9, 3.4, 5.6)
+    it.box("slate2", -1.9, 1.9, 11.85, 12.1, 3.7, 5.3)
+    for w, zl in ((1.5, 4.8), (0.8, 4.35), (1.2, 3.9)):
+        it.box("white", -1.5, w, 11.75, 11.9, zl, zl + 0.2)
+    # quadros espalhados pelo museu (telas = objetos separados com UV 0-1 para os prints)
+    wb, wf = 50 - T, T
+    expo_panel(it, -27.5, -26.5, 17, 33, 13)
+    expo_panel(it, 26.5, 27.5, 17, 33, 13)
+    for slot, (face, fp, cx, z0, cw, ch, spot) in enumerate((
+        ("-y", wb, -24, 6.5, 8.0, 4.5, True),     # fundo, grande a esquerda
+        ("-y", wb, -7, 13.0, 5.6, 3.15, False),   # fundo, pequeno alto
+        ("-y", wb, 10, 7.5, 7.2, 4.05, True),     # fundo, medio
+        ("-y", wb, 23, 17.5, 6.4, 3.6, False),    # fundo, alto entre as janelas
+        ("+y", wf, -20, 17.0, 5.6, 3.15, False),  # frente, acima das vitrines
+        ("+y", wf, 0, 16.8, 8.0, 4.5, True),      # frente, acima da porta
+        ("+y", wf, 20, 18.2, 5.0, 2.8, False),    # frente, pequeno
+        ("-x", -27.5, 25, 5.5, 7.2, 4.05, True),  # painel esquerdo
+        ("+x", 27.5, 22, 6.5, 6.4, 3.6, True),    # painel direito
+    ), start=1):
+        canvases.append(gallery_frame(it, col, origin, slot, face, fp, cx, z0, cw, ch, spot=spot))
+    for bx0 in (-16, 8):  # bancos virados para a galeria
+        it.box("wood_m", bx0, bx0 + 8, 39.5, 41.3, 2.0, 2.6)
+        for lx in (bx0 + 0.5, bx0 + 6.9):
+            it.box("iron", lx, lx + 0.6, 39.7, 41.1, 0.9, 2.1)
+    # plantas em vaso (altas nos cantos, baixas nas laterais e na entrada)
+    for px, py in ((-35, 4), (35, 4), (-35, 46), (35, 46)):
+        museum_plant(it, px, py, tall=True)
+    for px, py in ((-36, 25), (36, 25), (-8, 3.5), (8, 3.5)):
+        museum_plant(it, px, py, tall=False)
+    # luminarias pendentes
+    for px, py in ((-28, 4), (28, 4), (-30, 42), (30, 42), (-30, 25), (30, 25)):
         pendant(it, px, py, 26.0, length=5.0)
     # ---------- fora: estatuas de coroa e cartola, mastros, postes, jardineiras
     for sx, kind in ((-26, 4), (26, 2)):
@@ -806,7 +876,7 @@ def build_museum(col, origin):
     for x in (-33, -19, 19, 33):
         pr.box("stone_m", x - 2.5, x + 2.5, -3.5, -0.5, 0, 1.6)
         bush(pr, x, -2, r=1.8, z=1.5)
-    return [p.finish(col, origin) for p in (sh, rf, tr, it, pr)]
+    return [p.finish(col, origin) for p in (sh, rf, tr, it, pr)] + canvases
 
 
 # ============================================================================= CAFE HANGOUT
