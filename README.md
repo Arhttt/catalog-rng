@@ -4,22 +4,8 @@
 ![Rig R6](https://img.shields.io/badge/Rig-100%25%20R6-2EA043?style=flat-square)
 ![Rojo](https://img.shields.io/badge/Rojo-7.7.1-E13838?style=flat-square)
 ![Zero Trust](https://img.shields.io/badge/Arquitetura-Zero%20Trust-7C3AED?style=flat-square)
-![AI Assisted](https://img.shields.io/badge/Desenvolvimento-Assistido%20por%20IA-F59E0B?style=flat-square)
 
 **Catalog RNG** é um jogo de **Roblox** que combina **Gacha/RNG de cosméticos e Gears**, **customização de avatar R6** e **combate em Arena PvP** com VFX estilo anime, áudio em camadas e arquitetura 100% *server-authoritative*.
-
-> **🤖 Nota de Transparência (AI-Assisted):** Este projeto foi idealizado, dirigido e construído **com o auxílio de Inteligência Artificial**, utilizando fluxos estruturados de engenharia, revisão humana, pipelines 3D via MCP e portões automáticos de qualidade.
-
----
-
-## 🤖 Desenvolvimento Assistido por IA
-
-O **Catalog RNG** utiliza a IA como copiloto e acelerador de produção sob direção humana, seguindo regras rígidas documentadas no próprio repositório (`AGENTS.md`, `CLAUDE.md` e `AI_DEVELOPMENT_WORKFLOW.md`):
-
-- **Direção Humana + Orquestração Multi-Agente:** Decisões de game design, balanceamento, identidade visual e aprovação final são humanas; a implementação é dividida entre agentes especializados para arquitetura, UI/Mobile, VFX/SFX, modelagem 3D e QA.
-- **Skills e Regras do Projeto (`.agents/skills/`):** Padrões dedicados garantem consistência em **100% R6**, **Zero Trust** no servidor, **Luau `--!strict`** e preservação do mapa.
-- **Pipeline 3D & Studio via MCP:** Integração direta com **Blender 5.3 (`mcp-for-blender`)** e **Roblox Studio MCP** para modelagem de mapas, cachoeira voxel, animações R6 e flipbooks VFX.
-- **Portões Obrigatórios de Qualidade:** Todo código gerado ou alterado passa por formatação (`stylua`), análise estática (`selene`), build (`rojo`) e testes automatizados (`lune`).
 
 ---
 
@@ -117,3 +103,5 @@ lune run tests/run_all.luau
 - [`DECISIONS.md`](DECISIONS.md) — Registro de decisões arquiteturais (ADRs)
 - [`AI_DEVELOPMENT_WORKFLOW.md`](AI_DEVELOPMENT_WORKFLOW.md) — Fluxo de desenvolvimento e portões de QA
 - [`AGENTS.md`](AGENTS.md) — Matriz de orquestração multi-agente
+
+> *Projeto estruturado com suporte de automação e fluxos assistidos por IA sob direção humana e validação automatizada.*
