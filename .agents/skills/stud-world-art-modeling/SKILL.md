@@ -7,6 +7,11 @@ description: >-
   grama em overhang com cipós/pedras, árvores em placas finas escalonadas,
   color-blocking em 3 tons, micro-storytelling, escala 1:1 consistente,
   profundidade atmosférica (Lighting/Atmosphere) e kit procedural stud_pro_kit.py.
+  Use também para PRÉDIOS, FACHADAS, INTERIORES e LANDMARKS em voxel/studs (lojas,
+  cafés, museus, casas, terraços): método profissional do Café Grão & Brasa com
+  voxel_arch_kit.py (tijolo em amarração, cunhais, cornija, janelas recuadas, portas,
+  toldos, letreiro pixel, pisos espinha-de-peixe/xadrez, lambri, varal de luzes,
+  registro anti z-fighting) e checklist anti-genérico.
 ---
 
 # Stud World Art Modeling — Guia Profissional de Cenários em Studs
@@ -61,7 +66,7 @@ Mesmo a geometria mais simples ganha profundidade cinematográfica quando há se
 | `Atmosphere.Haze` / `Glare` | `Haze = 1.6`, `Glare = 0.25` | `Haze = 2.4`, `Glare = 0.15` | Mistura horizonte ao céu |
 
 ### Pilar 8 — Anti-Patterns ("O que NÃO Fazer")
-- **Zero z-fighting:** dentro de um mesmo objeto composto, **nunca** coloque dois sub-blocos dividindo exatamente a mesma face `x0/x1/y0/y1/z0/z1` com normais na mesma direção — desloque (`stagger`) em `>= 0.06` stud.
+- **Zero z-fighting:** dentro de um mesmo objeto composto, **nunca** coloque dois sub-blocos dividindo exatamente a mesma face `x0/x1/y0/y1/z0/z1` com normais na mesma direção — desloque (`stagger`) em `>= 0.06` stud, ou use `voxel_arch_kit.Builder.bx` (separa automaticamente só o que se sobrepõe).
 - **Zero ilhas flutuantes:** todo detalhe (toldo listrado, moldura de baú, pétala, cipó, pedra de barranco) deve **penetrar `>= 0.1` stud** no corpo principal do objeto se pertencer ao mesmo `MeshPart`.
 - **Zero mistura de estilos:** não coloque texturas foto-realistas sujas ou assets high-poly orgânicos no meio de blocos Studs limpos.
 
@@ -104,8 +109,36 @@ stud_pro_kit.build_cliff_detail_strip(col, "SM_Cliff_Hero_01", location=(105.0, 
 
 ---
 
-## 3. Portão de QA Obrigatório Antes de Ir ao Studio
+## 3. Arquitetura & Interiores Profissionais (`voxel_arch_kit.py`)
 
-1. **Geometria & Limites Roblox (`blender-asset-qa`):** valide cada objeto com `qa_check.run(objects=[o.name], profile="roblox")` garantindo **`"pass": true`**, `< 20.000` triângulos por malha, `0` z-fighting, `0` ilhas flutuantes e `0` UVs fora de `[0, 1]`.
+> **Leia antes de modelar qualquer prédio:** [`references/arquitetura-voxel-pro.md`](references/arquitetura-voxel-pro.md) — fluxo completo, receitas, checklist anti-genérico e pegadinhas de QA. Padrão-ouro: `assets/blend/map/scripts/cafe_grao_brasa.py` (+ `cafe_gb_interior.py`, `cafe_gb_terrace.py`).
+
+**Regras de ouro (o que tira um prédio do "genérico"):**
+1. **Ficha antes do código:** lote, pé-direito, andares, paleta com papéis (3 tons por material), lista de cômodos e escala R6 (porta 4×7, degrau 1, mesa 3, cadeira 2, balcão 3.5).
+2. **Camadas, não caixas:** estrutura (`wall()` com vãos reais) → pele (tijolo em amarração com junta 0.1, cunhais, pilastras, embasamento, cornija em 3 camadas) → aberturas (janela recuada 0.4–0.75 com grade, guarnição, verga em soldado, peitoril, floreira; porta com almofadas, vidro, latão, bandeira) → cômodos → vida (props, plantas, luz).
+3. **Toda parede com ≥ 3 planos de profundidade; nenhuma superfície > ~4×4 studs sem quebra; laterais e fundos tão detalhados quanto a frente.**
+4. **Um elemento-assinatura legível de longe** (letreiro, xícara gigante, torre) + acento saturado ≤ 10% guiando até a entrada.
+5. **Interior com história:** piso com padrão (espinha-de-peixe / xadrez), lambri + friso + cimalha, vigas no teto, mobiliário variado (4+ tipos de assento), objetos de uso (cardápio com preços, xícaras, livros), luz em camadas registrada em JSON.
+6. **Partes por função e < 20k tris cada**; curvas e diagonais sempre em degraus (`disc`, `string_lights`, escoras a 45°).
+7. **Loop visual antes do QA:** `look` de longe (3/4), fachada de perto e interior; pergunte "está genérico?" pelo menos 2 vezes.
+
+```python
+import sys, importlib, bpy
+sys.path.insert(0, r"C:\Users\Administrator\Documents\workspace\Jogos do Roblox\Catalog RNG\.agents\skills\stud-world-art-modeling\scripts")
+import voxel_arch_kit as va; importlib.reload(va)
+objs = va.demo()   # lojinha de prova: passa no qa_check (pass True, ~6k tris); apague depois
+B = va.Builder(PALETA, no_studs={"glass", "brass", "black"}, alpha={"glass": 0.4}, mat_prefix="M_LOJA_")
+fac = B.part("SM_Loja_Fachada")
+va.brick_face(B, fac, "-y", 0, -10, 10, 1, 10.1, skips=[...]); va.window(B, fac, "-y", 0, -7.5, -4, 2.5, 6.5)
+objs = B.finish(col, origin=ANCORA, scale=1.1)
+```
+
+Funções: `Builder` (`part`, `bx` com registro espacial anti z-fighting, `ex`, `fb`, `lb`, `disc`, `light`, `finish`), `wall`, `rect_minus`, `sub_intervals`, `text` (fonte pixel 3×5), `brick_face`, `pilaster`, `quoin`, `soldier_lintel`, `cornice`, `window`, `flowerbox`, `door_double`, `awning`, `herringbone_floor`, `checker_floor`, `wainscot`, `string_lights`, `umbrella`, `demo`.
+
+---
+
+## 4. Portão de QA Obrigatório Antes de Ir ao Studio
+
+1. **Geometria & Limites Roblox (`blender-asset-qa`):** valide **todas as partes do asset juntas** com `qa_check.run(objects=[...], profile="roblox")` garantindo **`"pass": true`**, `< 20.000` triângulos por malha, `0` z-fighting, `0` ilhas flutuantes e `0` UVs fora de `[0, 1]`. Em prédios: use o `Builder.bx` (registro espacial, exclusão ±2 baldes), faça peças internas atravessarem a casca (o teste de paridade marca "floating" quando há laje acima) e nunca deixe folga de 0.03–0.05 entre peças — ver §5 de `references/arquitetura-voxel-pro.md`.
 2. **Revisão Visual (`look`):** inspecione ângulo `three_quarter` + `front` ao lado da referência R6 (`5 studs` de altura) antes de exportar `.fbx` / `.glb`.
 3. **Colisão & Contratos (`catalog-rng-map-building`):** use `Box` em blocos retos, `CanCollide = false` em micro-flores/cipós/paredões de fundo e preserve 100% das tags e os `8` `PromptAction`s do Catalog RNG.

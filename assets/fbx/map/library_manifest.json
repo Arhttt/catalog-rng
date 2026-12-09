@@ -1,0 +1,223 @@
+{
+  "model": "Biblioteca",
+  "anchor": "LM_Library_MapAnchor",
+  "backup": "mapa_arthur_studs_pre_library.blend",
+  "parts": [
+    {
+      "mesh": "SM_MapV2_LM_Library_Entorno",
+      "folder": "Entorno",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Entorno_LivrosGigantes",
+      "folder": "Entorno",
+      "anchored": true,
+      "can_collide": false,
+      "can_query": false,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Estrutura",
+      "folder": "Estrutura",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Estrutura_Embasamento",
+      "folder": "Estrutura",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Fachada_Ala",
+      "folder": "Fachada",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Fachada_Chamine",
+      "folder": "Fachada",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Fachada_Frente",
+      "folder": "Fachada",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Fachada_Fundos",
+      "folder": "Fachada",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Fachada_Leste",
+      "folder": "Fachada",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Fachada_Oeste",
+      "folder": "Fachada",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Iluminacao",
+      "folder": "Iluminacao",
+      "anchored": true,
+      "can_collide": false,
+      "can_query": false,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Interior_Balcao",
+      "folder": "Interior/Balcao",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Interior_Colecao",
+      "folder": "Interior",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Interior_Decoracao",
+      "folder": "Interior/Decoracao",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Interior_Estantes",
+      "folder": "Interior/Estantes",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Interior_Estantes_LivrosCorredores",
+      "folder": "Interior/Estantes",
+      "anchored": true,
+      "can_collide": false,
+      "can_query": false,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Interior_Estantes_LivrosMezanino",
+      "folder": "Interior/Estantes",
+      "anchored": true,
+      "can_collide": false,
+      "can_query": false,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Interior_Estantes_LivrosParede",
+      "folder": "Interior/Estantes",
+      "anchored": true,
+      "can_collide": false,
+      "can_query": false,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Interior_Leitura",
+      "folder": "Interior/Leitura",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Interior_Mezanino",
+      "folder": "Interior",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Interior_Paredes",
+      "folder": "Interior",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Hull"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Interior_Piso",
+      "folder": "Interior",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_OwnerPortrait",
+      "folder": "Interior/Decoracao",
+      "anchored": true,
+      "can_collide": false,
+      "can_query": false,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Telhado",
+      "folder": "Telhado",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Telhado_Ala",
+      "folder": "Telhado",
+      "anchored": true,
+      "can_collide": true,
+      "can_query": true,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Telhado_TelhasLeste",
+      "folder": "Telhado",
+      "anchored": true,
+      "can_collide": false,
+      "can_query": false,
+      "collision_fidelity": "Box"
+    },
+    {
+      "mesh": "SM_MapV2_LM_Library_Telhado_TelhasOeste",
+      "folder": "Telhado",
+      "anchored": true,
+      "can_collide": false,
+      "can_query": false,
+      "collision_fidelity": "Box"
+    }
+  ]
+}

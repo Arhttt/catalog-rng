@@ -1,0 +1,192 @@
+{
+  "plaza": "SM_MapV2_FountainPlaza",
+  "axes": "Blender (Z up, 1 un = 1 stud)",
+  "relocated_trees": {
+    "SM_MapV2_MeadowTree_04": [
+      -1225.0,
+      -420.0,
+      15.793
+    ],
+    "SM_MapV2_MeadowTree_12": [
+      -1165.0,
+      -105.0,
+      6.996
+    ],
+    "SM_MapV2_MeadowTree_03": [
+      -1475.0,
+      -245.0,
+      6.996
+    ],
+    "SM_MapV2_MeadowTree_14": [
+      -1490.0,
+      -365.0,
+      9.195
+    ],
+    "SM_MapV2_MeadowTree_01": [
+      -1545.0,
+      -240.0,
+      9.195
+    ],
+    "SM_MapV2_MeadowTree_10": [
+      -1225.0,
+      -110.0,
+      6.996
+    ]
+  },
+  "landmarks": {
+    "Library": {
+      "anchor_position": [
+        -1388.0,
+        -372.0,
+        16.793
+      ],
+      "rotation_z_deg": 158.0,
+      "showcase_origin": [
+        2205.0,
+        92.0,
+        -1.5
+      ],
+      "objects": [
+        "SM_MapV2_LM_Library_Entorno",
+        "SM_MapV2_LM_Library_Entorno_LivrosGigantes",
+        "SM_MapV2_LM_Library_Estrutura",
+        "SM_MapV2_LM_Library_Estrutura_Embasamento",
+        "SM_MapV2_LM_Library_Fachada_Ala",
+        "SM_MapV2_LM_Library_Fachada_Chamine",
+        "SM_MapV2_LM_Library_Fachada_Frente",
+        "SM_MapV2_LM_Library_Fachada_Fundos",
+        "SM_MapV2_LM_Library_Fachada_Leste",
+        "SM_MapV2_LM_Library_Fachada_Oeste",
+        "SM_MapV2_LM_Library_Iluminacao",
+        "SM_MapV2_LM_Library_Interior_Balcao",
+        "SM_MapV2_LM_Library_Interior_Colecao",
+        "SM_MapV2_LM_Library_Interior_Decoracao",
+        "SM_MapV2_LM_Library_Interior_Estantes",
+        "SM_MapV2_LM_Library_Interior_Estantes_LivrosCorredores",
+        "SM_MapV2_LM_Library_Interior_Estantes_LivrosMezanino",
+        "SM_MapV2_LM_Library_Interior_Estantes_LivrosParede",
+        "SM_MapV2_LM_Library_Interior_Leitura",
+        "SM_MapV2_LM_Library_Interior_Mezanino",
+        "SM_MapV2_LM_Library_Interior_Paredes",
+        "SM_MapV2_LM_Library_Interior_Piso",
+        "SM_MapV2_LM_Library_OwnerPortrait",
+        "SM_MapV2_LM_Library_Telhado",
+        "SM_MapV2_LM_Library_Telhado_Ala",
+        "SM_MapV2_LM_Library_Telhado_TelhasLeste",
+        "SM_MapV2_LM_Library_Telhado_TelhasOeste"
+      ],
+      "foundation": "SM_MapV2_Library_Foundation",
+      "path": "SM_MapV2_Library_Path",
+      "steps": 8,
+      "berm": "SM_MapV2_Library_Berm",
+      "lights": "library_lights.json",
+      "og_items": "library_og_items.json",
+      "footprint_local": [
+        -55.0,
+        51.0,
+        -18.0,
+        70.0
+      ],
+      "name": "Biblioteca"
+    },
+    "Museum": {
+      "anchor_position": [
+        -1482.0,
+        -90.0,
+        7.996
+      ],
+      "rotation_z_deg": 62.0,
+      "showcase_origin": [
+        2431.0,
+        98.0,
+        -1.5
+      ],
+      "objects": [
+        "SM_MapV2_LM_Museum_Calcada",
+        "SM_MapV2_LM_Museum_Canvas_01",
+        "SM_MapV2_LM_Museum_Canvas_02",
+        "SM_MapV2_LM_Museum_Canvas_03",
+        "SM_MapV2_LM_Museum_Canvas_04",
+        "SM_MapV2_LM_Museum_Canvas_05",
+        "SM_MapV2_LM_Museum_Canvas_06",
+        "SM_MapV2_LM_Museum_Canvas_07",
+        "SM_MapV2_LM_Museum_Canvas_08",
+        "SM_MapV2_LM_Museum_Canvas_09",
+        "SM_MapV2_LM_Museum_Entorno",
+        "SM_MapV2_LM_Museum_Exposicao",
+        "SM_MapV2_LM_Museum_Fachada",
+        "SM_MapV2_LM_Museum_FachadaLateral",
+        "SM_MapV2_LM_Museum_Fundos",
+        "SM_MapV2_LM_Museum_Iluminacao",
+        "SM_MapV2_LM_Museum_Interior",
+        "SM_MapV2_LM_Museum_Interior_Paredes",
+        "SM_MapV2_LM_Museum_Interior_Piso",
+        "SM_MapV2_LM_Museum_Interior_PisoMadeira",
+        "SM_MapV2_LM_Museum_Interior_Teto",
+        "SM_MapV2_LM_Museum_Mobiliario",
+        "SM_MapV2_LM_Museum_Portico",
+        "SM_MapV2_LM_Museum_Shell",
+        "SM_MapV2_LM_Museum_TRex",
+        "SM_MapV2_LM_Museum_TRex_Collision",
+        "SM_MapV2_LM_Museum_Tambor",
+        "SM_MapV2_LM_Museum_Tambor_Telhado",
+        "SM_MapV2_LM_Museum_Telhado",
+        "SM_MapV2_LM_Museum_Telhado_Telhas",
+        "SM_MapV2_LM_Museum_Telhado_Telhas2",
+        "SM_MapV2_LM_Museum_Torre",
+        "SM_MapV2_LM_Museum_Torre_Telhado"
+      ],
+      "foundation": "SM_MapV2_Museum_Foundation",
+      "path": "SM_MapV2_Museum_Path",
+      "steps": 1,
+      "lights": "museum_lights.json",
+      "footprint_local": [
+        -59.0,
+        46.0,
+        -15.0,
+        57.0
+      ],
+      "name": "Museu",
+      "berm": "SM_MapV2_Museum_Berm"
+    },
+    "Cafe": {
+      "anchor_position": [
+        -1130.0,
+        -315.0,
+        16.793
+      ],
+      "rotation_z_deg": -120.0,
+      "showcase_origin": [
+        2640.0,
+        107.0,
+        -1.5
+      ],
+      "objects": [
+        "SM_MapV2_LM_Cafe_Assentos",
+        "SM_MapV2_LM_Cafe_Balcao",
+        "SM_MapV2_LM_Cafe_Calcada",
+        "SM_MapV2_LM_Cafe_Decoracao",
+        "SM_MapV2_LM_Cafe_Escada_Collision",
+        "SM_MapV2_LM_Cafe_Estrutura",
+        "SM_MapV2_LM_Cafe_Estrutura_Piso",
+        "SM_MapV2_LM_Cafe_Fachada",
+        "SM_MapV2_LM_Cafe_FachadaLateral",
+        "SM_MapV2_LM_Cafe_Iluminacao",
+        "SM_MapV2_LM_Cafe_Terraco",
+        "SM_MapV2_LM_Cafe_Terraco_Gradil"
+      ],
+      "foundation": "SM_MapV2_Cafe_Foundation",
+      "path": "SM_MapV2_Cafe_Path",
+      "steps": 8,
+      "lights": "cafe_lights.json",
+      "footprint_local": [
+        -57.75,
+        57.75,
+        -47.25,
+        66.5
+      ],
+      "name": "Cafe",
+      "berm": "SM_MapV2_Cafe_Berm"
+    }
+  }
+}

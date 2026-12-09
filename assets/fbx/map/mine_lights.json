@@ -1,0 +1,120 @@
+{
+ "anchor": "LM_Mine_MapAnchor",
+ "anchor_position": [
+  -1570.2,
+  -276.1,
+  9.5
+ ],
+ "rotation_z_deg": 111.5,
+ "space": "local da ancora (unidades do mapa)",
+ "lights": [
+  {
+   "name": "Crystal_Keystone",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    -41.36,
+    47.08
+   ],
+   "color": "#5FE6FF",
+   "range": 12.0,
+   "brightness": 0.8
+  },
+  {
+   "name": "Torch_L",
+   "type": "PointLight",
+   "pos": [
+    -18.37,
+    -40.15,
+    17.38
+   ],
+   "color": "#FF7A1A",
+   "range": 20.0,
+   "brightness": 1.6
+  },
+  {
+   "name": "Brazier_L",
+   "type": "PointLight",
+   "pos": [
+    -27.5,
+    -55.0,
+    6.596
+   ],
+   "color": "#FF7A1A",
+   "range": 26.0,
+   "brightness": 2.0
+  },
+  {
+   "name": "Torch_R",
+   "type": "PointLight",
+   "pos": [
+    18.37,
+    -40.15,
+    17.38
+   ],
+   "color": "#FF7A1A",
+   "range": 20.0,
+   "brightness": 1.6
+  },
+  {
+   "name": "Brazier_R",
+   "type": "PointLight",
+   "pos": [
+    27.5,
+    -55.0,
+    8.795
+   ],
+   "color": "#FF7A1A",
+   "range": 26.0,
+   "brightness": 2.0
+  },
+  {
+   "name": "Lantern_Tunnel_1",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    -21.56,
+    22.33
+   ],
+   "color": "#FFE9A8",
+   "range": 18.0,
+   "brightness": 1.0
+  },
+  {
+   "name": "LampPost_L",
+   "type": "PointLight",
+   "pos": [
+    -12.54,
+    -74.8,
+    4.726
+   ],
+   "color": "#FFE9A8",
+   "range": 18.0,
+   "brightness": 1.0
+  },
+  {
+   "name": "LampPost_R",
+   "type": "PointLight",
+   "pos": [
+    16.94,
+    -88.0,
+    4.726
+   ],
+   "color": "#FFE9A8",
+   "range": 18.0,
+   "brightness": 1.0
+  },
+  {
+   "name": "Crystal_cry_c_8",
+   "type": "PointLight",
+   "pos": [
+    -29.7,
+    -37.432,
+    34.65
+   ],
+   "color": "#5FE6FF",
+   "range": 12.0,
+   "brightness": 0.7
+  }
+ ]
+}

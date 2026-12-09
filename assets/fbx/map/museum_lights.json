@@ -1,14 +1,363 @@
 {
- "color": "#FFE9A8",
+ "landmark": "Museu das Raridades",
+ "axes": "Blender (Z up), studs, relativo a origem do predio (LM_Museum_MapAnchor)",
+ "color_default": "#FFE2B0",
+ "layers": {
+  "teto": "lustre do lanternim + pendentes (quente 2700K), sempre ligados",
+  "spot": "SpotLight nas pecas (quadros, vitrines, pedestais, T-Rex)",
+  "arandela": "arandelas de parede (internas e externas)",
+  "janela": "SurfaceLight nas vitrines/janelas (luz do dia entrando), desligar a noite",
+  "entrada": "lanternas da porta, portico, postes (night_only)",
+  "letreiro": "projetores do MUSEU e lanterna do lanternim (night_only)"
+ },
+ "lighting_suggestion": {
+  "Brightness": 2.0,
+  "EnvironmentDiffuseScale": 0.6,
+  "note": "Ligar night_only quando Lighting.ClockTime < 6.5 ou > 18."
+ },
  "lights": [
+  {
+   "name": "Door_Lantern_L",
+   "type": "PointLight",
+   "pos": [
+    -8.36,
+    -1.21,
+    10.56
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.2,
+   "range": 14,
+   "shadows": false,
+   "layer": "entrada",
+   "night_only": true
+  },
+  {
+   "name": "Door_Lantern_R",
+   "type": "PointLight",
+   "pos": [
+    8.36,
+    -1.21,
+    10.56
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.2,
+   "range": 14,
+   "shadows": false,
+   "layer": "entrada",
+   "night_only": true
+  },
+  {
+   "name": "Sconce_Out_xW_16",
+   "type": "PointLight",
+   "pos": [
+    -45.43,
+    17.6,
+    13.2
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.7,
+   "range": 10,
+   "shadows": false,
+   "layer": "arandela",
+   "night_only": true
+  },
+  {
+   "name": "Sconce_Out_xW_30",
+   "type": "PointLight",
+   "pos": [
+    -45.43,
+    33.0,
+    13.2
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.7,
+   "range": 10,
+   "shadows": false,
+   "layer": "arandela",
+   "night_only": true
+  },
+  {
+   "name": "Sconce_Out_xE_16",
+   "type": "PointLight",
+   "pos": [
+    45.43,
+    17.6,
+    13.2
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.7,
+   "range": 10,
+   "shadows": false,
+   "layer": "arandela",
+   "night_only": true
+  },
+  {
+   "name": "Sconce_Out_xE_30",
+   "type": "PointLight",
+   "pos": [
+    45.43,
+    33.0,
+    13.2
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.7,
+   "range": 10,
+   "shadows": false,
+   "layer": "arandela",
+   "night_only": true
+  },
+  {
+   "name": "Roof_Lantern",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    27.5,
+    65.12
+   ],
+   "color": "#6FE8FF",
+   "brightness": 1.5,
+   "range": 18,
+   "shadows": false,
+   "layer": "letreiro",
+   "night_only": true
+  },
+  {
+   "name": "Portico_Lantern",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    -3.85,
+    12.32
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.6,
+   "range": 18,
+   "shadows": true,
+   "layer": "entrada",
+   "night_only": true
+  },
+  {
+   "name": "Sign_Uplight_L",
+   "type": "SpotLight",
+   "pos": [
+    -6.05,
+    -10.12,
+    1.32
+   ],
+   "color": "#FFE2B0",
+   "brightness": 3.0,
+   "range": 22,
+   "shadows": true,
+   "layer": "letreiro",
+   "night_only": true,
+   "angle": 40,
+   "target": [
+    -2.42,
+    -8.36,
+    19.69
+   ]
+  },
+  {
+   "name": "Sign_Uplight_R",
+   "type": "SpotLight",
+   "pos": [
+    6.05,
+    -10.12,
+    1.32
+   ],
+   "color": "#FFE2B0",
+   "brightness": 3.0,
+   "range": 22,
+   "shadows": true,
+   "layer": "letreiro",
+   "night_only": true,
+   "angle": 40,
+   "target": [
+    2.42,
+    -8.36,
+    19.69
+   ]
+  },
+  {
+   "name": "Column_Uplight_-7.5",
+   "type": "SpotLight",
+   "pos": [
+    -8.25,
+    -7.7,
+    1.43
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.9,
+   "range": 16,
+   "shadows": false,
+   "layer": "entrada",
+   "night_only": true,
+   "angle": 30,
+   "target": [
+    -8.25,
+    -6.16,
+    15.95
+   ]
+  },
+  {
+   "name": "Column_Uplight_-2.5",
+   "type": "SpotLight",
+   "pos": [
+    -2.75,
+    -7.7,
+    1.43
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.9,
+   "range": 16,
+   "shadows": false,
+   "layer": "entrada",
+   "night_only": true,
+   "angle": 30,
+   "target": [
+    -2.75,
+    -6.16,
+    15.95
+   ]
+  },
+  {
+   "name": "Column_Uplight_+2.5",
+   "type": "SpotLight",
+   "pos": [
+    2.75,
+    -7.7,
+    1.43
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.9,
+   "range": 16,
+   "shadows": false,
+   "layer": "entrada",
+   "night_only": true,
+   "angle": 30,
+   "target": [
+    2.75,
+    -6.16,
+    15.95
+   ]
+  },
+  {
+   "name": "Column_Uplight_+7.5",
+   "type": "SpotLight",
+   "pos": [
+    8.25,
+    -7.7,
+    1.43
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.9,
+   "range": 16,
+   "shadows": false,
+   "layer": "entrada",
+   "night_only": true,
+   "angle": 30,
+   "target": [
+    8.25,
+    -6.16,
+    15.95
+   ]
+  },
+  {
+   "name": "Street_Lamp_-13",
+   "type": "PointLight",
+   "pos": [
+    -14.3,
+    -9.9,
+    12.43
+   ],
+   "color": "#FFD9A0",
+   "brightness": 2.0,
+   "range": 24,
+   "shadows": true,
+   "layer": "entrada",
+   "night_only": true
+  },
+  {
+   "name": "Street_Lamp_+13",
+   "type": "PointLight",
+   "pos": [
+    14.3,
+    -9.9,
+    12.43
+   ],
+   "color": "#FFD9A0",
+   "brightness": 2.0,
+   "range": 24,
+   "shadows": true,
+   "layer": "entrada",
+   "night_only": true
+  },
+  {
+   "name": "Street_Lamp_-46",
+   "type": "PointLight",
+   "pos": [
+    -50.6,
+    -10.45,
+    12.43
+   ],
+   "color": "#FFD9A0",
+   "brightness": 2.0,
+   "range": 24,
+   "shadows": true,
+   "layer": "entrada",
+   "night_only": true
+  },
+  {
+   "name": "Street_Lamp_+38",
+   "type": "PointLight",
+   "pos": [
+    42.35,
+    -10.45,
+    12.43
+   ],
+   "color": "#FFD9A0",
+   "brightness": 2.0,
+   "range": 24,
+   "shadows": true,
+   "layer": "entrada",
+   "night_only": true
+  },
+  {
+   "name": "Spot_TRex_Placa",
+   "type": "SpotLight",
+   "pos": [
+    0.0,
+    10.45,
+    9.9
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.2,
+   "range": 12,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 35,
+   "target": [
+    0.0,
+    13.75,
+    5.06
+   ]
+  },
   {
    "name": "Spot_Canvas_01",
    "type": "SpotLight",
    "pos": [
     -26.4,
-    51.04,
-    12.76
+    51.15,
+    13.09
    ],
+   "color": "#FFE2B0",
+   "brightness": 1.4,
+   "range": 10,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 60,
    "target": [
     -26.4,
     52.69,
@@ -16,13 +365,41 @@
    ]
   },
   {
+   "name": "Spot_Canvas_02",
+   "type": "SpotLight",
+   "pos": [
+    -7.7,
+    51.15,
+    18.755
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.4,
+   "range": 10,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 60,
+   "target": [
+    -7.7,
+    52.69,
+    16.032
+   ]
+  },
+  {
    "name": "Spot_Canvas_03",
    "type": "SpotLight",
    "pos": [
     11.0,
-    51.04,
-    13.365
+    51.15,
+    13.695
    ],
+   "color": "#FFE2B0",
+   "brightness": 1.4,
+   "range": 10,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 60,
    "target": [
     11.0,
     52.69,
@@ -30,13 +407,62 @@
    ]
   },
   {
+   "name": "Spot_Canvas_04",
+   "type": "SpotLight",
+   "pos": [
+    25.3,
+    51.15,
+    24.2
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.4,
+   "range": 10,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 60,
+   "target": [
+    25.3,
+    52.69,
+    21.23
+   ]
+  },
+  {
+   "name": "Spot_Canvas_05",
+   "type": "SpotLight",
+   "pos": [
+    -22.0,
+    3.85,
+    23.155
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.4,
+   "range": 10,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 60,
+   "target": [
+    -22.0,
+    2.31,
+    20.433
+   ]
+  },
+  {
    "name": "Spot_Canvas_06",
    "type": "SpotLight",
    "pos": [
     0.0,
-    3.96,
-    24.09
+    3.85,
+    24.42
    ],
+   "color": "#FFE2B0",
+   "brightness": 1.4,
+   "range": 10,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 60,
    "target": [
     0.0,
     2.31,
@@ -44,13 +470,41 @@
    ]
   },
   {
+   "name": "Spot_Canvas_07",
+   "type": "SpotLight",
+   "pos": [
+    22.0,
+    3.85,
+    24.09
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.4,
+   "range": 10,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 60,
+   "target": [
+    22.0,
+    2.31,
+    21.56
+   ]
+  },
+  {
    "name": "Spot_Canvas_08",
    "type": "SpotLight",
    "pos": [
-    -32.56,
+    -32.45,
     27.5,
-    11.165
+    11.495
    ],
+   "color": "#FFE2B0",
+   "brightness": 1.4,
+   "range": 10,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 60,
    "target": [
     -30.91,
     27.5,
@@ -61,10 +515,17 @@
    "name": "Spot_Canvas_09",
    "type": "SpotLight",
    "pos": [
-    32.56,
+    32.45,
     24.2,
-    11.77
+    12.1
    ],
+   "color": "#FFE2B0",
+   "brightness": 1.4,
+   "range": 10,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 60,
    "target": [
     30.91,
     24.2,
@@ -72,13 +533,223 @@
    ]
   },
   {
+   "name": "Spot_Vitrine_RARO",
+   "type": "SpotLight",
+   "pos": [
+    -36.3,
+    20.9,
+    27.83
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.6,
+   "range": 26,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 25,
+   "target": [
+    -36.3,
+    20.9,
+    6.05
+   ]
+  },
+  {
+   "name": "Spot_Vitrine_EPICO",
+   "type": "SpotLight",
+   "pos": [
+    -36.3,
+    34.65,
+    27.83
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.6,
+   "range": 26,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 25,
+   "target": [
+    -36.3,
+    34.65,
+    6.05
+   ]
+  },
+  {
+   "name": "Spot_Vitrine_LENDARIO",
+   "type": "SpotLight",
+   "pos": [
+    -36.3,
+    40.15,
+    27.83
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.6,
+   "range": 26,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 25,
+   "target": [
+    -36.3,
+    40.15,
+    6.05
+   ]
+  },
+  {
+   "name": "Spot_Vitrine_MITICO",
+   "type": "SpotLight",
+   "pos": [
+    -36.3,
+    45.1,
+    27.83
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.6,
+   "range": 26,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 25,
+   "target": [
+    -36.3,
+    45.1,
+    6.05
+   ]
+  },
+  {
+   "name": "Spot_Pedestal_CARTOLA",
+   "type": "SpotLight",
+   "pos": [
+    36.3,
+    20.9,
+    27.83
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.6,
+   "range": 26,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 25,
+   "target": [
+    36.3,
+    20.9,
+    6.16
+   ]
+  },
+  {
+   "name": "Spot_Pedestal_COROA",
+   "type": "SpotLight",
+   "pos": [
+    36.3,
+    34.65,
+    27.83
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.6,
+   "range": 26,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 25,
+   "target": [
+    36.3,
+    34.65,
+    6.16
+   ]
+  },
+  {
+   "name": "Spot_Pedestal_CONE",
+   "type": "SpotLight",
+   "pos": [
+    36.3,
+    40.15,
+    27.83
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.6,
+   "range": 26,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 25,
+   "target": [
+    36.3,
+    40.15,
+    6.16
+   ]
+  },
+  {
+   "name": "Spot_Pedestal_ESPADA",
+   "type": "SpotLight",
+   "pos": [
+    36.3,
+    45.1,
+    27.83
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.6,
+   "range": 26,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 25,
+   "target": [
+    36.3,
+    45.1,
+    6.16
+   ]
+  },
+  {
+   "name": "Spot_Recepcao",
+   "type": "SpotLight",
+   "pos": [
+    16.5,
+    8.25,
+    27.83
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.2,
+   "range": 26,
+   "shadows": false,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 50,
+   "target": [
+    19.25,
+    8.25,
+    5.5
+   ]
+  },
+  {
+   "name": "Exit_Sign",
+   "type": "PointLight",
+   "pos": [
+    7.92,
+    3.52,
+    14.19
+   ],
+   "color": "#7CFFA0",
+   "brightness": 0.3,
+   "range": 6,
+   "shadows": false,
+   "layer": "arandela",
+   "night_only": false
+  },
+  {
    "name": "Pendant_01",
    "type": "PointLight",
    "pos": [
     -30.8,
     4.4,
-    21.34
-   ]
+    21.351
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.2,
+   "range": 22,
+   "shadows": false,
+   "layer": "teto",
+   "night_only": false
   },
   {
    "name": "Pendant_02",
@@ -86,8 +757,14 @@
    "pos": [
     30.8,
     4.4,
-    21.34
-   ]
+    21.351
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.2,
+   "range": 22,
+   "shadows": false,
+   "layer": "teto",
+   "night_only": false
   },
   {
    "name": "Pendant_03",
@@ -95,8 +772,14 @@
    "pos": [
     -33.0,
     46.2,
-    21.34
-   ]
+    21.351
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.2,
+   "range": 22,
+   "shadows": false,
+   "layer": "teto",
+   "night_only": false
   },
   {
    "name": "Pendant_04",
@@ -104,8 +787,14 @@
    "pos": [
     33.0,
     46.2,
-    21.34
-   ]
+    21.351
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.2,
+   "range": 22,
+   "shadows": false,
+   "layer": "teto",
+   "night_only": false
   },
   {
    "name": "Pendant_05",
@@ -113,8 +802,14 @@
    "pos": [
     -33.0,
     27.5,
-    21.34
-   ]
+    21.351
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.2,
+   "range": 22,
+   "shadows": false,
+   "layer": "teto",
+   "night_only": false
   },
   {
    "name": "Pendant_06",
@@ -122,8 +817,308 @@
    "pos": [
     33.0,
     27.5,
-    21.34
+    21.351
+   ],
+   "color": "#FFE2B0",
+   "brightness": 1.2,
+   "range": 22,
+   "shadows": false,
+   "layer": "teto",
+   "night_only": false
+  },
+  {
+   "name": "Chandelier",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    27.5,
+    34.98
+   ],
+   "color": "#FFE2B0",
+   "brightness": 2.5,
+   "range": 42,
+   "shadows": true,
+   "layer": "teto",
+   "night_only": false
+  },
+  {
+   "name": "Sconce_x+_23",
+   "type": "PointLight",
+   "pos": [
+    -41.36,
+    25.3,
+    13.09
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.6,
+   "range": 12,
+   "shadows": false,
+   "layer": "arandela",
+   "night_only": false
+  },
+  {
+   "name": "Sconce_x+_37",
+   "type": "PointLight",
+   "pos": [
+    -41.36,
+    40.7,
+    13.09
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.6,
+   "range": 12,
+   "shadows": false,
+   "layer": "arandela",
+   "night_only": false
+  },
+  {
+   "name": "Sconce_x-_23",
+   "type": "PointLight",
+   "pos": [
+    41.36,
+    25.3,
+    13.09
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.6,
+   "range": 12,
+   "shadows": false,
+   "layer": "arandela",
+   "night_only": false
+  },
+  {
+   "name": "Sconce_x-_37",
+   "type": "PointLight",
+   "pos": [
+    41.36,
+    40.7,
+    13.09
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.6,
+   "range": 12,
+   "shadows": false,
+   "layer": "arandela",
+   "night_only": false
+  },
+  {
+   "name": "Sconce_y-_-18",
+   "type": "PointLight",
+   "pos": [
+    -19.8,
+    52.36,
+    16.06
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.6,
+   "range": 12,
+   "shadows": false,
+   "layer": "arandela",
+   "night_only": false
+  },
+  {
+   "name": "Sconce_y-_18",
+   "type": "PointLight",
+   "pos": [
+    19.8,
+    52.36,
+    16.06
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.6,
+   "range": 12,
+   "shadows": false,
+   "layer": "arandela",
+   "night_only": false
+  },
+  {
+   "name": "Spot_TRex_1",
+   "type": "SpotLight",
+   "pos": [
+    -17.6,
+    9.9,
+    25.85
+   ],
+   "color": "#FFE2B0",
+   "brightness": 2.2,
+   "range": 40,
+   "shadows": true,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 40,
+   "target": [
+    0.0,
+    27.5,
+    13.2
    ]
+  },
+  {
+   "name": "Spot_TRex_2",
+   "type": "SpotLight",
+   "pos": [
+    17.6,
+    9.9,
+    25.85
+   ],
+   "color": "#FFE2B0",
+   "brightness": 2.2,
+   "range": 40,
+   "shadows": true,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 40,
+   "target": [
+    0.0,
+    27.5,
+    13.2
+   ]
+  },
+  {
+   "name": "Spot_TRex_3",
+   "type": "SpotLight",
+   "pos": [
+    -17.6,
+    45.1,
+    25.85
+   ],
+   "color": "#FFE2B0",
+   "brightness": 2.2,
+   "range": 40,
+   "shadows": true,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 40,
+   "target": [
+    0.0,
+    27.5,
+    13.2
+   ]
+  },
+  {
+   "name": "Spot_TRex_4",
+   "type": "SpotLight",
+   "pos": [
+    17.6,
+    45.1,
+    25.85
+   ],
+   "color": "#FFE2B0",
+   "brightness": 2.2,
+   "range": 40,
+   "shadows": true,
+   "layer": "spot",
+   "night_only": false,
+   "angle": 40,
+   "target": [
+    0.0,
+    27.5,
+    13.2
+   ]
+  },
+  {
+   "name": "Window_Front_W",
+   "type": "SurfaceLight",
+   "pos": [
+    -28.325,
+    0.99,
+    9.35
+   ],
+   "color": "#DDEBFF",
+   "brightness": 0.8,
+   "range": 18,
+   "shadows": false,
+   "layer": "janela",
+   "night_only": false,
+   "face_out": "-y",
+   "size": [
+    27.0,
+    12.0
+   ],
+   "day_only": true
+  },
+  {
+   "name": "Window_Front_E",
+   "type": "SurfaceLight",
+   "pos": [
+    28.325,
+    0.99,
+    9.35
+   ],
+   "color": "#DDEBFF",
+   "brightness": 0.8,
+   "range": 18,
+   "shadows": false,
+   "layer": "janela",
+   "night_only": false,
+   "face_out": "-y",
+   "size": [
+    27.0,
+    12.0
+   ],
+   "day_only": true
+  },
+  {
+   "name": "Window_West",
+   "type": "SurfaceLight",
+   "pos": [
+    -43.01,
+    25.3,
+    9.35
+   ],
+   "color": "#DDEBFF",
+   "brightness": 0.8,
+   "range": 18,
+   "shadows": false,
+   "layer": "janela",
+   "night_only": false,
+   "face_out": "-x",
+   "size": [
+    41.0,
+    12.0
+   ],
+   "day_only": true
+  },
+  {
+   "name": "Window_East",
+   "type": "SurfaceLight",
+   "pos": [
+    43.01,
+    25.3,
+    9.35
+   ],
+   "color": "#DDEBFF",
+   "brightness": 0.8,
+   "range": 18,
+   "shadows": false,
+   "layer": "janela",
+   "night_only": false,
+   "face_out": "+x",
+   "size": [
+    41.0,
+    12.0
+   ],
+   "day_only": true
+  },
+  {
+   "name": "Window_Drum",
+   "type": "SurfaceLight",
+   "pos": [
+    0.0,
+    27.5,
+    40.7
+   ],
+   "color": "#DDEBFF",
+   "brightness": 0.8,
+   "range": 18,
+   "shadows": false,
+   "layer": "janela",
+   "night_only": false,
+   "face_out": "up",
+   "size": [
+    31.0,
+    31.0
+   ],
+   "day_only": true
   }
  ]
 }

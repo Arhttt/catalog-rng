@@ -37,3 +37,20 @@
 
 - **Terminal obrigatório:** `stylua --check src/` + `selene src/` + `rojo build -o CatalogRNG.rbxlx`.
 - **Assets 3D / Mapas / Studs / Animação R6 / VFX (Blender 5.3 MCP):** Use o servidor MCP ao vivo `blender` (`mcp-for-blender`) e siga obrigatoriamente `.agents/skills/blender-core`, `blender-modeling-roblox`, `blender-pro-craft-roblox`, `catalog-rng-map-building`, `catalog-rng-stud-maps`, `blender-animation-r6`, `blender-vfx-stylized` e o portão `blender-asset-qa` (`qa_check --profile roblox` + `look`) antes de exportar para `assets/fbx/` ou `assets/fbx/map/`. SFX continua externo (`.ogg` via `catalog-rng-sfx-upgrade`). Ferramentas pesadas ficam em `../CatalogRNG_Tools/`.
+
+---
+
+## 5. Orquestra Enxuta (Claude Code)
+
+A sessão principal (**Opus**) é o maestro e faz o trabalho normal **ela mesma**. Delegue a um subagente de `.claude/agents/` **somente** nestes casos (esta regra é o pedido explícito do dono do projeto para usar esses agentes):
+
+| Situação | Agente | Modelo |
+| --- | --- | --- |
+| Busca ampla: achar onde algo vive ou mapear arquivos de uma tarefa quando exigir abrir muitos arquivos | `scout` | Haiku |
+| Depois de editar `src/`: rodar o portão (`stylua`, `selene`, `luau-lsp`, `rojo build`, `lune`) | `gatekeeper` | Haiku |
+| Lote repetitivo com padrão fechado (mesma mudança em várias Gears/módulos/configs) | `batch-builder` | Sonnet |
+
+- **Nunca delegue** (fica com o Opus): `RollService`, `CombatService`, `ProfileDataService`, economia/sorte/pity, segurança Zero Trust, migrações, arquitetura, e trabalho visual iterativo de mapa/Blender.
+- Tarefa pequena ou média que o Opus resolve em poucos passos: **não delegue** (subagente começa do zero e sai mais caro).
+- Ao delegar ao `batch-builder`, escreva um contrato fechado: padrão exato, lista de arquivos, critério de pronto e o que está fora de escopo. Depois **revise o diff** antes de declarar pronto.
+- Antes de delegar, mostre 1 linha: `🎯 Delegando → <agente> (<modelo>): <motivo>`.

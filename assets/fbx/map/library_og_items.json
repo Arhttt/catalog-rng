@@ -1,0 +1,192 @@
+{
+ "landmark": "Library",
+ "origin_blender": [
+  2205.0,
+  92.0,
+  -1.5
+ ],
+ "axes": "Blender (Z up)",
+ "head_note": "head: pos = centro-base da cabeca classica (largura 1.76*scale studs)",
+ "slots": [
+  {
+   "item": "Valkyrie Helm",
+   "kind": "head",
+   "pos": [
+    -34.32,
+    22.66,
+    5.28
+   ],
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "scale": 1.0
+  },
+  {
+   "item": "Purple Sparkle Time Fedora",
+   "kind": "head",
+   "pos": [
+    -43.23,
+    36.74,
+    5.28
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 1.0
+  },
+  {
+   "item": "Domino Crown",
+   "kind": "rest",
+   "pos": [
+    -34.32,
+    36.74,
+    4.983
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 1.0
+  },
+  {
+   "item": "Dominus Frigidus",
+   "kind": "head",
+   "pos": [
+    -47.135,
+    14.025,
+    4.682
+   ],
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "scale": 0.75
+  },
+  {
+   "item": "Dominus Infernus",
+   "kind": "head",
+   "pos": [
+    -47.135,
+    14.025,
+    7.982
+   ],
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "scale": 0.75
+  },
+  {
+   "item": "Dominus Astra",
+   "kind": "head",
+   "pos": [
+    -47.135,
+    14.025,
+    11.282
+   ],
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "scale": 0.75
+  },
+  {
+   "item": "Red Sparkle Time Fedora",
+   "kind": "rest",
+   "pos": [
+    -30.415,
+    14.025,
+    4.745
+   ],
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "scale": 0.85
+  },
+  {
+   "item": "Green Sparkle Time Fedora",
+   "kind": "rest",
+   "pos": [
+    -30.415,
+    14.025,
+    8.045
+   ],
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "scale": 0.85
+  },
+  {
+   "item": "Blue Sparkle Time Fedora",
+   "kind": "rest",
+   "pos": [
+    -30.415,
+    14.025,
+    11.345
+   ],
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "scale": 0.85
+  },
+  {
+   "item": "Builders Club Hard Hat",
+   "kind": "rest",
+   "pos": [
+    -47.135,
+    45.375,
+    4.745
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.85
+  },
+  {
+   "item": "Classic ROBLOX Fedora",
+   "kind": "rest",
+   "pos": [
+    -47.135,
+    45.375,
+    8.045
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.85
+  },
+  {
+   "item": "Clockwork's Shades",
+   "kind": "head",
+   "pos": [
+    -47.135,
+    45.375,
+    11.282
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.75
+  }
+ ]
+}

@@ -1,0 +1,733 @@
+{
+ "landmark": "Cafe",
+ "axes": "Blender (Z up), studs, relativo a origem do predio (LM_Cafe_MapAnchor)",
+ "color_default": "#FFB46B",
+ "lighting_suggestion": {
+  "ClockTime": 17.5,
+  "Brightness": 2.2,
+  "ColorShift_Top": [
+   255,
+   196,
+   140
+  ],
+  "ColorShift_Bottom": [
+   120,
+   80,
+   60
+  ],
+  "OutdoorAmbient": [
+   128,
+   112,
+   100
+  ],
+  "Atmosphere": {
+   "Density": 0.28,
+   "Haze": 1.4,
+   "Color": [
+    255,
+    214,
+    170
+   ],
+   "Decay": [
+    120,
+    90,
+    80
+   ]
+  },
+  "note": "Lighting e global no lobby; aplicar so se o mapa inteiro aceitar a golden hour."
+ },
+ "lights": [
+  {
+   "name": "Gooseneck_L",
+   "type": "SpotLight",
+   "pos": [
+    -19.442,
+    -3.465,
+    29.741
+   ],
+   "color": "#FFB46B",
+   "brightness": 3.0,
+   "range": 17.5,
+   "shadows": true,
+   "angle": 75,
+   "target": [
+    -9.625,
+    -1.347,
+    28.105
+   ]
+  },
+  {
+   "name": "Gooseneck_R",
+   "type": "SpotLight",
+   "pos": [
+    19.442,
+    -3.465,
+    29.741
+   ],
+   "color": "#FFB46B",
+   "brightness": 3.0,
+   "range": 17.5,
+   "shadows": true,
+   "angle": 75,
+   "target": [
+    9.625,
+    -1.347,
+    28.105
+   ]
+  },
+  {
+   "name": "Front_Sconce",
+   "type": "PointLight",
+   "pos": [
+    32.725,
+    -1.733,
+    17.133
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.8,
+   "range": 17.5,
+   "shadows": false
+  },
+  {
+   "name": "Service_Lamp",
+   "type": "PointLight",
+   "pos": [
+    40.04,
+    53.419,
+    18.288
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.9,
+   "range": 19.25,
+   "shadows": false
+  },
+  {
+   "name": "Street_Lamp",
+   "type": "PointLight",
+   "pos": [
+    21.175,
+    -21.56,
+    21.945
+   ],
+   "color": "#FFC98A",
+   "brightness": 2.0,
+   "range": 42.0,
+   "shadows": true
+  },
+  {
+   "name": "Pastry_Case",
+   "type": "PointLight",
+   "pos": [
+    27.528,
+    37.923,
+    14.919
+   ],
+   "color": "#FFE7C4",
+   "brightness": 0.4,
+   "range": 8.75,
+   "shadows": false
+  },
+  {
+   "name": "Reading_FloorLamp",
+   "type": "PointLight",
+   "pos": [
+    -33.88,
+    28.105,
+    12.513
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.8,
+   "range": 15.75,
+   "shadows": false
+  },
+  {
+   "name": "Step_00",
+   "type": "PointLight",
+   "pos": [
+    -1.347,
+    54.766,
+    2.984
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.3,
+   "range": 7.0,
+   "shadows": false
+  },
+  {
+   "name": "Step_02",
+   "type": "PointLight",
+   "pos": [
+    -5.968,
+    54.766,
+    6.834
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.3,
+   "range": 7.0,
+   "shadows": false
+  },
+  {
+   "name": "Step_04",
+   "type": "PointLight",
+   "pos": [
+    -10.588,
+    54.766,
+    10.684
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.3,
+   "range": 7.0,
+   "shadows": false
+  },
+  {
+   "name": "Step_06",
+   "type": "PointLight",
+   "pos": [
+    -15.207,
+    54.766,
+    14.534
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.3,
+   "range": 7.0,
+   "shadows": false
+  },
+  {
+   "name": "Step_08",
+   "type": "PointLight",
+   "pos": [
+    -19.827,
+    54.766,
+    18.384
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.3,
+   "range": 7.0,
+   "shadows": false
+  },
+  {
+   "name": "Step_10",
+   "type": "PointLight",
+   "pos": [
+    -24.447,
+    54.766,
+    22.234
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.3,
+   "range": 7.0,
+   "shadows": false
+  },
+  {
+   "name": "Step_12",
+   "type": "PointLight",
+   "pos": [
+    -29.067,
+    54.766,
+    26.084
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.3,
+   "range": 7.0,
+   "shadows": false
+  },
+  {
+   "name": "Step_14",
+   "type": "PointLight",
+   "pos": [
+    -33.688,
+    54.766,
+    29.934
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.3,
+   "range": 7.0,
+   "shadows": false
+  },
+  {
+   "name": "Counter_Pendant_1",
+   "type": "PointLight",
+   "pos": [
+    7.7,
+    41.869,
+    17.325
+   ],
+   "color": "#FFB46B",
+   "brightness": 1.2,
+   "range": 24.5,
+   "shadows": false
+  },
+  {
+   "name": "Counter_Pendant_2",
+   "type": "PointLight",
+   "pos": [
+    14.438,
+    41.869,
+    17.325
+   ],
+   "color": "#FFB46B",
+   "brightness": 1.2,
+   "range": 24.5,
+   "shadows": true
+  },
+  {
+   "name": "Counter_Pendant_3",
+   "type": "PointLight",
+   "pos": [
+    21.175,
+    41.869,
+    17.325
+   ],
+   "color": "#FFB46B",
+   "brightness": 1.2,
+   "range": 24.5,
+   "shadows": false
+  },
+  {
+   "name": "Filament_2",
+   "type": "PointLight",
+   "pos": [
+    -18.48,
+    31.762,
+    19.731
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.7,
+   "range": 15.75,
+   "shadows": true
+  },
+  {
+   "name": "Filament_4",
+   "type": "PointLight",
+   "pos": [
+    -11.935,
+    31.762,
+    19.731
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.7,
+   "range": 15.75,
+   "shadows": false
+  },
+  {
+   "name": "Booth_Sconce_1",
+   "type": "PointLight",
+   "pos": [
+    35.131,
+    6.93,
+    15.208
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.8,
+   "range": 17.5,
+   "shadows": false
+  },
+  {
+   "name": "Booth_Sconce_2",
+   "type": "PointLight",
+   "pos": [
+    35.131,
+    20.02,
+    15.208
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.8,
+   "range": 17.5,
+   "shadows": false
+  },
+  {
+   "name": "Track_L_1",
+   "type": "SpotLight",
+   "pos": [
+    -15.4,
+    23.1,
+    24.832
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.8,
+   "range": 28.0,
+   "shadows": false,
+   "angle": 60,
+   "target": [
+    -11.55,
+    23.1,
+    2.31
+   ]
+  },
+  {
+   "name": "Track_L_2",
+   "type": "SpotLight",
+   "pos": [
+    -15.4,
+    34.65,
+    24.832
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.8,
+   "range": 28.0,
+   "shadows": false,
+   "angle": 60,
+   "target": [
+    -11.55,
+    34.65,
+    2.31
+   ]
+  },
+  {
+   "name": "Track_R_1",
+   "type": "SpotLight",
+   "pos": [
+    14.438,
+    23.1,
+    24.832
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.8,
+   "range": 28.0,
+   "shadows": false,
+   "angle": 60,
+   "target": [
+    12.513,
+    23.1,
+    2.31
+   ]
+  },
+  {
+   "name": "Track_R_2",
+   "type": "SpotLight",
+   "pos": [
+    14.438,
+    34.65,
+    24.832
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.8,
+   "range": 28.0,
+   "shadows": false,
+   "angle": 60,
+   "target": [
+    12.513,
+    34.65,
+    2.31
+   ]
+  },
+  {
+   "name": "Menu_Spot",
+   "type": "SpotLight",
+   "pos": [
+    17.325,
+    55.825,
+    26.95
+   ],
+   "color": "#FFB46B",
+   "brightness": 1.0,
+   "range": 17.5,
+   "shadows": false,
+   "angle": 70,
+   "target": [
+    17.325,
+    59.675,
+    20.213
+   ]
+  },
+  {
+   "name": "String_00",
+   "type": "PointLight",
+   "pos": [
+    -31.416,
+    4.777,
+    43.442
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_03",
+   "type": "PointLight",
+   "pos": [
+    -28.182,
+    12.995,
+    42.518
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_06",
+   "type": "PointLight",
+   "pos": [
+    -24.948,
+    21.213,
+    42.634
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_09",
+   "type": "PointLight",
+   "pos": [
+    -21.714,
+    29.43,
+    43.789
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_12",
+   "type": "PointLight",
+   "pos": [
+    -18.528,
+    23.952,
+    42.903
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_15",
+   "type": "PointLight",
+   "pos": [
+    -15.352,
+    15.734,
+    42.441
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_18",
+   "type": "PointLight",
+   "pos": [
+    -12.176,
+    7.516,
+    43.019
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_21",
+   "type": "PointLight",
+   "pos": [
+    -8.999,
+    7.516,
+    43.019
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_24",
+   "type": "PointLight",
+   "pos": [
+    -5.823,
+    15.734,
+    42.441
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_27",
+   "type": "PointLight",
+   "pos": [
+    -2.647,
+    23.952,
+    42.903
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_30",
+   "type": "PointLight",
+   "pos": [
+    0.529,
+    29.43,
+    43.789
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_33",
+   "type": "PointLight",
+   "pos": [
+    3.706,
+    21.213,
+    42.634
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_36",
+   "type": "PointLight",
+   "pos": [
+    6.882,
+    12.995,
+    42.518
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_39",
+   "type": "PointLight",
+   "pos": [
+    10.058,
+    4.777,
+    43.442
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_42",
+   "type": "PointLight",
+   "pos": [
+    13.234,
+    10.255,
+    42.711
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_45",
+   "type": "PointLight",
+   "pos": [
+    16.411,
+    18.473,
+    42.48
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_48",
+   "type": "PointLight",
+   "pos": [
+    19.587,
+    26.691,
+    43.288
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_51",
+   "type": "PointLight",
+   "pos": [
+    22.792,
+    26.691,
+    43.288
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_54",
+   "type": "PointLight",
+   "pos": [
+    26.026,
+    18.473,
+    42.48
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "String_57",
+   "type": "PointLight",
+   "pos": [
+    29.26,
+    10.255,
+    42.711
+   ],
+   "color": "#FFD27A",
+   "brightness": 0.35,
+   "range": 12.25,
+   "shadows": false
+  },
+  {
+   "name": "Lounge_Candles",
+   "type": "PointLight",
+   "pos": [
+    -6.93,
+    48.991,
+    34.842
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.3,
+   "range": 8.75,
+   "shadows": false
+  },
+  {
+   "name": "Patio_Heater",
+   "type": "PointLight",
+   "pos": [
+    6.545,
+    48.895,
+    42.35
+   ],
+   "color": "#FF8A3D",
+   "brightness": 0.8,
+   "range": 14.0,
+   "shadows": false
+  },
+  {
+   "name": "Stairhouse_Lamp",
+   "type": "PointLight",
+   "pos": [
+    -26.469,
+    48.895,
+    45.045
+   ],
+   "color": "#FFB46B",
+   "brightness": 0.8,
+   "range": 17.5,
+   "shadows": false
+  }
+ ]
+}

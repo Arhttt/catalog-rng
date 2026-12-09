@@ -1,0 +1,755 @@
+{
+ "color": "#FFE9A8",
+ "lights": [
+  {
+   "name": "Spot_Bust_DOMINUS",
+   "type": "SpotLight",
+   "pos": [
+    -43.23,
+    22.66,
+    13.53
+   ],
+   "target": [
+    -43.23,
+    22.66,
+    6.6
+   ]
+  },
+  {
+   "name": "Spot_Bust_VALKYRIE",
+   "type": "SpotLight",
+   "pos": [
+    -34.32,
+    22.66,
+    13.53
+   ],
+   "target": [
+    -34.32,
+    22.66,
+    6.6
+   ]
+  },
+  {
+   "name": "Spot_Bust_FEDORA",
+   "type": "SpotLight",
+   "pos": [
+    -43.23,
+    36.74,
+    13.53
+   ],
+   "target": [
+    -43.23,
+    36.74,
+    6.6
+   ]
+  },
+  {
+   "name": "Spot_Bust_DOMINO",
+   "type": "SpotLight",
+   "pos": [
+    -34.32,
+    36.74,
+    13.53
+   ],
+   "target": [
+    -34.32,
+    36.74,
+    6.6
+   ]
+  },
+  {
+   "name": "Spot_Noob_1",
+   "type": "SpotLight",
+   "pos": [
+    -38.775,
+    22.66,
+    13.53
+   ],
+   "target": [
+    -38.775,
+    29.7,
+    5.5
+   ]
+  },
+  {
+   "name": "Spot_Noob_2",
+   "type": "SpotLight",
+   "pos": [
+    -38.775,
+    36.74,
+    13.53
+   ],
+   "target": [
+    -38.775,
+    29.7,
+    5.5
+   ]
+  },
+  {
+   "name": "Spot_OwnerPortrait",
+   "type": "SpotLight",
+   "pos": [
+    -47.3,
+    29.7,
+    15.18
+   ],
+   "target": [
+    -48.95,
+    29.7,
+    12.32
+   ]
+  },
+  {
+   "name": "Point_Tower_01",
+   "type": "PointLight",
+   "pos": [
+    -47.135,
+    13.86,
+    8.8
+   ]
+  },
+  {
+   "name": "Point_Tower_02",
+   "type": "PointLight",
+   "pos": [
+    -30.415,
+    13.86,
+    8.8
+   ]
+  },
+  {
+   "name": "Point_Tower_03",
+   "type": "PointLight",
+   "pos": [
+    -47.135,
+    45.54,
+    8.8
+   ]
+  },
+  {
+   "name": "Point_Tower_04",
+   "type": "PointLight",
+   "pos": [
+    -30.415,
+    45.54,
+    8.8
+   ]
+  },
+  {
+   "name": "Banker_Balcao",
+   "type": "SpotLight",
+   "pos": [
+    17.05,
+    7.92,
+    5.94
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.9,
+   "range": 8.0,
+   "shadows": false,
+   "layer": "interior",
+   "angle": 70,
+   "target": [
+    17.05,
+    7.92,
+    2.64
+   ]
+  },
+  {
+   "name": "Banker_Fichario",
+   "type": "SpotLight",
+   "pos": [
+    -17.05,
+    3.52,
+    5.39
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.9,
+   "range": 8.0,
+   "shadows": false,
+   "layer": "interior",
+   "angle": 70,
+   "target": [
+    -17.05,
+    3.52,
+    2.09
+   ]
+  },
+  {
+   "name": "Window_Glow_W",
+   "type": "PointLight",
+   "pos": [
+    -18.7,
+    3.85,
+    8.8
+   ],
+   "color": "#FFB866",
+   "brightness": 0.6,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "interior",
+   "night_only": true
+  },
+  {
+   "name": "Window_Glow_E",
+   "type": "PointLight",
+   "pos": [
+    18.7,
+    3.85,
+    8.8
+   ],
+   "color": "#FFB866",
+   "brightness": 0.6,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "interior",
+   "night_only": true
+  },
+  {
+   "name": "Banker_0_0",
+   "type": "SpotLight",
+   "pos": [
+    -17.6,
+    16.5,
+    5.94
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.9,
+   "range": 8.0,
+   "shadows": false,
+   "layer": "interior",
+   "angle": 70,
+   "target": [
+    -17.6,
+    16.5,
+    2.64
+   ]
+  },
+  {
+   "name": "Banker_0_1",
+   "type": "SpotLight",
+   "pos": [
+    -17.6,
+    23.1,
+    5.94
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.9,
+   "range": 8.0,
+   "shadows": false,
+   "layer": "interior",
+   "angle": 70,
+   "target": [
+    -17.6,
+    23.1,
+    2.64
+   ]
+  },
+  {
+   "name": "Banker_0_2",
+   "type": "SpotLight",
+   "pos": [
+    -17.6,
+    29.7,
+    5.94
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.9,
+   "range": 8.0,
+   "shadows": false,
+   "layer": "interior",
+   "angle": 70,
+   "target": [
+    -17.6,
+    29.7,
+    2.64
+   ]
+  },
+  {
+   "name": "Banker_1_0",
+   "type": "SpotLight",
+   "pos": [
+    -7.15,
+    16.5,
+    5.94
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.9,
+   "range": 8.0,
+   "shadows": false,
+   "layer": "interior",
+   "angle": 70,
+   "target": [
+    -7.15,
+    16.5,
+    2.64
+   ]
+  },
+  {
+   "name": "Banker_1_1",
+   "type": "SpotLight",
+   "pos": [
+    -7.15,
+    23.1,
+    5.94
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.9,
+   "range": 8.0,
+   "shadows": false,
+   "layer": "interior",
+   "angle": 70,
+   "target": [
+    -7.15,
+    23.1,
+    2.64
+   ]
+  },
+  {
+   "name": "Banker_1_2",
+   "type": "SpotLight",
+   "pos": [
+    -7.15,
+    29.7,
+    5.94
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.9,
+   "range": 8.0,
+   "shadows": false,
+   "layer": "interior",
+   "angle": 70,
+   "target": [
+    -7.15,
+    29.7,
+    2.64
+   ]
+  },
+  {
+   "name": "Chandelier_14",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    15.4,
+    17.05
+   ],
+   "color": "#FFC27A",
+   "brightness": 1.6,
+   "range": 30.0,
+   "shadows": true,
+   "layer": "interior"
+  },
+  {
+   "name": "Chandelier_30",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    33.0,
+    17.05
+   ],
+   "color": "#FFC27A",
+   "brightness": 1.6,
+   "range": 30.0,
+   "shadows": true,
+   "layer": "interior"
+  },
+  {
+   "name": "Sconce_E_11",
+   "type": "PointLight",
+   "pos": [
+    25.19,
+    12.1,
+    14.3
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.45,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "Sconce_E_21",
+   "type": "PointLight",
+   "pos": [
+    25.19,
+    23.1,
+    14.3
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.45,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "Sconce_E_31",
+   "type": "PointLight",
+   "pos": [
+    25.19,
+    34.1,
+    14.3
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.45,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "Sconce_W_11",
+   "type": "PointLight",
+   "pos": [
+    -25.19,
+    12.65,
+    14.3
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.45,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "Sconce_Front_-9",
+   "type": "PointLight",
+   "pos": [
+    -9.9,
+    3.41,
+    15.4
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.5,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "Sconce_Front_9",
+   "type": "PointLight",
+   "pos": [
+    9.9,
+    3.41,
+    15.4
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.5,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "Fireplace_Hall",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    60.28,
+    3.3
+   ],
+   "color": "#FF9A3C",
+   "brightness": 1.5,
+   "range": 18.0,
+   "shadows": true,
+   "layer": "interior"
+  },
+  {
+   "name": "Banker_Lounge",
+   "type": "SpotLight",
+   "pos": [
+    -18.7,
+    54.78,
+    4.675
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.9,
+   "range": 8.0,
+   "shadows": false,
+   "layer": "interior",
+   "angle": 70,
+   "target": [
+    -18.7,
+    54.78,
+    1.375
+   ]
+  },
+  {
+   "name": "FloorLamp_0",
+   "type": "PointLight",
+   "pos": [
+    -14.74,
+    48.4,
+    7.26
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.7,
+   "range": 11.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "FloorLamp_1",
+   "type": "PointLight",
+   "pos": [
+    14.74,
+    48.4,
+    7.26
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.7,
+   "range": 11.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "FloorLamp_2",
+   "type": "PointLight",
+   "pos": [
+    -14.74,
+    61.16,
+    7.26
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.7,
+   "range": 11.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "FloorLamp_3",
+   "type": "PointLight",
+   "pos": [
+    14.74,
+    61.16,
+    7.26
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.7,
+   "range": 11.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "FloorLamp_Mez_0",
+   "type": "PointLight",
+   "pos": [
+    -6.6,
+    47.74,
+    18.26
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.7,
+   "range": 11.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "FloorLamp_Mez_1",
+   "type": "PointLight",
+   "pos": [
+    6.6,
+    47.74,
+    18.26
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.7,
+   "range": 11.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "Sconce_Mez_-9",
+   "type": "PointLight",
+   "pos": [
+    -9.9,
+    62.59,
+    23.65
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.55,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "Sconce_Mez_9",
+   "type": "PointLight",
+   "pos": [
+    9.9,
+    62.59,
+    23.65
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.55,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "interior"
+  },
+  {
+   "name": "Lantern_Front_W",
+   "type": "PointLight",
+   "pos": [
+    -11.0,
+    -2.09,
+    9.46
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.2,
+   "range": 14.0,
+   "shadows": true,
+   "layer": "exterior"
+  },
+  {
+   "name": "Lantern_Front_E",
+   "type": "PointLight",
+   "pos": [
+    11.0,
+    -2.09,
+    9.46
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.2,
+   "range": 14.0,
+   "shadows": true,
+   "layer": "exterior"
+  },
+  {
+   "name": "Sign_Spot_W",
+   "type": "SpotLight",
+   "pos": [
+    -9.9,
+    -1.54,
+    22.55
+   ],
+   "color": "#FFD9A0",
+   "brightness": 2.0,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "exterior",
+   "night_only": true,
+   "angle": 60,
+   "target": [
+    -5.94,
+    -0.66,
+    19.58
+   ]
+  },
+  {
+   "name": "Sign_Spot_E",
+   "type": "SpotLight",
+   "pos": [
+    9.9,
+    -1.54,
+    22.55
+   ],
+   "color": "#FFD9A0",
+   "brightness": 2.0,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "exterior",
+   "night_only": true,
+   "angle": 60,
+   "target": [
+    5.94,
+    -0.66,
+    19.58
+   ]
+  },
+  {
+   "name": "Lantern_Back",
+   "type": "PointLight",
+   "pos": [
+    -11.0,
+    68.09,
+    9.46
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.2,
+   "range": 14.0,
+   "shadows": true,
+   "layer": "exterior"
+  },
+  {
+   "name": "Lantern_East",
+   "type": "PointLight",
+   "pos": [
+    30.69,
+    34.1,
+    9.46
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.2,
+   "range": 14.0,
+   "shadows": true,
+   "layer": "exterior"
+  },
+  {
+   "name": "Lantern_Wing",
+   "type": "PointLight",
+   "pos": [
+    -31.35,
+    8.91,
+    8.36
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.2,
+   "range": 14.0,
+   "shadows": true,
+   "layer": "exterior"
+  },
+  {
+   "name": "Fireplace",
+   "type": "PointLight",
+   "pos": [
+    -46.86,
+    29.7,
+    2.86
+   ],
+   "color": "#FF9A3C",
+   "brightness": 1.6,
+   "range": 16.0,
+   "shadows": true,
+   "layer": "interior"
+  },
+  {
+   "name": "LampPost_W",
+   "type": "PointLight",
+   "pos": [
+    -12.1,
+    -7.7,
+    12.21
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.4,
+   "range": 18.0,
+   "shadows": true,
+   "layer": "exterior"
+  },
+  {
+   "name": "LampPost_E",
+   "type": "PointLight",
+   "pos": [
+    12.1,
+    -7.7,
+    12.21
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.4,
+   "range": 18.0,
+   "shadows": true,
+   "layer": "exterior"
+  },
+  {
+   "name": "Books_ReadingLamp",
+   "type": "PointLight",
+   "pos": [
+    48.73,
+    -15.4,
+    15.95
+   ],
+   "color": "#FFE2B0",
+   "brightness": 0.8,
+   "range": 10.0,
+   "shadows": false,
+   "layer": "exterior"
+  }
+ ]
+}
