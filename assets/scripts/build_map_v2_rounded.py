@@ -823,6 +823,12 @@ def _generate_randomized_horseshoe_mountains() -> dict[tuple[int, int], int]:
 
             heights[(ix, iy)] = h
 
+    # Fecha o recorte do canto SE (chunk E1): espelha o canto SW (W1) para a borda ficar arredondada
+    for (ix, iy), h in list(heights.items()):
+        if ix <= -56 and iy <= -56 and 56 <= -ix <= 112:
+            if h > heights.get((-ix, iy), 0):
+                heights[(-ix, iy)] = h
+
     return heights
 
 
