@@ -49,7 +49,7 @@ local STANDALONE_HEADERS: { [TabId]: string } = {
 	Forge = "Forja Impossível & Diamantes",
 	Index = "Index do Catálogo",
 	Skins = "Selecionar Skin Salva",
-	Potions = "Loja — Poções de Sorte",
+	Potions = "Loja",
 }
 
 local SidebarShell = {}

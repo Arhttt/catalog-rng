@@ -1,0 +1,360 @@
+{
+ "lights": [
+  {
+   "name": "Door_Spot",
+   "type": "SpotLight",
+   "pos": [
+    0.0,
+    -1.2,
+    10.799999999999999
+   ],
+   "color": "#FFB46B",
+   "brightness": 1.6,
+   "range": 14,
+   "shadows": true,
+   "face": "Bottom",
+   "studio_pos": [
+    -1031.2,
+    17.4,
+    88.0
+   ]
+  },
+  {
+   "name": "Sign_Spot_E",
+   "type": "SpotLight",
+   "pos": [
+    -4.2,
+    -1.7,
+    15.399999999999999
+   ],
+   "color": "#FFD9A0",
+   "brightness": 2.0,
+   "range": 14,
+   "shadows": false,
+   "face": "Bottom",
+   "angle": 70,
+   "studio_pos": [
+    -1031.7,
+    22.0,
+    83.8
+   ]
+  },
+  {
+   "name": "Sign_Spot_D",
+   "type": "SpotLight",
+   "pos": [
+    4.2,
+    -1.7,
+    15.399999999999999
+   ],
+   "color": "#FFD9A0",
+   "brightness": 2.0,
+   "range": 14,
+   "shadows": false,
+   "face": "Bottom",
+   "angle": 70,
+   "studio_pos": [
+    -1031.7,
+    22.0,
+    92.2
+   ]
+  },
+  {
+   "name": "Svc_Lamp",
+   "type": "PointLight",
+   "pos": [
+    -27.0,
+    33.0,
+    9.6
+   ],
+   "color": "#FFC27A",
+   "brightness": 0.8,
+   "range": 12,
+   "shadows": false,
+   "studio_pos": [
+    -997.0,
+    16.2,
+    61.0
+   ]
+  },
+  {
+   "name": "Bottle_Glow",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    4.6,
+    23.0
+   ],
+   "color": "#B57CFF",
+   "brightness": 1.4,
+   "range": 24,
+   "shadows": false,
+   "studio_pos": [
+    -1025.4,
+    29.6,
+    88.0
+   ]
+  },
+  {
+   "name": "Poste_E",
+   "type": "PointLight",
+   "pos": [
+    -27.5,
+    -7.5,
+    11.8
+   ],
+   "color": "#FFD27A",
+   "brightness": 1.2,
+   "range": 20,
+   "shadows": false,
+   "night_only": true,
+   "studio_pos": [
+    -1037.5,
+    18.4,
+    60.5
+   ]
+  },
+  {
+   "name": "Poste_D",
+   "type": "PointLight",
+   "pos": [
+    27.5,
+    -7.5,
+    11.8
+   ],
+   "color": "#FFD27A",
+   "brightness": 1.2,
+   "range": 20,
+   "shadows": false,
+   "night_only": true,
+   "studio_pos": [
+    -1037.5,
+    18.4,
+    115.5
+   ]
+  },
+  {
+   "name": "Caldeirao",
+   "type": "PointLight",
+   "pos": [
+    14.0,
+    33.0,
+    4.4
+   ],
+   "color": "#7CFF8A",
+   "brightness": 0.9,
+   "range": 9,
+   "shadows": false,
+   "studio_pos": [
+    -997.0,
+    11.0,
+    102.0
+   ]
+  },
+  {
+   "name": "Pendente_00",
+   "type": "PointLight",
+   "pos": [
+    -13.0,
+    10.0,
+    11.6
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.3,
+   "range": 18,
+   "shadows": false,
+   "studio_pos": [
+    -1020.0,
+    18.2,
+    75.0
+   ]
+  },
+  {
+   "name": "Pendente_01",
+   "type": "PointLight",
+   "pos": [
+    -13.0,
+    20.0,
+    11.6
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.3,
+   "range": 18,
+   "shadows": false,
+   "studio_pos": [
+    -1010.0,
+    18.2,
+    75.0
+   ]
+  },
+  {
+   "name": "Pendente_02",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    10.0,
+    11.6
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.3,
+   "range": 18,
+   "shadows": false,
+   "studio_pos": [
+    -1020.0,
+    18.2,
+    88.0
+   ]
+  },
+  {
+   "name": "Pendente_03",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    20.0,
+    11.6
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.3,
+   "range": 18,
+   "shadows": false,
+   "studio_pos": [
+    -1010.0,
+    18.2,
+    88.0
+   ]
+  },
+  {
+   "name": "Pendente_04",
+   "type": "PointLight",
+   "pos": [
+    13.0,
+    10.0,
+    11.6
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.3,
+   "range": 18,
+   "shadows": false,
+   "studio_pos": [
+    -1020.0,
+    18.2,
+    101.0
+   ]
+  },
+  {
+   "name": "Pendente_05",
+   "type": "PointLight",
+   "pos": [
+    13.0,
+    20.0,
+    11.6
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.3,
+   "range": 18,
+   "shadows": false,
+   "studio_pos": [
+    -1010.0,
+    18.2,
+    101.0
+   ]
+  },
+  {
+   "name": "Pendente_06",
+   "type": "PointLight",
+   "pos": [
+    -6.0,
+    30.4,
+    10.7
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.3,
+   "range": 18,
+   "shadows": false,
+   "studio_pos": [
+    -999.6,
+    17.3,
+    82.0
+   ]
+  },
+  {
+   "name": "Pendente_07",
+   "type": "PointLight",
+   "pos": [
+    6.0,
+    30.4,
+    10.7
+   ],
+   "color": "#FFD9A0",
+   "brightness": 1.3,
+   "range": 18,
+   "shadows": false,
+   "studio_pos": [
+    -999.6,
+    17.3,
+    94.0
+   ]
+  },
+  {
+   "name": "Estante_Glow",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    35.5,
+    7.2
+   ],
+   "color": "#C9A0FF",
+   "brightness": 1.1,
+   "range": 12,
+   "shadows": false,
+   "studio_pos": [
+    -994.5,
+    13.8,
+    88.0
+   ]
+  },
+  {
+   "name": "Vitrines",
+   "type": "PointLight",
+   "pos": [
+    23.5,
+    13.0,
+    6.2
+   ],
+   "color": "#FFE7C2",
+   "brightness": 0.8,
+   "range": 12,
+   "shadows": false,
+   "studio_pos": [
+    -1017.0,
+    12.8,
+    111.5
+   ]
+  }
+ ],
+ "meta": {
+  "studio_origin": [
+   -1030.0,
+   6.6,
+   88.0
+  ],
+  "rule": "studio = (-1030 + y, 6.6 + z, 88 + x) do desenho",
+  "prompt_OpenShop": [
+   -1002.3,
+   10.8,
+   88.0
+  ],
+  "safe_zone": {
+   "center": [
+    -1015.0,
+    17.6,
+    88.0
+   ],
+   "size": [
+    56.0,
+    26.0,
+    64.0
+   ]
+  }
+ }
+}

@@ -35,6 +35,7 @@ local ForgeView = require(ViewsFolder:WaitForChild("ForgeView"))
 local InventoryViews = require(ViewsFolder:WaitForChild("InventoryViews"))
 local SkinsView = require(ViewsFolder:WaitForChild("SkinsView"))
 local CollectionViews = require(ViewsFolder:WaitForChild("CollectionViews"))
+local ShopView = require(ViewsFolder:WaitForChild("ShopView"))
 
 local ZoneController = require(script.Parent:WaitForChild("ZoneController"))
 local RollController = require(script.Parent:WaitForChild("RollController"))
@@ -89,7 +90,7 @@ function UIController.Init()
 		elseif currentTab == "Index" then
 			CollectionViews.RenderIndex(body, viewCtx)
 		elseif currentTab == "Potions" then
-			CollectionViews.RenderPotions(body, viewCtx)
+			ShopView.Render(body, viewCtx)
 		end
 	end
 
@@ -642,6 +643,7 @@ function UIController.Init()
 		elseif action == "OpenIndex" then
 			setMenuOpen(true, "Index")
 		elseif action == "OpenShop" then
+			ShopView.ResetTab()
 			setMenuOpen(true, "Potions")
 		elseif action == "EnterBattleZone" then
 			ZoneController.RequestEnterArena()

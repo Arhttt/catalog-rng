@@ -39,7 +39,7 @@ function PvpHUD.Create(playerGui: Instance)
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "PvpHUD"
-	gui.DisplayOrder = 11
+	gui.DisplayOrder = 9 -- abaixo do CatalogRNG_UI (10): menus abertos cobrem o botao de PvP
 	gui.ResetOnSpawn = false
 	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
