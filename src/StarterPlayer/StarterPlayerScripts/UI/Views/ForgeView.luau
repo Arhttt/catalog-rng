@@ -48,7 +48,9 @@ function ForgeView.Render(container: Frame, ctx: ViewHelpers.ViewContext)
 	local compact = ctx.IsCompactLayout()
 	local impColor = if Rarities.Impossible then Rarities.Impossible.Color else Color3.fromRGB(255, 32, 128)
 
-	ctx.SetHeaderTitle(if compact then "Forja Impossível" else ("Forja Impossível  •  ◆ " .. tostring(diamonds) .. " Diamantes"))
+	ctx.SetHeaderTitle(
+		if compact then "Forja Impossível" else ("Forja Impossível  •  ◆ " .. tostring(diamonds) .. " Diamantes")
+	)
 	ctx.SetFooterActions({
 		{
 			Key = "E",

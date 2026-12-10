@@ -501,7 +501,7 @@ local function executeRoll(player: Player, machineIdRaw: unknown): RollOutcomePa
 	return result
 end
 
-local function withActionLock<T>(player: Player, actionName: string, fn: (Player, unknown) -> T): (Player, unknown) -> any
+local function withActionLock<T>(_player: Player, actionName: string, fn: (Player, unknown) -> T): (Player, unknown) -> any
 	return function(p: Player, arg: unknown): any
 		if inFlightAction[p] then return { Success = false, Error = "Ação já em andamento." } end
 		inFlightAction[p] = true

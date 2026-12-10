@@ -25,13 +25,13 @@ local function attachIndexBoardGui(board: Part, title: string, accent: Color3, l
 	bg.Parent = sg
 
 	local topBar = Instance.new("Frame")
-	topBar.Size = UDim2.new(1, 0, 0.06, 0)
+	topBar.Size = UDim2.fromScale(1, 0.06)
 	topBar.BackgroundColor3 = accent
 	topBar.BorderSizePixel = 0
 	topBar.Parent = bg
 
 	local hdr = Instance.new("TextLabel")
-	hdr.Size = UDim2.new(0.92, 0, 0.2, 0)
+	hdr.Size = UDim2.fromScale(0.92, 0.2)
 	hdr.Position = UDim2.fromScale(0.04, 0.08)
 	hdr.BackgroundTransparency = 1
 	hdr.Font = Enum.Font.GothamBold
@@ -41,7 +41,7 @@ local function attachIndexBoardGui(board: Part, title: string, accent: Color3, l
 	hdr.Parent = bg
 
 	local body = Instance.new("TextLabel")
-	body.Size = UDim2.new(0.9, 0, 0.66, 0)
+	body.Size = UDim2.fromScale(0.9, 0.66)
 	body.Position = UDim2.fromScale(0.05, 0.3)
 	body.BackgroundTransparency = 1
 	body.Font = Enum.Font.GothamMedium
@@ -573,11 +573,11 @@ function VillageStructures.BuildLeaderboardMonument(hubFolder: Instance)
 		bg.Parent = sg
 		local hdr = Instance.new("TextLabel")
 		hdr.Size, hdr.BackgroundTransparency, hdr.Font, hdr.Text, hdr.TextColor3, hdr.TextScaled =
-			UDim2.new(1, 0, 0.22, 0), 1, Enum.Font.GothamBold, titles[i], cols[i], true
+			UDim2.fromScale(1, 0.22), 1, Enum.Font.GothamBold, titles[i], cols[i], true
 		hdr.Parent = bg
 		local body = Instance.new("TextLabel")
 		body.Size, body.Position, body.BackgroundTransparency, body.Font, body.Text, body.TextColor3, body.TextScaled =
-			UDim2.new(0.9, 0, 0.72, 0),
+			UDim2.fromScale(0.9, 0.72),
 			UDim2.fromScale(0.05, 0.25),
 			1,
 			Enum.Font.GothamMedium,

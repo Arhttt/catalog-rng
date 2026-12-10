@@ -264,5 +264,9 @@ for _, entry in ipairs(CodesConfig.List) do
 	assertTrue(#CodesConfig.FormatRewardSummary(rewards) > 0, "Resumo vazio para código " .. entry.Code)
 end
 
+-- 8. Servicos de servidor com mocks: RollService (Pity + Pocoes), CodesService e PvpStateService
+local runServiceTests = require("./test_services")
+runServiceTests(assertTrue)
+
 print(string.format("[Lune Tests] Passed: %d | Failed: %d", passed, failed))
 if failed > 0 then process.exit(1) end
