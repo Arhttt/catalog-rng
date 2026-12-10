@@ -26,6 +26,7 @@ local SidebarShell = require(UIFolder:WaitForChild("SidebarShell"))
 local RollAnimator = require(UIFolder:WaitForChild("RollAnimator"))
 local LoadingScreen = require(UIFolder:WaitForChild("LoadingScreen"))
 local CodesModal = require(UIFolder:WaitForChild("CodesModal"))
+local PvpHUD = require(UIFolder:WaitForChild("PvpHUD"))
 
 local ViewHelpers = require(ViewsFolder:WaitForChild("ViewHelpers"))
 local RollView = require(ViewsFolder:WaitForChild("RollView"))
@@ -58,6 +59,7 @@ function UIController.Init()
 	screenGui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	screenGui.Parent = playerGui
+	PvpHUD.Create(playerGui)
 
 	local shell: SidebarShell.ShellHandle
 	local miniHud: MiniHUDBuilder.MiniHUDHandle

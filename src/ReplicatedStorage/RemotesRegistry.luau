@@ -38,6 +38,10 @@ export type RemotesMap = {
 		ZoneChanged: RemoteEvent,
 		RequestPortal: RemoteEvent,
 	},
+	Pvp: {
+		TogglePvp: RemoteFunction,
+		PvpChanged: RemoteEvent,
+	},
 	Admin: {
 		CheckAdmin: RemoteFunction,
 		ExecuteCommand: RemoteFunction,
@@ -76,6 +80,10 @@ local SCHEMA: { [string]: { [string]: "RemoteEvent" | "RemoteFunction" } } = {
 	Zone = {
 		ZoneChanged = "RemoteEvent",
 		RequestPortal = "RemoteEvent",
+	},
+	Pvp = {
+		TogglePvp = "RemoteFunction",
+		PvpChanged = "RemoteEvent",
 	},
 	Admin = {
 		CheckAdmin = "RemoteFunction",

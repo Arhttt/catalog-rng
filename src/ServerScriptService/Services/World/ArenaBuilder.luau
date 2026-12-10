@@ -3,11 +3,18 @@
 -- Constrói a ilha separada da BattleZone (Arena PvP) conectada apenas pelo Portal Monumental.
 
 local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local WP = require(script.Parent.WorldPrimitives)
+local PvpConfig = require(ReplicatedStorage.Config.PvpConfig)
+
+-- false: Arena antiga desligada (PvP opcional no lobby a substitui). Geometria antiga em
+-- ServerStorage._Legacy_Backup/Arena_Antiga.
+local ARENA_LEGACY_ENABLED = PvpConfig.ARENA_LEGACY_ENABLED
 
 local ArenaBuilder = {}
 
 function ArenaBuilder.Build(parent: Instance)
+	if not ARENA_LEGACY_ENABLED then return end
 	local P = WP.Palette
 	local center = Vector3.new(900, 0, 0)
 	local arena = Instance.new("Folder")

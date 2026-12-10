@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local RemotesRegistry = require(ReplicatedStorage.RemotesRegistry)
 local ProfileDataService = require(script.Parent.ProfileDataService)
+local PvpConfig = require(ReplicatedStorage.Config.PvpConfig)
 
 export type ZoneType = "RollZone" | "BattleZone"
 export type ZoneChangeCallback = (player: Player, newZone: ZoneType, oldZone: ZoneType) -> ()
@@ -20,6 +21,8 @@ local TAG_BATTLE = "BattleZone"
 local TAG_BATTLE_SPAWN = "BattleZoneSpawn"
 local TAG_ROLL_SPAWN = "RollZoneSpawn"
 local ENABLE_LEGACY_ARENA_PAD = false
+-- false: teleporte para a Arena antiga desligado (o PvP agora é opcional no próprio lobby).
+local ARENA_LEGACY_ENABLED = PvpConfig.ARENA_LEGACY_ENABLED
 
 local playerZones: { [Player]: ZoneType } = {}
 local portalExitTimestamps: { [Player]: number } = {}
@@ -96,6 +99,7 @@ local function getSpawnCFrame(tag: string, fallback: CFrame): CFrame
 end
 
 function ZoneService.TeleportToBattleZone(player: Player): (boolean, string?)
+	if not ARENA_LEGACY_ENABLED then return false, "A Arena foi substituída pelo PvP no lobby (botão PvP)." end
 	local inv = ProfileDataService.GetInventory(player)
 	if not inv then return false, "Dados ainda carregando." end
 	if not inv.EquippedGearId or inv.Gears[inv.EquippedGearId] == nil then
@@ -155,6 +159,8 @@ end
 
 local function setupArenaTeleportAreas(remotes: any)
 	local touchCooldowns: { [Player]: number } = {}
+
+	if not ARENA_LEGACY_ENABLED then return end
 
 	local function bindTeleportPart(part: BasePart)
 		part.Touched:Connect(function(hit: BasePart)

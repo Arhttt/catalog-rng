@@ -15,6 +15,7 @@ local UserInputService = game:GetService("UserInputService")
 local Config = ReplicatedStorage:WaitForChild("Config")
 local Rarities = require(Config:WaitForChild("Rarities"))
 local WeaponsData = require(Config:WaitForChild("WeaponsData"))
+local PvpConfig = require(Config:WaitForChild("PvpConfig"))
 local UITheme = require(script.Parent.UITheme)
 local JuicyUI = require(script.Parent.JuicyUI)
 
@@ -213,7 +214,7 @@ function BattleHUD.Create(screenGui: ScreenGui, cbs: BattleHUDCallbacks): Battle
 	exitLbl.Size = UDim2.fromScale(1, 1)
 	exitLbl.BackgroundTransparency = 1
 	exitLbl.Font = Enum.Font.FredokaOne
-	exitLbl.Text = "↩ Sair da Arena"
+	exitLbl.Text = if PvpConfig.ARENA_LEGACY_ENABLED then "↩ Sair da Arena" else "🛡 Desligar PvP"
 	exitLbl.TextColor3 = Color3.new(1, 1, 1)
 	exitLbl.TextSize = 14
 	exitLbl.ZIndex = 5

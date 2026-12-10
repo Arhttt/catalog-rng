@@ -311,9 +311,10 @@ local function botHitTarget(
 	end
 end
 
-function CombatBotService.Init(origin: Vector3, botDeps: BotDeps)
+function CombatBotService.Init(origin: Vector3?, botDeps: BotDeps)
 	deps = botDeps
-	createBotToggleButton(origin)
+	-- Sem Arena (PvP no lobby), o botão do bot não é criado.
+	if origin then createBotToggleButton(origin) end
 end
 
 function CombatBotService.Step(now: number)

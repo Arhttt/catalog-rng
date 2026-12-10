@@ -16,6 +16,8 @@ local WeaponsData = require(ReplicatedStorage.Config.WeaponsData)
 local GearGripProfiles = require(ReplicatedStorage.Config.GearGripProfiles)
 local GearAnimClips = require(ReplicatedStorage.Utility.GearAnimClips)
 local ZoneService = require(script.Parent.ZoneService)
+local PvpStateService = require(script.Parent.PvpStateService)
+local PvpConfig = require(ReplicatedStorage.Config.PvpConfig)
 local CustomizerService = require(script.Parent.CustomizerService)
 local ProfileDataService = require(script.Parent.ProfileDataService)
 local GearVisualService = require(script.Parent.GearVisualService)
@@ -144,7 +146,7 @@ local function syncPlayerGearVisual(player: Player)
 		GearVisualService.ClearCharacterGear(char)
 		return
 	end
-	local inBattle = ZoneService.IsInBattleZone(player)
+	local inBattle = ZoneService.IsInBattleZone(player) or PvpStateService.IsPvpOn(player)
 	local showLobby = (inv.ShowGearInLobby ~= false)
 	local shouldShow = (inBattle or showLobby)
 		and inv.EquippedGearId ~= nil
@@ -359,10 +361,11 @@ local function scanAndResolveHit(
 		if targetPlayer == attacker then continue end
 
 		local isDummy = targetChar:GetAttribute("IsTrainingDummy") == true
-		if
-			targetPlayer and (not ZoneService.IsInBattleZone(attacker) or not ZoneService.IsInBattleZone(targetPlayer))
-		then
-			continue
+		-- PvP no lobby: dano entre jogadores só com os dois em PvP e fora de PvpSafeZone.
+		if targetPlayer then
+			if not PvpStateService.PodeCausarDano(attacker, targetPlayer) then continue end
+			PvpStateService.RegisterCombat(attacker)
+			PvpStateService.RegisterCombat(targetPlayer)
 		end
 		if not targetPlayer and not isDummy then continue end
 
@@ -1152,8 +1155,10 @@ end
 
 function CombatService.Init()
 	local remotes = RemotesRegistry.Get()
-	initDummies()
-	CombatBotService.Init(resolveArenaOrigin(), {
+	-- Bonecos e bot moram na Arena antiga: sem ela, não são criados (cairiam no vazio).
+	local arenaAvailable = PvpConfig.ARENA_LEGACY_ENABLED and #CollectionService:GetTagged("BattleZone") > 0
+	if arenaAvailable then initDummies() end
+	CombatBotService.Init(if arenaAvailable then resolveArenaOrigin() else nil, {
 		GetPlayerState = getState,
 		IsBlockedFromFront = isBlockedFromFront,
 		ApplyVelocityImpulse = applyVelocityImpulse,
@@ -1174,6 +1179,9 @@ function CombatService.Init()
 		end)
 	end)
 	ZoneService.OnZoneChanged(function(player: Player)
+		syncPlayerGearVisual(player)
+	end)
+	PvpStateService.OnChanged(function(player: Player)
 		syncPlayerGearVisual(player)
 	end)
 	ProfileDataService.OnProfileLoaded(function(player: Player)

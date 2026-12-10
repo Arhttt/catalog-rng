@@ -25,7 +25,7 @@ function InventoryViews.RenderGears(container: Frame, ctx: ViewHelpers.ViewConte
 	ctx.SetFooterActions({
 		{
 			Key = "E",
-			Label = if ZoneController.IsInBattleZone() then "Sair da Arena" else "Entrar na Arena",
+			Label = ZoneController.GetCombatToggleLabel(),
 			Callback = function()
 				if ZoneController.IsInBattleZone() then
 					ZoneController.RequestExitArena()
