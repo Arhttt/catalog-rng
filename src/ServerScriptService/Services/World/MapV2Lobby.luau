@@ -21,6 +21,8 @@ local SPAWN_XZ = Vector2.new(-1182, 46)
 local LAYOUT_YAW = math.rad(180)
 local PORTAL_XZ = Vector2.new(-1246, 40)
 local GROUND_FOLDERS = { "Terrain", "Spawn", "Mountains" }
+-- false: estruturas do mapa antigo (altar, espelho, índice, loja, portal) não são geradas em Play.
+local LEGACY_STRUCTURES_ENABLED = false
 
 local function makeFolder(parent: Instance, name: string): Instance
 	local existing = parent:FindFirstChild(name)
@@ -184,11 +186,21 @@ function MapV2Lobby.Build(mapV2: Instance)
 	end
 
 	buildSpawn(params, hub)
-	relocate(params, hub, HubStructures.BuildGachaAltar)
-	relocate(params, hub, HubStructures.BuildMirrorPavilion)
-	relocate(params, hub, VillageStructures.BuildIndexPavilion)
-	bindPotionShop(mapV2, hub)
-	buildPortal(params, props)
+	if LEGACY_STRUCTURES_ENABLED then
+		relocate(params, hub, HubStructures.BuildGachaAltar)
+		relocate(params, hub, HubStructures.BuildMirrorPavilion)
+		relocate(params, hub, VillageStructures.BuildIndexPavilion)
+		bindPotionShop(mapV2, hub)
+		buildPortal(params, props)
+	else
+		-- Remove a casinha antiga da Loja de Poções que vem no MapV2.Props
+		local mapProps = mapV2:FindFirstChild("Props")
+		if mapProps then
+			for _, p in ipairs(mapProps:GetChildren()) do
+				if string.find(p.Name, "Prop_PotionShop", 1, true) then p:Destroy() end
+			end
+		end
+	end
 	GachaCrateModels.EnsureTemplates()
 end
 

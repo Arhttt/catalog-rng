@@ -369,28 +369,31 @@ def flowerbox(c, p, face, fp, u0, u1, zs):
         u = b + 0.02
 
 
-def door_double(c, p, face, fp, u0, u1, z0, zd, zt):
-    """Porta dupla de madeira escura com vidro superior, puxadores de latao e bandeira."""
+def door_double(c, p, face, fp, u0, u1, z0, zd, zt, leaves=False):
+    """Porta dupla de madeira escura com vidro superior, puxadores de latao e bandeira.
+
+    leaves=False: so batentes + bandeira (vao aberto para o jogador entrar no Roblox)."""
     m = (u0 + u1) / 2
     fb(p, "gb_wood_d", face, fp, u0 - 0.05, u0 + 0.3, -0.95, -0.25, z0 - 0.02, zt + 0.05, exact=True)
     fb(p, "gb_wood_d", face, fp, u1 - 0.3, u1 + 0.05, -0.95, -0.25, z0 - 0.02, zt + 0.05, exact=True)
     fb(p, "gb_wood_d", face, fp, u0 + 0.3, u1 - 0.3, -0.94, -0.26, zd, zd + 0.35, exact=True)
     fb(p, "gb_wood_d", face, fp, u0 + 0.3, u1 - 0.3, -0.94, -0.26, zt - 0.3, zt + 0.05, exact=True)
-    for a, b in ((u0 + 0.3, m - 0.03), (m + 0.03, u1 - 0.3)):
-        st = 0.35
-        fb(p, "gb_wood_d2", face, fp, a, a + st, -0.8, -0.45, z0, zd, j=0.015)
-        fb(p, "gb_wood_d2", face, fp, b - st, b, -0.8, -0.45, z0, zd, j=0.015)
-        for za, zb_ in ((z0, z0 + 0.6), (z0 + 2.9, z0 + 3.3), (zd - 0.35, zd)):
-            fb(p, "gb_wood_d2", face, fp, a + st - 0.02, b - st + 0.02, -0.79, -0.46, za, zb_, j=0.015)
-        fb(p, "gb_wood_d2", face, fp, a + st - 0.02, b - st + 0.02, -0.66, -0.56, z0 + 0.55, z0 + 2.95, j=0.015)
-        fb(p, "gb_wood_d", face, fp, a + st + 0.1, b - st - 0.1, -0.7, -0.5, z0 + 0.75, z0 + 2.75, j=0.015)  # almofada
-        fb(p, "gb_glass", face, fp, a + st, b - st, -0.66, -0.6, z0 + 3.25, zd - 0.3, j=0.01)
-        fb(p, "gb_brass", face, fp, a + 0.05, b - 0.05, -0.47, -0.4, z0 + 0.05, z0 + 0.45, j=0.01)  # chapa de chute
-    for s in (-1, 1):  # puxadores verticais de latao
-        uh = m + s * 0.35
-        fb(p, "gb_brass", face, fp, uh - 0.08, uh + 0.08, -0.48, -0.2, z0 + 2.6, z0 + 2.75, j=0.01)
-        fb(p, "gb_brass", face, fp, uh - 0.08, uh + 0.08, -0.48, -0.2, z0 + 4.25, z0 + 4.4, j=0.01)
-        fb(p, "gb_brass", face, fp, uh - 0.1, uh + 0.1, -0.24, -0.08, z0 + 2.6, z0 + 4.4, j=0.01)
+    if leaves:
+        for a, b in ((u0 + 0.3, m - 0.03), (m + 0.03, u1 - 0.3)):
+            st = 0.35
+            fb(p, "gb_wood_d2", face, fp, a, a + st, -0.8, -0.45, z0, zd, j=0.015)
+            fb(p, "gb_wood_d2", face, fp, b - st, b, -0.8, -0.45, z0, zd, j=0.015)
+            for za, zb_ in ((z0, z0 + 0.6), (z0 + 2.9, z0 + 3.3), (zd - 0.35, zd)):
+                fb(p, "gb_wood_d2", face, fp, a + st - 0.02, b - st + 0.02, -0.79, -0.46, za, zb_, j=0.015)
+            fb(p, "gb_wood_d2", face, fp, a + st - 0.02, b - st + 0.02, -0.66, -0.56, z0 + 0.55, z0 + 2.95, j=0.015)
+            fb(p, "gb_wood_d", face, fp, a + st + 0.1, b - st - 0.1, -0.7, -0.5, z0 + 0.75, z0 + 2.75, j=0.015)  # almofada
+            fb(p, "gb_glass", face, fp, a + st, b - st, -0.66, -0.6, z0 + 3.25, zd - 0.3, j=0.01)
+            fb(p, "gb_brass", face, fp, a + 0.05, b - 0.05, -0.47, -0.4, z0 + 0.05, z0 + 0.45, j=0.01)  # chapa de chute
+        for s in (-1, 1):  # puxadores verticais de latao
+            uh = m + s * 0.35
+            fb(p, "gb_brass", face, fp, uh - 0.08, uh + 0.08, -0.48, -0.2, z0 + 2.6, z0 + 2.75, j=0.01)
+            fb(p, "gb_brass", face, fp, uh - 0.08, uh + 0.08, -0.48, -0.2, z0 + 4.25, z0 + 4.4, j=0.01)
+            fb(p, "gb_brass", face, fp, uh - 0.1, uh + 0.1, -0.24, -0.08, z0 + 2.6, z0 + 4.4, j=0.01)
     # bandeira com grade e numero 27 em latao
     fb(p, "gb_glass", face, fp, u0 + 0.25, u1 - 0.25, -0.62, -0.56, zd + 0.3, zt - 0.25, j=0.01)
     for uu in (m - 0.9, m + 0.9):

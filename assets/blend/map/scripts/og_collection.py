@@ -207,13 +207,7 @@ def build(p, rng, extras):
     for k in range(6):
         gx = -40.0 + 2.6 * k
         p.box("gold", gx - 0.3, gx + 0.3, 26.7, 27.3, 1.15, 1.3)
-    # estatua do Noob no centro, acenando para quem entra
-    voxel_disc(p, "stone_l", XC, 27.0, 2.3, 1.0, 1.5)
-    voxel_disc(p, "gold", XC, 27.0, 2.05, 1.45, 1.62)
-    voxel_disc(p, "slate1", XC, 27.0, 1.85, 1.55, 1.9)
-    og.noob_statue(p, XC, 27.0, "-x", 1.88)
-    p.box("stone_l", XC + 2.0, XC + 2.45, 25.9, 28.1, 1.0, 2.5, exact=True)
-    text(p, "gold", "+x", XC + 2.45, 27.0, 1.65, "NOOB", 0.12, -0.02, 0.06, font)
+    # (sem estatua do Noob: o centro fica livre, so a passadeira ate a lareira)
     # bustos herois
     busts = ((XC - 4.05, 20.6, "-y", "DOMINUS"), (XC + 4.05, 20.6, "-y", "VALKYRIE"),
              (XC - 4.05, 33.4, "+y", "FEDORA"), (XC + 4.05, 33.4, "+y", "DOMINO"))
@@ -224,9 +218,9 @@ def build(p, rng, extras):
             _slot(slots, "Domino Crown", "rest", bx, by, og.cushion(p, bx, by, face, top), face, 1.0)
             continue
         hz = og.bust_form(p, bx, by, face, top)
-        og.head(p, bx, by, face, hz, decal=name != "DOMINUS")
+        # a cabeca e o item sao reais no Studio (cabeca Roblox + acessorio do catalogo): nada de voxel aqui
         if name == "DOMINUS":
-            og.dominus(p, bx, by, face, hz)
+            _slot(slots, "Dominus Empyreus", "head", bx, by, hz, face, 1.0)
         elif name == "VALKYRIE":
             _slot(slots, "Valkyrie Helm", "head", bx, by, hz, face, 1.0)
         else:
@@ -234,10 +228,9 @@ def build(p, rng, extras):
 
     # estantes tematicas nos cantos (frente para dentro da sala)
     def real_head(item, s=0.75):
-        """Cabeca classica num suporte; o acessorio real e encaixado nela no Studio."""
+        """Suporte; a cabeca Roblox real e o acessorio real sao criados no Studio."""
         def f(p_, x, y, face, z):
             hz = og.stand(p_, x, y, face, z, 0.7)
-            og.head(p_, x, y, face, hz, s=s)
             _slot(slots, item, "head", x, y, hz, face, s)
         return f
 

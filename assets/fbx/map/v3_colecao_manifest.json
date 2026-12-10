@@ -1,0 +1,854 @@
+{
+"pieces": {
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_velvet": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_velvet",
+"tris": 192,
+"color": [
+140,
+31,
+46
+],
+"transparency": 0.0,
+"pos": [
+-1240.109,
+22.071,
+376.02
+],
+"size": [
+30.121,
+11.662,
+33.524
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_gold": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_gold",
+"tris": 7654,
+"color": [
+235,
+180,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1240.561,
+23.725,
+376.109
+],
+"size": [
+29.294,
+14.76,
+33.802
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_stone_l": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_stone_l",
+"tris": 48,
+"color": [
+163,
+162,
+165
+],
+"transparency": 0.0,
+"pos": [
+-1239.255,
+19.119,
+376.423
+],
+"size": [
+16.127,
+0.348,
+18.722
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_slate1": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_slate1",
+"tris": 132,
+"color": [
+32,
+49,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1239.249,
+22.49,
+376.429
+],
+"size": [
+26.579,
+11.892,
+35.554
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_rb_yellow": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_rb_yellow",
+"tris": 36,
+"color": [
+245,
+205,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1248.273,
+20.087,
+388.522
+],
+"size": [
+1.567,
+1.232,
+1.398
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_roof_e": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_roof_e",
+"tris": 60,
+"color": [
+17,
+17,
+17
+],
+"transparency": 0.0,
+"pos": [
+-1248.077,
+20.023,
+388.038
+],
+"size": [
+0.798,
+0.561,
+0.408
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_stone_d": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_stone_d",
+"tris": 48,
+"color": [
+107,
+106,
+112
+],
+"transparency": 0.0,
+"pos": [
+-1239.252,
+16.442,
+376.419
+],
+"size": [
+16.149,
+0.425,
+18.715
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_slate2": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_slate2",
+"tris": 60,
+"color": [
+42,
+66,
+83
+],
+"transparency": 0.0,
+"pos": [
+-1237.25,
+20.905,
+376.421
+],
+"size": [
+17.593,
+7.276,
+13.483
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_dom": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_dom",
+"tris": 24,
+"color": [
+23,
+22,
+28
+],
+"transparency": 0.0,
+"pos": [
+-1237.725,
+19.383,
+377.232
+],
+"size": [
+16.245,
+0.81,
+27.075
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_r_legend": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_r_legend",
+"tris": 144,
+"color": [
+255,
+194,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1239.54,
+26.458,
+376.419
+],
+"size": [
+25.045,
+5.348,
+30.58
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_lamp": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_lamp",
+"tris": 336,
+"color": [
+255,
+233,
+168
+],
+"transparency": 0.0,
+"pos": [
+-1239.25,
+23.973,
+376.429
+],
+"size": [
+26.807,
+9.626,
+32.042
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_cred": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_cred",
+"tris": 72,
+"color": [
+150,
+85,
+85
+],
+"transparency": 0.0,
+"pos": [
+-1248.507,
+21.867,
+375.411
+],
+"size": [
+12.876,
+11.278,
+31.437
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_wood": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_wood",
+"tris": 360,
+"color": [
+67,
+51,
+42
+],
+"transparency": 0.0,
+"pos": [
+-1239.245,
+23.547,
+376.413
+],
+"size": [
+29.301,
+14.639,
+35.934
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_wood_m": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_wood_m",
+"tris": 156,
+"color": [
+86,
+66,
+54
+],
+"transparency": 0.0,
+"pos": [
+-1239.248,
+22.253,
+376.417
+],
+"size": [
+29.097,
+12.003,
+35.831
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_wood_l": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_wood_l",
+"tris": 480,
+"color": [
+122,
+92,
+69
+],
+"transparency": 0.0,
+"pos": [
+-1239.24,
+22.37,
+376.423
+],
+"size": [
+28.267,
+11.072,
+35.284
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_r_rare": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_r_rare",
+"tris": 60,
+"color": [
+60,
+141,
+255
+],
+"transparency": 0.0,
+"pos": [
+-1239.259,
+24.198,
+376.418
+],
+"size": [
+24.461,
+10.277,
+30.575
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_r_epic": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_r_epic",
+"tris": 48,
+"color": [
+166,
+77,
+255
+],
+"transparency": 0.0,
+"pos": [
+-1239.244,
+22.186,
+376.412
+],
+"size": [
+24.47,
+0.234,
+30.567
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_coffee": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_coffee",
+"tris": 204,
+"color": [
+90,
+58,
+34
+],
+"transparency": 0.0,
+"pos": [
+-1249.94,
+20.019,
+387.83
+],
+"size": [
+5.193,
+1.597,
+3.187
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_red": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_red",
+"tris": 108,
+"color": [
+217,
+56,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1240.854,
+21.885,
+375.189
+],
+"size": [
+23.522,
+5.036,
+24.504
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_white": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_white",
+"tris": 156,
+"color": [
+240,
+242,
+245
+],
+"transparency": 0.0,
+"pos": [
+-1241.5,
+21.978,
+376.762
+],
+"size": [
+22.382,
+5.194,
+30.356
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_purple": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_purple",
+"tris": 480,
+"color": [
+138,
+70,
+217
+],
+"transparency": 0.0,
+"pos": [
+-1239.114,
+20.944,
+374.758
+],
+"size": [
+26.22,
+5.799,
+26.441
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_iron": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_iron",
+"tris": 288,
+"color": [
+42,
+46,
+54
+],
+"transparency": 0.0,
+"pos": [
+-1240.357,
+24.054,
+373.62
+],
+"size": [
+23.437,
+10.163,
+26.805
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_leaf": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_leaf",
+"tris": 24,
+"color": [
+99,
+184,
+71
+],
+"transparency": 0.0,
+"pos": [
+-1235.475,
+19.808,
+361.889
+],
+"size": [
+5.735,
+0.703,
+2.873
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_r_uncommon": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_r_uncommon",
+"tris": 84,
+"color": [
+91,
+209,
+91
+],
+"transparency": 0.0,
+"pos": [
+-1236.109,
+24.055,
+375.74
+],
+"size": [
+9.767,
+10.515,
+29.761
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_orange": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_orange",
+"tris": 36,
+"color": [
+240,
+138,
+36
+],
+"transparency": 0.0,
+"pos": [
+-1239.75,
+19.345,
+376.331
+],
+"size": [
+13.803,
+0.739,
+27.374
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_yellow": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_yellow",
+"tris": 24,
+"color": [
+242,
+208,
+59
+],
+"transparency": 0.0,
+"pos": [
+-1233.625,
+19.586,
+363.336
+],
+"size": [
+3.029,
+0.288,
+1.948
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_blue": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_blue",
+"tris": 36,
+"color": [
+56,
+136,
+232
+],
+"transparency": 0.0,
+"pos": [
+-1231.662,
+18.79,
+376.646
+],
+"size": [
+8.431,
+1.484,
+29.665
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_r_mythic": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_r_mythic",
+"tris": 36,
+"color": [
+255,
+77,
+106
+],
+"transparency": 0.0,
+"pos": [
+-1237.821,
+24.05,
+376.429
+],
+"size": [
+13.49,
+10.514,
+25.49
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_r_godly": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_r_godly",
+"tris": 24,
+"color": [
+0,
+255,
+240
+],
+"transparency": 0.0,
+"pos": [
+-1239.251,
+18.903,
+376.419
+],
+"size": [
+17.721,
+0.247,
+22.652
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_silver": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_silver",
+"tris": 48,
+"color": [
+201,
+206,
+214
+],
+"transparency": 0.0,
+"pos": [
+-1235.283,
+22.168,
+382.819
+],
+"size": [
+13.686,
+4.844,
+18.676
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_leaf_d": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_leaf_d",
+"tris": 12,
+"color": [
+70,
+140,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1246.059,
+19.811,
+389.424
+],
+"size": [
+0.249,
+0.3,
+0.249
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_slate3": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_slate3",
+"tris": 12,
+"color": [
+58,
+80,
+104
+],
+"transparency": 0.0,
+"pos": [
+-1233.349,
+22.038,
+384.998
+],
+"size": [
+0.952,
+3.857,
+0.975
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_cyan": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_cyan",
+"tris": 12,
+"color": [
+111,
+232,
+255
+],
+"transparency": 0.0,
+"pos": [
+-1233.959,
+22.95,
+384.757
+],
+"size": [
+0.226,
+0.291,
+0.238
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+},
+"SM_MapV2_LM_Library_Interior_Colecao__M_LM_timber": {
+"src": "SM_MapV2_LM_Library_Interior_Colecao",
+"mat": "M_LM_timber",
+"tris": 24,
+"color": [
+43,
+33,
+28
+],
+"transparency": 0.0,
+"pos": [
+-1239.238,
+28.892,
+376.43
+],
+"size": [
+22.267,
+0.811,
+19.506
+],
+"folder": "Landmarks/Biblioteca",
+"group": "LM_Library",
+"can_collide": true,
+"file": "MapV3_LM_Library_Colecao_12.fbx"
+}
+}
+}

@@ -447,6 +447,18 @@ local function evalIdlePose(phase: number): PoseMap
 	}
 end
 
+local function evalSitPose(): PoseMap
+	return {
+		RootPos = Vector3.zero,
+		Torso = CFrame.identity,
+		Head = { Rot = CFrame.identity },
+		RightLeg = { Rot = fromBlenderEuler(-90.0, 0, 0) },
+		LeftLeg = { Rot = fromBlenderEuler(-90.0, 0, 0) },
+		RightArm = { Rot = fromBlenderEuler(-30.0, 0, 0) },
+		LeftArm = { Rot = fromBlenderEuler(-30.0, 0, 0) },
+	}
+end
+
 local function evalAirPose(velY: number): PoseMap
 	local rising = velY > 2.0
 	local torsoPitch = if rising then 14.0 else 22.0
@@ -1169,6 +1181,25 @@ local function onStepped()
 			destroyRigTracks(entry)
 			entry.RigTrove:Destroy()
 			rigs[character] = nil
+			continue
+		end
+
+		if
+			entry.Humanoid.Sit
+			and character:GetAttribute("CombatRagdolled") ~= true
+			and not entry.Humanoid.PlatformStand
+		then
+			entry.ActiveAction = nil
+			setGearTrailTokenized(entry, false)
+			entry.LastTime = now
+			local animator = entry.Humanoid:FindFirstChildOfClass("Animator")
+			if animator then
+				for _, tr in ipairs(animator:GetPlayingAnimationTracks()) do
+					tr:Stop(0.1)
+				end
+			end
+			entry.WasUsingAnimTrack = false
+			applyPose(entry, evalSitPose(), 0.35)
 			continue
 		end
 

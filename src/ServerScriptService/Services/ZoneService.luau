@@ -19,6 +19,7 @@ local PORTAL_EXIT_COOLDOWN = 3.0
 local TAG_BATTLE = "BattleZone"
 local TAG_BATTLE_SPAWN = "BattleZoneSpawn"
 local TAG_ROLL_SPAWN = "RollZoneSpawn"
+local ENABLE_LEGACY_ARENA_PAD = false
 
 local playerZones: { [Player]: ZoneType } = {}
 local portalExitTimestamps: { [Player]: number } = {}
@@ -181,6 +182,8 @@ local function setupArenaTeleportAreas(remotes: any)
 	if existingVortex and existingVortex:IsA("BasePart") then bindTeleportPart(existingVortex) end
 
 	-- 2. Cria uma área luminosa dedicada de teleporte para a Arena próxima ao Spawn do Lobby
+	-- Pad vermelho do mapa antigo desativado (portal/pad serão refeitos no mapa novo).
+	if not ENABLE_LEGACY_ARENA_PAD then return end
 	if workspace:FindFirstChild("CatalogRNG_ArenaTeleportArea") then return end
 	local spawnCF = getSpawnCFrame(TAG_ROLL_SPAWN, CFrame.new(0, 6, 0))
 	local padBasePos = (spawnCF * CFrame.new(22, 0, -18)).Position

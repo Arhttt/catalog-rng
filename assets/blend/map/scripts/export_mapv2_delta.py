@@ -21,7 +21,7 @@ OUT = r"C:\Users\Administrator\Documents\workspace\Jogos do Roblox\Catalog RNG\a
 S = 1 / 1.1
 MAX_TRIS = 140000
 LM_NAMES = {"Library": "Biblioteca", "Museum": "Museu", "Cafe": "Cafe", "Plaza": "Praca", "Mine": "Mina"}
-NO_COLLIDE = ("Livros", "Iluminacao", "OwnerPortrait", "Telhas", "FX_", "Leaf", "Flower", "Grass", "Vine", "Ivy")
+NO_COLLIDE = ("Livros", "Iluminacao", "OwnerPortrait", "Telhas", "FX_", "Leaf", "Flower", "grass_", "Vine", "Ivy")  # "grass_" = tufos; Barrier_Grass* (gramado) colide
 
 
 def lin2s(c):
@@ -122,6 +122,8 @@ def run(dry=False):
             color, transp = mat_color(mat)
             sz = mx - mn
             collide = not any(t in pname for t in NO_COLLIDE) and transp < 0.5
+            if "_Collision" in o.name:  # proxy de colisao: invisivel no Studio, mas solido
+                transp, collide = 1.0, True
             man[pname] = {"src": o.name, "mat": mname, "tris": tris, "color": color, "transparency": transp,
                           "pos": pos, "size": [round(sz.x, 3), round(sz.z, 3), round(sz.y, 3)], "folder": folder,
                           "group": group, "can_collide": collide}
