@@ -4,7 +4,7 @@ description: >-
   Use this skill when creating, retargeting, or upgrading character/weapon/crate
   animations and Luau game feel in Catalog RNG (29 Gears M1/M2/Skills, R6
   locomotion, mocap/Mixamo retargeting in Blender, Keyframe Markers, Hitstop,
-  springs, ShapecastHitbox, and Mythic/Godly/Impossible RNG cutscenes & UI
+  spr springs, and Mythic/Godly/Impossible RNG cutscenes & UI
   roll-strip springs). Do NOT use for static 3D asset modeling, VFX
   flipbooks/shaders (use catalog-rng-vfx-upgrade), or SFX/audio pipelines (use
   catalog-rng-sfx-upgrade).

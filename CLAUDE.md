@@ -1,6 +1,12 @@
 # CLAUDE.md — Regras Raiz do Projeto (Catalog RNG)
 
-> **Leia antes de agir:** [`PROJECT_STATE.md`](PROJECT_STATE.md) → [`ARCHITECTURE.md`](ARCHITECTURE.md) → [`DECISIONS.md`](DECISIONS.md) → [`AI_DEVELOPMENT_WORKFLOW.md`](AI_DEVELOPMENT_WORKFLOW.md).
+> **Leitura sob demanda (economia de tokens):** este arquivo basta para tarefas simples (abrir arquivo, commit, ajuste pontual). Abra os outros só quando a tarefa precisar:
+> - [`PROJECT_STATE.md`](PROJECT_STATE.md): estado atual, regras de reimportação do mapa e próximos passos. Leia em tarefas de mapa, Studio ou planejamento.
+> - [`ARCHITECTURE.md`](ARCHITECTURE.md) / [`DECISIONS.md`](DECISIONS.md): antes de mexer em serviços, remotes, dados ou arquitetura.
+> - [`AI_DEVELOPMENT_WORKFLOW.md`](AI_DEVELOPMENT_WORKFLOW.md): só em tarefas grandes, de várias etapas.
+> - [`docs/historico/ENTREGAS.md`](docs/historico/ENTREGAS.md): detalhe de entregas antigas. Leia só o trecho necessário (grep).
+>
+> Ao concluir uma entrega: 2–3 linhas no `PROJECT_STATE.md` e o detalhe no topo de `docs/historico/ENTREGAS.md`. Em arquivos com mais de 300 linhas, busque (Grep) e leia só o trecho necessário.
 
 ---
 

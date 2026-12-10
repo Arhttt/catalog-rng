@@ -2,7 +2,7 @@
 
 > **Diretório padrão do projeto:** `C:\Users\Administrator\Documents\workspace\Jogos do Roblox\Catalog RNG`
 > **Vault companheiro (Obsidian):** `C:\Users\Administrator\Documents\workspace\Jogos do Roblox\Catalog RNG vault\Catalog Rng`
-> **Leitura inicial obrigatória:** [`PROJECT_STATE.md`](PROJECT_STATE.md) → [`CLAUDE.md`](CLAUDE.md) → [`ARCHITECTURE.md`](ARCHITECTURE.md) → [`DECISIONS.md`](DECISIONS.md) → [`AI_DEVELOPMENT_WORKFLOW.md`](AI_DEVELOPMENT_WORKFLOW.md).
+> **Leitura inicial:** [`PROJECT_STATE.md`](PROJECT_STATE.md) (curto, estado atual) → [`CLAUDE.md`](CLAUDE.md). Sob demanda: [`ARCHITECTURE.md`](ARCHITECTURE.md) e [`DECISIONS.md`](DECISIONS.md) antes de mexer em arquitetura/serviços; [`AI_DEVELOPMENT_WORKFLOW.md`](AI_DEVELOPMENT_WORKFLOW.md) em tarefas grandes; [`docs/historico/ENTREGAS.md`](docs/historico/ENTREGAS.md) só para detalhe de entregas antigas (grep).
 
 ---
 
