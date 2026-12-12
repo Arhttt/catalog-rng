@@ -151,26 +151,6 @@ for _, w in ipairs(weapons) do
 	assertTrue(string.find(combinedVfxSrc, "." .. w.Id, 1, true) ~= nil, "GearVFX handler ausente para " .. w.Id)
 end
 
--- 6. Mescla Híbrida de Combate: R6AnimationLibrary (57 clips R6), CombatMechanicsUpgrade e Bridges
-local R6AnimationLibrary = require("../src/ReplicatedStorage/Utility/CombatAnim/R6AnimationLibrary")
-local allClipNames = R6AnimationLibrary.GetAllClipNames()
-assertTrue(#allClipNames == 57, "R6AnimationLibrary deve conter 57 clips R6 (atual: " .. tostring(#allClipNames) .. ")")
-local allowedR6Parts = R6AnimationLibrary.PoseMath.ALLOWED_R6_PARTS
-for _, clipName in ipairs(allClipNames) do
-	local clip = R6AnimationLibrary.GetClip(clipName)
-	assertTrue(clip ~= nil and #clip.Keyframes > 0, "Clip R6 inválido: " .. clipName)
-	if clip then
-		for _, kf in ipairs(clip.Keyframes) do
-			for partName in pairs(kf.Joints) do
-				assertTrue(
-					allowedR6Parts[partName] == true,
-					"Clip " .. clipName .. " usou junta fora do R6 permitido: " .. tostring(partName)
-				)
-			end
-		end
-	end
-end
-
 local CombatMechanicsUpgrade = loadConfigModule("src/ServerScriptService/Services/CombatMechanicsUpgrade.luau")
 local Vec3 = (roblox :: any).Vector3
 -- Parry: abre janela 0.15s, consome 1x e bloqueia spam por 1.5s

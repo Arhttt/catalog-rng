@@ -13,8 +13,6 @@ local RunService = game:GetService("RunService")
 
 local RemotesRegistry = require(ReplicatedStorage.RemotesRegistry)
 local WeaponsData = require(ReplicatedStorage.Config.WeaponsData)
-local GearGripProfiles = require(ReplicatedStorage.Config.GearGripProfiles)
-local GearAnimClips = require(ReplicatedStorage.Utility.GearAnimClips)
 local ZoneService = require(script.Parent.ZoneService)
 local PvpStateService = require(script.Parent.PvpStateService)
 local PvpConfig = require(ReplicatedStorage.Config.PvpConfig)
@@ -711,18 +709,8 @@ local function handleAttack(player: Player, kind: string, holdingSpace: boolean,
 
 	local baseStun = if weapon then weapon.StunDuration else M1_STUN
 	local stepCdForStun = M1_STEP_COOLDOWN / swingMult
-	local fallbackHitDelay = (if isM2 then 0.24 elseif isFinisher then 0.22 else 0.15) / swingMult
-	local clipHitDelay = if weapon
-		then GearAnimClips.GetHitDelay(
-			GearGripProfiles.Get(weapon.Id).AnimFamily :: string,
-			weapon.Id,
-			if isM2 then "M2" else "M1",
-			step,
-			finisherVariant,
-			swingMult
-		)
-		else nil
-	local hitDelay = if clipHitDelay then math.clamp(clipHitDelay, 0.08, 0.45) else fallbackHitDelay
+	-- Tempo fixo do acerto (sem clips de animação): servidor continua sendo a única autoridade.
+	local hitDelay = (if isM2 then 0.24 elseif isFinisher then 0.22 else 0.15) / swingMult
 	local minTrueComboStun = stepCdForStun + hitDelay + 0.14
 	local stun = if isM2
 		then math.max(M2_STUN, baseStun + 0.35)
@@ -1208,7 +1196,6 @@ function CombatService.Init()
 
 	local function bindGearRespawn(player: Player)
 		player.CharacterAdded:Connect(function(char: Model)
-			disableNativeAnimate(char)
 			local s = getState(player)
 			s.Stamina = MAX_STAMINA
 			s.IsBlocking = false
@@ -1230,12 +1217,9 @@ function CombatService.Init()
 			GearVisualService.ClearCharacterGear(char)
 			CombatMechanicsUpgrade.ClearEntity(char)
 		end)
-		if player.Character then
-			disableNativeAnimate(player.Character)
-			task.defer(function()
-				syncPlayerGearVisual(player)
-			end)
-		end
+		if player.Character then task.defer(function()
+			syncPlayerGearVisual(player)
+		end) end
 	end
 	Players.PlayerAdded:Connect(bindGearRespawn)
 	for _, p in ipairs(Players:GetPlayers()) do

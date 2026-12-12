@@ -34,7 +34,7 @@
 - **Backups:** tudo que foi substituído está em `ServerStorage._Legacy_Backup/*` (nada apagado). Ferramenta de importação: `ServerStorage._MapV3ImportTool` (`place(model)`, `removeOld()`) + `_MapV3Colors`.
 - **Fonte da praça:** animação real gravada em `Praca/Fonte/Animacao` (cliente, para a >350 studs).
 - **Cachoeira:** visual em `WaterfallController.luau` + `Config/WaterfallConfig.luau`; som ambiente em `Controllers/WaterfallAudioController.luau` (API de áudio nova: `AudioPlayer`/`AudioEmitter`/`AudioListener`; camadas em `WaterfallConfig.AudioLayers`; ducking via `SoundManager.GetGroup`; gerador `assets/sfx/gen_waterfall_ambience.py`).
-- **Café:** 46 `Seat` em `Cafe/Assentos_Sentaveis`; `LocomotionController` aplica `evalSitPose` com `Humanoid.Sit`.
+- **Café:** 46 `Seat` em `Cafe/Assentos_Sentaveis`; sentar usa a animação nativa do `Animate` (Roblox).
 
 ### ⚠️ Ao reimportar peças do Blender (senão o Studio perde ajustes)
 
@@ -50,6 +50,7 @@
 
 ## 4. Pendências Conhecidas
 
+- **Animações de personagem removidas (2026-12-12):** combate, locomoção e armas usam só o `Animate` nativo R6 do Roblox; golpes não têm animação e o servidor usa tempo fixo de acerto. Código antigo no git (`GearAnimRegistry`, `GearAnimClips`, `HangoutLocomotionClips`, `CombatAnim`); KeyframeSequences em `ServerStorage.AnimsRemovidas_Backup` (place não salvo). Candidato a novo padrão: `assets/animations/arczis/` (licença a verificar).
 - Dano PvP entre dois jogadores reais só foi coberto por teste Lune (Play com 2 clientes ainda não feito).
 - Roll/Gacha não tem gancho de ducking de áudio (só combate).
 - Testes: `lune run tests/run_all.luau` (1985 asserts; serviços com mocks em `tests/harness.luau` + `tests/test_services.luau`).
