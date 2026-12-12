@@ -23,6 +23,7 @@ local UIController = require(Controllers:WaitForChild("UIController"))
 local WorldAnimator = require(Controllers:WaitForChild("WorldAnimator"))
 local AdminController = require(Controllers:WaitForChild("AdminController"))
 local WaterfallController = require(Controllers:WaitForChild("WaterfallController"))
+local WaterfallAudioController = require(Controllers:WaitForChild("WaterfallAudioController"))
 
 local camera = workspace.CurrentCamera
 if camera then VFXHelper.InitCameraShaker(camera) end
@@ -38,5 +39,6 @@ UIController.Init()
 WorldAnimator.Init()
 AdminController.Init()
 WaterfallController.Init()
+WaterfallAudioController.Init()
 
 print("[CatalogRNG] Cliente inicializado com sucesso!")

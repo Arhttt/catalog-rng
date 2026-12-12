@@ -164,6 +164,57 @@ mainFall.Slope = 0.1
 mainFall.SpreadEvery = 13
 mainFall.SpreadMax = 3
 
+-- ── Som ambiente (WaterfallAudioController) ──
+-- Loops calmos gerados por assets/sfx/gen_waterfall_ambience.py (síntese própria, -1.0 dBTP, 48 kHz mono).
+-- SoundId vazio = camada desligada. Âncora: ponto do segmento `Segment`
+-- a `Along` (0..1 do comprimento), afastado `Out` studs ao longo da normal do segmento.
+-- AudioEmitter InverseTapered: volume ~ MinDistance / distância, zerando em MaxDistance (bem baixinho:
+-- só se ouve chegando perto da cachoeira).
+export type AudioLayer = {
+	Name: string,
+	SoundId: string,
+	File: string,
+	Volume: number,
+	MinDistance: number,
+	MaxDistance: number,
+	Segment: string,
+	Along: number,
+	Out: number,
+	LowEnd: boolean, -- mantém a camada em mobile/low-end
+}
+
+WaterfallConfig.AudioLayers = {
+	{
+		Name = "Fall",
+		SoundId = "rbxassetid://135966620644009",
+		File = "assets/sfx/exported_ogg/amb_waterfall_fall_calm_loop.ogg",
+		Volume = 0.22,
+		MinDistance = 15,
+		MaxDistance = 110,
+		Segment = "Fall_Main",
+		Along = 0.6,
+		Out = 1,
+		LowEnd = true,
+	},
+	{
+		Name = "Pool",
+		SoundId = "rbxassetid://74752460765709",
+		File = "assets/sfx/exported_ogg/amb_waterfall_pool_calm_loop.ogg",
+		Volume = 0.18,
+		MinDistance = 8,
+		MaxDistance = 70,
+		Segment = "Fall_Main",
+		Along = 1,
+		Out = 4,
+		LowEnd = false,
+	},
+} :: { AudioLayer }
+
+-- Toca só com a câmera a menos desta distância do centro da queda (economiza vozes).
+WaterfallConfig.AudioActiveDistance = 150
+WaterfallConfig.AudioFadeSeconds = 1.5
+WaterfallConfig.AudioCheckInterval = 0.5
+
 WaterfallConfig.Segments = {
 	tier("Tier_A", 84.636, 622.318, 77, 0.3),
 	fall("Fall_A", 84.636, 545.318, 10, 1),

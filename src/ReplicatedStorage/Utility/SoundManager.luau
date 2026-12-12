@@ -115,6 +115,12 @@ local function ensureGroups(): { [string]: SoundGroup }
 	return created
 end
 
+-- Expõe um SoundGroup do mixer (Master/Combat/UI/Cutscene/Ambience) para loops de ambiente
+-- herdarem o mesmo barramento (e o ducking de DuckForImpact).
+function SoundManager.GetGroup(name: string): SoundGroup?
+	return ensureGroups()[name]
+end
+
 function SoundManager.SetCombatVolume(volume: number)
 	local groups = ensureGroups()
 	groups.Combat.Volume = math.clamp(volume, 0, 1)

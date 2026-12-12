@@ -1,0 +1,1543 @@
+{
+"pieces": {
+"SM_OrgProto_beach_chair__M_DC_fab_b": {
+"src": "SM_OrgProto_beach_chair",
+"mat": "M_DC_fab_b",
+"tris": 38,
+"color": [
+70,
+130,
+220
+],
+"transparency": 0.0,
+"pos": [
+-560.25,
+1.75,
+-560.0
+],
+"size": [
+5.5,
+2.5,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_beach_chair__M_DC_fab_w": {
+"src": "SM_OrgProto_beach_chair",
+"mat": "M_DC_fab_w",
+"tris": 28,
+"color": [
+244,
+240,
+230
+],
+"transparency": 0.0,
+"pos": [
+-561.75,
+2.25,
+-560.0
+],
+"size": [
+1.5,
+2.5,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_beach_chair__M_DC_wood": {
+"src": "SM_OrgProto_beach_chair",
+"mat": "M_DC_wood",
+"tris": 16,
+"color": [
+176,
+124,
+76
+],
+"transparency": 0.0,
+"pos": [
+-557.25,
+0.5,
+-560.0
+],
+"size": [
+0.5,
+1.0,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_beach_chair__M_DC_wood_d": {
+"src": "SM_OrgProto_beach_chair",
+"mat": "M_DC_wood_d",
+"tris": 18,
+"color": [
+132,
+92,
+56
+],
+"transparency": 0.0,
+"pos": [
+-560.25,
+0.25,
+-560.0
+],
+"size": [
+5.5,
+0.5,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_bridge__M_DC_stone_a": {
+"src": "SM_OrgProto_bridge",
+"mat": "M_DC_stone_a",
+"tris": 22,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-40.0,
+0.5,
+-560.0
+],
+"size": [
+14.0,
+1.0,
+5.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_bridge__M_DC_stone_b": {
+"src": "SM_OrgProto_bridge",
+"mat": "M_DC_stone_b",
+"tris": 132,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-40.0,
+1.5,
+-560.0
+],
+"size": [
+15.0,
+2.0,
+7.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_bridge__M_DC_stone_c": {
+"src": "SM_OrgProto_bridge",
+"mat": "M_DC_stone_c",
+"tris": 150,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-40.0,
+-0.25,
+-560.0
+],
+"size": [
+17.0,
+2.5,
+6.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_bush_a__M_DC_oak_d": {
+"src": "SM_OrgProto_bush_a",
+"mat": "M_DC_oak_d",
+"tris": 202,
+"color": [
+52,
+94,
+34
+],
+"transparency": 0.0,
+"pos": [
+-119.9,
+1.5,
+-560.0
+],
+"size": [
+6.0,
+3.0,
+4.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_bush_a__M_DC_oak_m": {
+"src": "SM_OrgProto_bush_a",
+"mat": "M_DC_oak_m",
+"tris": 33,
+"color": [
+75,
+125,
+45
+],
+"transparency": 0.0,
+"pos": [
+-119.9,
+2.75,
+-560.0
+],
+"size": [
+5.0,
+1.5,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_bush_a__M_DC_oak_s": {
+"src": "SM_OrgProto_bush_a",
+"mat": "M_DC_oak_s",
+"tris": 43,
+"color": [
+101,
+153,
+56
+],
+"transparency": 0.0,
+"pos": [
+-119.9,
+3.5,
+-560.0
+],
+"size": [
+3.0,
+1.0,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_bush_b__M_DC_oak_d": {
+"src": "SM_OrgProto_bush_b",
+"mat": "M_DC_oak_d",
+"tris": 165,
+"color": [
+52,
+94,
+34
+],
+"transparency": 0.0,
+"pos": [
+-80.7,
+1.25,
+-559.5
+],
+"size": [
+4.0,
+2.5,
+4.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_bush_b__M_DC_oak_m": {
+"src": "SM_OrgProto_bush_b",
+"mat": "M_DC_oak_m",
+"tris": 43,
+"color": [
+75,
+125,
+45
+],
+"transparency": 0.0,
+"pos": [
+-80.2,
+2.5,
+-560.0
+],
+"size": [
+3.0,
+1.0,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_horta__M_DC_carrot": {
+"src": "SM_OrgProto_horta",
+"mat": "M_DC_carrot",
+"tris": 32,
+"color": [
+240,
+140,
+50
+],
+"transparency": 0.0,
+"pos": [
+-280.5,
+0.75,
+-560.25
+],
+"size": [
+7.0,
+0.5,
+0.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_horta__M_DC_crop": {
+"src": "SM_OrgProto_horta",
+"mat": "M_DC_crop",
+"tris": 120,
+"color": [
+86,
+170,
+60
+],
+"transparency": 0.0,
+"pos": [
+-280.25,
+1.0,
+-560.0
+],
+"size": [
+7.5,
+1.0,
+5.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_horta__M_DC_soil": {
+"src": "SM_OrgProto_horta",
+"mat": "M_DC_soil",
+"tris": 84,
+"color": [
+92,
+64,
+44
+],
+"transparency": 0.0,
+"pos": [
+-280.0,
+0.25,
+-560.0
+],
+"size": [
+9.0,
+0.5,
+6.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_horta__M_DC_stone_a": {
+"src": "SM_OrgProto_horta",
+"mat": "M_DC_stone_a",
+"tris": 20,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-280.0,
+1.25,
+-563.25
+],
+"size": [
+5.0,
+0.5,
+0.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_horta__M_DC_stone_b": {
+"src": "SM_OrgProto_horta",
+"mat": "M_DC_stone_b",
+"tris": 37,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-280.0,
+0.5,
+-560.25
+],
+"size": [
+10.0,
+1.0,
+6.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_horta__M_DC_stone_c": {
+"src": "SM_OrgProto_horta",
+"mat": "M_DC_stone_c",
+"tris": 29,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-280.0,
+0.5,
+-559.75
+],
+"size": [
+10.0,
+1.0,
+6.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_horta__M_DC_wood": {
+"src": "SM_OrgProto_horta",
+"mat": "M_DC_wood",
+"tris": 18,
+"color": [
+176,
+124,
+76
+],
+"transparency": 0.0,
+"pos": [
+-274.5,
+3.0,
+-556.75
+],
+"size": [
+2.0,
+1.0,
+0.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_horta__M_DC_wood_d": {
+"src": "SM_OrgProto_horta",
+"mat": "M_DC_wood_d",
+"tris": 12,
+"color": [
+132,
+92,
+56
+],
+"transparency": 0.0,
+"pos": [
+-274.75,
+1.25,
+-556.75
+],
+"size": [
+0.5,
+2.5,
+0.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_log__M_DC_bark": {
+"src": "SM_OrgProto_log",
+"mat": "M_DC_bark",
+"tris": 64,
+"color": [
+98,
+70,
+46
+],
+"transparency": 0.0,
+"pos": [
+-360.25,
+1.25,
+-560.0
+],
+"size": [
+8.5,
+2.5,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_log__M_DC_bark_d": {
+"src": "SM_OrgProto_log",
+"mat": "M_DC_bark_d",
+"tris": 28,
+"color": [
+74,
+52,
+34
+],
+"transparency": 0.0,
+"pos": [
+-360.25,
+2.75,
+-560.0
+],
+"size": [
+7.5,
+0.5,
+2.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_log__M_DC_fl_r": {
+"src": "SM_OrgProto_log",
+"mat": "M_DC_fl_r",
+"tris": 22,
+"color": [
+232,
+82,
+92
+],
+"transparency": 0.0,
+"pos": [
+-357.75,
+3.25,
+-558.75
+],
+"size": [
+1.5,
+0.5,
+1.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_log__M_DC_fl_w": {
+"src": "SM_OrgProto_log",
+"mat": "M_DC_fl_w",
+"tris": 6,
+"color": [
+246,
+244,
+238
+],
+"transparency": 0.0,
+"pos": [
+-357.75,
+2.75,
+-558.75
+],
+"size": [
+0.5,
+0.5,
+0.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_log__M_DC_moss": {
+"src": "SM_OrgProto_log",
+"mat": "M_DC_moss",
+"tris": 12,
+"color": [
+111,
+143,
+75
+],
+"transparency": 0.0,
+"pos": [
+-360.5,
+3.0,
+-560.25
+],
+"size": [
+3.0,
+1.0,
+1.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_log__M_DC_ring_w": {
+"src": "SM_OrgProto_log",
+"mat": "M_DC_ring_w",
+"tris": 20,
+"color": [
+214,
+178,
+128
+],
+"transparency": 0.0,
+"pos": [
+-360.25,
+1.25,
+-560.0
+],
+"size": [
+9.5,
+1.5,
+2.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_palm__M_DC_coco": {
+"src": "SM_OrgProto_palm",
+"mat": "M_DC_coco",
+"tris": 28,
+"color": [
+96,
+66,
+40
+],
+"transparency": 0.0,
+"pos": [
+-597.0,
+15.0,
+-560.0
+],
+"size": [
+2.0,
+1.0,
+2.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_palm__M_DC_palm_l": {
+"src": "SM_OrgProto_palm",
+"mat": "M_DC_palm_l",
+"tris": 130,
+"color": [
+72,
+160,
+64
+],
+"transparency": 0.0,
+"pos": [
+-597.0,
+15.25,
+-560.0
+],
+"size": [
+11.0,
+2.5,
+11.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_palm__M_DC_palm_l2": {
+"src": "SM_OrgProto_palm",
+"mat": "M_DC_palm_l2",
+"tris": 340,
+"color": [
+52,
+130,
+52
+],
+"transparency": 0.0,
+"pos": [
+-597.0,
+15.5,
+-560.0
+],
+"size": [
+9.0,
+2.0,
+9.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_palm__M_DC_palm_t": {
+"src": "SM_OrgProto_palm",
+"mat": "M_DC_palm_t",
+"tris": 82,
+"color": [
+150,
+112,
+70
+],
+"transparency": 0.0,
+"pos": [
+-598.5,
+8.0,
+-560.0
+],
+"size": [
+4.0,
+13.0,
+1.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_palm__M_DC_palm_t2": {
+"src": "SM_OrgProto_palm",
+"mat": "M_DC_palm_t2",
+"tris": 108,
+"color": [
+122,
+88,
+54
+],
+"transparency": 0.0,
+"pos": [
+-599.0,
+7.0,
+-560.0
+],
+"size": [
+4.0,
+14.0,
+2.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_picnic_table__M_DC_wood": {
+"src": "SM_OrgProto_picnic_table",
+"mat": "M_DC_wood",
+"tris": 96,
+"color": [
+176,
+124,
+76
+],
+"transparency": 0.0,
+"pos": [
+-400.0,
+2.25,
+-560.0
+],
+"size": [
+7.0,
+1.5,
+7.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_picnic_table__M_DC_wood_d": {
+"src": "SM_OrgProto_picnic_table",
+"mat": "M_DC_wood_d",
+"tris": 120,
+"color": [
+132,
+92,
+56
+],
+"transparency": 0.0,
+"pos": [
+-400.0,
+1.25,
+-560.0
+],
+"size": [
+6.0,
+2.5,
+7.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_rock_big__M_DC_moss": {
+"src": "SM_OrgProto_rock_big",
+"mat": "M_DC_moss",
+"tris": 22,
+"color": [
+111,
+143,
+75
+],
+"transparency": 0.0,
+"pos": [
+-321.0,
+3.5,
+-559.5
+],
+"size": [
+5.0,
+2.0,
+4.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_rock_big__M_DC_stone_a": {
+"src": "SM_OrgProto_rock_big",
+"mat": "M_DC_stone_a",
+"tris": 29,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-320.0,
+3.25,
+-560.25
+],
+"size": [
+5.0,
+1.5,
+3.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_rock_big__M_DC_stone_b": {
+"src": "SM_OrgProto_rock_big",
+"mat": "M_DC_stone_b",
+"tris": 43,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-320.25,
+1.25,
+-560.0
+],
+"size": [
+6.5,
+2.5,
+5.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_rock_big__M_DC_stone_c": {
+"src": "SM_OrgProto_rock_big",
+"mat": "M_DC_stone_c",
+"tris": 20,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-320.25,
+0.75,
+-560.0
+],
+"size": [
+8.5,
+1.5,
+4.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_a__M_DC_oak_b": {
+"src": "SM_OrgProto_tree_round_a",
+"mat": "M_DC_oak_b",
+"tris": 194,
+"color": [
+130,
+181,
+68
+],
+"transparency": 0.0,
+"pos": [
+-239.75,
+17.0,
+-560.0
+],
+"size": [
+9.5,
+4.0,
+7.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_a__M_DC_oak_bark": {
+"src": "SM_OrgProto_tree_round_a",
+"mat": "M_DC_oak_bark",
+"tris": 52,
+"color": [
+89,
+60,
+39
+],
+"transparency": 0.0,
+"pos": [
+-239.75,
+4.75,
+-560.0
+],
+"size": [
+5.5,
+7.5,
+2.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_a__M_DC_oak_bark_d": {
+"src": "SM_OrgProto_tree_round_a",
+"mat": "M_DC_oak_bark_d",
+"tris": 70,
+"color": [
+59,
+40,
+27
+],
+"transparency": 0.0,
+"pos": [
+-240.0,
+0.5,
+-560.0
+],
+"size": [
+4.0,
+1.0,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_a__M_DC_oak_d": {
+"src": "SM_OrgProto_tree_round_a",
+"mat": "M_DC_oak_d",
+"tris": 295,
+"color": [
+52,
+94,
+34
+],
+"transparency": 0.0,
+"pos": [
+-239.75,
+11.0,
+-559.75
+],
+"size": [
+11.5,
+5.0,
+9.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_a__M_DC_oak_m": {
+"src": "SM_OrgProto_tree_round_a",
+"mat": "M_DC_oak_m",
+"tris": 234,
+"color": [
+75,
+125,
+45
+],
+"transparency": 0.0,
+"pos": [
+-239.75,
+14.0,
+-560.0
+],
+"size": [
+12.5,
+6.0,
+10.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_a__M_DC_oak_s": {
+"src": "SM_OrgProto_tree_round_a",
+"mat": "M_DC_oak_s",
+"tris": 239,
+"color": [
+101,
+153,
+56
+],
+"transparency": 0.0,
+"pos": [
+-239.75,
+16.0,
+-560.0
+],
+"size": [
+11.5,
+4.0,
+10.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_b__M_DC_oak_b": {
+"src": "SM_OrgProto_tree_round_b",
+"mat": "M_DC_oak_b",
+"tris": 112,
+"color": [
+130,
+181,
+68
+],
+"transparency": 0.0,
+"pos": [
+-200.0,
+17.0,
+-560.0
+],
+"size": [
+9.0,
+5.0,
+6.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_b__M_DC_oak_bark": {
+"src": "SM_OrgProto_tree_round_b",
+"mat": "M_DC_oak_bark",
+"tris": 52,
+"color": [
+89,
+60,
+39
+],
+"transparency": 0.0,
+"pos": [
+-199.75,
+5.0,
+-560.0
+],
+"size": [
+5.5,
+8.0,
+2.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_b__M_DC_oak_bark_d": {
+"src": "SM_OrgProto_tree_round_b",
+"mat": "M_DC_oak_bark_d",
+"tris": 70,
+"color": [
+59,
+40,
+27
+],
+"transparency": 0.0,
+"pos": [
+-200.0,
+0.5,
+-560.0
+],
+"size": [
+4.0,
+1.0,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_b__M_DC_oak_d": {
+"src": "SM_OrgProto_tree_round_b",
+"mat": "M_DC_oak_d",
+"tris": 356,
+"color": [
+52,
+94,
+34
+],
+"transparency": 0.0,
+"pos": [
+-200.0,
+12.75,
+-560.0
+],
+"size": [
+11.0,
+7.5,
+8.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_b__M_DC_oak_m": {
+"src": "SM_OrgProto_tree_round_b",
+"mat": "M_DC_oak_m",
+"tris": 305,
+"color": [
+75,
+125,
+45
+],
+"transparency": 0.0,
+"pos": [
+-200.0,
+14.5,
+-560.25
+],
+"size": [
+12.0,
+6.0,
+8.5
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_b__M_DC_oak_s": {
+"src": "SM_OrgProto_tree_round_b",
+"mat": "M_DC_oak_s",
+"tris": 237,
+"color": [
+101,
+153,
+56
+],
+"transparency": 0.0,
+"pos": [
+-200.0,
+16.0,
+-560.0
+],
+"size": [
+11.0,
+5.0,
+8.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_c__M_DC_oak_b": {
+"src": "SM_OrgProto_tree_round_c",
+"mat": "M_DC_oak_b",
+"tris": 20,
+"color": [
+130,
+181,
+68
+],
+"transparency": 0.0,
+"pos": [
+-161.5,
+20.0,
+-560.0
+],
+"size": [
+1.0,
+1.0,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_c__M_DC_oak_bark": {
+"src": "SM_OrgProto_tree_round_c",
+"mat": "M_DC_oak_bark",
+"tris": 52,
+"color": [
+89,
+60,
+39
+],
+"transparency": 0.0,
+"pos": [
+-159.75,
+5.25,
+-560.0
+],
+"size": [
+5.5,
+8.5,
+2.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_c__M_DC_oak_bark_d": {
+"src": "SM_OrgProto_tree_round_c",
+"mat": "M_DC_oak_bark_d",
+"tris": 70,
+"color": [
+59,
+40,
+27
+],
+"transparency": 0.0,
+"pos": [
+-160.0,
+0.5,
+-560.0
+],
+"size": [
+4.0,
+1.0,
+3.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_c__M_DC_oak_d": {
+"src": "SM_OrgProto_tree_round_c",
+"mat": "M_DC_oak_d",
+"tris": 141,
+"color": [
+52,
+94,
+34
+],
+"transparency": 0.0,
+"pos": [
+-160.0,
+13.5,
+-560.0
+],
+"size": [
+6.0,
+8.0,
+6.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_c__M_DC_oak_m": {
+"src": "SM_OrgProto_tree_round_c",
+"mat": "M_DC_oak_m",
+"tris": 265,
+"color": [
+75,
+125,
+45
+],
+"transparency": 0.0,
+"pos": [
+-160.0,
+16.0,
+-560.0
+],
+"size": [
+7.0,
+9.0,
+7.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_tree_round_c__M_DC_oak_s": {
+"src": "SM_OrgProto_tree_round_c",
+"mat": "M_DC_oak_s",
+"tris": 138,
+"color": [
+101,
+153,
+56
+],
+"transparency": 0.0,
+"pos": [
+-160.0,
+18.0,
+-560.0
+],
+"size": [
+6.0,
+7.0,
+6.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_umbrella_bw__M_DC_fab_b": {
+"src": "SM_OrgProto_umbrella_bw",
+"mat": "M_DC_fab_b",
+"tris": 66,
+"color": [
+70,
+130,
+220
+],
+"transparency": 0.0,
+"pos": [
+-480.0,
+8.5,
+-560.5
+],
+"size": [
+8.0,
+2.0,
+7.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_umbrella_bw__M_DC_fab_w": {
+"src": "SM_OrgProto_umbrella_bw",
+"mat": "M_DC_fab_w",
+"tris": 66,
+"color": [
+244,
+240,
+230
+],
+"transparency": 0.0,
+"pos": [
+-480.0,
+8.5,
+-559.5
+],
+"size": [
+8.0,
+2.0,
+7.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_umbrella_bw__M_DC_wood_d": {
+"src": "SM_OrgProto_umbrella_bw",
+"mat": "M_DC_wood_d",
+"tris": 36,
+"color": [
+132,
+92,
+56
+],
+"transparency": 0.0,
+"pos": [
+-480.0,
+3.75,
+-560.0
+],
+"size": [
+2.0,
+7.5,
+2.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_umbrella_rw__M_DC_fab_r": {
+"src": "SM_OrgProto_umbrella_rw",
+"mat": "M_DC_fab_r",
+"tris": 66,
+"color": [
+226,
+70,
+70
+],
+"transparency": 0.0,
+"pos": [
+-520.0,
+8.5,
+-560.5
+],
+"size": [
+8.0,
+2.0,
+7.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_umbrella_rw__M_DC_fab_w": {
+"src": "SM_OrgProto_umbrella_rw",
+"mat": "M_DC_fab_w",
+"tris": 66,
+"color": [
+244,
+240,
+230
+],
+"transparency": 0.0,
+"pos": [
+-520.0,
+8.5,
+-559.5
+],
+"size": [
+8.0,
+2.0,
+7.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_umbrella_rw__M_DC_wood_d": {
+"src": "SM_OrgProto_umbrella_rw",
+"mat": "M_DC_wood_d",
+"tris": 36,
+"color": [
+132,
+92,
+56
+],
+"transparency": 0.0,
+"pos": [
+-520.0,
+3.75,
+-560.0
+],
+"size": [
+2.0,
+7.5,
+2.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_umbrella_yw__M_DC_fab_w": {
+"src": "SM_OrgProto_umbrella_yw",
+"mat": "M_DC_fab_w",
+"tris": 66,
+"color": [
+244,
+240,
+230
+],
+"transparency": 0.0,
+"pos": [
+-440.0,
+8.5,
+-559.5
+],
+"size": [
+8.0,
+2.0,
+7.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_umbrella_yw__M_DC_fab_y": {
+"src": "SM_OrgProto_umbrella_yw",
+"mat": "M_DC_fab_y",
+"tris": 66,
+"color": [
+248,
+206,
+70
+],
+"transparency": 0.0,
+"pos": [
+-440.0,
+8.5,
+-560.5
+],
+"size": [
+8.0,
+2.0,
+7.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+},
+"SM_OrgProto_umbrella_yw__M_DC_wood_d": {
+"src": "SM_OrgProto_umbrella_yw",
+"mat": "M_DC_wood_d",
+"tris": 36,
+"color": [
+132,
+92,
+56
+],
+"transparency": 0.0,
+"pos": [
+-440.0,
+3.75,
+-560.0
+],
+"size": [
+2.0,
+7.5,
+2.0
+],
+"folder": "OrgProtos",
+"can_collide": false,
+"file": "MapV3_OrgProtos_01.fbx"
+}
+},
+"files": [
+"MapV3_OrgProtos_01.fbx"
+]
+}

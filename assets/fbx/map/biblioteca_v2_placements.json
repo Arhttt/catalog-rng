@@ -1,0 +1,2641 @@
+{
+ "placements": [
+  {
+   "proto": "SM_BibliotecaV2_Proto_Coluna",
+   "draw": [
+    -15.5,
+    5.0,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1256.203,
+    21.266,
+    352.314
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Coluna",
+   "draw": [
+    -11.25,
+    5.0,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1260.144,
+    21.266,
+    350.722
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Coluna",
+   "draw": [
+    -5.25,
+    5.0,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1265.707,
+    21.266,
+    348.474
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Coluna",
+   "draw": [
+    5.25,
+    5.0,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1275.442,
+    21.266,
+    344.541
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Coluna",
+   "draw": [
+    11.25,
+    5.0,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1281.006,
+    21.266,
+    342.293
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Coluna",
+   "draw": [
+    15.5,
+    5.0,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1284.946,
+    21.266,
+    340.701
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Lampiao",
+   "draw": [
+    -12.25,
+    0.0,
+    6.2
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1257.344,
+    21.466,
+    346.461
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Leao",
+   "draw": [
+    -12.9,
+    -8.3,
+    4.2
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1253.632,
+    19.466,
+    339.009
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Lampiao",
+   "draw": [
+    12.25,
+    0.0,
+    6.2
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1280.06,
+    21.466,
+    337.283
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Leao",
+   "draw": [
+    12.9,
+    -8.3,
+    4.2
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1277.553,
+    19.466,
+    329.344
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_MesaLonga",
+   "draw": [
+    -5.5,
+    19.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1270.907,
+    21.266,
+    362.012
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -7.7,
+    16.9,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1267.893,
+    21.266,
+    360.426
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -3.3,
+    16.9,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1271.973,
+    21.266,
+    358.777
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -7.7,
+    19.5,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1268.867,
+    21.266,
+    362.836
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -3.3,
+    19.5,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1272.947,
+    21.266,
+    361.188
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -7.7,
+    22.1,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1269.841,
+    21.266,
+    365.247
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -3.3,
+    22.1,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1273.921,
+    21.266,
+    363.599
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_MesaLonga",
+   "draw": [
+    -5.5,
+    32.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1275.777,
+    21.266,
+    374.066
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -7.7,
+    29.9,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1272.763,
+    21.266,
+    372.479
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -3.3,
+    29.9,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1276.843,
+    21.266,
+    370.831
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -7.7,
+    32.5,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1273.737,
+    21.266,
+    374.89
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -3.3,
+    32.5,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1277.817,
+    21.266,
+    373.242
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -7.7,
+    35.1,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1274.711,
+    21.266,
+    377.301
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    -3.3,
+    35.1,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1278.791,
+    21.266,
+    375.652
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_MesaLonga",
+   "draw": [
+    5.5,
+    19.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1281.106,
+    21.266,
+    357.892
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    3.3,
+    16.9,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1278.092,
+    21.266,
+    356.305
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    7.7,
+    16.9,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1282.172,
+    21.266,
+    354.657
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    3.3,
+    19.5,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1279.066,
+    21.266,
+    358.716
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    7.7,
+    19.5,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1283.146,
+    21.266,
+    357.068
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    3.3,
+    22.1,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1280.04,
+    21.266,
+    361.126
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    7.7,
+    22.1,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1284.12,
+    21.266,
+    359.478
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_MesaLonga",
+   "draw": [
+    5.5,
+    32.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1285.976,
+    21.266,
+    369.945
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    3.3,
+    29.9,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1282.962,
+    21.266,
+    368.358
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    7.7,
+    29.9,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1287.042,
+    21.266,
+    366.71
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    3.3,
+    32.5,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1283.936,
+    21.266,
+    370.769
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    7.7,
+    32.5,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1288.016,
+    21.266,
+    369.121
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    3.3,
+    35.1,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1284.91,
+    21.266,
+    373.18
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Cadeira",
+   "draw": [
+    7.7,
+    35.1,
+    6.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1288.99,
+    21.266,
+    371.532
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParede",
+   "draw": [
+    -9.0,
+    51.0,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1279.462,
+    21.266,
+    392.53
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParedeSup",
+   "draw": [
+    -9.0,
+    51.0,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1279.462,
+    33.266,
+    392.53
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParede",
+   "draw": [
+    -3.0,
+    51.0,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1285.025,
+    21.266,
+    390.282
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParedeSup",
+   "draw": [
+    -3.0,
+    51.0,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1285.025,
+    33.266,
+    390.282
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParede",
+   "draw": [
+    3.0,
+    51.0,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1290.588,
+    21.266,
+    388.034
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParedeSup",
+   "draw": [
+    3.0,
+    51.0,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1290.588,
+    33.266,
+    388.034
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParede",
+   "draw": [
+    9.0,
+    51.0,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1296.151,
+    21.266,
+    385.787
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParedeSup",
+   "draw": [
+    9.0,
+    51.0,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1296.151,
+    33.266,
+    385.787
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParede",
+   "draw": [
+    -7.5,
+    9.0,
+    6.0
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1265.119,
+    21.266,
+    353.026
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParede",
+   "draw": [
+    7.5,
+    9.0,
+    6.0
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1279.027,
+    21.266,
+    347.407
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParedeSup",
+   "draw": [
+    -6.8,
+    9.0,
+    18.0
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1265.768,
+    33.266,
+    352.764
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteParedeSup",
+   "draw": [
+    6.8,
+    9.0,
+    18.0
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1278.378,
+    33.266,
+    347.669
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -14.0,
+    22.0,
+    18.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1263.963,
+    33.266,
+    367.514
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -14.0,
+    34.0,
+    18.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1268.458,
+    33.266,
+    378.641
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    14.0,
+    22.0,
+    18.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1289.924,
+    33.266,
+    357.025
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    14.0,
+    34.0,
+    18.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1294.419,
+    33.266,
+    368.152
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EscadaRolar",
+   "draw": [
+    -6.0,
+    49.95,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1281.85,
+    21.266,
+    390.432
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -28.25,
+    11.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1246.817,
+    21.266,
+    363.117
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -28.25,
+    10.2,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1246.33,
+    32.666,
+    361.912
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -28.25,
+    11.5,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1246.817,
+    33.266,
+    363.117
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -28.25,
+    10.2,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1246.33,
+    43.266,
+    361.912
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -20.75,
+    11.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1253.771,
+    21.266,
+    360.308
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -20.75,
+    10.2,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1253.284,
+    32.666,
+    359.102
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -20.75,
+    11.5,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1253.771,
+    33.266,
+    360.308
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -20.75,
+    10.2,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1253.284,
+    43.266,
+    359.102
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    20.75,
+    11.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1292.249,
+    21.266,
+    344.761
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    20.75,
+    10.2,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1291.762,
+    32.666,
+    343.556
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    20.75,
+    11.5,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1292.249,
+    33.266,
+    344.761
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    20.75,
+    10.2,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1291.762,
+    43.266,
+    343.556
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    28.25,
+    11.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1299.203,
+    21.266,
+    341.952
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    28.25,
+    10.2,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1298.716,
+    32.666,
+    340.747
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    28.25,
+    11.5,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1299.203,
+    33.266,
+    341.952
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    28.25,
+    10.2,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1298.716,
+    43.266,
+    340.747
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -28.25,
+    48.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1260.677,
+    21.266,
+    397.423
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -28.25,
+    49.8,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1261.164,
+    32.666,
+    398.628
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -28.25,
+    48.5,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1260.677,
+    33.266,
+    397.423
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -28.25,
+    49.8,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1261.164,
+    43.266,
+    398.628
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -20.75,
+    48.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1267.631,
+    21.266,
+    394.613
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -20.75,
+    49.8,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1268.118,
+    32.666,
+    395.819
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -20.75,
+    48.5,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1267.631,
+    33.266,
+    394.613
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -20.75,
+    49.8,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1268.118,
+    43.266,
+    395.819
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -12.0,
+    48.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1275.744,
+    21.266,
+    391.336
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -12.0,
+    49.8,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1276.231,
+    32.666,
+    392.541
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -12.0,
+    48.5,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1275.744,
+    33.266,
+    391.336
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -12.0,
+    49.8,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1276.231,
+    43.266,
+    392.541
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    12.0,
+    48.5,
+    6.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1297.996,
+    21.266,
+    382.345
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    12.0,
+    49.8,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1298.483,
+    32.666,
+    383.55
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    12.0,
+    48.5,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1297.996,
+    33.266,
+    382.345
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    12.0,
+    49.8,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1298.483,
+    43.266,
+    383.55
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    20.75,
+    49.8,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1306.596,
+    32.666,
+    380.273
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    20.75,
+    48.5,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1306.109,
+    33.266,
+    379.067
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    20.75,
+    49.8,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1306.596,
+    43.266,
+    380.273
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    28.25,
+    49.8,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1313.55,
+    32.666,
+    377.463
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    28.25,
+    48.5,
+    18.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1313.063,
+    33.266,
+    376.258
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    28.25,
+    49.8,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1313.55,
+    43.266,
+    377.463
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -29.8,
+    11.75,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1245.473,
+    32.666,
+    363.93
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -29.8,
+    11.75,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1245.473,
+    43.266,
+    363.93
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -28.5,
+    20.0,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1249.769,
+    21.266,
+    371.092
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -29.8,
+    20.0,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1248.564,
+    32.666,
+    371.579
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -28.5,
+    20.0,
+    18.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1249.769,
+    33.266,
+    371.092
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -29.8,
+    20.0,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1248.564,
+    43.266,
+    371.579
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -28.5,
+    30.0,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1253.515,
+    21.266,
+    380.364
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -29.8,
+    30.0,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1252.31,
+    32.666,
+    380.851
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -28.5,
+    30.0,
+    18.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1253.515,
+    33.266,
+    380.364
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -29.8,
+    30.0,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1252.31,
+    43.266,
+    380.851
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -28.5,
+    40.0,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1257.261,
+    21.266,
+    389.636
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -29.8,
+    40.0,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1256.056,
+    32.666,
+    390.123
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    -28.5,
+    40.0,
+    18.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1257.261,
+    33.266,
+    389.636
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -29.8,
+    40.0,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1256.056,
+    43.266,
+    390.123
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -29.8,
+    48.25,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1259.146,
+    32.666,
+    397.772
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    -29.8,
+    48.25,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1259.146,
+    43.266,
+    397.772
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    29.8,
+    11.75,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1300.733,
+    32.666,
+    341.603
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    29.8,
+    11.75,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1300.733,
+    43.266,
+    341.603
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    28.5,
+    20.0,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1302.619,
+    21.266,
+    349.739
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    29.8,
+    20.0,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1303.824,
+    32.666,
+    349.252
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    28.5,
+    20.0,
+    18.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1302.619,
+    33.266,
+    349.739
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    29.8,
+    20.0,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1303.824,
+    43.266,
+    349.252
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    28.5,
+    30.0,
+    6.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1306.365,
+    21.266,
+    359.011
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    29.8,
+    30.0,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1307.57,
+    32.666,
+    358.524
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    28.5,
+    30.0,
+    18.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1306.365,
+    33.266,
+    359.011
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    29.8,
+    30.0,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1307.57,
+    43.266,
+    358.524
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    29.8,
+    40.0,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1311.316,
+    32.666,
+    367.796
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_EstanteJanela",
+   "draw": [
+    28.5,
+    40.0,
+    18.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1310.111,
+    33.266,
+    368.283
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    29.8,
+    40.0,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1311.316,
+    43.266,
+    367.796
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    29.8,
+    48.25,
+    17.4
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1314.407,
+    32.666,
+    375.445
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Pendente",
+   "draw": [
+    29.8,
+    48.25,
+    28.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1314.407,
+    43.266,
+    375.445
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Banco",
+   "draw": [
+    -18.5,
+    -11.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1247.428,
+    15.266,
+    338.603
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Banco",
+   "draw": [
+    20.5,
+    -11.0,
+    0.0
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1283.588,
+    15.266,
+    323.993
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Poste",
+   "draw": [
+    -25.5,
+    -21.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1237.192,
+    15.266,
+    331.953
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Poste",
+   "draw": [
+    27.5,
+    -21.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1286.333,
+    15.266,
+    312.099
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_CaixaDevolucao",
+   "draw": [
+    18.0,
+    -6.5,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1282.956,
+    15.266,
+    329.102
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Bicicletario",
+   "draw": [
+    -19.5,
+    1.6,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1251.221,
+    15.266,
+    350.66
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    -28.25,
+    6.8,
+    7.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1245.056,
+    22.766,
+    358.759
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    -28.25,
+    6.8,
+    19.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1245.056,
+    34.766,
+    358.759
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    -20.75,
+    8.0,
+    7.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1252.46,
+    22.766,
+    357.062
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    -20.75,
+    8.0,
+    19.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1252.46,
+    34.766,
+    357.062
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    -13.2,
+    8.0,
+    7.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1259.46,
+    22.766,
+    354.234
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    -13.2,
+    8.0,
+    19.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1259.46,
+    34.766,
+    354.234
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    13.2,
+    8.0,
+    7.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1283.937,
+    22.766,
+    344.345
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    13.2,
+    8.0,
+    19.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1283.937,
+    34.766,
+    344.345
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    20.75,
+    8.0,
+    7.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1290.938,
+    22.766,
+    341.516
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    20.75,
+    8.0,
+    19.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1290.938,
+    34.766,
+    341.516
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    28.25,
+    6.8,
+    7.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1297.442,
+    22.766,
+    337.594
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    28.25,
+    6.8,
+    19.5
+   ],
+   "psi_deg": 0.0,
+   "pos": [
+    -1297.442,
+    34.766,
+    337.594
+   ],
+   "yaw_deg": 158.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    -28.25,
+    53.2,
+    7.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1262.438,
+    22.766,
+    401.781
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    -28.25,
+    53.2,
+    19.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1262.438,
+    34.766,
+    401.781
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    -20.75,
+    52.0,
+    7.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1268.942,
+    22.766,
+    397.859
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    -20.75,
+    52.0,
+    19.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1268.942,
+    34.766,
+    397.859
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    -12.0,
+    53.0,
+    7.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1277.43,
+    22.766,
+    395.508
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    -12.0,
+    53.0,
+    19.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1277.43,
+    34.766,
+    395.508
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    12.0,
+    53.0,
+    7.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1299.682,
+    22.766,
+    386.517
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    12.0,
+    53.0,
+    19.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1299.682,
+    34.766,
+    386.517
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    20.75,
+    52.0,
+    7.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1307.42,
+    22.766,
+    382.312
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    20.75,
+    52.0,
+    19.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1307.42,
+    34.766,
+    382.312
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    28.25,
+    53.2,
+    7.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1314.824,
+    22.766,
+    380.615
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    28.25,
+    53.2,
+    19.5
+   ],
+   "psi_deg": 180.0,
+   "pos": [
+    -1314.824,
+    34.766,
+    380.615
+   ],
+   "yaw_deg": 338.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    -33.2,
+    11.75,
+    7.5
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1242.321,
+    22.766,
+    365.203
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    -33.2,
+    11.75,
+    19.5
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1242.321,
+    34.766,
+    365.203
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    -32.0,
+    20.0,
+    7.5
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1246.524,
+    22.766,
+    372.403
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    -32.0,
+    20.0,
+    19.5
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1246.524,
+    34.766,
+    372.403
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    -32.8,
+    30.0,
+    7.5
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1249.528,
+    22.766,
+    381.975
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    -32.8,
+    30.0,
+    19.5
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1249.528,
+    34.766,
+    381.975
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    -32.0,
+    40.0,
+    7.5
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1254.016,
+    22.766,
+    390.947
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    -32.0,
+    40.0,
+    19.5
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1254.016,
+    34.766,
+    390.947
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    -33.2,
+    48.25,
+    7.5
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1255.994,
+    22.766,
+    399.045
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    -33.2,
+    48.25,
+    19.5
+   ],
+   "psi_deg": -90.0,
+   "pos": [
+    -1255.994,
+    34.766,
+    399.045
+   ],
+   "yaw_deg": 68.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    33.2,
+    11.75,
+    7.5
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1303.886,
+    22.766,
+    340.329
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    33.2,
+    11.75,
+    19.5
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1303.886,
+    34.766,
+    340.329
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    32.0,
+    20.0,
+    7.5
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1305.864,
+    22.766,
+    348.428
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    32.0,
+    20.0,
+    19.5
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1305.864,
+    34.766,
+    348.428
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    32.8,
+    30.0,
+    7.5
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1310.352,
+    22.766,
+    357.4
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    32.8,
+    30.0,
+    19.5
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1310.352,
+    34.766,
+    357.4
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    32.0,
+    40.0,
+    7.5
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1313.356,
+    22.766,
+    366.972
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    32.0,
+    40.0,
+    19.5
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1313.356,
+    34.766,
+    366.972
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_Janela",
+   "draw": [
+    33.2,
+    48.25,
+    7.5
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1317.559,
+    22.766,
+    374.172
+   ],
+   "yaw_deg": 248.0
+  },
+  {
+   "proto": "SM_BibliotecaV2_Proto_JanelaSup",
+   "draw": [
+    33.2,
+    48.25,
+    19.5
+   ],
+   "psi_deg": 90.0,
+   "pos": [
+    -1317.559,
+    34.766,
+    374.172
+   ],
+   "yaw_deg": 248.0
+  }
+ ],
+ "meta": {
+  "studio_origin": [
+   -1261.818,
+   15.266,
+   338.182
+  ],
+  "shift": [
+   5.0,
+   6.0
+  ],
+  "theta_deg": 158.0,
+  "rule": "studio = O + Rz(theta) * desenho, eixos Studio (x, z, -y); CFrame yaw = theta (+psi)",
+  "safe_zone": {
+   "center": [
+    -1275.829,
+    35.266,
+    356.842
+   ],
+   "size": [
+    76.0,
+    48.0,
+    82.9
+   ],
+   "yaw_deg": 158.0
+  },
+  "studio_scale": 1.0
+ }
+}

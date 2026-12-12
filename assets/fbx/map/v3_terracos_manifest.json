@@ -1,0 +1,5432 @@
+{
+"pieces": {
+"SM_MapV3_Terracos_0_0__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_0_0",
+"mat": "M_TR_grass_b",
+"tris": 2,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1412.0,
+8.6,
+-1.0
+],
+"size": [
+4.0,
+0.0,
+2.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_0__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_0_0",
+"mat": "M_TR_dirt_a",
+"tris": 8,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1412.0,
+-1.85,
+-1.0
+],
+"size": [
+4.0,
+12.3,
+2.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_0__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_0_0",
+"mat": "M_TR_dirt_b",
+"tris": 13,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1412.0,
+-0.2,
+-1.0
+],
+"size": [
+4.0,
+15.6,
+2.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_0__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_0_0",
+"mat": "M_TR_dirt_c",
+"tris": 14,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1412.0,
+0.45,
+-1.0
+],
+"size": [
+4.0,
+13.7,
+2.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_0__M_TR_rock": {
+"src": "SM_MapV3_Terracos_0_0",
+"mat": "M_TR_rock",
+"tris": 6,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1412.0,
+-14.0,
+-1.0
+],
+"size": [
+4.0,
+12.0,
+2.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_0__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_0_0",
+"mat": "M_TR_grass_lip",
+"tris": 14,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1412.55,
+8.075,
+-1.45
+],
+"size": [
+2.9,
+1.55,
+2.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_1__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_0_1",
+"mat": "M_TR_grass_a",
+"tris": 1267,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1482.0,
+20.6,
+82.0
+],
+"size": [
+144.0,
+24.0,
+156.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_1__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_0_1",
+"mat": "M_TR_grass_b",
+"tris": 2371,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1483.0,
+26.6,
+80.0
+],
+"size": [
+146.0,
+36.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_1__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_0_1",
+"mat": "M_TR_grass_c",
+"tris": 1530,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1484.0,
+22.6,
+80.0
+],
+"size": [
+148.0,
+44.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_1__M_TR_stone_a": {
+"src": "SM_MapV3_Terracos_0_1",
+"mat": "M_TR_stone_a",
+"tris": 314,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-1420.0,
+8.6,
+70.0
+],
+"size": [
+20.0,
+0.0,
+80.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_1__M_TR_stone_b": {
+"src": "SM_MapV3_Terracos_0_1",
+"mat": "M_TR_stone_b",
+"tris": 302,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-1420.0,
+8.6,
+70.0
+],
+"size": [
+20.0,
+0.0,
+80.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_1__M_TR_stone_c": {
+"src": "SM_MapV3_Terracos_0_1",
+"mat": "M_TR_stone_c",
+"tris": 88,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-1423.0,
+8.6,
+70.0
+],
+"size": [
+26.0,
+0.0,
+92.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_1__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_0_1",
+"mat": "M_TR_dirt_a",
+"tris": 1367,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1486.0,
+17.8,
+80.0
+],
+"size": [
+144.0,
+51.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_1__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_0_1",
+"mat": "M_TR_dirt_b",
+"tris": 1941,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1486.0,
+17.8,
+80.0
+],
+"size": [
+144.0,
+51.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_1__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_0_1",
+"mat": "M_TR_dirt_c",
+"tris": 1818,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1486.0,
+16.3,
+80.0
+],
+"size": [
+144.0,
+48.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_1__M_TR_rock": {
+"src": "SM_MapV3_Terracos_0_1",
+"mat": "M_TR_rock",
+"tris": 327,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1484.0,
+-14.0,
+80.0
+],
+"size": [
+148.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_1__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_0_1",
+"mat": "M_TR_grass_lip",
+"tris": 1510,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1487.0,
+22.225,
+79.55
+],
+"size": [
+143.8,
+45.25,
+160.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_2__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_0_2",
+"mat": "M_TR_grass_a",
+"tris": 2122,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1485.0,
+26.6,
+240.0
+],
+"size": [
+150.0,
+36.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_2__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_0_2",
+"mat": "M_TR_grass_b",
+"tris": 3468,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1485.0,
+26.6,
+240.0
+],
+"size": [
+150.0,
+36.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_2__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_0_2",
+"mat": "M_TR_grass_c",
+"tris": 2112,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1485.0,
+25.6,
+240.0
+],
+"size": [
+150.0,
+38.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_2__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_0_2",
+"mat": "M_TR_dirt_a",
+"tris": 1362,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1485.0,
+17.8,
+240.0
+],
+"size": [
+150.0,
+51.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_2__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_0_2",
+"mat": "M_TR_dirt_b",
+"tris": 1967,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1485.0,
+17.8,
+240.0
+],
+"size": [
+150.0,
+51.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_2__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_0_2",
+"mat": "M_TR_dirt_c",
+"tris": 1903,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1485.0,
+17.8,
+240.0
+],
+"size": [
+150.0,
+51.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_2__M_TR_rock": {
+"src": "SM_MapV3_Terracos_0_2",
+"mat": "M_TR_rock",
+"tris": 104,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1485.0,
+-14.0,
+240.0
+],
+"size": [
+150.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_2__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_0_2",
+"mat": "M_TR_grass_lip",
+"tris": 1866,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1485.45,
+25.225,
+240.0
+],
+"size": [
+150.9,
+39.25,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_3__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_0_3",
+"mat": "M_TR_grass_a",
+"tris": 1789,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1483.0,
+44.6,
+400.0
+],
+"size": [
+146.0,
+48.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_3__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_0_3",
+"mat": "M_TR_grass_b",
+"tris": 3364,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1483.0,
+43.6,
+400.0
+],
+"size": [
+146.0,
+50.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_3__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_0_3",
+"mat": "M_TR_grass_c",
+"tris": 2263,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1483.35,
+44.6,
+400.0
+],
+"size": [
+146.7,
+48.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_3__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_0_3",
+"mat": "M_TR_dirt_a",
+"tris": 1745,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1483.0,
+29.8,
+400.0
+],
+"size": [
+146.0,
+75.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_3__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_0_3",
+"mat": "M_TR_dirt_b",
+"tris": 2522,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1483.0,
+29.8,
+400.0
+],
+"size": [
+146.0,
+75.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_3__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_0_3",
+"mat": "M_TR_dirt_c",
+"tris": 2358,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1483.0,
+29.8,
+400.0
+],
+"size": [
+146.0,
+75.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_3__M_TR_rock": {
+"src": "SM_MapV3_Terracos_0_3",
+"mat": "M_TR_rock",
+"tris": 116,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1483.0,
+-14.0,
+400.0
+],
+"size": [
+146.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_3__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_0_3",
+"mat": "M_TR_grass_lip",
+"tris": 1825,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1483.45,
+43.225,
+400.0
+],
+"size": [
+146.9,
+51.25,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_4__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_0_4",
+"mat": "M_TR_grass_a",
+"tris": 893,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1472.0,
+56.6,
+543.0
+],
+"size": [
+124.0,
+24.0,
+126.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_4__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_0_4",
+"mat": "M_TR_grass_b",
+"tris": 1554,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1471.0,
+56.6,
+545.0
+],
+"size": [
+122.0,
+24.0,
+130.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_4__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_0_4",
+"mat": "M_TR_grass_c",
+"tris": 1080,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1470.0,
+56.6,
+544.0
+],
+"size": [
+120.0,
+24.0,
+128.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_4__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_0_4",
+"mat": "M_TR_dirt_a",
+"tris": 2780,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1472.0,
+29.8,
+545.0
+],
+"size": [
+124.0,
+75.6,
+130.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_4__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_0_4",
+"mat": "M_TR_dirt_b",
+"tris": 4031,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1472.0,
+29.8,
+545.0
+],
+"size": [
+124.0,
+75.6,
+130.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_4__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_0_4",
+"mat": "M_TR_dirt_c",
+"tris": 3942,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1472.0,
+29.8,
+545.0
+],
+"size": [
+124.0,
+75.6,
+130.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_4__M_TR_rock": {
+"src": "SM_MapV3_Terracos_0_4",
+"mat": "M_TR_rock",
+"tris": 335,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1472.0,
+-14.0,
+545.0
+],
+"size": [
+124.0,
+12.0,
+130.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_0_4__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_0_4",
+"mat": "M_TR_grass_lip",
+"tris": 1084,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1472.45,
+56.725,
+544.55
+],
+"size": [
+124.9,
+24.25,
+130.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_0__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_1_0",
+"mat": "M_TR_grass_a",
+"tris": 46,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1368.0,
+8.6,
+-5.0
+],
+"size": [
+72.0,
+0.0,
+10.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_0__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_1_0",
+"mat": "M_TR_grass_b",
+"tris": 55,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1372.0,
+8.6,
+-4.0
+],
+"size": [
+72.0,
+0.0,
+8.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_0__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_1_0",
+"mat": "M_TR_grass_c",
+"tris": 39,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1383.55,
+6.95,
+-4.0
+],
+"size": [
+52.9,
+3.3,
+8.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_0__M_TR_sand_a": {
+"src": "SM_MapV3_Terracos_1_0",
+"mat": "M_TR_sand_a",
+"tris": 159,
+"color": [
+238,
+218,
+166
+],
+"transparency": 0.0,
+"pos": [
+-1321.0,
+3.6,
+-18.0
+],
+"size": [
+138.0,
+2.0,
+36.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_0__M_TR_sand_b": {
+"src": "SM_MapV3_Terracos_1_0",
+"mat": "M_TR_sand_b",
+"tris": 138,
+"color": [
+224,
+200,
+146
+],
+"transparency": 0.0,
+"pos": [
+-1319.0,
+3.6,
+-18.0
+],
+"size": [
+138.0,
+2.0,
+36.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_0__M_TR_sand_wet": {
+"src": "SM_MapV3_Terracos_1_0",
+"mat": "M_TR_sand_wet",
+"tris": 324,
+"color": [
+198,
+172,
+122
+],
+"transparency": 0.0,
+"pos": [
+-1321.0,
+-7.7,
+-29.0
+],
+"size": [
+142.0,
+24.6,
+42.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_0__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_1_0",
+"mat": "M_TR_dirt_a",
+"tris": 73,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1371.0,
+-0.2,
+-6.0
+],
+"size": [
+78.0,
+15.6,
+8.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_0__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_1_0",
+"mat": "M_TR_dirt_b",
+"tris": 106,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1371.0,
+-0.2,
+-6.0
+],
+"size": [
+78.0,
+15.6,
+8.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_0__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_1_0",
+"mat": "M_TR_dirt_c",
+"tris": 75,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1371.0,
+-0.2,
+-5.0
+],
+"size": [
+78.0,
+15.6,
+10.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_0__M_TR_rock": {
+"src": "SM_MapV3_Terracos_1_0",
+"mat": "M_TR_rock",
+"tris": 89,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+-14.0,
+-25.0
+],
+"size": [
+160.0,
+12.0,
+50.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_0__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_1_0",
+"mat": "M_TR_grass_lip",
+"tris": 184,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1371.0,
+6.825,
+-5.45
+],
+"size": [
+78.0,
+4.05,
+10.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_grass_a",
+"tris": 1579,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+8.6,
+80.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_grass_b",
+"tris": 2650,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+8.6,
+80.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_grass_c",
+"tris": 1535,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+6.95,
+80.0
+],
+"size": [
+160.0,
+3.3,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_stone_a": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_stone_a",
+"tris": 1133,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-1331.0,
+8.6,
+95.0
+],
+"size": [
+158.0,
+0.0,
+130.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_stone_b": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_stone_b",
+"tris": 1058,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+8.6,
+95.0
+],
+"size": [
+160.0,
+0.0,
+130.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_stone_c": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_stone_c",
+"tris": 263,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-1335.0,
+8.6,
+92.0
+],
+"size": [
+150.0,
+0.0,
+136.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_sand_a": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_sand_a",
+"tris": 7,
+"color": [
+238,
+218,
+166
+],
+"transparency": 0.0,
+"pos": [
+-1294.0,
+4.6,
+2.0
+],
+"size": [
+40.0,
+0.0,
+4.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_sand_b": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_sand_b",
+"tris": 10,
+"color": [
+224,
+200,
+146
+],
+"transparency": 0.0,
+"pos": [
+-1266.0,
+4.6,
+3.0
+],
+"size": [
+32.0,
+0.0,
+6.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_dirt_a",
+"tris": 22,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1282.0,
+6.45,
+4.0
+],
+"size": [
+64.0,
+2.3,
+4.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_dirt_b",
+"tris": 28,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1291.0,
+6.1,
+3.0
+],
+"size": [
+82.0,
+3.0,
+6.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_dirt_c",
+"tris": 5,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1268.0,
+6.1,
+5.0
+],
+"size": [
+0.0,
+3.0,
+2.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_rock": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_rock",
+"tris": 2,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+-20.0,
+80.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_1__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_1_1",
+"mat": "M_TR_grass_lip",
+"tris": 174,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1291.0,
+6.825,
+2.7
+],
+"size": [
+79.8,
+4.05,
+7.2
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_2__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_1_2",
+"mat": "M_TR_grass_a",
+"tris": 1661,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+14.6,
+240.0
+],
+"size": [
+160.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_2__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_1_2",
+"mat": "M_TR_grass_b",
+"tris": 3337,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+14.6,
+240.0
+],
+"size": [
+160.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_2__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_1_2",
+"mat": "M_TR_grass_c",
+"tris": 2367,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+14.6,
+240.0
+],
+"size": [
+160.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_2__M_TR_stone_a": {
+"src": "SM_MapV3_Terracos_1_2",
+"mat": "M_TR_stone_a",
+"tris": 134,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-1272.0,
+8.6,
+226.0
+],
+"size": [
+44.0,
+0.0,
+132.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_2__M_TR_stone_b": {
+"src": "SM_MapV3_Terracos_1_2",
+"mat": "M_TR_stone_b",
+"tris": 186,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-1274.0,
+14.6,
+238.0
+],
+"size": [
+48.0,
+12.0,
+156.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_2__M_TR_stone_c": {
+"src": "SM_MapV3_Terracos_1_2",
+"mat": "M_TR_stone_c",
+"tris": 141,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-1274.0,
+14.6,
+238.0
+],
+"size": [
+48.0,
+12.0,
+156.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_2__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_1_2",
+"mat": "M_TR_dirt_a",
+"tris": 202,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+14.1,
+307.0
+],
+"size": [
+160.0,
+11.0,
+26.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_2__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_1_2",
+"mat": "M_TR_dirt_b",
+"tris": 288,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+14.1,
+308.0
+],
+"size": [
+160.0,
+11.0,
+24.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_2__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_1_2",
+"mat": "M_TR_dirt_c",
+"tris": 264,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+14.1,
+307.0
+],
+"size": [
+160.0,
+11.0,
+26.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_2__M_TR_rock": {
+"src": "SM_MapV3_Terracos_1_2",
+"mat": "M_TR_rock",
+"tris": 2,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+-20.0,
+240.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_2__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_1_2",
+"mat": "M_TR_grass_lip",
+"tris": 488,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+14.725,
+306.0
+],
+"size": [
+160.0,
+12.25,
+28.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_3__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_1_3",
+"mat": "M_TR_grass_a",
+"tris": 2183,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+26.6,
+400.0
+],
+"size": [
+160.0,
+36.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_3__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_1_3",
+"mat": "M_TR_grass_b",
+"tris": 4004,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+26.6,
+400.0
+],
+"size": [
+160.0,
+36.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_3__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_1_3",
+"mat": "M_TR_grass_c",
+"tris": 2370,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+26.6,
+400.0
+],
+"size": [
+160.0,
+36.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_3__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_1_3",
+"mat": "M_TR_dirt_a",
+"tris": 725,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+26.1,
+400.0
+],
+"size": [
+160.0,
+35.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_3__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_1_3",
+"mat": "M_TR_dirt_b",
+"tris": 1151,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+26.1,
+400.0
+],
+"size": [
+160.0,
+35.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_3__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_1_3",
+"mat": "M_TR_dirt_c",
+"tris": 1012,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+26.1,
+400.0
+],
+"size": [
+160.0,
+35.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_3__M_TR_rock": {
+"src": "SM_MapV3_Terracos_1_3",
+"mat": "M_TR_rock",
+"tris": 2,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+-20.0,
+400.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_3__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_1_3",
+"mat": "M_TR_grass_lip",
+"tris": 1273,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+26.725,
+400.0
+],
+"size": [
+160.0,
+36.25,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_4__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_1_4",
+"mat": "M_TR_grass_a",
+"tris": 1680,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+50.6,
+557.0
+],
+"size": [
+160.0,
+36.0,
+154.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_4__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_1_4",
+"mat": "M_TR_grass_b",
+"tris": 3386,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+50.6,
+557.0
+],
+"size": [
+160.0,
+36.0,
+154.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_4__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_1_4",
+"mat": "M_TR_grass_c",
+"tris": 2598,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+50.6,
+557.35
+],
+"size": [
+160.0,
+36.0,
+154.7
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_4__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_1_4",
+"mat": "M_TR_dirt_a",
+"tris": 2109,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+29.8,
+557.0
+],
+"size": [
+160.0,
+75.6,
+154.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_4__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_1_4",
+"mat": "M_TR_dirt_b",
+"tris": 2807,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+29.8,
+557.0
+],
+"size": [
+160.0,
+75.6,
+154.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_4__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_1_4",
+"mat": "M_TR_dirt_c",
+"tris": 2593,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+29.8,
+557.0
+],
+"size": [
+160.0,
+75.6,
+154.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_4__M_TR_rock": {
+"src": "SM_MapV3_Terracos_1_4",
+"mat": "M_TR_rock",
+"tris": 115,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+-14.0,
+557.0
+],
+"size": [
+160.0,
+12.0,
+154.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_1_4__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_1_4",
+"mat": "M_TR_grass_lip",
+"tris": 2068,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1330.0,
+50.725,
+557.45
+],
+"size": [
+160.0,
+36.25,
+154.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_0__M_TR_sand_a": {
+"src": "SM_MapV3_Terracos_2_0",
+"mat": "M_TR_sand_a",
+"tris": 183,
+"color": [
+238,
+218,
+166
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+3.6,
+-20.0
+],
+"size": [
+160.0,
+2.0,
+40.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_0__M_TR_sand_b": {
+"src": "SM_MapV3_Terracos_2_0",
+"mat": "M_TR_sand_b",
+"tris": 192,
+"color": [
+224,
+200,
+146
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+3.6,
+-20.0
+],
+"size": [
+160.0,
+2.0,
+40.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_0__M_TR_sand_wet": {
+"src": "SM_MapV3_Terracos_2_0",
+"mat": "M_TR_sand_wet",
+"tris": 240,
+"color": [
+198,
+172,
+122
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+-7.7,
+-31.0
+],
+"size": [
+160.0,
+24.6,
+46.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_0__M_TR_rock": {
+"src": "SM_MapV3_Terracos_2_0",
+"mat": "M_TR_rock",
+"tris": 26,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+-20.0,
+-27.0
+],
+"size": [
+160.0,
+0.0,
+54.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_grass_a",
+"tris": 1645,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+8.6,
+83.0
+],
+"size": [
+160.0,
+0.0,
+154.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_grass_b",
+"tris": 2965,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+8.6,
+82.0
+],
+"size": [
+160.0,
+0.0,
+156.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_grass_c",
+"tris": 2035,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+7.45,
+82.0
+],
+"size": [
+160.0,
+2.3,
+156.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_stone_a": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_stone_a",
+"tris": 494,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-1157.0,
+8.6,
+88.0
+],
+"size": [
+134.0,
+0.0,
+144.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_stone_b": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_stone_b",
+"tris": 433,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-1155.0,
+6.6,
+84.0
+],
+"size": [
+130.0,
+4.0,
+152.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_stone_c": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_stone_c",
+"tris": 244,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-1159.0,
+6.6,
+84.0
+],
+"size": [
+138.0,
+4.0,
+152.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_sand_a": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_sand_a",
+"tris": 53,
+"color": [
+238,
+218,
+166
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+4.6,
+4.0
+],
+"size": [
+156.0,
+0.0,
+8.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_sand_b": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_sand_b",
+"tris": 58,
+"color": [
+224,
+200,
+146
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+4.6,
+4.0
+],
+"size": [
+160.0,
+0.0,
+8.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_dirt_a",
+"tris": 28,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1164.0,
+6.45,
+10.0
+],
+"size": [
+136.0,
+2.3,
+8.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_dirt_b",
+"tris": 43,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+6.1,
+7.0
+],
+"size": [
+160.0,
+3.0,
+6.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_dirt_c",
+"tris": 23,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1143.0,
+6.1,
+8.0
+],
+"size": [
+94.0,
+3.0,
+8.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_rock": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_rock",
+"tris": 2,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+-20.0,
+80.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_1__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_2_1",
+"mat": "M_TR_grass_lip",
+"tris": 403,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+6.725,
+9.55
+],
+"size": [
+157.8,
+4.25,
+12.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_grass_a",
+"tris": 954,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+14.6,
+241.0
+],
+"size": [
+160.0,
+12.0,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_grass_b",
+"tris": 1874,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+14.6,
+240.0
+],
+"size": [
+160.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_grass_c",
+"tris": 1413,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+14.6,
+240.0
+],
+"size": [
+160.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_stone_a": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_stone_a",
+"tris": 1425,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+8.6,
+240.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_stone_b": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_stone_b",
+"tris": 1288,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+8.6,
+240.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_stone_c": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_stone_c",
+"tris": 496,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+8.6,
+240.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_poolbed": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_poolbed",
+"tris": 12,
+"color": [
+58,
+92,
+112
+],
+"transparency": 0.0,
+"pos": [
+-1182.0,
+6.6,
+287.0
+],
+"size": [
+12.0,
+0.0,
+66.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_dirt_a",
+"tris": 51,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1219.0,
+13.1,
+287.0
+],
+"size": [
+62.0,
+13.0,
+66.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_dirt_b",
+"tris": 70,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1213.0,
+13.1,
+287.0
+],
+"size": [
+74.0,
+13.0,
+66.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_dirt_c",
+"tris": 43,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1213.0,
+13.1,
+287.0
+],
+"size": [
+74.0,
+13.0,
+66.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_rock": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_rock",
+"tris": 2,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+-20.0,
+240.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_2__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_2_2",
+"mat": "M_TR_grass_lip",
+"tris": 121,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1213.0,
+14.225,
+287.0
+],
+"size": [
+74.0,
+13.25,
+66.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_grass_a",
+"tris": 1304,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+37.6,
+400.0
+],
+"size": [
+160.0,
+58.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_grass_b",
+"tris": 2284,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+37.6,
+400.0
+],
+"size": [
+160.0,
+58.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_grass_c",
+"tris": 1678,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+36.7,
+400.0
+],
+"size": [
+160.0,
+59.8,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_stone_a": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_stone_a",
+"tris": 25,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-1154.0,
+8.6,
+325.0
+],
+"size": [
+12.0,
+0.0,
+10.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_stone_b": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_stone_b",
+"tris": 107,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-1156.0,
+10.6,
+389.0
+],
+"size": [
+112.0,
+4.0,
+138.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_stone_c": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_stone_c",
+"tris": 101,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-1168.0,
+10.6,
+362.0
+],
+"size": [
+48.0,
+4.0,
+84.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_poolbed": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_poolbed",
+"tris": 43,
+"color": [
+58,
+92,
+112
+],
+"transparency": 0.0,
+"pos": [
+-1181.0,
+36.1,
+400.0
+],
+"size": [
+54.0,
+59.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_dirt_a",
+"tris": 674,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+36.1,
+400.0
+],
+"size": [
+160.0,
+59.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_dirt_b",
+"tris": 887,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+36.1,
+400.0
+],
+"size": [
+160.0,
+59.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_dirt_c",
+"tris": 789,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+35.95,
+400.0
+],
+"size": [
+160.0,
+58.7,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_rock": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_rock",
+"tris": 2,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+-20.0,
+400.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_3__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_2_3",
+"mat": "M_TR_grass_lip",
+"tris": 1911,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1169.45,
+36.825,
+400.0
+],
+"size": [
+158.9,
+60.05,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_4__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_2_4",
+"mat": "M_TR_grass_a",
+"tris": 1577,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+59.6,
+559.0
+],
+"size": [
+160.0,
+54.0,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_4__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_2_4",
+"mat": "M_TR_grass_b",
+"tris": 2958,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+59.6,
+559.0
+],
+"size": [
+160.0,
+54.0,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_01.fbx"
+},
+"SM_MapV3_Terracos_2_4__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_2_4",
+"mat": "M_TR_grass_c",
+"tris": 2037,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+59.6,
+559.35
+],
+"size": [
+160.0,
+54.0,
+158.7
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_2_4__M_TR_poolbed": {
+"src": "SM_MapV3_Terracos_2_4",
+"mat": "M_TR_poolbed",
+"tris": 34,
+"color": [
+58,
+92,
+112
+],
+"transparency": 0.0,
+"pos": [
+-1179.0,
+75.6,
+558.0
+],
+"size": [
+42.0,
+20.0,
+156.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_2_4__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_2_4",
+"mat": "M_TR_dirt_a",
+"tris": 1265,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+38.8,
+559.0
+],
+"size": [
+160.0,
+93.6,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_2_4__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_2_4",
+"mat": "M_TR_dirt_b",
+"tris": 1715,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+38.65,
+559.0
+],
+"size": [
+160.0,
+93.3,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_2_4__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_2_4",
+"mat": "M_TR_dirt_c",
+"tris": 1610,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+38.65,
+559.0
+],
+"size": [
+160.0,
+93.3,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_2_4__M_TR_rock": {
+"src": "SM_MapV3_Terracos_2_4",
+"mat": "M_TR_rock",
+"tris": 72,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+-14.0,
+559.0
+],
+"size": [
+160.0,
+12.0,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_2_4__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_2_4",
+"mat": "M_TR_grass_lip",
+"tris": 2947,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1170.0,
+59.725,
+559.45
+],
+"size": [
+160.0,
+54.25,
+158.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_0__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_3_0",
+"mat": "M_TR_grass_a",
+"tris": 55,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-987.0,
+8.6,
+-5.0
+],
+"size": [
+74.0,
+0.0,
+10.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_0__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_3_0",
+"mat": "M_TR_grass_b",
+"tris": 61,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-993.0,
+8.6,
+-4.0
+],
+"size": [
+78.0,
+0.0,
+8.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_0__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_3_0",
+"mat": "M_TR_grass_c",
+"tris": 55,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-992.0,
+6.7,
+-4.35
+],
+"size": [
+76.0,
+3.8,
+8.7
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_0__M_TR_sand_a": {
+"src": "SM_MapV3_Terracos_3_0",
+"mat": "M_TR_sand_a",
+"tris": 102,
+"color": [
+238,
+218,
+166
+],
+"transparency": 0.0,
+"pos": [
+-1032.0,
+3.6,
+-16.0
+],
+"size": [
+116.0,
+2.0,
+32.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_0__M_TR_sand_b": {
+"src": "SM_MapV3_Terracos_3_0",
+"mat": "M_TR_sand_b",
+"tris": 97,
+"color": [
+224,
+200,
+146
+],
+"transparency": 0.0,
+"pos": [
+-1033.0,
+3.6,
+-17.0
+],
+"size": [
+114.0,
+2.0,
+34.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_0__M_TR_sand_wet": {
+"src": "SM_MapV3_Terracos_3_0",
+"mat": "M_TR_sand_wet",
+"tris": 278,
+"color": [
+198,
+172,
+122
+],
+"transparency": 0.0,
+"pos": [
+-1031.0,
+-7.7,
+-27.0
+],
+"size": [
+118.0,
+24.6,
+38.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_0__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_3_0",
+"mat": "M_TR_dirt_a",
+"tris": 68,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-991.0,
+-0.2,
+-5.0
+],
+"size": [
+82.0,
+15.6,
+10.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_0__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_3_0",
+"mat": "M_TR_dirt_b",
+"tris": 124,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-991.0,
+-0.2,
+-5.0
+],
+"size": [
+82.0,
+15.6,
+10.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_0__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_3_0",
+"mat": "M_TR_dirt_c",
+"tris": 93,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-969.0,
+-0.35,
+-5.0
+],
+"size": [
+38.0,
+15.3,
+10.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_0__M_TR_rock": {
+"src": "SM_MapV3_Terracos_3_0",
+"mat": "M_TR_rock",
+"tris": 89,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1020.0,
+-14.0,
+-23.0
+],
+"size": [
+140.0,
+12.0,
+46.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_0__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_3_0",
+"mat": "M_TR_grass_lip",
+"tris": 178,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-991.0,
+7.075,
+-5.45
+],
+"size": [
+82.0,
+3.55,
+10.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_grass_a",
+"tris": 2084,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+8.3,
+80.0
+],
+"size": [
+160.0,
+0.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_grass_b",
+"tris": 3725,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+14.3,
+80.0
+],
+"size": [
+160.0,
+12.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_grass_c",
+"tris": 2087,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+12.7,
+79.65
+],
+"size": [
+160.0,
+15.8,
+160.7
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_stone_a": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_stone_a",
+"tris": 194,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-1044.0,
+8.6,
+146.0
+],
+"size": [
+92.0,
+0.0,
+28.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_stone_b": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_stone_b",
+"tris": 117,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-1044.0,
+8.6,
+146.0
+],
+"size": [
+92.0,
+0.0,
+24.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_stone_c": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_stone_c",
+"tris": 106,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-1045.0,
+8.6,
+147.0
+],
+"size": [
+90.0,
+0.0,
+26.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_sand_a": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_sand_a",
+"tris": 4,
+"color": [
+238,
+218,
+166
+],
+"transparency": 0.0,
+"pos": [
+-1061.0,
+4.6,
+1.0
+],
+"size": [
+22.0,
+0.0,
+2.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_sand_b": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_sand_b",
+"tris": 6,
+"color": [
+224,
+200,
+146
+],
+"transparency": 0.0,
+"pos": [
+-1080.0,
+4.6,
+2.0
+],
+"size": [
+20.0,
+0.0,
+4.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_dirt_a",
+"tris": 70,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-990.0,
+5.65,
+80.0
+],
+"size": [
+120.0,
+27.3,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_dirt_b",
+"tris": 105,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1000.0,
+5.65,
+80.0
+],
+"size": [
+140.0,
+27.3,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_dirt_c",
+"tris": 102,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+4.15,
+80.0
+],
+"size": [
+160.0,
+24.3,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_rock": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_rock",
+"tris": 36,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+-14.0,
+80.0
+],
+"size": [
+160.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_1__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_3_1",
+"mat": "M_TR_grass_lip",
+"tris": 482,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1009.45,
+12.825,
+79.0
+],
+"size": [
+158.9,
+16.05,
+159.8
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_2__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_3_2",
+"mat": "M_TR_grass_a",
+"tris": 1927,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+14.6,
+240.0
+],
+"size": [
+160.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_2__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_3_2",
+"mat": "M_TR_grass_b",
+"tris": 3503,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+14.6,
+240.0
+],
+"size": [
+160.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_2__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_3_2",
+"mat": "M_TR_grass_c",
+"tris": 2148,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+14.6,
+239.65
+],
+"size": [
+160.0,
+12.0,
+160.7
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_2__M_TR_stone_a": {
+"src": "SM_MapV3_Terracos_3_2",
+"mat": "M_TR_stone_a",
+"tris": 149,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-1048.0,
+8.6,
+191.0
+],
+"size": [
+84.0,
+0.0,
+62.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_2__M_TR_stone_b": {
+"src": "SM_MapV3_Terracos_3_2",
+"mat": "M_TR_stone_b",
+"tris": 218,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-1018.0,
+11.1,
+221.0
+],
+"size": [
+144.0,
+5.0,
+34.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_2__M_TR_stone_c": {
+"src": "SM_MapV3_Terracos_3_2",
+"mat": "M_TR_stone_c",
+"tris": 148,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-1043.0,
+11.1,
+215.0
+],
+"size": [
+94.0,
+5.0,
+18.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_2__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_3_2",
+"mat": "M_TR_dirt_a",
+"tris": 354,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-968.0,
+14.1,
+240.0
+],
+"size": [
+76.0,
+11.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_2__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_3_2",
+"mat": "M_TR_dirt_b",
+"tris": 554,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-969.0,
+14.1,
+240.0
+],
+"size": [
+78.0,
+11.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_2__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_3_2",
+"mat": "M_TR_dirt_c",
+"tris": 497,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-969.0,
+14.1,
+240.0
+],
+"size": [
+78.0,
+11.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_2__M_TR_rock": {
+"src": "SM_MapV3_Terracos_3_2",
+"mat": "M_TR_rock",
+"tris": 2,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+-20.0,
+240.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_2__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_3_2",
+"mat": "M_TR_grass_lip",
+"tris": 896,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-969.0,
+14.725,
+239.0
+],
+"size": [
+78.0,
+12.25,
+159.8
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_3__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_3_3",
+"mat": "M_TR_grass_a",
+"tris": 2332,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+27.6,
+400.0
+],
+"size": [
+160.0,
+38.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_3__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_3_3",
+"mat": "M_TR_grass_b",
+"tris": 3517,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+28.6,
+400.0
+],
+"size": [
+160.0,
+40.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_3__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_3_3",
+"mat": "M_TR_grass_c",
+"tris": 2210,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+26.6,
+400.0
+],
+"size": [
+160.0,
+36.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_3__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_3_3",
+"mat": "M_TR_dirt_a",
+"tris": 567,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+26.1,
+400.0
+],
+"size": [
+160.0,
+35.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_3__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_3_3",
+"mat": "M_TR_dirt_b",
+"tris": 863,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+28.1,
+400.0
+],
+"size": [
+160.0,
+39.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_3__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_3_3",
+"mat": "M_TR_dirt_c",
+"tris": 808,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+29.1,
+400.0
+],
+"size": [
+160.0,
+37.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_3__M_TR_rock": {
+"src": "SM_MapV3_Terracos_3_3",
+"mat": "M_TR_rock",
+"tris": 2,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+-20.0,
+400.0
+],
+"size": [
+160.0,
+0.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_3__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_3_3",
+"mat": "M_TR_grass_lip",
+"tris": 874,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1009.45,
+28.6,
+400.0
+],
+"size": [
+158.9,
+40.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_4__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_3_4",
+"mat": "M_TR_grass_a",
+"tris": 1962,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+50.6,
+558.0
+],
+"size": [
+160.0,
+36.0,
+156.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_4__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_3_4",
+"mat": "M_TR_grass_b",
+"tris": 3480,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+50.6,
+559.0
+],
+"size": [
+160.0,
+36.0,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_4__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_3_4",
+"mat": "M_TR_grass_c",
+"tris": 2250,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+56.6,
+559.35
+],
+"size": [
+160.0,
+24.0,
+158.7
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_4__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_3_4",
+"mat": "M_TR_dirt_a",
+"tris": 1773,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+29.8,
+559.0
+],
+"size": [
+160.0,
+75.6,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_4__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_3_4",
+"mat": "M_TR_dirt_b",
+"tris": 2664,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+29.8,
+559.0
+],
+"size": [
+160.0,
+75.6,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_4__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_3_4",
+"mat": "M_TR_dirt_c",
+"tris": 2460,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+29.8,
+559.0
+],
+"size": [
+160.0,
+75.6,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_4__M_TR_rock": {
+"src": "SM_MapV3_Terracos_3_4",
+"mat": "M_TR_rock",
+"tris": 135,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+-14.0,
+559.0
+],
+"size": [
+160.0,
+12.0,
+158.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_3_4__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_3_4",
+"mat": "M_TR_grass_lip",
+"tris": 1529,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-1010.0,
+50.725,
+559.45
+],
+"size": [
+160.0,
+36.25,
+158.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_1__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_4_1",
+"mat": "M_TR_grass_a",
+"tris": 1138,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+20.3,
+86.0
+],
+"size": [
+146.0,
+24.6,
+148.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_1__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_4_1",
+"mat": "M_TR_grass_b",
+"tris": 2322,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+20.3,
+85.0
+],
+"size": [
+146.0,
+24.6,
+150.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_1__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_4_1",
+"mat": "M_TR_grass_c",
+"tris": 1676,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+20.3,
+86.0
+],
+"size": [
+146.0,
+24.6,
+148.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_1__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_4_1",
+"mat": "M_TR_dirt_a",
+"tris": 1383,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+11.8,
+85.0
+],
+"size": [
+146.0,
+39.6,
+150.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_1__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_4_1",
+"mat": "M_TR_dirt_b",
+"tris": 1896,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+11.8,
+85.0
+],
+"size": [
+146.0,
+39.6,
+150.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_1__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_4_1",
+"mat": "M_TR_dirt_c",
+"tris": 1759,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+11.8,
+85.0
+],
+"size": [
+146.0,
+39.6,
+150.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_1__M_TR_rock": {
+"src": "SM_MapV3_Terracos_4_1",
+"mat": "M_TR_rock",
+"tris": 342,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+-14.0,
+85.0
+],
+"size": [
+146.0,
+12.0,
+150.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_1__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_4_1",
+"mat": "M_TR_grass_lip",
+"tris": 1203,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-856.55,
+19.775,
+84.55
+],
+"size": [
+146.9,
+26.15,
+150.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_2__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_4_2",
+"mat": "M_TR_grass_a",
+"tris": 1951,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-856.0,
+32.6,
+240.0
+],
+"size": [
+148.0,
+24.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_2__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_4_2",
+"mat": "M_TR_grass_b",
+"tris": 3349,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-855.0,
+26.6,
+240.0
+],
+"size": [
+150.0,
+36.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_2__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_4_2",
+"mat": "M_TR_grass_c",
+"tris": 2303,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-854.65,
+26.6,
+240.0
+],
+"size": [
+150.7,
+36.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_2__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_4_2",
+"mat": "M_TR_dirt_a",
+"tris": 934,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-855.0,
+17.8,
+240.0
+],
+"size": [
+150.0,
+51.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_2__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_4_2",
+"mat": "M_TR_dirt_b",
+"tris": 1376,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-855.0,
+17.8,
+240.0
+],
+"size": [
+150.0,
+51.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_2__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_4_2",
+"mat": "M_TR_dirt_c",
+"tris": 1275,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-855.0,
+17.8,
+240.0
+],
+"size": [
+150.0,
+51.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_2__M_TR_rock": {
+"src": "SM_MapV3_Terracos_4_2",
+"mat": "M_TR_rock",
+"tris": 80,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-855.0,
+-14.0,
+240.0
+],
+"size": [
+150.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_2__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_4_2",
+"mat": "M_TR_grass_lip",
+"tris": 1268,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-854.55,
+29.075,
+239.45
+],
+"size": [
+150.9,
+31.55,
+158.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_3__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_4_3",
+"mat": "M_TR_grass_a",
+"tris": 1922,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+44.6,
+400.0
+],
+"size": [
+146.0,
+48.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_3__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_4_3",
+"mat": "M_TR_grass_b",
+"tris": 2998,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+40.6,
+400.0
+],
+"size": [
+146.0,
+56.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_3__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_4_3",
+"mat": "M_TR_grass_c",
+"tris": 2202,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-856.65,
+44.6,
+399.65
+],
+"size": [
+146.7,
+48.0,
+160.7
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_3__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_4_3",
+"mat": "M_TR_dirt_a",
+"tris": 1597,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+29.8,
+400.0
+],
+"size": [
+146.0,
+75.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_3__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_4_3",
+"mat": "M_TR_dirt_b",
+"tris": 2243,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+29.8,
+400.0
+],
+"size": [
+146.0,
+75.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_3__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_4_3",
+"mat": "M_TR_dirt_c",
+"tris": 2150,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+29.8,
+400.0
+],
+"size": [
+146.0,
+75.6,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_3__M_TR_rock": {
+"src": "SM_MapV3_Terracos_4_3",
+"mat": "M_TR_rock",
+"tris": 105,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-857.0,
+-14.0,
+400.0
+],
+"size": [
+146.0,
+12.0,
+160.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_3__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_4_3",
+"mat": "M_TR_grass_lip",
+"tris": 2017,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-856.55,
+40.225,
+399.55
+],
+"size": [
+146.9,
+57.25,
+160.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_4__M_TR_grass_a": {
+"src": "SM_MapV3_Terracos_4_4",
+"mat": "M_TR_grass_a",
+"tris": 801,
+"color": [
+112,
+182,
+70
+],
+"transparency": 0.0,
+"pos": [
+-870.0,
+62.6,
+536.0
+],
+"size": [
+120.0,
+12.0,
+112.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_4__M_TR_grass_b": {
+"src": "SM_MapV3_Terracos_4_4",
+"mat": "M_TR_grass_b",
+"tris": 1510,
+"color": [
+92,
+160,
+58
+],
+"transparency": 0.0,
+"pos": [
+-868.0,
+57.1,
+544.0
+],
+"size": [
+124.0,
+23.0,
+128.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_4__M_TR_grass_c": {
+"src": "SM_MapV3_Terracos_4_4",
+"mat": "M_TR_grass_c",
+"tris": 1016,
+"color": [
+74,
+138,
+48
+],
+"transparency": 0.0,
+"pos": [
+-873.0,
+56.6,
+543.0
+],
+"size": [
+114.0,
+24.0,
+126.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_4__M_TR_dirt_a": {
+"src": "SM_MapV3_Terracos_4_4",
+"mat": "M_TR_dirt_a",
+"tris": 2630,
+"color": [
+146,
+100,
+62
+],
+"transparency": 0.0,
+"pos": [
+-868.0,
+29.8,
+544.0
+],
+"size": [
+124.0,
+75.6,
+128.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_4__M_TR_dirt_b": {
+"src": "SM_MapV3_Terracos_4_4",
+"mat": "M_TR_dirt_b",
+"tris": 3758,
+"color": [
+122,
+82,
+50
+],
+"transparency": 0.0,
+"pos": [
+-868.0,
+29.8,
+544.0
+],
+"size": [
+124.0,
+75.6,
+128.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_4__M_TR_dirt_c": {
+"src": "SM_MapV3_Terracos_4_4",
+"mat": "M_TR_dirt_c",
+"tris": 3724,
+"color": [
+98,
+64,
+40
+],
+"transparency": 0.0,
+"pos": [
+-868.0,
+29.8,
+544.0
+],
+"size": [
+124.0,
+75.6,
+128.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_4__M_TR_rock": {
+"src": "SM_MapV3_Terracos_4_4",
+"mat": "M_TR_rock",
+"tris": 349,
+"color": [
+104,
+104,
+110
+],
+"transparency": 0.0,
+"pos": [
+-868.0,
+-14.0,
+544.0
+],
+"size": [
+124.0,
+12.0,
+128.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_4_4__M_TR_grass_lip": {
+"src": "SM_MapV3_Terracos_4_4",
+"mat": "M_TR_grass_lip",
+"tris": 794,
+"color": [
+80,
+150,
+52
+],
+"transparency": 0.0,
+"pos": [
+-868.0,
+56.725,
+544.45
+],
+"size": [
+124.0,
+24.25,
+128.9
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+},
+"SM_MapV3_Terracos_AguaCanal__M_TR_water": {
+"src": "SM_MapV3_Terracos_AguaCanal",
+"mat": "M_TR_water",
+"tris": 12,
+"color": [
+70,
+160,
+235
+],
+"transparency": 0.3,
+"pos": [
+-1182.0,
+7.85,
+326.0
+],
+"size": [
+10.0,
+0.5,
+156.0
+],
+"folder": "Terrain",
+"can_collide": false,
+"file": "MapV3_Terracos_02.fbx"
+}
+},
+"files": [
+"MapV3_Terracos_01.fbx",
+"MapV3_Terracos_02.fbx"
+]
+}

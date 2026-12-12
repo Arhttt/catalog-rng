@@ -10,6 +10,8 @@ description: >-
   catalog-rng-sfx-upgrade).
 ---
 
+> **Estado atual (2026-12-12, commit `0bf1bc0`):** as animações de combate e locomoção foram removidas; o jogo usa só o `Animate` nativo R6. `GearAnimRegistry` e `GearAnimClips` não existem mais. Base nova: `assets/blend/animations/catalog_r6_animacoes.blend`. A integração de clipes ao jogo ainda não foi decidida: confirme com o usuário antes de criá-la.
+
 # Catalog RNG — Animation & Game Feel Upgrade Pipeline
 
 > **Complementaridade (não duplique):** Consulte primeiro os padrões internos em
@@ -71,19 +73,8 @@ uv venv .venv-mocap; .\.venv-mocap\Scripts\Activate.ps1; uv pip install freemoca
    ```
    Verifique a folha PNG em `assets/previews/animations/<acao>/` (pés sem deslizar, zero clipping no torso, mesma frente `-Y` → `-Z` do Roblox) e aguarde aprovação visual do usuário.
 4. **Exportação e Markers no Studio:**
-   - Exporte `.fbx` via `assets/scripts/blender_export_roblox.py` ou compile para `src/ReplicatedStorage/Utility/GearAnimClips/` (preferido para combate armado R6).
-   - Quando usar `AnimationTrack` (ex.: cutscenes, baús ou combate desarmado), adicione os `KeyframeMarker`s oficiais (`Windup`, `HitStart`, `VFX`, `SFX`, `Hitstop`, `HitEnd`) definidos em [`blender-animation-r6`](../blender-animation-r6/SKILL.md).
-
-### 3B. Pipeline Data-Driven R6 (FBX / Unreal JSON / Blender → Clearance QA → `GearAnimClips`)
-1. **Ingestão & Retargeting R6 (`assets/scripts/compile_r6_anim_clip.py`):**
-   - Aceita `.fbx` (Mixamo/Fab), `.json` (exportação headless Unreal: `[px,py,pz,qx,qy,qz,qw]`) ou presets multi-frame no Blender (`--build-all-melee`).
-   - Mapeia estritamente os 6 ossos R6 (`Torso`, `Head`, `RightArm`, `LeftArm`, `RightLeg`, `LeftLeg`) + pulsos virtuais `RightGearGrip`/`LeftGearGrip`, preservando continuidade de quaternions e clamp de `RootJoint`. **Proibido** gerar alvos R15 ou IK de cotovelo.
-2. **Passe Automatizado Anti-Clipping (`run_blade_clearance_qa`):**
-   - Testa o segmento da lâmina (`BladeBase -> BladeTip`) contra as caixas orientadas (OBBs) de `Torso` e `Head` R6 frame a frame, aplicando ajuste conservador em ombro/pulso e gravando `blade_clip_frames_before` / `blade_clip_frames_after` no `qa_report.json`.
-3. **Preview Gate & Compilação Compacta:**
-   - Gera `.blend` e folha PNG via `blender_preview.py --mode anim --frames 8`; somente após inspeção visual compila para `src/ReplicatedStorage/Utility/GearAnimClips/` em 10–16 amostras/golpe (`Cues` normalizados + `HitTimeFrac` compartilhado com `CombatService.luau`).
-5. **Integração Luau (`--!strict`):**
-   - Clipes armados são amostrados por `GearAnimRegistry` + `LocomotionController` (mantendo `PlayingTrackCountWhileArmed == 0`); hitbox permanece 100% server-side (`GetPartBoundsInBox` em `CombatService.luau`).
+   - Exporte `.fbx` via `assets/scripts/blender_export_roblox.py`.
+   - Ao usar `AnimationTrack`, adicione os `KeyframeMarker`s oficiais (`Windup`, `HitStart`, `VFX`, `SFX`, `Hitstop`, `HitEnd`) definidos em [`blender-animation-r6`](../blender-animation-r6/SKILL.md).
 
 ---
 
@@ -186,6 +177,4 @@ end
 - [ ] **Idle Armado não congela pernas:** Quando o player anda com uma Gear equipada (`CombatIdle` / `SwordIdle`), mantenha prioridades coerentes (`Idle < Movement < Action2..4`) ou anime só tronco/braços para o `Walk`/`Run` dominar as pernas.
 - [ ] **Zero Travamento de Hitstop:** Sempre embrulhe `track:AdjustSpeed(0)` e `task.delay` em `Trove` ligado a `Humanoid.Died` e `track.Stopped` para nunca deixar a animação congelada em `0`.
 - [ ] **Licença & Proveniência Registradas:** Packs do Fab/Mixamo ou capturas FreeMoCap devem ter origem e licença (ex.: `Fab Standard License` utilizável fora da Unreal) gravadas em `qa_report.json`.
-- [ ] **Zero Clipping Severo Lâmina × Corpo (`blade_clip_frames_after == 0`):** Validar `run_blade_clearance_qa` antes do Preview Gate.
-- [ ] **Orçamento Mobile (`GearAnimClips`):** Clipe compilado `<= 4 KB` por golpe (`<= 120 KB` total), compartilhado por `AnimFamily` e zero alocação de tabelas no `Stepped`.
 - [ ] **Padrão Luau Estreito (`CLAUDE.md`):** `--!strict`, `task.*` apenas, `game:GetService(...)`, **zero** union de literais numéricos (`1 | 2` quebra typecheck — use `number`), servidor autoritativo em `CombatService.luau` (`GetPartBoundsInBox`).

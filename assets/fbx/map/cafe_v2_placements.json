@@ -1,0 +1,1227 @@
+{
+ "placements": [
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    -25.5,
+    -5.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -27.8,
+    -5.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -23.2,
+    -5.0,
+    0.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -25.5,
+    -7.3,
+    0.0
+   ],
+   "psi_deg": -180.0,
+   "yaw_deg": -300.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_GuardaSolGrande",
+   "draw": [
+    -25.5,
+    -5.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    -25.5,
+    2.5,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -27.8,
+    2.5,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -23.2,
+    2.5,
+    0.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    -25.5,
+    9.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -27.8,
+    9.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -23.2,
+    9.0,
+    0.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -25.5,
+    11.3,
+    0.0
+   ],
+   "psi_deg": -0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -32.0,
+    -9.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -32.0,
+    -5.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -32.0,
+    -1.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -32.0,
+    3.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -32.0,
+    7.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -32.0,
+    11.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -30.0,
+    -11.0,
+    0.0
+   ],
+   "psi_deg": 180.0,
+   "yaw_deg": 60.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -26.0,
+    -11.0,
+    0.0
+   ],
+   "psi_deg": 180.0,
+   "yaw_deg": 60.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -30.0,
+    13.0,
+    0.0
+   ],
+   "psi_deg": 180.0,
+   "yaw_deg": 60.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -26.0,
+    13.0,
+    0.0
+   ],
+   "psi_deg": 180.0,
+   "yaw_deg": 60.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -22.0,
+    13.0,
+    0.0
+   ],
+   "psi_deg": 180.0,
+   "yaw_deg": 60.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    -33.2,
+    -12.2,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    -22.9,
+    -11.6,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    -33.2,
+    14.2,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    -19.2,
+    14.1,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    -12.5,
+    -8.5,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -14.8,
+    -8.5,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -10.2,
+    -8.5,
+    0.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -12.5,
+    -10.8,
+    0.0
+   ],
+   "psi_deg": -180.0,
+   "yaw_deg": -300.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_GuardaSolGrande",
+   "draw": [
+    -12.5,
+    -8.5,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    -12.5,
+    -2.6,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -14.8,
+    -2.6,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -10.2,
+    -2.6,
+    0.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -15.0,
+    -13.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -11.0,
+    -13.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -9.0,
+    -11.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    -9.0,
+    -7.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    -18.2,
+    -13.9,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    -9.0,
+    -3.9,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    33.5,
+    -6.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraMadeira",
+   "draw": [
+    31.2,
+    -6.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraMadeira",
+   "draw": [
+    35.8,
+    -6.0,
+    0.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraMadeira",
+   "draw": [
+    33.5,
+    -8.3,
+    0.0
+   ],
+   "psi_deg": -180.0,
+   "yaw_deg": -300.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_GuardaSolGrande",
+   "draw": [
+    33.5,
+    -6.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    33.5,
+    1.5,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraMadeira",
+   "draw": [
+    31.2,
+    1.5,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraMadeira",
+   "draw": [
+    35.8,
+    1.5,
+    0.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraMadeira",
+   "draw": [
+    33.5,
+    3.8,
+    0.0
+   ],
+   "psi_deg": -0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    39.5,
+    -9.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    39.5,
+    -5.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    39.5,
+    -1.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    39.5,
+    3.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    39.5,
+    7.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    39.5,
+    11.0,
+    0.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    33.5,
+    -11.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    37.5,
+    -11.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    33.5,
+    13.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Grade",
+   "draw": [
+    37.5,
+    13.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    30.4,
+    -11.7,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    40.7,
+    -12.2,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    40.7,
+    14.2,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    30.4,
+    13.7,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Poste",
+   "draw": [
+    -5.3,
+    -19.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Poste",
+   "draw": [
+    5.3,
+    -19.0,
+    0.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    -14.0,
+    -2.8,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -16.3,
+    -2.8,
+    14.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    -11.7,
+    -2.8,
+    14.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_GuardaSol",
+   "draw": [
+    -14.0,
+    -2.8,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    7.0,
+    -2.8,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    4.7,
+    -2.8,
+    14.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    9.3,
+    -2.8,
+    14.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    20.5,
+    -2.6,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    18.2,
+    -2.6,
+    14.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_GuardaSol",
+   "draw": [
+    20.5,
+    -2.6,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    20.5,
+    6.5,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    20.5,
+    4.2,
+    14.0
+   ],
+   "psi_deg": -180.0,
+   "yaw_deg": -300.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    20.5,
+    8.8,
+    14.0
+   ],
+   "psi_deg": -0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    20.5,
+    15.0,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    20.5,
+    12.7,
+    14.0
+   ],
+   "psi_deg": -180.0,
+   "yaw_deg": -300.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    20.5,
+    17.3,
+    14.0
+   ],
+   "psi_deg": -0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    -5.2,
+    -3.6,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    20.0,
+    24.2,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBooth",
+   "draw": [
+    -13.5,
+    5.0,
+    0.6
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    -13.9,
+    2.5,
+    0.6
+   ],
+   "psi_deg": 180.0,
+   "yaw_deg": 60.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    -13.9,
+    7.5,
+    0.6
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBooth",
+   "draw": [
+    -13.5,
+    12.4,
+    0.6
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    -13.9,
+    9.9,
+    0.6
+   ],
+   "psi_deg": 180.0,
+   "yaw_deg": 60.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    -13.9,
+    14.9,
+    0.6
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBooth",
+   "draw": [
+    -13.5,
+    19.8,
+    0.6
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    -13.9,
+    17.3,
+    0.6
+   ],
+   "psi_deg": 180.0,
+   "yaw_deg": 60.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    -13.9,
+    22.3,
+    0.6
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Banqueta",
+   "draw": [
+    8.8,
+    8.0,
+    0.6
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Banqueta",
+   "draw": [
+    8.8,
+    11.5,
+    0.6
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Banqueta",
+   "draw": [
+    8.8,
+    15.0,
+    0.6
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    -4.0,
+    23.6,
+    0.6
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    16.1,
+    4.75,
+    0.6
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBooth",
+   "draw": [
+    -13.5,
+    6.0,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    -13.9,
+    3.5,
+    14.0
+   ],
+   "psi_deg": 180.0,
+   "yaw_deg": 60.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    -13.9,
+    8.5,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBooth",
+   "draw": [
+    -13.5,
+    13.4,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    -13.9,
+    10.9,
+    14.0
+   ],
+   "psi_deg": 180.0,
+   "yaw_deg": 60.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    -13.9,
+    15.9,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    12.0,
+    2.0,
+    14.0
+   ],
+   "psi_deg": 180.0,
+   "yaw_deg": 60.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBooth",
+   "draw": [
+    12.0,
+    4.4,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    10.6,
+    6.7,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    13.4,
+    6.7,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Sofa",
+   "draw": [
+    16.0,
+    17.5,
+    14.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    13.6,
+    17.5,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    11.3,
+    17.5,
+    14.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    6.0,
+    9.0,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    3.7,
+    9.0,
+    14.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    8.3,
+    9.0,
+    14.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_MesaBistro",
+   "draw": [
+    9.5,
+    14.0,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    7.2,
+    14.0,
+    14.0
+   ],
+   "psi_deg": 90.0,
+   "yaw_deg": -30.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_CadeiraPreta",
+   "draw": [
+    11.8,
+    14.0,
+    14.0
+   ],
+   "psi_deg": -90.0,
+   "yaw_deg": -210.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    -6.0,
+    1.9,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    16.0,
+    2.2,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  },
+  {
+   "proto": "SM_CafeV2_Proto_Vaso",
+   "draw": [
+    16.0,
+    13.0,
+    14.0
+   ],
+   "psi_deg": 0.0,
+   "yaw_deg": -120.0
+  }
+ ],
+ "meta": {
+  "studio_origin": [
+   -1027.236,
+   15.96,
+   285.818
+  ],
+  "theta_deg": -120.0,
+  "rule": "studio = O + Rz(theta) * desenho, eixos Studio (x, z, -y); CFrame yaw = theta (+psi)",
+  "safe_zone": {
+   "center": [
+    -1022.058,
+    33.96,
+    292.849
+   ],
+   "size": [
+    87.0,
+    44.0,
+    56.0
+   ],
+   "yaw_deg": -120.0
+  },
+  "studio_scale": 1.0
+ }
+}

@@ -1,6 +1,6 @@
 ---
 name: blender-animation-r6
-description: Especialista em animação 100% R6 no Blender 5.3 via MCP ao vivo ou headless. Cobre Actions por slots/channelbags (API 5.x), curvas Bezier/Game Feel, loop_check, bake_action, retargeting e integração com addon roblox_animations (Cautioned) e GearAnimClips.
+description: Especialista em animação 100% R6 no Blender 5.3 via MCP ao vivo ou headless. Cobre Actions por slots/channelbags (API 5.x), curvas Bezier/Game Feel, loop_check, bake_action, retargeting e integração com addon roblox_animations (Cautioned).
 ---
 
 # Animação R6 no Blender 5.3 — Catalog RNG
@@ -56,4 +56,4 @@ description: Especialista em animação 100% R6 no Blender 5.3 via MCP ao vivo o
   `scripts/bake_action.py -- --source RIG_Control --target RIG_Export --actions Swing1 Swing2`
 - **Retargeting (BVH / Mixamo → R6):** transfere delta de rotação mundial respeitando a pose de repouso:
   `scripts/retarget.py -- --source Mocap --target RIG_R6 --map auto --name MeuClip`
-- **Integração no Projeto:** salve o `.blend` em `assets/blend/animations/<nome>.blend`, exporte `.fbx`/keyframes pelo `roblox_animations` ou sincronize os ângulos de keyframe em `src/ReplicatedStorage/Utility/GearAnimClips/` + `GearAnimRegistry.luau` com marcadores (`Windup`, `HitStart`, `VFX`, `HitEnd`, `Recover`).
+- **Integração no Projeto:** salve o `.blend` em `assets/blend/animations/<nome>.blend` (base: `catalog_r6_animacoes.blend`). O sistema antigo `GearAnimClips` foi removido em 2026-12-12; confirme com o usuário como ligar o clipe ao jogo.

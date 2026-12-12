@@ -109,7 +109,7 @@ Mocap bruto é "mole" para o nosso combate. Por cima dele:
 - A animação é **cosmética**. Dano, hitbox, alcance e movimento continuam em `CombatService` com janelas de tempo do servidor.
   Markers só sincronizam VFX/SFX no cliente.
 - Nada de root motion, IK ou fake joint em runtime no cliente: tudo fica gravado nos keyframes.
-- Publique o clipe como **asset de animação** (dono = mesmo dono do place/grupo) e registre em `GearAnimRegistry.luau`/`R6AnimationLibrary`.
+- Publique o clipe como **asset de animação** (dono = mesmo dono do place/grupo) (o sistema antigo `GearAnimRegistry` foi removido; confirme com o usuário como ligar o clipe ao jogo).
   `KeyframeSequenceProvider:RegisterKeyframeSequence` é para teste local; confirme na Creator Docs antes de depender dele em servidor publicado.
 - Depois: `stylua --check src/` + `selene src/` + `rojo build -o CatalogRNG.rbxlx` e playtest com 2 clientes.
 

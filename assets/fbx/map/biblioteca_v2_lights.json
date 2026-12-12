@@ -1,0 +1,649 @@
+{
+ "lights": [
+  {
+   "name": "Lampiao_O",
+   "type": "PointLight",
+   "pos": [
+    -12.25,
+    0.0,
+    11.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.5,
+   "range": 18.0,
+   "studio_pos": [
+    -1257.344,
+    26.266,
+    346.461
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Lampiao_L",
+   "type": "PointLight",
+   "pos": [
+    12.25,
+    0.0,
+    11.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.5,
+   "range": 18.0,
+   "studio_pos": [
+    -1280.06,
+    26.266,
+    337.283
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Lustre",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    30.0,
+    22.1
+   ],
+   "color": "#FFC870",
+   "brightness": 2.4,
+   "range": 34.0,
+   "studio_pos": [
+    -1279.94,
+    37.366,
+    369.687
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Mesa_O_19",
+   "type": "PointLight",
+   "pos": [
+    -5.5,
+    19.5,
+    10.2
+   ],
+   "color": "#FFD27A",
+   "brightness": 1.0,
+   "range": 12.0,
+   "studio_pos": [
+    -1270.907,
+    25.466,
+    362.012
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Mesa_O_32",
+   "type": "PointLight",
+   "pos": [
+    -5.5,
+    32.5,
+    10.2
+   ],
+   "color": "#FFD27A",
+   "brightness": 1.0,
+   "range": 12.0,
+   "studio_pos": [
+    -1275.777,
+    25.466,
+    374.066
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Mesa_L_19",
+   "type": "PointLight",
+   "pos": [
+    5.5,
+    19.5,
+    10.2
+   ],
+   "color": "#FFD27A",
+   "brightness": 1.0,
+   "range": 12.0,
+   "studio_pos": [
+    -1281.106,
+    25.466,
+    357.892
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Mesa_L_32",
+   "type": "PointLight",
+   "pos": [
+    5.5,
+    32.5,
+    10.2
+   ],
+   "color": "#FFD27A",
+   "brightness": 1.0,
+   "range": 12.0,
+   "studio_pos": [
+    -1285.976,
+    25.466,
+    369.945
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Spot_Torre_202_0",
+   "type": "SpotLight",
+   "pos": [
+    20.2,
+    48.4,
+    10.2
+   ],
+   "color": "#FFE9A8",
+   "brightness": 0.9,
+   "range": 6.0,
+   "studio_pos": [
+    -1305.562,
+    25.466,
+    379.181
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1306.011,
+    23.166,
+    380.293
+   ]
+  },
+  {
+   "name": "Spot_Torre_202_1",
+   "type": "SpotLight",
+   "pos": [
+    20.2,
+    48.4,
+    13.100000000000001
+   ],
+   "color": "#FFE9A8",
+   "brightness": 0.9,
+   "range": 6.0,
+   "studio_pos": [
+    -1305.562,
+    28.366,
+    379.181
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1306.011,
+    26.066,
+    380.293
+   ]
+  },
+  {
+   "name": "Spot_Torre_202_2",
+   "type": "SpotLight",
+   "pos": [
+    20.2,
+    48.4,
+    16.0
+   ],
+   "color": "#FFE9A8",
+   "brightness": 0.9,
+   "range": 6.0,
+   "studio_pos": [
+    -1305.562,
+    31.266,
+    379.181
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1306.011,
+    28.966,
+    380.293
+   ]
+  },
+  {
+   "name": "Spot_Torre_245_0",
+   "type": "SpotLight",
+   "pos": [
+    24.5,
+    48.4,
+    10.2
+   ],
+   "color": "#FFE9A8",
+   "brightness": 0.9,
+   "range": 6.0,
+   "studio_pos": [
+    -1309.549,
+    25.466,
+    377.57
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1309.998,
+    23.166,
+    378.682
+   ]
+  },
+  {
+   "name": "Spot_Torre_245_1",
+   "type": "SpotLight",
+   "pos": [
+    24.5,
+    48.4,
+    13.100000000000001
+   ],
+   "color": "#FFE9A8",
+   "brightness": 0.9,
+   "range": 6.0,
+   "studio_pos": [
+    -1309.549,
+    28.366,
+    377.57
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1309.998,
+    26.066,
+    378.682
+   ]
+  },
+  {
+   "name": "Spot_Torre_245_2",
+   "type": "SpotLight",
+   "pos": [
+    24.5,
+    48.4,
+    16.0
+   ],
+   "color": "#FFE9A8",
+   "brightness": 0.9,
+   "range": 6.0,
+   "studio_pos": [
+    -1309.549,
+    31.266,
+    377.57
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1309.998,
+    28.966,
+    378.682
+   ]
+  },
+  {
+   "name": "Spot_Torre_288_0",
+   "type": "SpotLight",
+   "pos": [
+    28.8,
+    48.4,
+    10.2
+   ],
+   "color": "#FFE9A8",
+   "brightness": 0.9,
+   "range": 6.0,
+   "studio_pos": [
+    -1313.536,
+    25.466,
+    375.959
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1313.985,
+    23.166,
+    377.072
+   ]
+  },
+  {
+   "name": "Spot_Torre_288_1",
+   "type": "SpotLight",
+   "pos": [
+    28.8,
+    48.4,
+    13.100000000000001
+   ],
+   "color": "#FFE9A8",
+   "brightness": 0.9,
+   "range": 6.0,
+   "studio_pos": [
+    -1313.536,
+    28.366,
+    375.959
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1313.985,
+    26.066,
+    377.072
+   ]
+  },
+  {
+   "name": "Spot_Torre_288_2",
+   "type": "SpotLight",
+   "pos": [
+    28.8,
+    48.4,
+    16.0
+   ],
+   "color": "#FFE9A8",
+   "brightness": 0.9,
+   "range": 6.0,
+   "studio_pos": [
+    -1313.536,
+    31.266,
+    375.959
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1313.985,
+    28.966,
+    377.072
+   ]
+  },
+  {
+   "name": "Spot_Busto_202",
+   "type": "SpotLight",
+   "pos": [
+    20.2,
+    40.0,
+    16.5
+   ],
+   "color": "#FFE9A8",
+   "brightness": 1.0,
+   "range": 12.0,
+   "studio_pos": [
+    -1302.415,
+    31.766,
+    371.392
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1303.164,
+    25.766,
+    373.247
+   ]
+  },
+  {
+   "name": "Spot_Busto_245",
+   "type": "SpotLight",
+   "pos": [
+    24.5,
+    40.0,
+    16.5
+   ],
+   "color": "#FFE9A8",
+   "brightness": 1.0,
+   "range": 12.0,
+   "studio_pos": [
+    -1306.402,
+    31.766,
+    369.781
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1307.151,
+    25.766,
+    371.636
+   ]
+  },
+  {
+   "name": "Spot_Busto_288",
+   "type": "SpotLight",
+   "pos": [
+    28.8,
+    40.0,
+    16.5
+   ],
+   "color": "#FFE9A8",
+   "brightness": 1.0,
+   "range": 12.0,
+   "studio_pos": [
+    -1310.389,
+    31.766,
+    368.171
+   ],
+   "night_only": true,
+   "studio_target": [
+    -1311.138,
+    25.766,
+    370.025
+   ]
+  },
+  {
+   "name": "Ala_O_Frente",
+   "type": "PointLight",
+   "pos": [
+    -24.5,
+    18.0,
+    14.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.1,
+   "range": 22.0,
+   "studio_pos": [
+    -1252.729,
+    29.266,
+    367.739
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Ala_L_Frente",
+   "type": "PointLight",
+   "pos": [
+    24.5,
+    18.0,
+    14.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.1,
+   "range": 22.0,
+   "studio_pos": [
+    -1298.161,
+    29.266,
+    349.383
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Ala_O_Fundos",
+   "type": "PointLight",
+   "pos": [
+    -24.5,
+    40.0,
+    14.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.1,
+   "range": 22.0,
+   "studio_pos": [
+    -1260.97,
+    29.266,
+    388.137
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Ala_O_Sup_F",
+   "type": "PointLight",
+   "pos": [
+    -24.5,
+    18.0,
+    25.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.1,
+   "range": 22.0,
+   "studio_pos": [
+    -1252.729,
+    40.266,
+    367.739
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Ala_L_Sup_F",
+   "type": "PointLight",
+   "pos": [
+    24.5,
+    18.0,
+    25.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.1,
+   "range": 22.0,
+   "studio_pos": [
+    -1298.161,
+    40.266,
+    349.383
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Ala_O_Sup_T",
+   "type": "PointLight",
+   "pos": [
+    -24.5,
+    40.0,
+    25.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.1,
+   "range": 22.0,
+   "studio_pos": [
+    -1260.97,
+    40.266,
+    388.137
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Ala_L_Sup_T",
+   "type": "PointLight",
+   "pos": [
+    24.5,
+    40.0,
+    25.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.1,
+   "range": 22.0,
+   "studio_pos": [
+    -1306.402,
+    40.266,
+    369.781
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Galeria_O",
+   "type": "PointLight",
+   "pos": [
+    -14.0,
+    30.0,
+    25.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.1,
+   "range": 22.0,
+   "studio_pos": [
+    -1266.959,
+    40.266,
+    374.932
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Galeria_L",
+   "type": "PointLight",
+   "pos": [
+    14.0,
+    30.0,
+    25.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.1,
+   "range": 22.0,
+   "studio_pos": [
+    -1292.921,
+    40.266,
+    364.443
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Salao_Entrada",
+   "type": "PointLight",
+   "pos": [
+    0.0,
+    13.0,
+    15.0
+   ],
+   "color": "#FFC870",
+   "brightness": 1.1,
+   "range": 22.0,
+   "studio_pos": [
+    -1273.572,
+    30.266,
+    353.925
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Poste_O",
+   "type": "PointLight",
+   "pos": [
+    -25.5,
+    -21.0,
+    10.2
+   ],
+   "color": "#FFC870",
+   "brightness": 1.4,
+   "range": 20.0,
+   "studio_pos": [
+    -1237.192,
+    25.466,
+    331.953
+   ],
+   "night_only": true
+  },
+  {
+   "name": "Poste_L",
+   "type": "PointLight",
+   "pos": [
+    27.5,
+    -21.0,
+    10.2
+   ],
+   "color": "#FFC870",
+   "brightness": 1.4,
+   "range": 20.0,
+   "studio_pos": [
+    -1286.333,
+    25.466,
+    312.099
+   ],
+   "night_only": true
+  }
+ ],
+ "meta": {
+  "studio_origin": [
+   -1261.818,
+   15.266,
+   338.182
+  ],
+  "shift": [
+   5.0,
+   6.0
+  ],
+  "theta_deg": 158.0,
+  "rule": "studio = O + Rz(theta) * desenho, eixos Studio (x, z, -y); CFrame yaw = theta (+psi)",
+  "safe_zone": {
+   "center": [
+    -1275.829,
+    35.266,
+    356.842
+   ],
+   "size": [
+    76.0,
+    48.0,
+    82.9
+   ],
+   "yaw_deg": 158.0
+  },
+  "studio_scale": 1.0
+ }
+}

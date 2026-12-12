@@ -1,0 +1,1016 @@
+[
+ {
+  "name": "Loja_Collision_Piso",
+  "center": [
+   -1010.0,
+   6.7,
+   88.0
+  ],
+  "size": [
+   40.0,
+   2.2,
+   52.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_ParedeFrente_E",
+  "center": [
+   -1029.5,
+   13.1,
+   73.4
+  ],
+  "size": [
+   1.0,
+   10.6,
+   22.8
+  ]
+ },
+ {
+  "name": "Loja_Collision_ParedeFrente_D",
+  "center": [
+   -1029.5,
+   13.1,
+   102.6
+  ],
+  "size": [
+   1.0,
+   10.6,
+   22.8
+  ]
+ },
+ {
+  "name": "Loja_Collision_ParedeFrente_Arco",
+  "center": [
+   -1029.5,
+   17.0,
+   88.0
+  ],
+  "size": [
+   1.0,
+   2.8,
+   6.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_ParedeFundos",
+  "center": [
+   -990.5,
+   18.4,
+   88.0
+  ],
+  "size": [
+   1.0,
+   21.2,
+   52.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_ParedeOeste",
+  "center": [
+   -1010.0,
+   18.4,
+   62.5
+  ],
+  "size": [
+   40.0,
+   21.2,
+   1.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_ParedeLeste",
+  "center": [
+   -1010.0,
+   18.4,
+   113.5
+  ],
+  "size": [
+   40.0,
+   21.2,
+   1.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_FrenteAlta",
+  "center": [
+   -1030.7,
+   24.0,
+   88.0
+  ],
+  "size": [
+   1.0,
+   10.0,
+   52.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_Laje_0",
+  "center": [
+   -1010.6,
+   18.7,
+   85.15
+  ],
+  "size": [
+   41.2,
+   0.6,
+   46.3
+  ]
+ },
+ {
+  "name": "Loja_Collision_Laje_1",
+  "center": [
+   -1010.6,
+   18.7,
+   113.5
+  ],
+  "size": [
+   41.2,
+   0.6,
+   1.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_Laje_2",
+  "center": [
+   -1027.1,
+   18.7,
+   110.65
+  ],
+  "size": [
+   8.2,
+   0.6,
+   4.7
+  ]
+ },
+ {
+  "name": "Loja_Collision_Laje_3",
+  "center": [
+   -998.05,
+   18.7,
+   110.65
+  ],
+  "size": [
+   16.1,
+   0.6,
+   4.7
+  ]
+ },
+ {
+  "name": "Loja_Collision_Forro",
+  "center": [
+   -1010.6,
+   29.0,
+   88.0
+  ],
+  "size": [
+   41.2,
+   1.2,
+   52.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_Caixotes",
+  "center": [
+   -993.25,
+   8.4,
+   57.6
+  ],
+  "size": [
+   2.5,
+   3.6,
+   5.2
+  ]
+ },
+ {
+  "name": "Loja_Collision_Barris",
+  "center": [
+   -1002.05,
+   7.9,
+   58.35
+  ],
+  "size": [
+   2.9,
+   2.6,
+   4.3
+  ]
+ },
+ {
+  "name": "Loja_Collision_DegrauServico",
+  "center": [
+   -997.8,
+   6.95,
+   61.2
+  ],
+  "size": [
+   5.6,
+   0.7,
+   1.6
+  ]
+ },
+ {
+  "name": "Loja_Collision_Oriel",
+  "center": [
+   -1032.05,
+   22.8,
+   88.0
+  ],
+  "size": [
+   1.7,
+   9.6,
+   10.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_Garrafa",
+  "center": [
+   -1032.5,
+   40.44,
+   59.5
+  ],
+  "size": [
+   8.64,
+   11.28,
+   8.64
+  ]
+ },
+ {
+  "name": "Loja_Collision_Torre",
+  "center": [
+   -1032.5,
+   20.45,
+   59.5
+  ],
+  "size": [
+   10.12,
+   28.7,
+   10.12
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoF_0",
+  "center": [
+   -1021.5,
+   30.075,
+   88.0
+  ],
+  "size": [
+   21.8,
+   2.15,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoF_4",
+  "center": [
+   -1019.5,
+   31.275,
+   88.0
+  ],
+  "size": [
+   17.8,
+   4.55,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoF_8",
+  "center": [
+   -1017.5,
+   32.475,
+   88.0
+  ],
+  "size": [
+   13.8,
+   6.95,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoF_12",
+  "center": [
+   -1015.5,
+   33.675,
+   88.0
+  ],
+  "size": [
+   9.8,
+   9.35,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoF_16",
+  "center": [
+   -1013.5,
+   34.875,
+   88.0
+  ],
+  "size": [
+   5.8,
+   11.75,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoF_20",
+  "center": [
+   -1011.5,
+   35.475,
+   88.0
+  ],
+  "size": [
+   1.8,
+   12.95,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoB_0",
+  "center": [
+   -999.7,
+   30.075,
+   88.0
+  ],
+  "size": [
+   21.8,
+   2.15,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoB_4",
+  "center": [
+   -1001.7,
+   31.275,
+   88.0
+  ],
+  "size": [
+   17.8,
+   4.55,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoB_8",
+  "center": [
+   -1003.7,
+   32.475,
+   88.0
+  ],
+  "size": [
+   13.8,
+   6.95,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoB_12",
+  "center": [
+   -1005.7,
+   33.675,
+   88.0
+  ],
+  "size": [
+   9.8,
+   9.35,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoB_16",
+  "center": [
+   -1007.7,
+   34.875,
+   88.0
+  ],
+  "size": [
+   5.8,
+   11.75,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_TelhadoB_20",
+  "center": [
+   -1009.7,
+   35.175,
+   88.0
+  ],
+  "size": [
+   1.8,
+   12.35,
+   54.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_Calcada",
+  "center": [
+   -1035.8,
+   6.25,
+   85.0
+  ],
+  "size": [
+   11.6,
+   1.3,
+   67.2
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau",
+  "center": [
+   -1030.9,
+   6.975,
+   88.0
+  ],
+  "size": [
+   1.8,
+   0.75,
+   8.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_Poste_E",
+  "center": [
+   -1038.6,
+   12.85,
+   69.0
+  ],
+  "size": [
+   1.4,
+   12.5,
+   1.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_Poste_D",
+  "center": [
+   -1038.6,
+   12.85,
+   114.5
+  ],
+  "size": [
+   1.4,
+   12.5,
+   1.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_Banco",
+  "center": [
+   -1036.825,
+   7.75,
+   102.0
+  ],
+  "size": [
+   2.35,
+   2.3,
+   6.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_Barril_-1",
+  "center": [
+   -1031.8,
+   7.45,
+   82.4
+  ],
+  "size": [
+   2.4,
+   1.7,
+   2.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_Barril_1",
+  "center": [
+   -1031.8,
+   7.45,
+   93.6
+  ],
+  "size": [
+   2.4,
+   1.7,
+   2.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_Pilar_-15_13",
+  "center": [
+   -1017.0,
+   13.0,
+   73.0
+  ],
+  "size": [
+   1.6,
+   10.4,
+   1.6
+  ]
+ },
+ {
+  "name": "Loja_Collision_Pilar_15_13",
+  "center": [
+   -1017.0,
+   13.0,
+   103.0
+  ],
+  "size": [
+   1.6,
+   10.4,
+   1.6
+  ]
+ },
+ {
+  "name": "Loja_Collision_Pilar_-15_26",
+  "center": [
+   -1004.0,
+   13.0,
+   73.0
+  ],
+  "size": [
+   1.6,
+   10.4,
+   1.6
+  ]
+ },
+ {
+  "name": "Loja_Collision_Pilar_15_26",
+  "center": [
+   -1004.0,
+   13.0,
+   103.0
+  ],
+  "size": [
+   1.6,
+   10.4,
+   1.6
+  ]
+ },
+ {
+  "name": "Loja_Collision_BalcaoPocoes",
+  "center": [
+   -999.775,
+   9.45,
+   88.0
+  ],
+  "size": [
+   3.05,
+   3.3,
+   22.6
+  ]
+ },
+ {
+  "name": "Loja_Collision_ArmarioPocoes",
+  "center": [
+   -992.8,
+   13.3,
+   88.0
+  ],
+  "size": [
+   5.6,
+   11.0,
+   27.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_Caldeirao",
+  "center": [
+   -996.5,
+   9.1,
+   103.0
+  ],
+  "size": [
+   3.6,
+   2.6,
+   3.6
+  ]
+ },
+ {
+  "name": "Loja_Collision_Expositor_-9",
+  "center": [
+   -1013.0,
+   9.35,
+   79.0
+  ],
+  "size": [
+   5.2,
+   3.1,
+   5.2
+  ]
+ },
+ {
+  "name": "Loja_Collision_Expositor_9",
+  "center": [
+   -1013.0,
+   9.35,
+   97.0
+  ],
+  "size": [
+   5.2,
+   3.1,
+   5.2
+  ]
+ },
+ {
+  "name": "Loja_Collision_Ofertas",
+  "center": [
+   -1015.55,
+   9.4,
+   64.7
+  ],
+  "size": [
+   17.1,
+   3.2,
+   3.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_01",
+  "center": [
+   -1022.35,
+   8.2,
+   110.75
+  ],
+  "size": [
+   1.3,
+   0.8,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_02",
+  "center": [
+   -1021.05,
+   8.6,
+   110.75
+  ],
+  "size": [
+   1.3,
+   1.6,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_03",
+  "center": [
+   -1019.75,
+   9.0,
+   110.75
+  ],
+  "size": [
+   1.3,
+   2.4,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_04",
+  "center": [
+   -1018.45,
+   9.4,
+   110.75
+  ],
+  "size": [
+   1.3,
+   3.2,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_05",
+  "center": [
+   -1017.15,
+   9.8,
+   110.75
+  ],
+  "size": [
+   1.3,
+   4.0,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_06",
+  "center": [
+   -1015.85,
+   10.2,
+   110.75
+  ],
+  "size": [
+   1.3,
+   4.8,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_07",
+  "center": [
+   -1014.55,
+   10.6,
+   110.75
+  ],
+  "size": [
+   1.3,
+   5.6,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_08",
+  "center": [
+   -1013.25,
+   11.0,
+   110.75
+  ],
+  "size": [
+   1.3,
+   6.4,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_09",
+  "center": [
+   -1011.95,
+   11.4,
+   110.75
+  ],
+  "size": [
+   1.3,
+   7.2,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_10",
+  "center": [
+   -1010.65,
+   11.8,
+   110.75
+  ],
+  "size": [
+   1.3,
+   8.0,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_11",
+  "center": [
+   -1009.35,
+   12.2,
+   110.75
+  ],
+  "size": [
+   1.3,
+   8.8,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_12",
+  "center": [
+   -1008.05,
+   12.6,
+   110.75
+  ],
+  "size": [
+   1.3,
+   9.6,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Degrau_13",
+  "center": [
+   -1006.75,
+   13.0,
+   110.75
+  ],
+  "size": [
+   1.3,
+   10.4,
+   4.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_CorrimaoEscada",
+  "center": [
+   -1014.55,
+   14.9,
+   108.325
+  ],
+  "size": [
+   16.9,
+   14.2,
+   0.35
+  ]
+ },
+ {
+  "name": "Loja_Collision_GuardaCorpoY",
+  "center": [
+   -1014.75,
+   20.7,
+   108.3
+  ],
+  "size": [
+   17.3,
+   3.4,
+   0.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_GuardaCorpoX",
+  "center": [
+   -1023.225,
+   20.7,
+   110.525
+  ],
+  "size": [
+   0.45,
+   3.4,
+   4.95
+  ]
+ },
+ {
+  "name": "Loja_Collision_Vaso_In_-1",
+  "center": [
+   -1027.0,
+   8.9,
+   81.0
+  ],
+  "size": [
+   2.2,
+   2.2,
+   2.2
+  ]
+ },
+ {
+  "name": "Loja_Collision_Vaso_In_1",
+  "center": [
+   -1027.0,
+   8.9,
+   95.0
+  ],
+  "size": [
+   2.2,
+   2.2,
+   2.2
+  ]
+ },
+ {
+  "name": "Loja_Collision_PainelArmas",
+  "center": [
+   -1011.0,
+   23.1,
+   63.25
+  ],
+  "size": [
+   22.0,
+   8.2,
+   0.5
+  ]
+ },
+ {
+  "name": "Loja_Collision_Armadura",
+  "center": [
+   -996.5,
+   22.3,
+   72.0
+  ],
+  "size": [
+   2.4,
+   6.6,
+   3.6
+  ]
+ },
+ {
+  "name": "Loja_Collision_BarrilLancas",
+  "center": [
+   -995.5,
+   20.2,
+   66.5
+  ],
+  "size": [
+   2.4,
+   2.4,
+   2.4
+  ]
+ },
+ {
+  "name": "Loja_Collision_MesaAdagas",
+  "center": [
+   -1014.0,
+   20.5,
+   78.0
+  ],
+  "size": [
+   4.0,
+   3.0,
+   8.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_Arara",
+  "center": [
+   -997.0,
+   21.6,
+   95.0
+  ],
+  "size": [
+   1.2,
+   5.2,
+   11.6
+  ]
+ },
+ {
+  "name": "Loja_Collision_Manequim_0",
+  "center": [
+   -1009.0,
+   22.4,
+   95.0
+  ],
+  "size": [
+   2.0,
+   6.8,
+   4.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_Manequim_1",
+  "center": [
+   -1009.0,
+   22.4,
+   101.0
+  ],
+  "size": [
+   2.0,
+   6.8,
+   4.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_Provador",
+  "center": [
+   -994.9,
+   23.05,
+   110.85
+  ],
+  "size": [
+   7.8,
+   8.1,
+   4.3
+  ]
+ },
+ {
+  "name": "Loja_Collision_Chapeleiro",
+  "center": [
+   -1005.0,
+   21.9,
+   90.5
+  ],
+  "size": [
+   1.6,
+   5.8,
+   1.6
+  ]
+ },
+ {
+  "name": "Loja_Collision_VitrineJoias",
+  "center": [
+   -1022.0,
+   21.575,
+   88.0
+  ],
+  "size": [
+   3.1,
+   5.15,
+   5.1
+  ]
+ },
+ {
+  "name": "Loja_Collision_MesaRoupas",
+  "center": [
+   -1016.5,
+   21.1,
+   97.0
+  ],
+  "size": [
+   3.0,
+   4.2,
+   8.0
+  ]
+ },
+ {
+  "name": "Loja_Collision_BonecoTreino",
+  "center": [
+   -1022.0,
+   21.95,
+   69.0
+  ],
+  "size": [
+   2.4,
+   5.9,
+   4.6
+  ]
+ }
+]

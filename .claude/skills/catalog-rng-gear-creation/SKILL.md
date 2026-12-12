@@ -3,8 +3,9 @@ name: catalog-rng-gear-creation
 description: >-
   Use this skill when creating a new Gear/Weapon, adding it to WeaponsData.luau,
   calibrating R6 grips and real attachments (GearGripProfiles.luau,
-  GearVisualService.luau), authoring or fixing R6 FK locomotion/combat/skill
-  animations (GearAnimRegistry.luau, LocomotionController.luau), wiring
+  GearVisualService.luau), wiring R6 combat
+  input/game feel
+  (LocomotionController.luau), wiring
   server-authoritative combat/skill sync (CombatService.luau), or adding
   layered weapon SFX (GearSFXProfiles.luau) in Catalog RNG. Pair with
   catalog-rng-anime-vfx-skills for M1/M2/Skill VFX and passive auras. Do NOT
@@ -31,7 +32,7 @@ Ao adicionar ou refatorar qualquer Gear, **nunca** adicione blocos `if weaponId 
 | 1 | [`src/ReplicatedStorage/Config/WeaponsData.luau`](../../../src/ReplicatedStorage/Config/WeaponsData.luau) | Metadados (`Id`, `DisplayName`, `Rarity`, `Archetype`, `AttackMode`, `AssetModelId`, `SwingSpeed`, `Range`, `Skill1 [E]`, `Skill2 [R]`) |
 | 2 | [`src/ReplicatedStorage/Config/GearGripProfiles.luau`](../../../src/ReplicatedStorage/Config/GearGripProfiles.luau) | `Hand`, `AnimFamily`, `AttachmentKind`, `RightAdjustC0`/`LeftAdjustC0`, `IgnoreParts`, `CustomOffhandMesh`, `UseTrail` |
 | 3 | [`src/ServerScriptService/Services/GearVisualService.luau`](../../../src/ServerScriptService/Services/GearVisualService.luau) | Apenas se precisar de nova regra de montagem/hand ou attachment especial fora dos 8 `AttachmentKind` existentes |
-| 4 | [`src/ReplicatedStorage/Utility/GearAnimRegistry.luau`](../../../src/ReplicatedStorage/Utility/GearAnimRegistry.luau) | Posturas FK R6 da `AnimFamily` + overrides exclusivos `weaponId + slot` em `EvalSkill` |
+| 4 | [`Controllers/LocomotionController.luau`](../../../src/StarterPlayer/StarterPlayerScripts/Controllers/LocomotionController.luau) | Input, buffer de combo, hitstop, trail e disparo de VFX/SFX. Não há registro de animações (ver seção 3) |
 | 5 | [`src/ReplicatedStorage/Utility/GearVFX/`](../../../src/ReplicatedStorage/Utility/GearVFX/) + [`VFXPrimitives.luau`](../../../src/ReplicatedStorage/Utility/VFXPrimitives.luau) | Handler `PlayAttack`, `PlaySkill1`, `PlaySkill2`, `PlayHit` + entrada em `AttachPassiveGearAura` (ver `catalog-rng-anime-vfx-skills`) |
 | 6 | [`src/ReplicatedStorage/Utility/GearSFXProfiles.luau`](../../../src/ReplicatedStorage/Utility/GearSFXProfiles.luau) | Perfil em `PROFILES[weaponId]` + camadas exclusivas em `PlaySkill(weaponId, skillKind, pos, slot)` |
 | 7 | [`src/ServerScriptService/Services/CombatService.luau`](../../../src/ServerScriptService/Services/CombatService.luau) | `CombatSync` com `WeaponId`, `Slot`, `TargetPos`, `Range`, `SwingSpeed` e regras de impulso/hit delay |
@@ -57,17 +58,11 @@ Nunca confie cegamente no `Tool.Grip` cru importado via `InsertService:LoadAsset
 
 ## 3. Contrato Zero-Bug de Animação R6 & Máquina de Estados
 
-1. **Neutralização do `Animate` Nativo:** No spawn de todo `Player.Character` e dos bonecos da arena (`ArenaDummy_1`, `ArenaDummy_2`, `ArenaCombatBot`), [`CombatService.luau`](../../../src/ServerScriptService/Services/CombatService.luau) e [`LocomotionController.luau`](../../../src/StarterPlayer/StarterPlayerScripts/Controllers/LocomotionController.luau) desativam/destroem o script `Animate` nativo e executam `:Stop(0)` em todas as tracks do `Animator`.
-2. **Autoridade Única por Junta (`PlayingTrackCountWhileArmed == 0`):**
-   - Enquanto uma Gear está armada, **nenhuma** `AnimationTrack` do `Animator` pode rodar junto com o solver FK de `Motor6D.Transform`.
-   - `LocomotionController` prioriza deterministicamente: `Action4` (Dash/Hurt/WallCombo) > `GearAnimRegistry` armado > `BattleCombatR6Anims` desarmado.
-3. **Matemática R6 Segura (`GearAnimRegistry.luau`):**
-   - Use sempre conjugação exata `toMotorSpace(motor, charRot)` = `c0Rot:Inverse() * charRot * c0Rot`.
-   - Mantenha `RootJoint` com clamp seguro em pitch/roll para que os pés não inclinem para dentro do piso.
-   - Subdivida giros > 115° com `lerpMultiStepYaw` (nunca dê saltos > 115° entre poses, senão `CFrame:Lerp` gira pelo caminho inverso).
-   - Use a curva em 4 fases `swingEnvelope(t, windFrac)` (Antecipação → Impacto explosivo → Follow-through → Recovery) e anime os pulsos virtuais `RightWrist`/`LeftWrist` (`RightGearGrip`/`LeftGearGrip`) em estocadas (`Lunge`), `Overhead` e `DrinkBuff`.
-   - **Skills Únicas:** Adicione ramos `if weaponId == "<id>" and slot == 1|2` no topo de `GearAnimRegistry.EvalSkill` sempre que a skill exigir coreografia específica (ex.: *Iaijutsu*, erguer ao céu, baforada na altura da boca).
-   - **Clipes Data-Driven (`GearAnimClips`):** Clipes multi-frame de combo (`Sword`, `Katana`, `Greatsword`, `Hammer`, `Daggers`, `Shield`) ficam em [`src/ReplicatedStorage/Utility/GearAnimClips/`](../../../src/ReplicatedStorage/Utility/GearAnimClips/) e são amostrados pelo próprio `GearAnimRegistry` (mantendo `PlayingTrackCountWhileArmed == 0`). Seus `Cues` normalizados disparam apenas `GearVFXDirector`, `GearSFXProfiles` e `Trail` no cliente; nunca autorizam dano (que permanece 100% server-authoritative via `HitTimeFrac` + `GetPartBoundsInBox` em `CombatService.luau`).
+> Desde 2026-12-12 (commit `0bf1bc0`) as animações próprias de combate e locomoção foram removidas. `GearAnimRegistry`, `GearAnimClips`, `HangoutLocomotionClips` e `CombatAnim` não existem mais; não os recrie sem pedido do usuário.
+
+1. **`Animate` nativo R6:** jogadores usam só o `Animate` do Roblox; nunca o desative nem destrua (bonecos e bot da arena seguem sem).
+2. **Golpes sem animação:** `CombatService` usa `hitDelay` fixo dividido pelo `SwingSpeed`; a janela de combo no `LocomotionController` também é por tempo fixo.
+3. **Animações novas:** a base é `assets/blend/animations/catalog_r6_animacoes.blend` (ver `blender-animation-r6`). A forma de ligar os clipes ao jogo ainda não foi decidida: confirme com o usuário antes de criar esse sistema.
 4. **Hitstop, Trail & Câmera Seguros:**
    - `GearTrail` é controlado exclusivamente via `TrailToken` (`setGearTrailTokenized`) e desligado imediatamente em `Stun`, `Ragdoll`, troca de Gear ou `Died`.
    - `Hitstop` registra timers em `HitstopTrove` (jamais travar personagem ou dummy em speed `0`).

@@ -1,0 +1,320 @@
+{
+ "landmark": "BibliotecaV2",
+ "axes": "desenho (studs, z up); studio_pos ja convertido",
+ "head_note": "head: pos = centro-base da cabeca classica (largura 1.76*scale studs)",
+ "old_scale_note": "a sala antiga era x1.43 (1.1 x 1.3); aqui escala 1",
+ "slots": [
+  {
+   "item": "Dominus Frigidus",
+   "kind": "head",
+   "pos": [
+    20.2,
+    49.6,
+    8.5
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.75,
+   "old_front_y": 1,
+   "studio_pos": [
+    -1306.011,
+    23.766,
+    380.293
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  },
+  {
+   "item": "Dominus Infernus",
+   "kind": "head",
+   "pos": [
+    20.2,
+    49.6,
+    11.4
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.75,
+   "old_front_y": 1,
+   "studio_pos": [
+    -1306.011,
+    26.666,
+    380.293
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  },
+  {
+   "item": "Dominus Astra",
+   "kind": "head",
+   "pos": [
+    20.2,
+    49.6,
+    14.3
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.75,
+   "old_front_y": 1,
+   "studio_pos": [
+    -1306.011,
+    29.566,
+    380.293
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  },
+  {
+   "item": "Red Sparkle Time Fedora",
+   "kind": "rest",
+   "pos": [
+    24.5,
+    49.6,
+    8.35
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.85,
+   "old_front_y": 1,
+   "studio_pos": [
+    -1309.998,
+    23.616,
+    378.682
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  },
+  {
+   "item": "Green Sparkle Time Fedora",
+   "kind": "rest",
+   "pos": [
+    24.5,
+    49.6,
+    11.25
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.85,
+   "old_front_y": 1,
+   "studio_pos": [
+    -1309.998,
+    26.516,
+    378.682
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  },
+  {
+   "item": "Blue Sparkle Time Fedora",
+   "kind": "rest",
+   "pos": [
+    24.5,
+    49.6,
+    14.15
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.85,
+   "old_front_y": 1,
+   "studio_pos": [
+    -1309.998,
+    29.416,
+    378.682
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  },
+  {
+   "item": "Builders Club Hard Hat",
+   "kind": "rest",
+   "pos": [
+    28.8,
+    49.6,
+    8.35
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.85,
+   "old_front_y": -1,
+   "studio_pos": [
+    -1313.985,
+    23.616,
+    377.072
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  },
+  {
+   "item": "Classic ROBLOX Fedora",
+   "kind": "rest",
+   "pos": [
+    28.8,
+    49.6,
+    11.25
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.85,
+   "old_front_y": -1,
+   "studio_pos": [
+    -1313.985,
+    26.516,
+    377.072
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  },
+  {
+   "item": "Clockwork's Shades",
+   "kind": "head",
+   "pos": [
+    28.8,
+    49.6,
+    14.3
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 0.75,
+   "old_front_y": -1,
+   "studio_pos": [
+    -1313.985,
+    29.566,
+    377.072
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  },
+  {
+   "item": "Valkyrie Helm",
+   "kind": "head",
+   "pos": [
+    20.2,
+    42.0,
+    10.28
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 1.0,
+   "old_front_y": 1,
+   "studio_pos": [
+    -1303.164,
+    25.546,
+    373.247
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  },
+  {
+   "item": "Purple Sparkle Time Fedora",
+   "kind": "head",
+   "pos": [
+    24.5,
+    42.0,
+    10.28
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 1.0,
+   "old_front_y": -1,
+   "studio_pos": [
+    -1307.151,
+    25.546,
+    371.636
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  },
+  {
+   "item": "Domino Crown",
+   "kind": "rest",
+   "pos": [
+    28.8,
+    42.0,
+    9.98
+   ],
+   "front": [
+    0,
+    -1,
+    0
+   ],
+   "scale": 1.0,
+   "old_front_y": -1,
+   "studio_pos": [
+    -1311.138,
+    25.246,
+    370.025
+   ],
+   "studio_front": [
+    0.3746,
+    0.0,
+    -0.9272
+   ]
+  }
+ ]
+}

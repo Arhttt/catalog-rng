@@ -1,0 +1,1279 @@
+{
+"pieces": {
+"SM_PracaDeco_bench__M_DC_iron": {
+"src": "SM_PracaDeco_bench",
+"mat": "M_DC_iron",
+"tris": 50,
+"color": [
+42,
+44,
+52
+],
+"transparency": 0.0,
+"pos": [
+-510.0,
+1.25,
+-420.0
+],
+"size": [
+8.0,
+2.5,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_bench__M_DC_wood": {
+"src": "SM_PracaDeco_bench",
+"mat": "M_DC_wood",
+"tris": 20,
+"color": [
+176,
+124,
+76
+],
+"transparency": 0.0,
+"pos": [
+-510.0,
+2.5,
+-420.0
+],
+"size": [
+7.0,
+2.0,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_bench__M_DC_wood_d": {
+"src": "SM_PracaDeco_bench",
+"mat": "M_DC_wood_d",
+"tris": 22,
+"color": [
+132,
+92,
+56
+],
+"transparency": 0.0,
+"pos": [
+-510.0,
+3.0,
+-419.25
+],
+"size": [
+7.0,
+2.0,
+0.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_bush__M_DC_leaf_a": {
+"src": "SM_PracaDeco_bush",
+"mat": "M_DC_leaf_a",
+"tris": 20,
+"color": [
+96,
+178,
+66
+],
+"transparency": 0.0,
+"pos": [
+-359.75,
+3.0,
+-420.0
+],
+"size": [
+3.5,
+1.0,
+3.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_bush__M_DC_leaf_b": {
+"src": "SM_PracaDeco_bush",
+"mat": "M_DC_leaf_b",
+"tris": 38,
+"color": [
+72,
+150,
+54
+],
+"transparency": 0.0,
+"pos": [
+-360.0,
+1.25,
+-420.0
+],
+"size": [
+5.0,
+2.5,
+4.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_bush__M_DC_leaf_c": {
+"src": "SM_PracaDeco_bush",
+"mat": "M_DC_leaf_c",
+"tris": 18,
+"color": [
+54,
+122,
+46
+],
+"transparency": 0.0,
+"pos": [
+-362.0,
+0.75,
+-418.0
+],
+"size": [
+2.0,
+1.5,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_bush__M_DC_leaf_l": {
+"src": "SM_PracaDeco_bush",
+"mat": "M_DC_leaf_l",
+"tris": 10,
+"color": [
+140,
+206,
+92
+],
+"transparency": 0.0,
+"pos": [
+-358.5,
+3.75,
+-420.0
+],
+"size": [
+1.0,
+0.5,
+1.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_crystal__M_DC_cry_a": {
+"src": "SM_PracaDeco_crystal",
+"mat": "M_DC_cry_a",
+"tris": 16,
+"color": [
+168,
+98,
+240
+],
+"transparency": 0.0,
+"pos": [
+-300.0,
+4.0,
+-420.0
+],
+"size": [
+1.0,
+6.0,
+1.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_crystal__M_DC_cry_b": {
+"src": "SM_PracaDeco_crystal",
+"mat": "M_DC_cry_b",
+"tris": 33,
+"color": [
+128,
+68,
+206
+],
+"transparency": 0.0,
+"pos": [
+-300.0,
+3.0,
+-420.25
+],
+"size": [
+4.0,
+4.0,
+2.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_crystal__M_DC_cry_c": {
+"src": "SM_PracaDeco_crystal",
+"mat": "M_DC_cry_c",
+"tris": 30,
+"color": [
+214,
+168,
+255
+],
+"transparency": 0.0,
+"pos": [
+-300.0,
+6.0,
+-420.25
+],
+"size": [
+3.0,
+4.0,
+2.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_crystal__M_DC_stone_c": {
+"src": "SM_PracaDeco_crystal",
+"mat": "M_DC_stone_c",
+"tris": 41,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-300.0,
+0.5,
+-420.0
+],
+"size": [
+4.0,
+1.0,
+4.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_fence__M_DC_wood": {
+"src": "SM_PracaDeco_fence",
+"mat": "M_DC_wood",
+"tris": 38,
+"color": [
+176,
+124,
+76
+],
+"transparency": 0.0,
+"pos": [
+-540.0,
+2.5,
+-420.0
+],
+"size": [
+8.0,
+3.0,
+1.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_fence__M_DC_wood_d": {
+"src": "SM_PracaDeco_fence",
+"mat": "M_DC_wood_d",
+"tris": 50,
+"color": [
+132,
+92,
+56
+],
+"transparency": 0.0,
+"pos": [
+-540.0,
+1.75,
+-420.0
+],
+"size": [
+8.0,
+3.5,
+1.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_flowers__M_DC_fl_p": {
+"src": "SM_PracaDeco_flowers",
+"mat": "M_DC_fl_p",
+"tris": 26,
+"color": [
+172,
+112,
+222
+],
+"transparency": 0.0,
+"pos": [
+-390.25,
+1.75,
+-418.75
+],
+"size": [
+1.5,
+0.5,
+1.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_flowers__M_DC_fl_r": {
+"src": "SM_PracaDeco_flowers",
+"mat": "M_DC_fl_r",
+"tris": 57,
+"color": [
+232,
+82,
+92
+],
+"transparency": 0.0,
+"pos": [
+-389.5,
+1.5,
+-420.75
+],
+"size": [
+5.0,
+1.0,
+1.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_flowers__M_DC_fl_w": {
+"src": "SM_PracaDeco_flowers",
+"mat": "M_DC_fl_w",
+"tris": 26,
+"color": [
+246,
+244,
+238
+],
+"transparency": 0.0,
+"pos": [
+-388.25,
+1.25,
+-419.25
+],
+"size": [
+1.5,
+0.5,
+1.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_flowers__M_DC_fl_y": {
+"src": "SM_PracaDeco_flowers",
+"mat": "M_DC_fl_y",
+"tris": 51,
+"color": [
+250,
+212,
+72
+],
+"transparency": 0.0,
+"pos": [
+-390.5,
+1.5,
+-419.75
+],
+"size": [
+4.0,
+1.0,
+4.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_flowers__M_DC_leaf_b": {
+"src": "SM_PracaDeco_flowers",
+"mat": "M_DC_leaf_b",
+"tris": 68,
+"color": [
+72,
+150,
+54
+],
+"transparency": 0.0,
+"pos": [
+-390.0,
+0.25,
+-420.0
+],
+"size": [
+5.0,
+0.5,
+4.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_flowers__M_DC_stem": {
+"src": "SM_PracaDeco_flowers",
+"mat": "M_DC_stem",
+"tris": 48,
+"color": [
+70,
+140,
+50
+],
+"transparency": 0.0,
+"pos": [
+-389.75,
+1.0,
+-419.75
+],
+"size": [
+4.5,
+1.0,
+3.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_hedge__M_DC_hedge_a": {
+"src": "SM_PracaDeco_hedge",
+"mat": "M_DC_hedge_a",
+"tris": 56,
+"color": [
+74,
+150,
+62
+],
+"transparency": 0.0,
+"pos": [
+-600.0,
+1.5,
+-420.0
+],
+"size": [
+6.0,
+2.0,
+3.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_hedge__M_DC_hedge_b": {
+"src": "SM_PracaDeco_hedge",
+"mat": "M_DC_hedge_b",
+"tris": 22,
+"color": [
+56,
+126,
+52
+],
+"transparency": 0.0,
+"pos": [
+-600.0,
+1.25,
+-420.0
+],
+"size": [
+6.0,
+1.5,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_hedge__M_DC_hedge_c": {
+"src": "SM_PracaDeco_hedge",
+"mat": "M_DC_hedge_c",
+"tris": 21,
+"color": [
+96,
+172,
+74
+],
+"transparency": 0.0,
+"pos": [
+-600.25,
+2.75,
+-420.25
+],
+"size": [
+4.5,
+0.5,
+1.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_hedge__M_DC_hedge_d": {
+"src": "SM_PracaDeco_hedge",
+"mat": "M_DC_hedge_d",
+"tris": 13,
+"color": [
+42,
+100,
+42
+],
+"transparency": 0.0,
+"pos": [
+-600.0,
+0.25,
+-420.0
+],
+"size": [
+6.0,
+0.5,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_lamp_post__M_DC_iron": {
+"src": "SM_PracaDeco_lamp_post",
+"mat": "M_DC_iron",
+"tris": 82,
+"color": [
+42,
+44,
+52
+],
+"transparency": 0.0,
+"pos": [
+-450.0,
+5.25,
+-420.0
+],
+"size": [
+3.0,
+9.5,
+3.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_lamp_post__M_DC_lamp": {
+"src": "SM_PracaDeco_lamp_post",
+"mat": "M_DC_lamp",
+"tris": 8,
+"color": [
+255,
+214,
+140
+],
+"transparency": 0.0,
+"pos": [
+-450.0,
+8.25,
+-420.0
+],
+"size": [
+2.0,
+1.5,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_lamp_post__M_DC_stone_c": {
+"src": "SM_PracaDeco_lamp_post",
+"mat": "M_DC_stone_c",
+"tris": 26,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-450.0,
+0.25,
+-420.0
+],
+"size": [
+2.0,
+0.5,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_lantern_banner__M_DC_banner": {
+"src": "SM_PracaDeco_lantern_banner",
+"mat": "M_DC_banner",
+"tris": 86,
+"color": [
+96,
+60,
+168
+],
+"transparency": 0.0,
+"pos": [
+-477.75,
+6.75,
+-420.25
+],
+"size": [
+3.5,
+5.5,
+0.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_lantern_banner__M_DC_banner_d": {
+"src": "SM_PracaDeco_lantern_banner",
+"mat": "M_DC_banner_d",
+"tris": 20,
+"color": [
+70,
+42,
+130
+],
+"transparency": 0.0,
+"pos": [
+-477.75,
+4.75,
+-420.25
+],
+"size": [
+3.5,
+0.5,
+0.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_lantern_banner__M_DC_gold": {
+"src": "SM_PracaDeco_lantern_banner",
+"mat": "M_DC_gold",
+"tris": 88,
+"color": [
+238,
+196,
+80
+],
+"transparency": 0.0,
+"pos": [
+-478.5,
+10.25,
+-420.25
+],
+"size": [
+4.0,
+8.5,
+1.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_lantern_banner__M_DC_iron": {
+"src": "SM_PracaDeco_lantern_banner",
+"mat": "M_DC_iron",
+"tris": 104,
+"color": [
+42,
+44,
+52
+],
+"transparency": 0.0,
+"pos": [
+-478.5,
+7.25,
+-420.0
+],
+"size": [
+6.0,
+12.5,
+3.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_lantern_banner__M_DC_lamp": {
+"src": "SM_PracaDeco_lantern_banner",
+"mat": "M_DC_lamp",
+"tris": 8,
+"color": [
+255,
+214,
+140
+],
+"transparency": 0.0,
+"pos": [
+-480.0,
+12.25,
+-420.0
+],
+"size": [
+2.0,
+1.5,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_lantern_banner__M_DC_stone_c": {
+"src": "SM_PracaDeco_lantern_banner",
+"mat": "M_DC_stone_c",
+"tris": 26,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-480.0,
+0.5,
+-420.0
+],
+"size": [
+2.0,
+1.0,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_planter__M_DC_fl_p": {
+"src": "SM_PracaDeco_planter",
+"mat": "M_DC_fl_p",
+"tris": 18,
+"color": [
+172,
+112,
+222
+],
+"transparency": 0.0,
+"pos": [
+-419.25,
+2.75,
+-420.0
+],
+"size": [
+1.5,
+0.5,
+1.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_planter__M_DC_fl_r": {
+"src": "SM_PracaDeco_planter",
+"mat": "M_DC_fl_r",
+"tris": 23,
+"color": [
+232,
+82,
+92
+],
+"transparency": 0.0,
+"pos": [
+-421.25,
+2.75,
+-420.0
+],
+"size": [
+1.5,
+0.5,
+1.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_planter__M_DC_fl_w": {
+"src": "SM_PracaDeco_planter",
+"mat": "M_DC_fl_w",
+"tris": 14,
+"color": [
+246,
+244,
+238
+],
+"transparency": 0.0,
+"pos": [
+-418.75,
+3.25,
+-420.0
+],
+"size": [
+1.5,
+0.5,
+1.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_planter__M_DC_fl_y": {
+"src": "SM_PracaDeco_planter",
+"mat": "M_DC_fl_y",
+"tris": 14,
+"color": [
+250,
+212,
+72
+],
+"transparency": 0.0,
+"pos": [
+-420.25,
+3.25,
+-420.0
+],
+"size": [
+1.5,
+0.5,
+1.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_planter__M_DC_soil": {
+"src": "SM_PracaDeco_planter",
+"mat": "M_DC_soil",
+"tris": 16,
+"color": [
+92,
+64,
+44
+],
+"transparency": 0.0,
+"pos": [
+-420.0,
+1.75,
+-420.0
+],
+"size": [
+3.0,
+0.5,
+1.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_planter__M_DC_stem": {
+"src": "SM_PracaDeco_planter",
+"mat": "M_DC_stem",
+"tris": 33,
+"color": [
+70,
+140,
+50
+],
+"transparency": 0.0,
+"pos": [
+-420.0,
+2.5,
+-420.25
+],
+"size": [
+3.0,
+1.0,
+0.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_planter__M_DC_wood": {
+"src": "SM_PracaDeco_planter",
+"mat": "M_DC_wood",
+"tris": 32,
+"color": [
+176,
+124,
+76
+],
+"transparency": 0.0,
+"pos": [
+-420.0,
+1.75,
+-420.0
+],
+"size": [
+4.0,
+0.5,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_planter__M_DC_wood_d": {
+"src": "SM_PracaDeco_planter",
+"mat": "M_DC_wood_d",
+"tris": 18,
+"color": [
+132,
+92,
+56
+],
+"transparency": 0.0,
+"pos": [
+-420.0,
+0.75,
+-420.0
+],
+"size": [
+4.0,
+1.5,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_rock__M_DC_stone_a": {
+"src": "SM_PracaDeco_rock",
+"mat": "M_DC_stone_a",
+"tris": 10,
+"color": [
+176,
+172,
+162
+],
+"transparency": 0.0,
+"pos": [
+-270.0,
+2.0,
+-420.0
+],
+"size": [
+2.0,
+1.0,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_rock__M_DC_stone_b": {
+"src": "SM_PracaDeco_rock",
+"mat": "M_DC_stone_b",
+"tris": 30,
+"color": [
+146,
+142,
+134
+],
+"transparency": 0.0,
+"pos": [
+-270.0,
+0.75,
+-419.75
+],
+"size": [
+3.0,
+1.5,
+2.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_rock__M_DC_stone_c": {
+"src": "SM_PracaDeco_rock",
+"mat": "M_DC_stone_c",
+"tris": 10,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-268.25,
+0.25,
+-419.75
+],
+"size": [
+0.5,
+0.5,
+1.5
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_topiary__M_DC_hedge_a": {
+"src": "SM_PracaDeco_topiary",
+"mat": "M_DC_hedge_a",
+"tris": 24,
+"color": [
+74,
+150,
+62
+],
+"transparency": 0.0,
+"pos": [
+-570.0,
+4.0,
+-420.0
+],
+"size": [
+2.0,
+1.0,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_topiary__M_DC_hedge_b": {
+"src": "SM_PracaDeco_topiary",
+"mat": "M_DC_hedge_b",
+"tris": 32,
+"color": [
+56,
+126,
+52
+],
+"transparency": 0.0,
+"pos": [
+-570.0,
+2.25,
+-420.0
+],
+"size": [
+3.0,
+2.5,
+3.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_topiary__M_DC_hedge_c": {
+"src": "SM_PracaDeco_topiary",
+"mat": "M_DC_hedge_c",
+"tris": 10,
+"color": [
+96,
+172,
+74
+],
+"transparency": 0.0,
+"pos": [
+-570.0,
+4.75,
+-420.0
+],
+"size": [
+1.0,
+0.5,
+1.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_topiary__M_DC_stone_c": {
+"src": "SM_PracaDeco_topiary",
+"mat": "M_DC_stone_c",
+"tris": 26,
+"color": [
+116,
+113,
+108
+],
+"transparency": 0.0,
+"pos": [
+-570.0,
+0.5,
+-420.0
+],
+"size": [
+3.0,
+1.0,
+3.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_tree__M_DC_leaf_a": {
+"src": "SM_PracaDeco_tree",
+"mat": "M_DC_leaf_a",
+"tris": 102,
+"color": [
+96,
+178,
+66
+],
+"transparency": 0.0,
+"pos": [
+-330.0,
+11.0,
+-420.0
+],
+"size": [
+14.0,
+5.0,
+14.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_tree__M_DC_leaf_b": {
+"src": "SM_PracaDeco_tree",
+"mat": "M_DC_leaf_b",
+"tris": 64,
+"color": [
+72,
+150,
+54
+],
+"transparency": 0.0,
+"pos": [
+-329.5,
+7.25,
+-420.0
+],
+"size": [
+13.0,
+2.5,
+12.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_tree__M_DC_leaf_c": {
+"src": "SM_PracaDeco_tree",
+"mat": "M_DC_leaf_c",
+"tris": 26,
+"color": [
+54,
+122,
+46
+],
+"transparency": 0.0,
+"pos": [
+-330.75,
+6.75,
+-420.0
+],
+"size": [
+10.5,
+3.5,
+9.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_tree__M_DC_leaf_l": {
+"src": "SM_PracaDeco_tree",
+"mat": "M_DC_leaf_l",
+"tris": 34,
+"color": [
+140,
+206,
+92
+],
+"transparency": 0.0,
+"pos": [
+-330.0,
+15.0,
+-420.0
+],
+"size": [
+7.0,
+3.0,
+7.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_tree__M_DC_trunk": {
+"src": "SM_PracaDeco_tree",
+"mat": "M_DC_trunk",
+"tris": 8,
+"color": [
+110,
+78,
+50
+],
+"transparency": 0.0,
+"pos": [
+-330.0,
+3.0,
+-420.0
+],
+"size": [
+2.0,
+4.0,
+2.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+},
+"SM_PracaDeco_tree__M_DC_trunk_d": {
+"src": "SM_PracaDeco_tree",
+"mat": "M_DC_trunk_d",
+"tris": 26,
+"color": [
+84,
+58,
+38
+],
+"transparency": 0.0,
+"pos": [
+-330.0,
+0.5,
+-420.0
+],
+"size": [
+3.0,
+1.0,
+3.0
+],
+"folder": "DecoPraca",
+"can_collide": false,
+"file": "MapV3_DecoPraca_01.fbx"
+}
+},
+"files": [
+"MapV3_DecoPraca_01.fbx"
+]
+}

@@ -6,7 +6,7 @@
 
 ## ADR-001 — Rig Oficial: 100% R6
 - **Data:** 2026-11-25
-- **Decisão:** O Catalog RNG usa oficialmente **rig R6** para combate, grips (`GearGripProfiles`), animações (`GearAnimRegistry`, `LocomotionController`) e ragdoll (`CombatRagdoll`).
+- **Decisão:** O Catalog RNG usa oficialmente **rig R6** para combate, grips (`GearGripProfiles`), animações (`Animate` nativo desde 2026-12-12; `LocomotionController` cuida do input) e ragdoll (`CombatRagdoll`).
 - **Motivo:** Todo o runtime e os rigs de animação Blender existentes já estão em R6; R6 reduz erros de escala/attachment e complexidade de manutenção.
 - **Consequência:** Qualquer referência legada a R15 ou Layered Clothing deve ser removida, e todos os itens de `CatalogItems.luau` devem ser compatíveis com R6.
 

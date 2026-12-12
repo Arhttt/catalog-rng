@@ -8,3 +8,6 @@ __pycache__/
 repomix-output.xml
 roblox.yml
 globalTypes.d.luau
+
+# Prints crus do Studio para thumbnails (Yorusphoto)
+assets/thumbnails/_raw/

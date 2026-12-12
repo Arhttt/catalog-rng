@@ -12,7 +12,7 @@
 
 ## 1. Verdades Fixas do Projeto
 
-1. **Rig Oficial = 100% R6:** Todo combate, empunhadura (`GearGripProfiles`), animação (`GearAnimRegistry`) e ragdoll usa **R6** (`Torso`, `Right Arm`, `Left Arm`, `Right Leg`, `Left Leg`). Nunca gere código para R15 (`RightHand`, `UpperTorso`, Layered Clothing).
+1. **Rig Oficial = 100% R6:** Todo combate, empunhadura (`GearGripProfiles`), animação (hoje só o `Animate` nativo) e ragdoll usa **R6** (`Torso`, `Right Arm`, `Left Arm`, `Right Leg`, `Left Leg`). Nunca gere código para R15 (`RightHand`, `UpperTorso`, Layered Clothing).
 2. **UI Programática + Framewisp:** Janelas e lógica vivem em `src/StarterPlayer/StarterPlayerScripts/UI/`; os botões principais do lobby (`FW_*`) ficam no `StarterGui` (`DisplayOrder = 1`) e são gerenciados pelo `MiniHUDBuilder.luau`.
 3. **Mapa em Evolução Controlada (ADR-002 revisto):** A continuação e expansão do mapa (`Workspace.RollZone` / `BattleZone_Arena`, kits Blender ou `Services/World/*`) está liberada via `catalog-rng-map-building` e `catalog-rng-stud-maps`. Nunca apague geometria já existente sem pedido explícito e preserve todas as tags (`BattleZone`, `BattleZoneSpawn`, `RollZoneSpawn`, `RollZone`, `FloatingSpawnPillar`), `BattlePortalVortex` e `PromptAction`s. Em tarefas que não são de mapa, mantenha `Services/World/*`, `WorldSetup.luau` e `WorldAnimator.luau` sem alterações.
 4. **Pacotes Ativos:** Use `Trove`, `ObjectCache`, `spr`, `LightningBeams`. Não adicione uso de `Promise`, `RaycastHitbox`, `ShapecastHitbox` ou `Spring.luau`.

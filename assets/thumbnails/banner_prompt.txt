@@ -1,0 +1,13 @@
+Use the attached image as the real map of my Roblox game. Turn it into a 16:9 game thumbnail that looks like a hand-composed screenshot from the game, not an AI illustration.
+
+Keep from the reference: the voxel/stud geometry, the waterfall, the fountain, the "COFFEE" building, the library with the round stained-glass window, the block trees and the colors. Do not redesign, smooth or add buildings.
+
+Camera: move lower and closer, near player height, slightly tilted, with the fountain and waterfall behind the action.
+
+Single focal point, right third: one classic blocky R6 avatar (square limbs, no elbows or knees, yellow head, simple face) mid-jump, holding up one oversized winged golden crown it just rolled. A second small avatar in the background points at it. Nothing else happening.
+
+Light: one hard afternoon sun from the left, crisp shadows, flat saturated colors, everything sharp. The only glow is a tight gold rim on the crown.
+
+Title top left: "CATALOG RNG" in chunky square block letters, like the pixel signs in the map, flat yellow with a thick dark outline. Below it, smaller, in white: "1 IN 1,000,000". No other text anywhere.
+
+Avoid: rainbow gradients, sparkles, star shapes, confetti, lens flares, light rays, bloom, blurred background, dice, card strips, floating items, glossy 3D-bubble lettering, Roblox logo, extra characters.
